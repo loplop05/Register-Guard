@@ -1,0 +1,1 @@
+"""RegisterGuard application package."""

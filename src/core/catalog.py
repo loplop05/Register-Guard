@@ -1,0 +1,243 @@
+"""Load and validate the reviewed pilot course catalog.
+
+The loader is intentionally strict about malformed structure and references.
+Rows marked ``needs_review`` are retained so the checker can fail closed with
+the corresponding decision status; they are never treated as verified rules.
+"""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+from typing import Iterable
+
+from src.contracts import Course, Prerequisite
+
+_ROOT = Path(__file__).resolve().parents[2]
+_COURSES_PATH = _ROOT / "data" / "plan" / "courses.csv"
+_PREREQUISITES_PATH = _ROOT / "data" / "plan" / "prerequisites.csv"
+
+_COURSE_COLUMNS = (
+    "course_id",
+    "name_ar",
+    "credits",
+    "category",
+    "review_status",
+    "source_ref",
+)
+_PREREQUISITE_COLUMNS = (
+    "course_id",
+    "required_course_id",
+    "review_status",
+    "source_ref",
+)
+_VALID_REVIEW_STATUSES = {"verified", "needs_review"}
+
+
+class CatalogValidationError(ValueError):
+    """Raised when the catalog contains errors that make loading unsafe."""
+
+    def __init__(self, errors: Iterable[str]) -> None:
+        self.errors = tuple(errors)
+        message = "Catalog validation failed:\n" + "\n".join(
+            f"- {error}" for error in self.errors
+        )
+        super().__init__(message)
+
+
+def _read_rows(path: Path, required_columns: tuple[str, ...]) -> tuple[list[dict[str, str]], list[str]]:
+    errors: list[str] = []
+    try:
+        handle = path.open("r", encoding="utf-8-sig", newline="")
+    except OSError as exc:
+        return [], [f"{path}: cannot read file ({exc})"]
+
+    with handle:
+        reader = csv.DictReader(handle)
+        fieldnames = tuple(reader.fieldnames or ())
+        missing = [column for column in required_columns if column not in fieldnames]
+        if missing:
+            return [], [f"{path}: missing required columns: {', '.join(missing)}"]
+
+        rows: list[dict[str, str]] = []
+        for line_number, row in enumerate(reader, start=2):
+            if None in row:
+                errors.append(f"{path}:{line_number}: malformed row has too many columns")
+                continue
+            rows.append(
+                {
+                    column: (row.get(column) or "").strip()
+                    for column in required_columns
+                }
+            )
+    return rows, errors
+
+
+def _parse_courses(path: Path) -> tuple[dict[str, Course], list[str]]:
+    rows, errors = _read_rows(path, _COURSE_COLUMNS)
+    courses: dict[str, Course] = {}
+
+    for line_number, row in enumerate(rows, start=2):
+        course_id = row["course_id"]
+        if not course_id:
+            errors.append(f"{path}:{line_number}: course_id is required")
+            continue
+        if course_id in courses:
+            errors.append(f"{path}:{line_number}: duplicate course_id {course_id}")
+            continue
+        if not row["name_ar"]:
+            errors.append(f"{path}:{line_number}: name_ar is required for {course_id}")
+            continue
+        try:
+            credits = int(row["credits"])
+        except ValueError:
+            errors.append(f"{path}:{line_number}: credits must be an integer for {course_id}")
+            continue
+        if credits < 0:
+            errors.append(f"{path}:{line_number}: credits cannot be negative for {course_id}")
+            continue
+        if row["review_status"] not in _VALID_REVIEW_STATUSES:
+            errors.append(
+                f"{path}:{line_number}: invalid review_status for {course_id}: "
+                f"{row['review_status']!r}"
+            )
+            continue
+        if not row["source_ref"]:
+            errors.append(f"{path}:{line_number}: source_ref is required for {course_id}")
+            continue
+
+        course: Course = {
+            "course_id": course_id,
+            "name_ar": row["name_ar"],
+            "credits": credits,
+            "category": row["category"],
+            "review_status": row["review_status"],  # type: ignore[typeddict-item]
+            "source_ref": row["source_ref"],
+        }
+        courses[course_id] = course
+
+    return courses, errors
+
+
+def _parse_prerequisites(path: Path) -> tuple[list[Prerequisite], list[str]]:
+    rows, errors = _read_rows(path, _PREREQUISITE_COLUMNS)
+    rules: list[Prerequisite] = []
+    seen: set[tuple[str, str]] = set()
+
+    for line_number, row in enumerate(rows, start=2):
+        course_id = row["course_id"]
+        required_course_id = row["required_course_id"]
+        if not course_id or not required_course_id:
+            errors.append(
+                f"{path}:{line_number}: course_id and required_course_id are required"
+            )
+            continue
+        pair = (course_id, required_course_id)
+        if pair in seen:
+            errors.append(
+                f"{path}:{line_number}: duplicate prerequisite {course_id} <- "
+                f"{required_course_id}"
+            )
+            continue
+        seen.add(pair)
+        if row["review_status"] not in _VALID_REVIEW_STATUSES:
+            errors.append(
+                f"{path}:{line_number}: invalid review_status for prerequisite "
+                f"{course_id} <- {required_course_id}: {row['review_status']!r}"
+            )
+            continue
+        if not row["source_ref"]:
+            errors.append(
+                f"{path}:{line_number}: source_ref is required for prerequisite "
+                f"{course_id} <- {required_course_id}"
+            )
+            continue
+
+        rule: Prerequisite = {
+            "course_id": course_id,
+            "required_course_id": required_course_id,
+            "review_status": row["review_status"],  # type: ignore[typeddict-item]
+            "source_ref": row["source_ref"],
+        }
+        rules.append(rule)
+
+    return rules, errors
+
+
+def _find_cycles(courses: dict[str, Course], rules: list[Prerequisite]) -> list[str]:
+    graph: dict[str, list[str]] = {course_id: [] for course_id in courses}
+    for rule in rules:
+        if rule["course_id"] in courses and rule["required_course_id"] in courses:
+            graph[rule["course_id"]].append(rule["required_course_id"])
+
+    visiting: set[str] = set()
+    visited: set[str] = set()
+    cycles: list[str] = []
+
+    def visit(course_id: str, path: list[str]) -> None:
+        if course_id in visiting:
+            cycle_start = path.index(course_id)
+            cycles.append(" -> ".join(path[cycle_start:] + [course_id]))
+            return
+        if course_id in visited:
+            return
+        visiting.add(course_id)
+        for required_id in graph[course_id]:
+            visit(required_id, path + [course_id])
+        visiting.remove(course_id)
+        visited.add(course_id)
+
+    for course_id in graph:
+        visit(course_id, [])
+    return cycles
+
+
+def validate_catalog(
+    courses: dict[str, Course], rules: list[Prerequisite]
+) -> list[str]:
+    """Return structural and review-status issues found in an in-memory catalog."""
+
+    errors: list[str] = []
+    for course_id, course in courses.items():
+        if course.get("course_id") != course_id:
+            errors.append(f"course key {course_id!r} does not match its course_id")
+        if course.get("review_status") not in _VALID_REVIEW_STATUSES:
+            errors.append(f"course {course_id}: invalid review_status")
+        elif course["review_status"] == "needs_review":
+            errors.append(f"warning: course {course_id} is marked needs_review")
+
+    seen_rules: set[tuple[str, str]] = set()
+    for rule in rules:
+        course_id = rule.get("course_id", "")
+        required_id = rule.get("required_course_id", "")
+        pair = (course_id, required_id)
+        if pair in seen_rules:
+            errors.append(f"duplicate prerequisite {course_id} <- {required_id}")
+        seen_rules.add(pair)
+        if course_id not in courses:
+            errors.append(f"prerequisite refers to unknown course {course_id}")
+        if required_id not in courses:
+            errors.append(f"prerequisite {course_id} refers to unknown course {required_id}")
+        if rule.get("review_status") not in _VALID_REVIEW_STATUSES:
+            errors.append(f"prerequisite {course_id} <- {required_id}: invalid review_status")
+        elif rule["review_status"] == "needs_review":
+            errors.append(
+                f"warning: prerequisite {course_id} <- {required_id} is marked needs_review"
+            )
+
+    for cycle in _find_cycles(courses, rules):
+        errors.append(f"dependency cycle detected: {cycle}")
+    return errors
+
+
+def load_catalog() -> tuple[dict[str, Course], list[Prerequisite]]:
+    """Load the pilot CSV files and reject unsafe structural data."""
+
+    courses, course_errors = _parse_courses(_COURSES_PATH)
+    rules, rule_errors = _parse_prerequisites(_PREREQUISITES_PATH)
+    validation_errors = validate_catalog(courses, rules)
+    all_errors = course_errors + rule_errors + validation_errors
+    fatal_errors = [error for error in all_errors if not error.startswith("warning:")]
+    if fatal_errors:
+        raise CatalogValidationError(fatal_errors)
+    return courses, rules
