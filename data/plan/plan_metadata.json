@@ -1,98 +1,132 @@
 {
-  "dataset_name": "registerguard_pilot_catalog",
-  "university": "Al-Zaytoonah University of Jordan",
-  "program": "Artificial Intelligence specialization",
-  "scope": "Small pilot subset of the study plan. This is not the full university plan, not an official registration source, and not verified policy.",
-  "dataset_version": "provisional-1",
+  "dataset_name": "registerguard_synthetic_pilot_catalog",
+  "dataset_version": "synthetic-1",
+  "dataset_status": "SYNTHETIC_DO_NOT_USE_FOR_REAL_ADVISING",
+  "synthetic": true,
   "prepared_on": "2026-10-31",
-  "status": "UNREVIEWED",
+  "scope": "Fictional four-year Artificial Intelligence specialization used only for development and testing of RegisterGuard. It is replaceable by Khaled's real reviewed catalog without changing these file paths or schemas.",
+  "warning": "This dataset is entirely fictional. It is NOT an official Al-Zaytoonah University of Jordan curriculum, NOT verified academic policy, and must NEVER be used for real academic advising or registration.",
   "files": {
     "courses": "data/plan/courses.csv",
     "prerequisites": "data/plan/prerequisites.csv",
-    "source_refs": "data/plan/source_refs.csv"
+    "source_refs": "data/plan/source_refs.csv",
+    "candidate_courses": "data/plan/candidate_courses_UNREVIEWED.csv",
+    "candidate_prerequisites": "data/plan/candidate_prerequisites_UNREVIEWED.csv",
+    "knowledge_notes": "data/knowledge/notes.json",
+    "demo_scenarios": "data/demo/scenarios.json",
+    "demo_readme": "data/demo/README.md"
+  },
+  "candidate_files": {
+    "purpose": "Staging area for proposed but not yet accepted rows. The Core never reads these files; only courses.csv and prerequisites.csv are loaded.",
+    "state": "empty (header row only)",
+    "note": "They are intentionally not copies of the final files, so review candidates cannot be confused with the dataset that is actually loaded."
   },
   "counts": {
-    "course_records": 33,
-    "prerequisite_relationships": 25,
-    "source_refs": 33,
-    "courses_with_a_shown_prerequisite_row": 25,
-    "courses_without_a_shown_prerequisite_row": 8,
-    "external_prerequisite_ids": 8,
-    "prerequisite_relationships_pointing_outside_the_subset": 13
+    "course_records": 60,
+    "prerequisite_relationships": 54,
+    "source_refs": 60,
+    "knowledge_notes": 20,
+    "demo_scenarios": 7,
+    "courses_with_a_prerequisite_row": 52,
+    "courses_without_a_prerequisite_row": 8,
+    "courses_with_multiple_prerequisite_rows": 2
   },
   "credits": {
-    "credits_status": "TEMPORARY_ASSUMPTION_ALL_COURSES_3",
+    "credits_status": "SYNTHETIC_ASSUMPTION_ALL_COURSES_3",
     "value": 3,
-    "applies_to": "all 33 course records",
+    "applies_to": "all 60 course records",
     "verified": false,
-    "note": "Credit hours were not confirmed from a verified source. Every record uses 3 only as a temporary placeholder and must be corrected after review."
+    "note": "Fictional placeholder credit hours for testing only. They are not official academic credit hours."
   },
-  "review": {
-    "course_review_status": "needs_review",
-    "prerequisite_review_status": "needs_review",
-    "verified_course_records": 0,
-    "verified_prerequisite_records": 0,
-    "reviewed_by": null,
-    "reviewed_on": null
-  },
-  "source": {
-    "type": "user_supplied_curriculum_screenshot_transcription",
-    "source_note": "User-supplied curriculum screenshot transcription",
-    "source_url": null,
-    "source_urls_verified": false,
-    "source_ref_pattern": "AI-<course_id>",
-    "note": "No verified official URL was available, so source_url is intentionally empty in source_refs.csv. No URL may be invented."
+  "review_semantics": {
+    "course_review_status": "verified",
+    "prerequisite_review_status": "verified",
+    "meaning": "'verified' here means the synthetic fixture was checked against the project's own structural rules for test purposes. It does NOT mean university verification, official approval, or policy confirmation.",
+    "core_behavior": "The deterministic Core only proceeds to an eligibility decision when review_status is 'verified'; that is why synthetic rows use it. Swapping in Khaled's real data must restore 'needs_review' until a human review is recorded."
   },
   "course_ids": {
     "format": "seven_character_zero_padded_string",
-    "all_seven_characters": true,
+    "range": "9900001-9900060",
+    "reserved_synthetic_prefix": "99",
     "leading_zeros_preserved": true,
-    "example": "0142212"
-  },
-  "prerequisites": {
-    "missing_row_meaning": "NOT_SHOWN",
-    "missing_row_note": "A course with no prerequisite row means the screenshot did not show one. It is NOT evidence that the course has no prerequisites, and must never be treated as a confirmed absence.",
-    "and_or_semantics": "NOT_VERIFIED",
-    "and_or_note": "The transcription does not record whether multiple listed prerequisites are combined with AND or OR. No course currently has more than one row.",
-    "multi_row_courses": [],
-    "external_prerequisite_ids": [
-      "0101140",
-      "0112110",
-      "0112120",
-      "0112212",
-      "0112220",
-      "0125130",
-      "0142334",
-      "0142340"
-    ],
-    "external_prerequisite_note": "These IDs are outside the 33-course pilot subset. They are preserved exactly as displayed and must stay unresolved; they must not be deleted or replaced to satisfy a loader."
+    "note": "IDs come from a reserved fictional range and must never be mixed with real university course IDs."
   },
   "categories": {
-    "compulsory": 18,
-    "elective": 9,
-    "remedial": 3,
-    "supporting": 2,
-    "compulsory_continuation": 1
+    "compulsory": 28,
+    "compulsory_continuation": 1,
+    "elective": 21,
+    "remedial": 4,
+    "supporting": 6
   },
-  "courses_without_a_shown_prerequisite_row": [
-    "0120001",
-    "0142451",
-    "0142453",
-    "0142490",
-    "0142491",
-    "0142492",
-    "0420001",
-    "0420002"
+  "accepted_category_values": [
+    "compulsory",
+    "compulsory_continuation",
+    "elective",
+    "remedial",
+    "supporting"
   ],
-  "known_discrepancies": [
-    "courses.csv, prerequisites.csv and source_refs.csv do not end with a trailing newline.",
-    "courses.csv has no credits_status column; the credits assumption is recorded here instead of in the CSV.",
-    "courses.csv has no prerequisite_review_status column, which src/contracts.py Course requires; rows without a prerequisite row cannot yet be distinguished from missing coverage by the Core.",
-    "source_refs.csv reviewed_by and reviewed_on are empty for all 33 rows and source_url is empty for all 33 rows.",
-    "candidate_courses_UNREVIEWED.csv and candidate_prerequisites_UNREVIEWED.csv are byte-identical duplicates of the final files and can be retired later by their owner."
+  "source_refs": {
+    "pattern": "SYN-<course_id>",
+    "source_url": null,
+    "source_urls_invented": false,
+    "source_note": "SYNTHETIC TEST DATA — NOT AN OFFICIAL UNIVERSITY SOURCE",
+    "all_course_refs_resolve": true
+  },
+  "prerequisite_graph": {
+    "status": "PASS",
+    "checks": {
+      "all_references_resolve": true,
+      "external_or_unresolved_ids": [],
+      "duplicate_relationships": 0,
+      "self_references": 0,
+      "cycles_detected": 0,
+      "courses_with_multiple_rows": [
+        "9900049",
+        "9900053"
+      ]
+    },
+    "multi_row_note": "Courses with more than one prerequisite row are reported as needs_review by the Core because AND/OR semantics are not part of the contract. This is expected behavior, not a dataset error.",
+    "and_or_interpretation": "The Core evaluates exactly one prerequisite row per course; multiple rows are not combined."
+  },
+  "knowledge_notes": {
+    "schema_version": 1,
+    "schema": [
+      "note_id",
+      "course_id",
+      "source_ref",
+      "title",
+      "text",
+      "synthetic"
+    ],
+    "count": 20,
+    "synthetic": true,
+    "note": "Educational summaries for retrieval testing only, not official course material.",
+    "citations_invented": false
+  },
+  "demo_scenarios": {
+    "schema_version": 1,
+    "request_contract": "AuditRequest",
+    "count": 7,
+    "labels": [
+      "Student-001",
+      "Student-002",
+      "Student-003",
+      "Student-004",
+      "Student-005",
+      "Student-006",
+      "Student-007"
+    ],
+    "note": "Fictional students. Only the six-character synthetic course IDs are used."
+  },
+  "known_limitations": [
+    "A course with no prerequisite row is reported as eligible by the Core; the dataset cannot express 'no prerequisites' separately from 'not shown'.",
+    "Multi-row prerequisite courses always return needs_review because the Core does not interpret AND/OR.",
+    "find_alternatives() does not filter by category or level, so it may suggest foundational or remedial courses first.",
+    "The Core does not validate course ID length or category values; the synthetic range and category list are conventions enforced by this dataset's own validation only."
   ],
-  "known_blockers": [
-    "The Core catalog loader (src/core/catalog.py) currently rejects prerequisite IDs that are outside the catalog, so data/plan cannot load until Ammar changes that behavior. The 13 relationships must stay in place until then.",
-    "No record is verified, so no course can be reported as eligible from this dataset yet."
-  ]
+  "handoff": {
+    "owner": "data/plan, data/knowledge are Khaled's paths per AMMAR_CODEX_ROADMAP.md; data/demo is Rakan's path.",
+    "replace_with_real_data": "Overwrite courses.csv, prerequisites.csv, source_refs.csv and plan_metadata.json with Khaled's reviewed data, keep the same column names, and restore review_status=needs_review until a human review is recorded.",
+    "blocker_resolved": "Unlike the previous 33-course provisional data, this dataset has no external prerequisite IDs, so src/core/catalog.py load_catalog() no longer rejects it."
+  }
 }

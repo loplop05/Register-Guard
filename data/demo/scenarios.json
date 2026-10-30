@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "dataset_status": "SYNTHETIC_DO_NOT_USE_FOR_REAL_ADVISING",
+  "request_contract": "AuditRequest",
+  "request_fields": [
+    "completed_course_ids",
+    "desired_course_ids",
+    "message"
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "SYN-DEMO-01",
+      "label": "Student-001",
+      "description": "Eligible: the single prerequisite of the requested course is completed.",
+      "request": {
+        "completed_course_ids": [
+          "9900009",
+          "9900010",
+          "9900011",
+          "9900012",
+          "9900013"
+        ],
+        "desired_course_ids": [
+          "9900024"
+        ],
+        "message": "Am I eligible for this course?"
+      },
+      "expected_statuses": {
+        "9900024": "eligible"
+      }
+    },
+    {
+      "scenario_id": "SYN-DEMO-02",
+      "label": "Student-002",
+      "description": "Missing one prerequisite.",
+      "request": {
+        "completed_course_ids": [
+          "9900009",
+          "9900010"
+        ],
+        "desired_course_ids": [
+          "9900012"
+        ],
+        "message": "Can I take data structures?"
+      },
+      "expected_statuses": {
+        "9900012": "ineligible"
+      }
+    },
+    {
+      "scenario_id": "SYN-DEMO-03",
+      "label": "Student-003",
+      "description": "Requested course is already completed.",
+      "request": {
+        "completed_course_ids": [
+          "9900011"
+        ],
+        "desired_course_ids": [
+          "9900011"
+        ],
+        "message": "I want to register this course again."
+      },
+      "expected_statuses": {
+        "9900011": "already_completed"
+      }
+    },
+    {
+      "scenario_id": "SYN-DEMO-04",
+      "label": "Student-004",
+      "description": "Multi-step chain: one request is satisfied, the next link is not.",
+      "request": {
+        "completed_course_ids": [
+          "9900009",
+          "9900010",
+          "9900011",
+          "9900012"
+        ],
+        "desired_course_ids": [
+          "9900013",
+          "9900024"
+        ],
+        "message": "What can I take next?"
+      },
+      "expected_statuses": {
+        "9900013": "eligible",
+        "9900024": "ineligible"
+      }
+    },
+    {
+      "scenario_id": "SYN-DEMO-05",
+      "label": "Student-005",
+      "description": "Advanced course requested with no completed prerequisites.",
+      "request": {
+        "completed_course_ids": [],
+        "desired_course_ids": [
+          "9900051"
+        ],
+        "message": "Can I start the graduation project now?"
+      },
+      "expected_statuses": {
+        "9900051": "ineligible"
+      }
+    },
+    {
+      "scenario_id": "SYN-DEMO-06",
+      "label": "Student-006",
+      "description": "Mixed outcomes in one request: eligible, ineligible, already completed, needs review.",
+      "request": {
+        "completed_course_ids": [
+          "9900009",
+          "9900010",
+          "9900011",
+          "9900012",
+          "9900013",
+          "9900025"
+        ],
+        "desired_course_ids": [
+          "9900024",
+          "9900026",
+          "9900027",
+          "9900012",
+          "9900049"
+        ],
+        "message": "Please check all of these courses."
+      },
+      "expected_statuses": {
+        "9900024": "eligible",
+        "9900026": "eligible",
+        "9900027": "ineligible",
+        "9900012": "already_completed",
+        "9900049": "needs_review"
+      }
+    },
+    {
+      "scenario_id": "SYN-DEMO-07",
+      "label": "Student-007",
+      "description": "Foundational course with no prerequisite rows is eligible.",
+      "request": {
+        "completed_course_ids": [],
+        "desired_course_ids": [
+          "9900005"
+        ],
+        "message": "Does this course have any prerequisite?"
+      },
+      "expected_statuses": {
+        "9900005": "eligible"
+      }
+    }
+  ]
+}
