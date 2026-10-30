@@ -1,0 +1,98 @@
+{
+  "dataset_name": "registerguard_pilot_catalog",
+  "university": "Al-Zaytoonah University of Jordan",
+  "program": "Artificial Intelligence specialization",
+  "scope": "Small pilot subset of the study plan. This is not the full university plan, not an official registration source, and not verified policy.",
+  "dataset_version": "provisional-1",
+  "prepared_on": "2026-10-31",
+  "status": "UNREVIEWED",
+  "files": {
+    "courses": "data/plan/courses.csv",
+    "prerequisites": "data/plan/prerequisites.csv",
+    "source_refs": "data/plan/source_refs.csv"
+  },
+  "counts": {
+    "course_records": 33,
+    "prerequisite_relationships": 25,
+    "source_refs": 33,
+    "courses_with_a_shown_prerequisite_row": 25,
+    "courses_without_a_shown_prerequisite_row": 8,
+    "external_prerequisite_ids": 8,
+    "prerequisite_relationships_pointing_outside_the_subset": 13
+  },
+  "credits": {
+    "credits_status": "TEMPORARY_ASSUMPTION_ALL_COURSES_3",
+    "value": 3,
+    "applies_to": "all 33 course records",
+    "verified": false,
+    "note": "Credit hours were not confirmed from a verified source. Every record uses 3 only as a temporary placeholder and must be corrected after review."
+  },
+  "review": {
+    "course_review_status": "needs_review",
+    "prerequisite_review_status": "needs_review",
+    "verified_course_records": 0,
+    "verified_prerequisite_records": 0,
+    "reviewed_by": null,
+    "reviewed_on": null
+  },
+  "source": {
+    "type": "user_supplied_curriculum_screenshot_transcription",
+    "source_note": "User-supplied curriculum screenshot transcription",
+    "source_url": null,
+    "source_urls_verified": false,
+    "source_ref_pattern": "AI-<course_id>",
+    "note": "No verified official URL was available, so source_url is intentionally empty in source_refs.csv. No URL may be invented."
+  },
+  "course_ids": {
+    "format": "seven_character_zero_padded_string",
+    "all_seven_characters": true,
+    "leading_zeros_preserved": true,
+    "example": "0142212"
+  },
+  "prerequisites": {
+    "missing_row_meaning": "NOT_SHOWN",
+    "missing_row_note": "A course with no prerequisite row means the screenshot did not show one. It is NOT evidence that the course has no prerequisites, and must never be treated as a confirmed absence.",
+    "and_or_semantics": "NOT_VERIFIED",
+    "and_or_note": "The transcription does not record whether multiple listed prerequisites are combined with AND or OR. No course currently has more than one row.",
+    "multi_row_courses": [],
+    "external_prerequisite_ids": [
+      "0101140",
+      "0112110",
+      "0112120",
+      "0112212",
+      "0112220",
+      "0125130",
+      "0142334",
+      "0142340"
+    ],
+    "external_prerequisite_note": "These IDs are outside the 33-course pilot subset. They are preserved exactly as displayed and must stay unresolved; they must not be deleted or replaced to satisfy a loader."
+  },
+  "categories": {
+    "compulsory": 18,
+    "elective": 9,
+    "remedial": 3,
+    "supporting": 2,
+    "compulsory_continuation": 1
+  },
+  "courses_without_a_shown_prerequisite_row": [
+    "0120001",
+    "0142451",
+    "0142453",
+    "0142490",
+    "0142491",
+    "0142492",
+    "0420001",
+    "0420002"
+  ],
+  "known_discrepancies": [
+    "courses.csv, prerequisites.csv and source_refs.csv do not end with a trailing newline.",
+    "courses.csv has no credits_status column; the credits assumption is recorded here instead of in the CSV.",
+    "courses.csv has no prerequisite_review_status column, which src/contracts.py Course requires; rows without a prerequisite row cannot yet be distinguished from missing coverage by the Core.",
+    "source_refs.csv reviewed_by and reviewed_on are empty for all 33 rows and source_url is empty for all 33 rows.",
+    "candidate_courses_UNREVIEWED.csv and candidate_prerequisites_UNREVIEWED.csv are byte-identical duplicates of the final files and can be retired later by their owner."
+  ],
+  "known_blockers": [
+    "The Core catalog loader (src/core/catalog.py) currently rejects prerequisite IDs that are outside the catalog, so data/plan cannot load until Ammar changes that behavior. The 13 relationships must stay in place until then.",
+    "No record is verified, so no course can be reported as eligible from this dataset yet."
+  ]
+}

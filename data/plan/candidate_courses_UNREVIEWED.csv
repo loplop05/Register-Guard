@@ -1,0 +1,34 @@
+course_id,name_ar,credits,category,review_status,source_ref
+0142212,تراكيب البيانات,3,compulsory,needs_review,AI-0142212
+0112313,الخوارزميات,3,compulsory,needs_review,AI-0112313
+0142210,نظم الحوسبة لعلم البيانات والذكاء الاصطناعي,3,compulsory,needs_review,AI-0142210
+0142211,الإحصاء والاحتمالات في الذكاء الاصطناعي,3,compulsory,needs_review,AI-0142211
+0142220,برمجة علوم البيانات والذكاء الاصطناعي (1),3,compulsory,needs_review,AI-0142220
+0142230,أساسيات علم البيانات,3,compulsory,needs_review,AI-0142230
+0142231,أساسيات الذكاء الاصطناعي,3,compulsory,needs_review,AI-0142231
+0142232,التعلم الآلي,3,compulsory,needs_review,AI-0142232
+0142251,قواعد البيانات,3,compulsory,needs_review,AI-0142251
+0142321,برمجة علوم البيانات والذكاء الاصطناعي (2),3,compulsory,needs_review,AI-0142321
+0142433,البيانات الضخمة,3,compulsory_continuation,needs_review,AI-0142433
+0142351,الروبوتات,3,compulsory,needs_review,AI-0142351
+0142436,تطبيقات التعلم الآلي,3,compulsory,needs_review,AI-0142436
+0142441,معالجة اللغات الطبيعية,3,compulsory,needs_review,AI-0142441
+0142442,الشبكات العصبية والتعلم العميق,3,compulsory,needs_review,AI-0142442
+0142443,الرؤية الحاسوبية,3,compulsory,needs_review,AI-0142443
+0142490,تدريب ميداني,3,compulsory,needs_review,AI-0142490
+0142491,منهجية بناء مشروع,3,compulsory,needs_review,AI-0142491
+0142492,مشروع التخرج,3,compulsory,needs_review,AI-0142492
+0142337,أمن البيانات,3,elective,needs_review,AI-0142337
+0142338,معالجة الصور الرقمية,3,elective,needs_review,AI-0142338
+0142339,قواعد البيانات المتقدمة,3,elective,needs_review,AI-0142339
+0142410,نظرية الألعاب,3,elective,needs_review,AI-0142410
+0142411,تطبيقات إنترنت الأشياء,3,elective,needs_review,AI-0142411
+0142431,النظم المبنية على الموقع,3,elective,needs_review,AI-0142431
+0142450,تحليلات البيانات المتقدمة,3,elective,needs_review,AI-0142450
+0142451,مواضيع مختارة في الذكاء الاصطناعي (1),3,elective,needs_review,AI-0142451
+0142453,مواضيع مختارة في الذكاء الاصطناعي (2),3,elective,needs_review,AI-0142453
+0101221,جبر خطي (1),3,supporting,needs_review,AI-0101221
+0101272,تحليل عددي (1),3,supporting,needs_review,AI-0101272
+0120001,مهارات الحاسوب الاستدراكية,3,remedial,needs_review,AI-0120001
+0420001,اللغة العربية الاستدراكية,3,remedial,needs_review,AI-0420001
+0420002,اللغة الانجليزية الاستدراكية,3,remedial,needs_review,AI-0420002
