@@ -344,7 +344,7 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Files:** `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md`
 - **Tests:** NOT RUN - documentation setup only
 - **Other branches reviewed:** No teammate files were changed.
-- **Merge:** Not ready; the new files are uncommitted and no code PR exists.
+- **Merge:** Not ready; the documentation commit was pushed, but no code PR exists.
 - **What Ammar learned:** Keeping the working rules inside the repository makes future sessions consistent.
 
 ### 2026-10-30 - A05 - Root configuration review
@@ -356,6 +356,16 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Other branches reviewed:** Abdullah's branch still has a possible `requirements.txt` conflict.
 - **Merge:** Not ready; the next code task has not started and no code PR exists.
 - **What Ammar learned:** The current root setup is small, but dependency changes must be reviewed before merging.
+
+### 2026-10-30 - Documentation commit and push
+- **Branch:** `feat/ammar-core`
+- **Status:** DONE; pushed to origin
+- **Change:** Committed and pushed the repository instructions and roadmap.
+- **Files:** `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** NOT RUN - documentation-only change
+- **Commit:** `561a0fa` - `docs: add project rules and roadmap`
+- **Merge:** Not ready; this branch is not merged into `main`.
+- **What Ammar learned:** The branch now has the project rules and roadmap on GitHub, while `main` is unchanged.
 
 ## 11. Ready-to-use Codex prompts
 
