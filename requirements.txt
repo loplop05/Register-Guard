@@ -1,6 +1,8 @@
+
 python-dotenv
 openai
 langchain-openai
 langgraph
 langchain-core
-pytest
+pytest>=8.0,<9
+streamlit>=1.37,<2
