@@ -135,10 +135,10 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 
 ### Stage 2 â€” Contracts and source rules (RG-00 / RG-04 preparation)
 
-- [ ] **A06** Read every TypedDict field in `src/contracts.py`; explain its purpose with a small example request/report.
-- [ ] **A07** Agree with Khaled and Rakan on unknown credits, blank prerequisites, unknown external IDs, verification status, and catalog source metadata.
-- [ ] **A08** Apply the smallest agreed contract/schema updates; avoid breaking existing names or function signatures where possible.
-- [ ] **A09** Check that Abdullah's state and UI can use the contract; coordinate changes before other branches depend on it.
+- [x] **A06** Read every TypedDict field in `src/contracts.py`; explain its purpose with a small example request/report.
+- [x] **A07** Agree with Khaled and Rakan on unknown credits, blank prerequisites, unknown external IDs, verification status, and catalog source metadata.
+- [x] **A08** Apply the smallest agreed contract/schema updates; avoid breaking existing names or function signatures where possible.
+- [x] **A09** Check that Abdullah's state and UI can use the contract; coordinate changes before other branches depend on it.
 
 **Merge gate M2:** Agreement recorded, compatibility reviewed, sample `AuditReport` works, tests pass. **Merge contract PR early**, then ask teammates to sync before finishing their modules.
 
@@ -195,13 +195,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field | Current value |
 |---|---|
-| Current task | A06 â€” explain and confirm the shared contracts |
+| Current task | A10 â€” review the catalog reader |
 | State | TODO |
 | Active working branch | `feat/ammar-core` |
 | Last passing test command | NONE RECORDED |
 | Last PR checked | Open PR status unverified; GitHub connector could not access the repository |
 | Next merge gate | M1 |
-| Current blockers | External catalog data verification; GitHub PR access |
+| Current blockers | External catalog data verification; agent/UI implementation is still empty; GitHub PR access |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -366,6 +366,46 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Commit:** `561a0fa` - `docs: add project rules and roadmap`
 - **Merge:** Not ready; this branch is not merged into `main`.
 - **What Ammar learned:** The branch now has the project rules and roadmap on GitHub, while `main` is unchanged.
+
+### 2026-10-30 - A06 - Shared contract explanation
+- **Branch:** `feat/ammar-core`
+- **Status:** DONE locally; no code changed
+- **Change:** Explained every field in `src/contracts.py` and checked the request/report shape against the documented agent flow.
+- **Files:** `src/contracts.py` was reviewed only; no file change.
+- **Tests:** NOT RUN - review-only task
+- **Other branches reviewed:** Abdullah's agent files are empty on `origin/main`; Khaled's branch adds folder structure only.
+- **Merge:** Not ready; the Stage 2 contract changes are local and still uncommitted.
+- **What Ammar learned:** Contracts are the shared input/output boundary; changing a field can affect the core, agent, RAG, UI, and tests.
+
+### 2026-10-30 - A07 - Ammar data-rule decisions
+- **Branch:** `feat/ammar-core`
+- **Status:** DONE locally; leader decision recorded
+- **Change:** Set safe rules: unknown credits use `None`; blank prerequisite coverage is `needs_review`; external prerequisite IDs stay unresolved and cannot approve a course; only verified rules can produce `eligible`; source references must resolve through the source-reference catalog.
+- **Files:** `src/contracts.py` and this roadmap
+- **Tests:** NOT RUN - decision and contract-design task
+- **Team impact:** Khaled must include explicit prerequisite coverage and valid source references; Rakan must test unknown and unresolved cases.
+- **Merge:** Not ready; Stage 2 changes are uncommitted.
+- **What Ammar learned:** A leader decision must be written as a clear rule so every branch can implement the same behavior.
+
+### 2026-10-30 - A08 - Small contract update
+- **Branch:** `feat/ammar-core`
+- **Status:** DONE locally; uncommitted
+- **Change:** Changed course credits to `int | None` and added `prerequisite_review_status` to distinguish reviewed no-prerequisite coverage from missing data.
+- **Files:** `src/contracts.py`
+- **Tests:** `python -m py_compile src/contracts.py` - PASS; contract import - PASS.
+- **Team impact:** Catalog loading must populate the new field later; no teammate file was changed.
+- **Merge:** Not ready; downstream catalog and tests must be updated before integration.
+- **What Ammar learned:** A small explicit field is safer than guessing from a missing prerequisite row.
+
+### 2026-10-30 - A09 - Contract compatibility check
+- **Branch:** `feat/ammar-core`
+- **Status:** DONE locally; design review
+- **Change:** Confirmed the documented `AdvisorState` and `AuditReport` fields can use the shared contract types; no agent or UI files were changed.
+- **Files:** `src/contracts.py` was checked; `src/agent/**` and `src/ui/**` were not edited.
+- **Tests:** NOT RUN - Abdullah's state/workflow and the UI are not implemented yet.
+- **Team impact:** Abdullah must import the shared types; the UI must consume `AuditReport` without changing decisions.
+- **Merge:** Not ready; agent/UI implementations are still pending.
+- **What Ammar learned:** Compatibility can be checked at the boundary before the other modules are implemented.
 
 ## 11. Ready-to-use Codex prompts
 
