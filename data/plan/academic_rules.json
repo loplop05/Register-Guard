@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "plan_id": "zuj_ai_2023",
+  "document_role": "academic_rule_data_for_integration_not_executable_core_code",
+  "rules_review_status": "verified",
+  "review_status_meaning": "accepted_for_RegisterGuard_project_not_independent_university_certification",
+  "source_ref": "project_confirmed_rules",
+  "advising_policy": {
+    "student_information_source": "user_self_reported",
+    "require_transcript_or_approval_upload": false,
+    "require_university_connection": false,
+    "advisory_only": true,
+    "perform_registration": false,
+    "missing_student_information": "ask_student_or_return_needs_review",
+    "eligibility_decisions_owner": "Ammar_deterministic_core",
+    "agent_may_override_core_decision": false
+  },
+  "course_prerequisite_policy": {
+    "relationships_file": "data/plan/prerequisites.csv",
+    "course_catalog_file": "data/plan/courses.csv",
+    "prerequisites_must_be_completed_or_validly_exempted": true,
+    "currently_enrolled_courses_do_not_satisfy_prerequisites": true,
+    "rules_beyond_course_prerequisites_apply_too": true,
+    "unknown_prerequisite_coverage_must_not_be_assumed_empty": true
+  },
+  "credit_and_approval_conditions": {
+    "course_ids": [
+      "0142490",
+      "0142491",
+      "0142492",
+      "0142451",
+      "0142453"
+    ],
+    "all_conditions_required": true,
+    "minimum_completed_passed_credit_hours": 90,
+    "currently_enrolled_credit_hours_count": false,
+    "department_approval_required": true,
+    "department_approval_input": "student_self_report_yes_no_unknown",
+    "require_department_approval_proof": false,
+    "if_student_reports_no_approval": "report_department_approval_missing",
+    "if_approval_unknown": "ask_or_return_needs_review",
+    "source_ref": "project_confirmed_rules"
+  },
+  "elective_limits": {
+    "major_elective": {
+      "category": "major_elective",
+      "available_course_count": 9,
+      "maximum_completed_courses": 3,
+      "credits_required_for_degree": 9,
+      "count_completed_and_newly_requested_courses_together": true,
+      "do_not_recommend_fourth_major_elective": true
+    },
+    "university_elective": {
+      "category": "university_elective",
+      "available_course_count": 9,
+      "courses_required_for_degree": 2,
+      "credits_required_for_degree": 6
+    }
+  },
+  "placement_exams": {
+    "score_min": 0,
+    "score_max": 100,
+    "results": [
+      {
+        "score_min": 0,
+        "score_max": 49,
+        "action": "must_take_and_pass_remedial_course"
+      },
+      {
+        "score_min": 50,
+        "score_max": 79,
+        "action": "remedial_waived_following_course_can_be_taken"
+      },
+      {
+        "score_min": 80,
+        "score_max": 100,
+        "action": "remedial_and_following_course_waived"
+      }
+    ],
+    "general_first_semesters_allowed": 3,
+    "computer_exam_required_in_semester": 1,
+    "remedial_courses_excluded_from_133_degree_hours": true,
+    "passed_remedial_unlocks_following_course": true,
+    "exempted_following_course_satisfies_later_prerequisites": true,
+    "exams": [
+      {
+        "exam": "computer",
+        "remedial_course_id": "0120001",
+        "following_course_id": "0125130",
+        "following_course_credit_hours": 3,
+        "score_80_plus_awards_following_course_degree_credits": 3
+      },
+      {
+        "exam": "arabic",
+        "remedial_course_id": "0420001",
+        "following_course_id": "0420115",
+        "score_80_plus_degree_credit_award": "not_specified_for_project"
+      },
+      {
+        "exam": "english",
+        "remedial_course_id": "0420002",
+        "following_course_id": "0420123",
+        "score_80_plus_degree_credit_award": "not_specified_for_project"
+      }
+    ],
+    "credit_accounting_note": "Computer 80+ awards 3 toward 133. Whether this exemption satisfies the 90 completed-and-passed-credit gate requires explicit core policy; do not silently equate degree credit with a passed course."
+  },
+  "planner_policy": {
+    "service": "semester_plan_recommendation",
+    "status": "agreed_requirement_pending_backend_and_agent_integration",
+    "require_deterministic_eligibility_screen_before_suggestion": true,
+    "consider_completed_courses": true,
+    "consider_study_level": true,
+    "consider_desired_credit_load": true,
+    "respect_all_special_conditions": true,
+    "exclude_already_completed_courses": true,
+    "do_not_claim_seat_availability_or_conflict_free_timetable": true
+  },
+  "syllabus_rag_policy": {
+    "owner": "Khaled",
+    "allowed_for_course_content_explanations_only": true,
+    "allow_2026_2027_syllabus_with_course_identity_match": true,
+    "syllabus_must_not_override_2023_2024_eligibility_rules": true
+  },
+  "implementation_handoff": {
+    "Ammar": "Extend shared contracts, catalog prerequisite-coverage semantics and deterministic checking/planner; review special-credit accounting.",
+    "Abdullah": "Collect self-reported student fields, call core/planner, preserve decisions, and expand synthetic tests.",
+    "Khaled": "Maintain academic plan data, course matching and syllabus-based RAG; no changes to teammates core/agent files."
+  }
+}
