@@ -8,6 +8,7 @@ the corresponding decision status; they are never treated as verified rules.
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 from typing import Iterable
 
@@ -32,6 +33,13 @@ _PREREQUISITE_COLUMNS = (
     "source_ref",
 )
 _VALID_REVIEW_STATUSES = {"verified", "needs_review"}
+_COURSE_ID_PATTERN = re.compile(r"^\d{7}$")
+
+
+def _is_course_id(value: str) -> bool:
+    """Return whether a course ID preserves the required seven digits."""
+
+    return bool(_COURSE_ID_PATTERN.fullmatch(value))
 
 
 class CatalogValidationError(ValueError):
@@ -82,20 +90,28 @@ def _parse_courses(path: Path) -> tuple[dict[str, Course], list[str]]:
         if not course_id:
             errors.append(f"{path}:{line_number}: course_id is required")
             continue
+        if not _is_course_id(course_id):
+            errors.append(
+                f"{path}:{line_number}: course_id must be a seven-digit string: {course_id!r}"
+            )
+            continue
         if course_id in courses:
             errors.append(f"{path}:{line_number}: duplicate course_id {course_id}")
             continue
         if not row["name_ar"]:
             errors.append(f"{path}:{line_number}: name_ar is required for {course_id}")
             continue
-        try:
-            credits = int(row["credits"])
-        except ValueError:
-            errors.append(f"{path}:{line_number}: credits must be an integer for {course_id}")
-            continue
-        if credits < 0:
-            errors.append(f"{path}:{line_number}: credits cannot be negative for {course_id}")
-            continue
+        if row["credits"]:
+            try:
+                credits: int | None = int(row["credits"])
+            except ValueError:
+                errors.append(f"{path}:{line_number}: credits must be an integer for {course_id}")
+                continue
+            if credits < 0:
+                errors.append(f"{path}:{line_number}: credits cannot be negative for {course_id}")
+                continue
+        else:
+            credits = None
         if row["review_status"] not in _VALID_REVIEW_STATUSES:
             errors.append(
                 f"{path}:{line_number}: invalid review_status for {course_id}: "
@@ -112,6 +128,9 @@ def _parse_courses(path: Path) -> tuple[dict[str, Course], list[str]]:
             "credits": credits,
             "category": row["category"],
             "review_status": row["review_status"],  # type: ignore[typeddict-item]
+            # The current CSV has no explicit coverage column. Keep this
+            # unknown until the data owner records verified coverage.
+            "prerequisite_review_status": "needs_review",
             "source_ref": row["source_ref"],
         }
         courses[course_id] = course
@@ -130,6 +149,12 @@ def _parse_prerequisites(path: Path) -> tuple[list[Prerequisite], list[str]]:
         if not course_id or not required_course_id:
             errors.append(
                 f"{path}:{line_number}: course_id and required_course_id are required"
+            )
+            continue
+        if not _is_course_id(course_id) or not _is_course_id(required_course_id):
+            errors.append(
+                f"{path}:{line_number}: prerequisite IDs must be seven-digit strings: "
+                f"{course_id!r} <- {required_course_id!r}"
             )
             continue
         pair = (course_id, required_course_id)
@@ -217,7 +242,15 @@ def validate_catalog(
         if course_id not in courses:
             errors.append(f"prerequisite refers to unknown course {course_id}")
         if required_id not in courses:
-            errors.append(f"prerequisite {course_id} refers to unknown course {required_id}")
+            if _is_course_id(required_id):
+                errors.append(
+                    f"warning: prerequisite {course_id} refers to unresolved external course "
+                    f"{required_id}"
+                )
+            else:
+                errors.append(
+                    f"prerequisite {course_id} refers to malformed external course {required_id}"
+                )
         if rule.get("review_status") not in _VALID_REVIEW_STATUSES:
             errors.append(f"prerequisite {course_id} <- {required_id}: invalid review_status")
         elif rule["review_status"] == "needs_review":

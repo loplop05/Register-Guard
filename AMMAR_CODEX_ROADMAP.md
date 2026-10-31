@@ -195,13 +195,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field | Current value |
 |---|---|
-| Current task | A10 â€” review the catalog reader |
-| State | TODO |
-| Active working branch | `feat/ammar-core` |
-| Last passing test command | NONE RECORDED |
-| Last PR checked | Open PR status unverified; GitHub connector could not access the repository |
-| Next merge gate | M1 |
-| Current blockers | External catalog data verification; agent/UI implementation is still empty; GitHub PR access |
+| Current task | A10-A17 â€” core compatibility pass |
+| State | IN PROGRESS |
+| Active working branch | `integration/Ammar` |
+| Last passing test command | `python -m compileall -q app.py src` - PASS; catalog smoke check - PASS |
+| Last PR checked | PR #3 - merged into `integration/Ammar` at `7511634`; Abdullah branch reviewed without merge |
+| Next merge gate | M5 |
+| Current blockers | No source-reference catalog; no collected tests; Abdullah workflow is incomplete and conflicts with Khaled catalog files |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -406,6 +406,26 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** Abdullah must import the shared types; the UI must consume `AuditReport` without changing decisions.
 - **Merge:** Not ready; agent/UI implementations are still pending.
 - **What Ammar learned:** Compatibility can be checked at the boundary before the other modules are implemented.
+
+### 2026-10-31 - Integration - PR #3 into `integration/Ammar`
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED into integration branch; not merged into `main`
+- **Change:** Merged Khaled's academic plan data and rules PR so the integration branch now contains the catalog handoff and knowledge structure.
+- **Files:** `data/knowledge/README.md`, `data/plan/`, `src/knowledge/`
+- **Tests:** `python -m compileall -q app.py src` - PASS; JSON parse check - PASS; `python -m pytest -q` - BLOCKED by installed `schemathesis` requiring missing `_pytest.subtests`; `python -m pytest -q -p no:schemathesis` - no tests ran.
+- **Other branches reviewed:** `origin/feat/khaled-data-rag` and `origin/feat/abdullah-agent`; `git fetch origin --prune` succeeded on 2026-10-31.
+- **Merge:** PR [#3](https://github.com/loplop05/Register-Guard/pull/3) merged into `integration/Ammar` at `7511634949c466e5c974b19651f01e57f7db9cb2`; PRs #1 and #2 were already merged; Abdullah has no open PR.
+- **What Ammar learned:** The integration branch is a safe staging area, but merging data does not mean the rules are verified or implemented in the deterministic core.
+
+### 2026-10-31 - Core compatibility pass - A10-A17
+- **Branch:** `integration/Ammar`
+- **Status:** IN PROGRESS; committed locally, not pushed
+- **Change:** Added fail-closed catalog and checker behavior for seven-digit IDs, unknown credits, unresolved external prerequisites, missing prerequisite coverage, and optional agent explanations.
+- **Files:** `src/core/catalog.py`, `src/core/checker.py`, `app.py`, `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** `python -m compileall -q app.py src` - PASS; catalog smoke check - PASS (`61` courses, `37` rules); inline safety cases - PASS; `python -m pytest -q` - BLOCKED by installed `schemathesis` requiring `_pytest.subtests`; `python -m pytest -q -p no:schemathesis` - no tests ran.
+- **Other branches reviewed:** Khaled's PR #3 is merged; Abdullah's branch has duplicate catalog files, an incomplete workflow, and dependency conflicts, so it was not merged.
+- **Merge:** Local compatibility commit is not ready for `main`; source-reference mapping and teammate modules remain incomplete.
+- **What Ammar learned:** Compatibility means every module must share the same contract, but safety still requires the core to return `needs_review` when the data is incomplete.
 
 ## 11. Ready-to-use Codex prompts
 
