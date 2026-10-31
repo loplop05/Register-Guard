@@ -67,6 +67,18 @@ def check_eligibility(
             )
             continue
 
+        if course["prerequisite_review_status"] != "verified":
+            checks.append(
+                {
+                    "course_id": course_id,
+                    "status": "needs_review",
+                    "missing_prerequisites": [],
+                    "source_refs": _unique_refs(course["source_ref"]),
+                    "reason": "Prerequisite coverage for this course is not fully reviewed.",
+                }
+            )
+            continue
+
         rules = rules_by_course.get(course_id, [])
         rule_refs = [rule["source_ref"] for rule in rules]
         if any(rule["review_status"] != "verified" for rule in rules):

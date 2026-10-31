@@ -61,12 +61,28 @@ def _run_optional_advisor(
         return fallback
 
     try:
-        return run_advisor(request)
+        agent_report = run_advisor(request)
     except Exception as exc:  # pragma: no cover - depends on optional runtime
         fallback["warnings"].append(
             f"Advisor unavailable; deterministic core result shown ({exc})."
         )
         return fallback
+
+    # The optional agent may explain the result, but it cannot replace the
+    # deterministic checks or alternatives produced by the core.
+    if not isinstance(agent_report, dict):
+        fallback["warnings"].append(
+            "Advisor returned an invalid report; deterministic core result shown."
+        )
+        return fallback
+
+    answer = agent_report.get("answer")
+    if isinstance(answer, str) and answer.strip():
+        fallback["answer"] = answer
+    fallback["warnings"].append(
+        "Advisor text is informational only; eligibility and alternatives come from the deterministic core."
+    )
+    return fallback
 
 
 def _render_fallback(report: AuditReport, st: Any) -> None:
