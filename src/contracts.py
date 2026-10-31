@@ -2,7 +2,8 @@
 
 These names and status values are part of the integration boundary between the
 core logic, agent, retrieval, UI, and tests. Keep course IDs as strings so
-leading zeroes are never lost.
+leading zeroes are never lost. Unknown values must stay explicit; do not use
+made-up numbers or blank fields as approval.
 """
 
 from typing import Literal, TypedDict
@@ -19,9 +20,10 @@ DecisionStatus = Literal[
 class Course(TypedDict):
     course_id: str
     name_ar: str
-    credits: int
+    credits: int | None
     category: str
     review_status: ReviewStatus
+    prerequisite_review_status: ReviewStatus
     source_ref: str
 
 
