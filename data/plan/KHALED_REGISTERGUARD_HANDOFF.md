@@ -5,7 +5,8 @@
 **Working branch:** `feat/khaled-data-rag`  
 **Planned PR target:** `integration/Ammar` (not `main`)  
 **Scope date:** 2026-10-31  
-**Status:** RG-01/RG-02 and RG-03 academic data prepared and structurally validated locally; backend/agent implementation of special rules is still pending. This document is a requirements and handoff record, **not proof of implemented backend features**.
+**Commit delivered to feature branch:** `758d54e` (`Add academic plan data and rules`)  
+**Status:** RG-01/RG-02 and RG-03 academic data committed and pushed to `feat/khaled-data-rag` and structurally validated locally; backend/agent implementation of special rules is still pending. This document is a requirements and handoff record, **not proof of implemented backend features**.
 
 ## 1. Agreed academic scope
 
@@ -43,7 +44,7 @@
 - Source references currently include strings such as `student_study_plan_p2|tree_2023`. **Action pending:** agree a canonical source-reference format and/or add a `source_refs.csv` lookup; do not assume `|` is parsed by the existing core.
 - **Confirmed contract/loader mismatch (Khaled local runtime test):** `Course.__annotations__` contains `prerequisite_review_status` (`True`), but `load_catalog()` does **not** provide that field for all 61 loaded courses (`False`). Since this field is not a column of the six-column `courses.csv`, **Ammar must define and implement a mapping/coverage rule in the loader or shared contract** before relying on it in the Core. Do not assume a course lacking prerequisite rows has verified zero prerequisites or lacks special rules.
 - `data/plan/academic_rules.json`: proposed structured special-rule dataset (five 90-hour/approval gates, electives, placement/exemptions, planner and RAG boundaries). User ran JSON syntax check and six local cross-file consistency checks successfully: plan ID, 133-credit sum, five restricted courses/90 passed hours, three major electives, three placement exams, valid course IDs. Schema requires Ammar review before backend consumption. This file **does not execute rules**.
-- No `git commit`, `git push`, PR, or notification for these newly prepared data files has been confirmed in this phase. Keep changes on Khaled's branch until local tests and review.
+- **Git delivery confirmed:** the five data/handoff files were committed as `758d54e` and pushed to `feat/khaled-data-rag`. The pull request should target `integration/Ammar` for review; this is **not** a merge into `main`.
 
 ## 4. Special registration rules supplied for the project
 
@@ -115,8 +116,8 @@ These are **special rules**, not fake course-to-course edges in `prerequisites.c
 
 - **Khaled owns:** `data/plan/**`, `data/knowledge/**`, `src/knowledge/**`. Do not directly edit Ammar's `src/contracts.py`, `src/core/**`, or Abdullah's `src/agent/**`.
 - Next Khaled checks: review remaining source-ref and prerequisite-coverage conventions with Ammar, then continue course matcher and syllabus-RAG preparation in later tasks. Local JSON, structural, credit-target and DAG cycle checks have been completed.
-- Next review steps: test CSV loaders after Ammar's changes, add synthetic real-course test fixtures without identifiable personal histories, then commit/push only Khaled-owned files to `feat/khaled-data-rag` and request PR review **into `integration/Ammar`**, not directly into `main`.
-- Ammar owns final integration and PR to `main`. **This handoff has not been automatically delivered or merged.**
+- Next review steps: have Ammar review the prerequisite-coverage contract mismatch and special-rule contract additions; have Abdullah expand agent fixtures; after their changes, rerun integration tests. The feature branch has been pushed; request PR review **into `integration/Ammar`**, not directly into `main`.
+- Ammar owns final integration and PR to `main`. **A pushed feature branch or opened PR does not mean the changes have been reviewed, approved, or merged.**
 
 ## 9. Local validation evidence and commands
 
@@ -144,5 +145,5 @@ File-structure checks do not prove that all policies are implemented or that pre
 - Keep `plan_metadata.json`, `courses.csv`, `prerequisites.csv`, and `academic_rules.json` under `data/plan/`.
 - Put this report at `data/plan/KHALED_REGISTERGUARD_HANDOFF.md` (Khaled-owned path), or include its content in the PR description. Do not change shared `docs/` without Ammar coordinating ownership.
 - Do not commit the personal Student Study Plan PDF, screenshots containing names/grades/student ID, or temporary extraction artifacts.
-- Once final checks pass, commit and push **only Khaled-owned new files and this documentation**, on `feat/khaled-data-rag`. Open a PR **to `integration/Ammar`** and tag/inform Ammar and Abdullah; a PR target does not mean the PR is already merged.
+- The five Khaled-owned data and handoff files were committed and pushed to `feat/khaled-data-rag` in commit `758d54e`. Open/review the PR **to `integration/Ammar`** and inform Ammar and Abdullah; the PR target does not mean the PR is already merged.
 - The backend/agent extension and planner implementation remain **Ammar/Abdullah follow-up work**, not completed by these data commits.
