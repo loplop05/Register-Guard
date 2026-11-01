@@ -11,8 +11,10 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pytest -q
-python -m streamlit run app.py
 ```
+
+There is no web frontend yet. The future web client will call the shared Agent
+workflow and deterministic Core contracts.
 
 Course decisions are computed by `src/core/`; the agent may explain results but
 must not decide eligibility.

@@ -1,20 +1,16 @@
 """Agent-facing orchestration around the deterministic RegisterGuard Core."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from src.contracts import AuditReport, AuditRequest
 from src.core.alternatives import find_alternatives
 from src.core.catalog import CatalogValidationError, load_catalog
 from src.core.checker import check_eligibility
-from src.agent.intake import (
-    call_intake_model,
-    extract_intake_data,
-    handle_intake_tool_error,
-    handle_tool_call_limit,
-    normalize_course_ids_tool,
-    route_after_agent,
-)
-from src.agent.state import AdvisorState
-from langgraph.graph import END, START, StateGraph
-from langgraph.prebuilt import ToolNode
+
+if TYPE_CHECKING:
+    from src.agent.state import AdvisorState
 
 
 def _error_report(message: str) -> AuditReport:
@@ -91,6 +87,22 @@ def run_core_for_ready_intake(state: AdvisorState) -> dict:
 
 def build_advisor_graph():
     """Build one LangGraph workflow from Intake through deterministic Core."""
+
+    # Keep LangGraph and the LLM runtime optional for deterministic callers.
+    # ``run_advisor`` must work in the basic Core environment and in the UI
+    # fallback even when the optional Agent dependencies are not installed.
+    from langgraph.graph import END, START, StateGraph
+    from langgraph.prebuilt import ToolNode
+
+    from src.agent.intake import (
+        call_intake_model,
+        extract_intake_data,
+        handle_intake_tool_error,
+        handle_tool_call_limit,
+        normalize_course_ids_tool,
+        route_after_agent,
+    )
+    from src.agent.state import AdvisorState
 
     builder = StateGraph(AdvisorState)
     builder.add_node("agent", call_intake_model)

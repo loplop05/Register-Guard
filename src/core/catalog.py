@@ -26,6 +26,7 @@ _COURSE_COLUMNS = (
     "review_status",
     "source_ref",
 )
+_OPTIONAL_COURSE_COLUMNS = ("prerequisite_review_status",)
 _PREREQUISITE_COLUMNS = (
     "course_id",
     "required_course_id",
@@ -53,7 +54,11 @@ class CatalogValidationError(ValueError):
         super().__init__(message)
 
 
-def _read_rows(path: Path, required_columns: tuple[str, ...]) -> tuple[list[dict[str, str]], list[str]]:
+def _read_rows(
+    path: Path,
+    required_columns: tuple[str, ...],
+    optional_columns: tuple[str, ...] = (),
+) -> tuple[list[dict[str, str]], list[str]]:
     errors: list[str] = []
     try:
         handle = path.open("r", encoding="utf-8-sig", newline="")
@@ -67,6 +72,9 @@ def _read_rows(path: Path, required_columns: tuple[str, ...]) -> tuple[list[dict
         if missing:
             return [], [f"{path}: missing required columns: {', '.join(missing)}"]
 
+        selected_columns = required_columns + tuple(
+            column for column in optional_columns if column in fieldnames
+        )
         rows: list[dict[str, str]] = []
         for line_number, row in enumerate(reader, start=2):
             if None in row:
@@ -75,14 +83,14 @@ def _read_rows(path: Path, required_columns: tuple[str, ...]) -> tuple[list[dict
             rows.append(
                 {
                     column: (row.get(column) or "").strip()
-                    for column in required_columns
+                    for column in selected_columns
                 }
             )
     return rows, errors
 
 
 def _parse_courses(path: Path) -> tuple[dict[str, Course], list[str]]:
-    rows, errors = _read_rows(path, _COURSE_COLUMNS)
+    rows, errors = _read_rows(path, _COURSE_COLUMNS, _OPTIONAL_COURSE_COLUMNS)
     courses: dict[str, Course] = {}
 
     for line_number, row in enumerate(rows, start=2):
@@ -122,15 +130,25 @@ def _parse_courses(path: Path) -> tuple[dict[str, Course], list[str]]:
             errors.append(f"{path}:{line_number}: source_ref is required for {course_id}")
             continue
 
+        prerequisite_review_status = (
+            row.get("prerequisite_review_status") or "needs_review"
+        )
+        if prerequisite_review_status not in _VALID_REVIEW_STATUSES:
+            errors.append(
+                f"{path}:{line_number}: invalid prerequisite_review_status for "
+                f"{course_id}: {prerequisite_review_status!r}"
+            )
+            continue
+
         course: Course = {
             "course_id": course_id,
             "name_ar": row["name_ar"],
             "credits": credits,
             "category": row["category"],
             "review_status": row["review_status"],  # type: ignore[typeddict-item]
-            # The current CSV has no explicit coverage column. Keep this
-            # unknown until the data owner records verified coverage.
-            "prerequisite_review_status": "needs_review",
+            # Missing coverage stays unknown. A future reviewed catalog may
+            # provide this optional column explicitly.
+            "prerequisite_review_status": prerequisite_review_status,  # type: ignore[typeddict-item]
             "source_ref": row["source_ref"],
         }
         courses[course_id] = course
@@ -224,12 +242,28 @@ def validate_catalog(
 
     errors: list[str] = []
     for course_id, course in courses.items():
+        if not _is_course_id(course_id):
+            errors.append(f"course key {course_id!r} must be a seven-digit string")
         if course.get("course_id") != course_id:
             errors.append(f"course key {course_id!r} does not match its course_id")
+        if not course.get("name_ar"):
+            errors.append(f"course {course_id}: name_ar is required")
+        if course.get("credits") is not None and (
+            not isinstance(course.get("credits"), int) or course.get("credits", 0) < 0
+        ):
+            errors.append(f"course {course_id}: credits must be a non-negative integer or None")
+        if not course.get("source_ref"):
+            errors.append(f"course {course_id}: source_ref is required")
         if course.get("review_status") not in _VALID_REVIEW_STATUSES:
             errors.append(f"course {course_id}: invalid review_status")
         elif course["review_status"] == "needs_review":
             errors.append(f"warning: course {course_id} is marked needs_review")
+        if course.get("prerequisite_review_status") not in _VALID_REVIEW_STATUSES:
+            errors.append(f"course {course_id}: invalid prerequisite_review_status")
+        elif course["prerequisite_review_status"] == "needs_review":
+            errors.append(
+                f"warning: course {course_id} prerequisite coverage is marked needs_review"
+            )
 
     seen_rules: set[tuple[str, str]] = set()
     for rule in rules:
@@ -239,6 +273,10 @@ def validate_catalog(
         if pair in seen_rules:
             errors.append(f"duplicate prerequisite {course_id} <- {required_id}")
         seen_rules.add(pair)
+        if not _is_course_id(course_id) or not _is_course_id(required_id):
+            errors.append(
+                f"prerequisite IDs must be seven-digit strings: {course_id} <- {required_id}"
+            )
         if course_id not in courses:
             errors.append(f"prerequisite refers to unknown course {course_id}")
         if required_id not in courses:
@@ -257,6 +295,8 @@ def validate_catalog(
             errors.append(
                 f"warning: prerequisite {course_id} <- {required_id} is marked needs_review"
             )
+        if not rule.get("source_ref"):
+            errors.append(f"prerequisite {course_id} <- {required_id}: source_ref is required")
 
     for cycle in _find_cycles(courses, rules):
         errors.append(f"dependency cycle detected: {cycle}")

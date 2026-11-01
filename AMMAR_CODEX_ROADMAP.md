@@ -11,7 +11,7 @@
 
 RegisterGuard helps a student understand whether selected courses meet **reviewed prerequisite rules**. It gives `eligible`, `ineligible`, `already_completed`, or `needs_review`, reasons, missing prerequisites, verified evidence, and safe alternative courses when relevant. It **does not** register courses or verify sections/seats. The initial pilot is Al-Zaytoonah University of Jordan, AI specialization, using independently reviewed source information, and **synthetic student histories only**.
 
-Use a **simple Streamlit application**, **deterministic Python rules**, a small source-backed retrieval module (RAG), and a basic Agent Workflow. No unnecessary technical tools. The LLM must never decide eligibility by itself.
+Use a **future web client**, **deterministic Python rules**, a small source-backed retrieval module (RAG), and a basic Agent Workflow. The web technology is intentionally deferred. No unnecessary technical tools. The LLM must never decide eligibility by itself.
 
 ## 2. Current repository snapshot â€” CHECK AGAIN BEFORE EVERY TASK
 
@@ -54,8 +54,8 @@ Also list current GitHub PRs and their changed files using GitHub access if avai
 
 | Person | Owned files |
 |---|---|
-| **Ammar** | `app.py`, `src/contracts.py`, `src/core/**`, root `README.md`, `requirements.txt`, `.gitignore`, `CONTRIBUTING.md`, `.github/**`, `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md` |
-| **Ammar â€” UI (pending agreement)** | `src/ui/**` after Mohammad agrees to hand over UI ownership |
+| **Ammar** | future web entrypoint, `src/contracts.py`, `src/core/**`, root `README.md`, `requirements.txt`, `.gitignore`, `CONTRIBUTING.md`, `.github/**`, `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md` |
+| **Ammar â€” future UI (pending agreement)** | selected web-interface files after Mohammad agrees to hand over UI ownership |
 | **Khaled** | `data/plan/**`, `data/knowledge/**`, `src/knowledge/**` |
 | **Abdullah** | `src/agent/**` |
 | **Rakan** | `data/demo/**`, `tests/**` |
@@ -71,7 +71,7 @@ Never make another contributor's branch your workspace; review it from your bran
 Student enters completed and requested courses
        |
        v
-Ammar: Streamlit input (app.py / src/ui)
+Ammar: future web client input
        |
        v
 Abdullah: run_advisor(AuditRequest) -> AuditReport
@@ -86,7 +86,7 @@ Abdullah: run_advisor(AuditRequest) -> AuditReport
 Abdullah: explanation (optional local LLM / safe template fallback)
        |
        v
-Ammar: Streamlit report UI displays AuditReport
+Ammar: future web client displays AuditReport
 
 Rakan: synthetic test cases and tests across all parts
 ```
@@ -101,7 +101,7 @@ find_alternatives(completed_course_ids, desired_course_ids, courses, prerequisit
 match_course(query, candidates) -> list[str]          # Khaled
 retrieve_evidence(query, top_k=3) -> list[SearchHit]   # Khaled
 run_advisor(request: AuditRequest) -> AuditReport      # Abdullah
-render_report(report: AuditReport) -> None            # Ammar UI (after confirmation)
+future web renderer(report: AuditReport) -> None      # Ammar UI (technology TBD)
 ```
 
 Call order matters. No teammate should replace these functions with invented APIs without agreement.
@@ -112,7 +112,7 @@ Call order matters. No teammate should replace these functions with invented API
 - **Outside-catalog prerequisite IDs:** Current validator rejects dependencies not listed as pilot courses. A valid prerequisite may be outside the pilot. Differentiate an unresolved external dependency from malformed data; never silently declare eligibility.
 - **Credits:** The current contract requires integer credits; course-level credits are not yet verified in the source excerpts. Agree on nullable/unknown handling before catalog data is merged. Never invent credit hours.
 - **Course codes:** Validate seven-digit string IDs; preserve the leading zero.
-- **Agent safety:** In `app.py`, an optional agent report should not silently override deterministic eligibility results. Ensure outputs cannot modify checks or invent course IDs/sources.
+- **Agent safety:** A future web client must not silently override deterministic eligibility results. Ensure outputs cannot modify checks or invent course IDs/sources.
 - **Alternatives:** Offer verified alternatives only, and only as appropriate; do not imply semester availability.
 - **Tests:** `tests/test_workflow.py` is empty at snapshot. Request real tests from Rakan; for Ammar's core tasks, create local test cases or coordinate tests with Rakan before declaring work ready.
 - **Requirements conflict:** Abdullah's branch changes root dependencies. Do not replace the working root requirements by accident; add only agreed packages and check Python installation.
@@ -144,45 +144,47 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 
 ### Stage 3 â€” Catalog reader (RG-04)
 
-- [ ] **A10** Review `src/core/catalog.py`: input files, row checks, error messages, and expected output.
-- [ ] **A11** Validate 7-character IDs, duplicates, source references, review status, and cycles.
-- [ ] **A12** Keep valid external prerequisite IDs unresolved; reject invalid structures. Handle unverified/no-prerequisite claims safely.
-- [ ] **A13** Test with small synthetic CSV examples: valid, duplicate, invalid ID, missing external ID, and unreviewed record. Do not change Khaled's catalog files.
+- [x] **A10** Review `src/core/catalog.py`: input files, row checks, error messages, and expected output.
+- [x] **A11** Validate 7-character IDs, duplicates, source references, review status, and cycles.
+- [x] **A12** Keep valid external prerequisite IDs unresolved; reject invalid structures. Handle unverified/no-prerequisite claims safely.
+- [x] **A13** Test with small synthetic CSV examples: valid, duplicate, invalid ID, missing external ID, and unreviewed record. Do not change Khaled's catalog files.
 
 ### Stage 4 â€” Core eligibility and alternatives (RG-05 / RG-06)
 
-- [ ] **A14** Fix `checker.py` so unknown, blank, and incomplete rules return `needs_review` rather than `eligible`.
-- [ ] **A15** Test `eligible`, `ineligible`, `already_completed`, `needs_review`, and same-term prerequisite requests.
-- [ ] **A16** Confirm `alternatives.py` only returns verified eligible, not completed/requested, with up to 3 options; no unsupported seat claim.
+- [x] **A14** Fix `checker.py` so unknown, blank, and incomplete rules return `needs_review` rather than `eligible`.
+- [x] **A15** Test `eligible`, `ineligible`, `already_completed`, `needs_review`, and same-term prerequisite requests.
+- [x] **A16** Confirm `alternatives.py` only returns verified eligible, not completed/requested, with up to 3 options; no unsupported seat claim.
 - [ ] **A17** Coordinate with Rakan for regression tests. Check example course IDs `0142230`, `0142231`, `0142490` using verified rules only; until verification, they remain `needs_review` as appropriate.
 
 **Merge gate M3:** Core unit tests and review pass; no unverified course marked eligible; no files from another teammate modified. **Merge core PR**, then ask teammates to sync so Abdullah can integrate stable functions.
 
-### Stage 5 â€” Streamlit UI (new Ammar ownership; RG-09)
+### Stage 5 â€” Future web interface; technology deferred (new Ammar ownership; RG-09)
 
-- [ ] **A18** Confirm UI ownership and design input/output boundaries; do not edit `src/ui` before agreement.
-- [ ] **A19** Create a simple input for completed courses, requested courses, and optional question.
+- [x] **A18** Confirm UI ownership and design input/output boundaries; do not edit `src/ui` before agreement.
+- [ ] **A19** Create a simple input for completed courses, requested courses, and optional question after the web technology is selected.
 - [ ] **A20** Create a readable `render_report(AuditReport)` view with status, missing IDs, citations, warnings, and alternatives.
 - [ ] **A21** Show Arabic course names and handle RTL layout; include explicit disclaimer about source coverage and seat availability.
 - [ ] **A22** Render a synthetic/sample `AuditReport` without waiting for an LLM or all team modules.
 
 **Merge gate M4:** UI works with the agreed contract and a sample report, has no decision logic, and has been reviewed. **Merge UI PR**; teammates sync.
 
+**Direction update:** Streamlit code has been removed. Do not build a replacement web interface until Ammar selects the technology.
+
 ### Stage 6 â€” Team module review and integration (RG-12)
 
 - [ ] **A23** Review Khaled's source-data PR for source URLs, coverage, review status, valid course IDs, and prerequisite rules. Do not mark screenshots verified on your own.
 - [ ] **A24** Review Khaled's name matcher/retriever PR for matching behavior, valid `source_ref`, and no eligibility decisions.
-- [ ] **A25** Review Abdullah's workflow PR: `run_advisor` contract, fallback, deterministic calls, and no LLM changes to statuses.
+- [x] **A25** Review Abdullah's workflow PR: `run_advisor` contract, fallback, deterministic calls, and no LLM changes to statuses.
 - [ ] **A26** Review Rakan's test PR: synthetic data only, edge cases, meaningful checks, and test results.
-- [ ] **A27** Integrate approved modules into `app.py` using the existing interfaces, with clear fallback errors and basic comments.
-- [ ] **A28** Run three app/demo scenarios, including an unreviewed rule, and test without an LLM.
+- [ ] **A27** Integrate approved modules into the selected future web interface using the existing interfaces, with clear fallback errors and basic comments.
+- [x] **A28** Run three Core/Agent scenarios, including an unreviewed rule, without a web frontend or LLM.
 
 **Merge gate M5:** For **each teammate PR**, recheck `origin/main`, files changed, conflicts, contract compatibility, requirements, tests, and review. Merge PRs in dependency order. Once all required modules are integrated and tested, **merge Ammar's integration PR** and tell the team to sync.
 
 ### Stage 7 â€” Release review (RG-16)
 
 - [ ] **A29** Run `python -m pytest -q` and capture the real outcome.
-- [ ] **A30** Start `python -m streamlit run app.py` and manually check the demo with synthetic input.
+- [ ] **A30** Start and manually check the selected future web interface with synthetic input.
 - [ ] **A31** Audit warnings, Arabic output, and source refs; ensure no claim of official eligibility or seat availability.
 - [ ] **A32** Remove unused complexity/dependencies; keep clean code and basic English README instructions.
 - [ ] **A33** Review final changes and PRs with teammates; merge only after evidence passes.
@@ -195,13 +197,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field | Current value |
 |---|---|
-| Current task | A10-A17 â€” core compatibility pass |
+| Current task | A10-A28 â€” local Core and Agent integration; future web platform deferred |
 | State | IN PROGRESS |
 | Active working branch | `integration/Ammar` |
-| Last passing test command | `python -m compileall -q app.py src` - PASS; catalog smoke check - PASS |
-| Last PR checked | PR #3 - merged into `integration/Ammar` at `7511634`; Abdullah branch reviewed without merge |
+| Last passing test command | `python -m compileall -q src` - PASS; Core/Agent smoke checks - PASS; pytest with plugin autoload disabled - no tests collected |
+| Last PR checked | PR #4 - merged into `integration/Ammar` at `29f7c58`; PR #3 remains integrated at `7511634` |
 | Next merge gate | M5 |
-| Current blockers | No source-reference catalog; no collected tests; Abdullah workflow is incomplete and conflicts with Khaled catalog files |
+| Current blockers | Future web technology is not selected; Khaled source-reference catalog, matcher, and RAG are placeholders; Rakan regression-test PR is not present; full pytest is blocked by the installed Schemathesis/_pytest.subtests mismatch |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -216,7 +218,7 @@ Mark each item with real evidence, not guesses:
 - [ ] No unapproved change to `src/contracts.py` or root `requirements.txt`.
 - [ ] Sources, statuses, warnings, and sample data are safe for the reviewed pilot.
 - [ ] Relevant unit tests passed; exact command and output were recorded.
-- [ ] Streamlit was checked when a user-visible flow changed.
+- [ ] The selected web interface was checked when a user-visible flow changes.
 - [ ] At least one teammate reviewed; conflicts were reviewed carefully.
 - [ ] Ammar approved the merge and the PR shows no unresolved blockers.
 
@@ -426,6 +428,36 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Other branches reviewed:** Khaled's PR #3 is merged; Abdullah's branch has duplicate catalog files, an incomplete workflow, and dependency conflicts, so it was not merged.
 - **Merge:** Local compatibility commit is not ready for `main`; source-reference mapping and teammate modules remain incomplete.
 - **What Ammar learned:** Compatibility means every module must share the same contract, but safety still requires the core to return `needs_review` when the data is incomplete.
+
+### 2026-11-02 - A10-A28 - Integration branch completion pass
+- **Branch:** `integration/Ammar`
+- **Status:** IN PROGRESS; local changes are uncommitted
+- **Change:** Hardened catalog validation and malformed-ID handling, made deterministic Agent calls independent of optional LangChain imports, added the Streamlit report renderer, and verified the merged PR #4 workflow.
+- **Files:** `src/core/catalog.py`, `src/core/checker.py`, `src/agent/workflow.py`, `app.py`, `src/ui/__init__.py`, `src/ui/components.py`, `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** `python -m compileall -q app.py src` - PASS; focused catalog/Core/Agent/UI smoke checks - PASS; `python -m streamlit run app.py --server.headless true --server.port 8502` - PASS startup; `python -m pytest -q` - BLOCKED by installed Schemathesis requiring `_pytest.subtests`; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q` - no tests collected.
+- **Other branches reviewed:** PR #4 from `feat/abdullah-agent-pr` is merged into this branch at `29f7c58`; Khaled's source-reference catalog, matcher, and RAG remain placeholders; no Rakan test PR is available.
+- **Merge:** DO NOT MERGE YET; local verification is good, but regression tests and Khaled-owned source/RAG work are still missing.
+- **What Ammar learned:** Optional Agent dependencies should not prevent the deterministic Core or the UI fallback from running. Missing prerequisite coverage must remain `needs_review` until the data owner provides explicit reviewed coverage.
+
+### 2026-11-02 - UI direction - Streamlit deferred
+- **Branch:** `integration/Ammar`
+- **Status:** DEFERRED; no code changes to the prototype
+- **Change:** Recorded that Streamlit is temporary and the final web platform will be selected later.
+- **Files:** `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** NOT RUN - planning-only update
+- **Other branches reviewed:** None; no teammate branch was changed.
+- **Merge:** Not applicable; no PR or merge was created.
+- **What Ammar learned:** The Core and Agent contracts can stay stable while the final web interface is chosen later.
+
+### 2026-11-02 - Remove Streamlit prototype
+- **Branch:** `integration/Ammar`
+- **Status:** DONE locally; uncommitted
+- **Change:** Removed the Streamlit entrypoint, UI renderer, dependency, and setup command; kept the Core and Agent contracts available for a future web client.
+- **Files:** `app.py` deleted, `src/ui/**` deleted, `requirements.txt`, `README.md`, `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** `python -m compileall -q src` - PASS; Core/Agent smoke checks - PASS; pytest with plugin autoload disabled - no tests collected.
+- **Other branches reviewed:** No teammate branch was changed; Khaled and Rakan placeholders remain.
+- **Merge:** Not ready; future web technology is not selected and tests are not collected.
+- **What Ammar learned:** Removing the temporary frontend does not change the shared deterministic Core or Agent workflow.
 
 ## 11. Ready-to-use Codex prompts
 

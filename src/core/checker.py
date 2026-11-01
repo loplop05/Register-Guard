@@ -2,11 +2,19 @@
 
 from __future__ import annotations
 
+import re
+
 from src.contracts import Course, CourseCheck, Prerequisite
+
+_COURSE_ID_PATTERN = re.compile(r"^\d{7}$")
 
 
 def _unique_refs(*refs: str) -> list[str]:
     return list(dict.fromkeys(ref for ref in refs if ref))
+
+
+def _valid_course_id(value: object) -> bool:
+    return isinstance(value, str) and bool(_COURSE_ID_PATTERN.fullmatch(value))
 
 
 def check_eligibility(
@@ -22,13 +30,30 @@ def check_eligibility(
     course's prerequisite with the other selected course.
     """
 
-    completed = set(completed_course_ids)
+    completed = {
+        course_id
+        for course_id in completed_course_ids
+        if _valid_course_id(course_id)
+    }
     rules_by_course: dict[str, list[Prerequisite]] = {}
     for rule in prerequisites:
         rules_by_course.setdefault(rule["course_id"], []).append(rule)
 
     checks: list[CourseCheck] = []
     for course_id in desired_course_ids:
+        if not _valid_course_id(course_id):
+            display_id = course_id if isinstance(course_id, str) else str(course_id)
+            checks.append(
+                {
+                    "course_id": display_id,
+                    "status": "needs_review",
+                    "missing_prerequisites": [],
+                    "source_refs": [],
+                    "reason": "Course ID must be a seven-digit string.",
+                }
+            )
+            continue
+
         course = courses.get(course_id)
         if course_id in completed:
             checks.append(
