@@ -1,11 +1,13 @@
 """LangGraph shared state for the RegisterGuard multi-agent workflow.
 
 Holds progressive results across Course Intake, Evidence, and Student Advisor
-agents. Eligibility and alternatives remain owned by ``src.core``; this module
-only types the graph state.
+agents. Eligibility and alternatives remain owned by src.core.
 """
 
-from typing import TypedDict
+from typing import Annotated, Literal, TypedDict
+
+from langchain_core.messages import AnyMessage
+from langgraph.graph import add_messages
 
 from src.contracts import (
     Alternative,
@@ -18,23 +20,24 @@ from src.contracts import (
 
 
 class AdvisorState(TypedDict, total=False):
-    """Shared LangGraph state. All keys optional so nodes fill them in order.
+    """Shared state for the RegisterGuard multi-agent workflow.
 
-    Note on reducers:
-        No reducers are configured on this state. When a node updates ``warnings``,
-        it must return the complete list including existing warnings and the new ones;
-        otherwise, previous warnings will be overwritten.
+    Reducers:
+        - messages: Uses add_messages to merge conversation messages.
+        - warnings: Has no reducer, so nodes must return the complete
+          accumulated list when updating it.
     """
 
-    # Course Intake: original UI/API payload, then normalized IDs/message.
+    # Course Intake: original request and normalized request.
     request: AuditRequest
-    resolved_request: AuditRequest
+    resolved_request: AuditRequest | None
+    intake_status: Literal["ready", "needs_clarification", "error"]
 
-    # Catalog snapshot used by deterministic core tools in later nodes.
+    # Catalog data used by the deterministic Core.
     courses: dict[str, Course]
     prerequisites: list[Prerequisite]
 
-    # Core-authored decisions (never invented by an LLM).
+    # Core-generated eligibility decisions.
     checks: list[CourseCheck]
     alternatives: list[Alternative]
 
@@ -42,10 +45,14 @@ class AdvisorState(TypedDict, total=False):
     retrieved_evidence: list[SearchHit]
     evidence_summary: str
 
-    # Intake/advisor clarification loop.
+    # Clarification handling.
     needs_clarification: bool
-    clarification_question: str
+    clarification_question: str | None
 
-    # Student Advisor final Arabic explanation and accumulated notices.
+    # Shared conversation history.
+    messages: Annotated[list[AnyMessage], add_messages]
+
+    # Student Advisor outputs.
+
     answer: str
     warnings: list[str]

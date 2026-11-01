@@ -6,3 +6,4 @@ langgraph
 langchain-core
 pytest>=8.0,<9
 streamlit>=1.37,<2
+langchain-deepseek
