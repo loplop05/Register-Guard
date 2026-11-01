@@ -1,2 +1,7 @@
 pytest>=8.0,<9
 streamlit>=1.37,<2
+python-dotenv
+langgraph
+langchain-core
+langchain-deepseek
+pydantic
