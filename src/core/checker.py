@@ -4,7 +4,18 @@ from __future__ import annotations
 
 import re
 
-from src.contracts import Course, CourseCheck, Prerequisite
+from src.contracts import (
+    AcademicContext,
+    ConditionCode,
+    ConditionIssue,
+    ConditionStatus,
+    Course,
+    CourseCheck,
+    DecisionStatus,
+    Prerequisite,
+)
+from src.core.academic_rules import AcademicRules, load_academic_rules
+
 
 _COURSE_ID_PATTERN = re.compile(r"^\d{7}$")
 
@@ -17,19 +28,149 @@ def _valid_course_id(value: object) -> bool:
     return isinstance(value, str) and bool(_COURSE_ID_PATTERN.fullmatch(value))
 
 
+def _issue(
+    code: ConditionCode,
+    status: ConditionStatus,
+    source_ref: str,
+    reason: str,
+) -> ConditionIssue:
+    return {
+        "code": code,
+        "status": status,
+        "source_ref": source_ref,
+        "reason": reason,
+    }
+
+
+def _special_condition_issues(
+    course_id: str,
+    academic_context: AcademicContext | None,
+    academic_rules: AcademicRules,
+) -> list[ConditionIssue]:
+    """Return failed or unknown special conditions for one course."""
+
+    context: dict = academic_context or {}
+    issues: list[ConditionIssue] = []
+
+    if course_id in academic_rules.credit_approval_course_ids:
+        source_ref = academic_rules.credit_approval_source_ref
+        completed_hours = context.get("completed_passed_credit_hours")
+        minimum_hours = academic_rules.minimum_completed_passed_credit_hours
+        if completed_hours is None:
+            issues.append(
+                _issue(
+                    "completed_passed_credit_hours",
+                    "unknown",
+                    source_ref,
+                    "Completed and passed credit hours are required for this course.",
+                )
+            )
+        elif (
+            isinstance(completed_hours, bool)
+            or not isinstance(completed_hours, int)
+            or completed_hours < 0
+        ):
+            issues.append(
+                _issue(
+                    "completed_passed_credit_hours",
+                    "unknown",
+                    source_ref,
+                    "Completed and passed credit hours must be a non-negative integer.",
+                )
+            )
+        elif completed_hours < minimum_hours:
+            issues.append(
+                _issue(
+                    "completed_passed_credit_hours",
+                    "failed",
+                    source_ref,
+                    f"At least {minimum_hours} completed and passed credit hours are required.",
+                )
+            )
+
+        approvals = context.get("department_approvals")
+        approval = approvals.get(course_id) if isinstance(approvals, dict) else None
+        if approval == "no":
+            issues.append(
+                _issue(
+                    "department_approval",
+                    "failed",
+                    source_ref,
+                    "Department approval is required for this course.",
+                )
+            )
+        elif approval != "yes":
+            issues.append(
+                _issue(
+                    "department_approval",
+                    "unknown",
+                    source_ref,
+                    "Department approval status is required for this course.",
+                )
+            )
+
+    if course_id in academic_rules.final_semester_course_ids:
+        source_ref = academic_rules.final_semester_source_refs[course_id]
+        final_semester = context.get("is_final_semester")
+        if final_semester == "no":
+            issues.append(
+                _issue(
+                    "final_semester",
+                    "failed",
+                    source_ref,
+                    "This course may only be requested in the final semester.",
+                )
+            )
+        elif final_semester != "yes":
+            issues.append(
+                _issue(
+                    "final_semester",
+                    "unknown",
+                    source_ref,
+                    "Final-semester status is required for this course.",
+                )
+            )
+
+    return issues
+
+
+def _check(
+    course_id: str,
+    status: DecisionStatus,
+    reason: str,
+    *,
+    missing_prerequisites: list[str] | None = None,
+    source_refs: list[str] | None = None,
+    unmet_conditions: list[ConditionIssue] | None = None,
+) -> CourseCheck:
+    return {
+        "course_id": course_id,
+        "status": status,
+        "missing_prerequisites": missing_prerequisites or [],
+        "source_refs": source_refs or [],
+        "reason": reason,
+        "unmet_conditions": unmet_conditions or [],
+    }
+
+
 def check_eligibility(
     completed_course_ids: list[str],
     desired_course_ids: list[str],
     courses: dict[str, Course],
     prerequisites: list[Prerequisite],
+    *,
+    academic_context: AcademicContext | None = None,
+    academic_rules: AcademicRules | None = None,
 ) -> list[CourseCheck]:
     """Return one deterministic decision for each requested course.
 
-    Desired courses are never added to the completed set. This prevents a
-    student selecting two courses in the same semester from satisfying one
-    course's prerequisite with the other selected course.
+    Existing four-argument callers remain valid. Restricted courses fail
+    closed when the optional academic context is missing. Desired courses are
+    never added to the completed set, so same-term requests cannot satisfy a
+    prerequisite.
     """
 
+    rules_data = academic_rules or load_academic_rules()
     completed = {
         course_id
         for course_id in completed_course_ids
@@ -40,145 +181,237 @@ def check_eligibility(
         rules_by_course.setdefault(rule["course_id"], []).append(rule)
 
     checks: list[CourseCheck] = []
-    for course_id in desired_course_ids:
-        if not _valid_course_id(course_id):
-            display_id = course_id if isinstance(course_id, str) else str(course_id)
+    for raw_course_id in desired_course_ids:
+        if not _valid_course_id(raw_course_id):
+            display_id = raw_course_id if isinstance(raw_course_id, str) else str(raw_course_id)
+            reason = "Course ID must be a seven-digit string."
             checks.append(
-                {
-                    "course_id": display_id,
-                    "status": "needs_review",
-                    "missing_prerequisites": [],
-                    "source_refs": [],
-                    "reason": "Course ID must be a seven-digit string.",
-                }
+                _check(
+                    display_id,
+                    "needs_review",
+                    reason,
+                    unmet_conditions=[
+                        _issue("invalid_course_id", "unknown", "", reason)
+                    ],
+                )
             )
             continue
 
+        course_id = raw_course_id
         course = courses.get(course_id)
         if course_id in completed:
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "already_completed",
-                    "missing_prerequisites": [],
-                    "source_refs": _unique_refs(course["source_ref"] if course else ""),
-                    "reason": "Course is already in the completed-course list.",
-                }
+                _check(
+                    course_id,
+                    "already_completed",
+                    "Course is already in the completed-course list.",
+                    source_refs=_unique_refs(course["source_ref"] if course else ""),
+                )
             )
             continue
 
         if course is None:
+            reason = "Course is not present in the reviewed pilot catalog."
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "needs_review",
-                    "missing_prerequisites": [],
-                    "source_refs": [],
-                    "reason": "Course is not present in the reviewed pilot catalog.",
-                }
+                _check(
+                    course_id,
+                    "needs_review",
+                    reason,
+                    unmet_conditions=[
+                        _issue("unknown_course", "unknown", "", reason)
+                    ],
+                )
             )
             continue
 
-        course_refs = [course["source_ref"]]
         if course["review_status"] != "verified":
+            reason = "Course record has not been fully reviewed."
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "needs_review",
-                    "missing_prerequisites": [],
-                    "source_refs": _unique_refs(*course_refs),
-                    "reason": "Course record has not been fully reviewed.",
-                }
+                _check(
+                    course_id,
+                    "needs_review",
+                    reason,
+                    source_refs=_unique_refs(course["source_ref"]),
+                    unmet_conditions=[
+                        _issue(
+                            "course_review",
+                            "unknown",
+                            course["source_ref"],
+                            reason,
+                        )
+                    ],
+                )
             )
             continue
 
-        if course["prerequisite_review_status"] != "verified":
+        special_issues = _special_condition_issues(
+            course_id,
+            academic_context,
+            rules_data,
+        )
+        if special_issues:
+            has_failed_condition = any(
+                issue["status"] == "failed" for issue in special_issues
+            )
+            status: DecisionStatus = (
+                "ineligible" if has_failed_condition else "needs_review"
+            )
+            reason = " ".join(issue["reason"] for issue in special_issues)
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "needs_review",
-                    "missing_prerequisites": [],
-                    "source_refs": _unique_refs(course["source_ref"]),
-                    "reason": "Prerequisite coverage for this course is not fully reviewed.",
-                }
+                _check(
+                    course_id,
+                    status,
+                    reason,
+                    source_refs=_unique_refs(
+                        course["source_ref"],
+                        *(issue["source_ref"] for issue in special_issues),
+                    ),
+                    unmet_conditions=special_issues,
+                )
+            )
+            continue
+
+        coverage_is_complete = course.get(
+            "prerequisite_coverage_complete", False
+        )
+        if (
+            course["prerequisite_review_status"] != "verified"
+            or not coverage_is_complete
+        ):
+            reason = "Full prerequisite coverage for this course is not confirmed."
+            checks.append(
+                _check(
+                    course_id,
+                    "needs_review",
+                    reason,
+                    source_refs=_unique_refs(course["source_ref"]),
+                    unmet_conditions=[
+                        _issue(
+                            "prerequisite_coverage",
+                            "unknown",
+                            course["source_ref"],
+                            reason,
+                        )
+                    ],
+                )
             )
             continue
 
         rules = rules_by_course.get(course_id, [])
         rule_refs = [rule["source_ref"] for rule in rules]
         if any(rule["review_status"] != "verified" for rule in rules):
+            reason = "At least one prerequisite rule is not fully reviewed."
+            source_ref = next(
+                (
+                    rule["source_ref"]
+                    for rule in rules
+                    if rule["review_status"] != "verified"
+                ),
+                course["source_ref"],
+            )
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "needs_review",
-                    "missing_prerequisites": [],
-                    "source_refs": _unique_refs(*course_refs, *rule_refs),
-                    "reason": "At least one prerequisite rule is not fully reviewed.",
-                }
+                _check(
+                    course_id,
+                    "needs_review",
+                    reason,
+                    source_refs=_unique_refs(course["source_ref"], *rule_refs),
+                    unmet_conditions=[
+                        _issue(
+                            "prerequisite_rule",
+                            "unknown",
+                            source_ref,
+                            reason,
+                        )
+                    ],
+                )
             )
             continue
 
         if len(rules) > 1:
+            reason = (
+                "Multiple prerequisite rows are present, but their AND/OR "
+                "relationship has not been explicitly verified."
+            )
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "needs_review",
-                    "missing_prerequisites": [],
-                    "source_refs": _unique_refs(*course_refs, *rule_refs),
-                    "reason": (
-                        "Multiple prerequisite rows are present, but their AND/OR "
-                        "relationship has not been explicitly verified."
-                    ),
-                }
+                _check(
+                    course_id,
+                    "needs_review",
+                    reason,
+                    source_refs=_unique_refs(course["source_ref"], *rule_refs),
+                    unmet_conditions=[
+                        _issue(
+                            "prerequisite_rule",
+                            "unknown",
+                            rule_refs[0] if rule_refs else course["source_ref"],
+                            reason,
+                        )
+                    ],
+                )
             )
             continue
 
         if not rules:
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "eligible",
-                    "missing_prerequisites": [],
-                    "source_refs": _unique_refs(*course_refs),
-                    "reason": "Course is reviewed and has no applicable prerequisite rule in the pilot catalog.",
-                }
+                _check(
+                    course_id,
+                    "eligible",
+                    "Course has confirmed complete coverage and no applicable prerequisite rule.",
+                    source_refs=_unique_refs(course["source_ref"]),
+                )
             )
             continue
 
         rule = rules[0]
         required_id = rule["required_course_id"]
         if required_id not in courses:
+            reason = "Prerequisite points to a course missing from the catalog."
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "needs_review",
-                    "missing_prerequisites": [required_id],
-                    "source_refs": _unique_refs(*course_refs, rule["source_ref"]),
-                    "reason": "Prerequisite points to a course missing from the catalog.",
-                }
+                _check(
+                    course_id,
+                    "needs_review",
+                    reason,
+                    missing_prerequisites=[required_id],
+                    source_refs=_unique_refs(course["source_ref"], rule["source_ref"]),
+                    unmet_conditions=[
+                        _issue(
+                            "prerequisite_rule",
+                            "unknown",
+                            rule["source_ref"],
+                            reason,
+                        )
+                    ],
+                )
             )
             continue
 
         if required_id not in completed:
+            reason = f"Missing verified prerequisite: {required_id}."
             checks.append(
-                {
-                    "course_id": course_id,
-                    "status": "ineligible",
-                    "missing_prerequisites": [required_id],
-                    "source_refs": _unique_refs(rule["source_ref"]),
-                    "reason": f"Missing verified prerequisite: {required_id}.",
-                }
+                _check(
+                    course_id,
+                    "ineligible",
+                    reason,
+                    missing_prerequisites=[required_id],
+                    source_refs=_unique_refs(rule["source_ref"]),
+                    unmet_conditions=[
+                        _issue(
+                            "missing_prerequisite",
+                            "failed",
+                            rule["source_ref"],
+                            reason,
+                        )
+                    ],
+                )
             )
             continue
 
         checks.append(
-            {
-                "course_id": course_id,
-                "status": "eligible",
-                "missing_prerequisites": [],
-                "source_refs": _unique_refs(rule["source_ref"]),
-                "reason": f"Verified prerequisite completed: {required_id}.",
-            }
+            _check(
+                course_id,
+                "eligible",
+                f"Verified prerequisite completed: {required_id}.",
+                source_refs=_unique_refs(rule["source_ref"]),
+            )
         )
 
     return checks

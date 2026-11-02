@@ -26,7 +26,10 @@ _COURSE_COLUMNS = (
     "review_status",
     "source_ref",
 )
-_OPTIONAL_COURSE_COLUMNS = ("prerequisite_review_status",)
+_OPTIONAL_COURSE_COLUMNS = (
+    "prerequisite_review_status",
+    "prerequisite_coverage_complete",
+)
 _PREREQUISITE_COLUMNS = (
     "course_id",
     "required_course_id",
@@ -140,6 +143,20 @@ def _parse_courses(path: Path) -> tuple[dict[str, Course], list[str]]:
             )
             continue
 
+        coverage_text = row.get("prerequisite_coverage_complete", "").casefold()
+        if coverage_text in {"true", "yes", "1"}:
+            prerequisite_coverage_complete = True
+        elif coverage_text in {"false", "no", "0", ""}:
+            # Missing coverage confirmation stays false. A reviewed relation
+            # is not proof that every prerequisite condition is represented.
+            prerequisite_coverage_complete = False
+        else:
+            errors.append(
+                f"{path}:{line_number}: prerequisite_coverage_complete must be "
+                f"true or false for {course_id}: {coverage_text!r}"
+            )
+            continue
+
         course: Course = {
             "course_id": course_id,
             "name_ar": row["name_ar"],
@@ -149,6 +166,7 @@ def _parse_courses(path: Path) -> tuple[dict[str, Course], list[str]]:
             # Missing coverage stays unknown. A future reviewed catalog may
             # provide this optional column explicitly.
             "prerequisite_review_status": prerequisite_review_status,  # type: ignore[typeddict-item]
+            "prerequisite_coverage_complete": prerequisite_coverage_complete,
             "source_ref": row["source_ref"],
         }
         courses[course_id] = course
@@ -263,6 +281,14 @@ def validate_catalog(
         elif course["prerequisite_review_status"] == "needs_review":
             errors.append(
                 f"warning: course {course_id} prerequisite coverage is marked needs_review"
+            )
+        if not isinstance(course.get("prerequisite_coverage_complete"), bool):
+            errors.append(
+                f"course {course_id}: prerequisite_coverage_complete must be boolean"
+            )
+        elif not course["prerequisite_coverage_complete"]:
+            errors.append(
+                f"warning: course {course_id} full prerequisite coverage is not confirmed"
             )
 
     seen_rules: set[tuple[str, str]] = set()
