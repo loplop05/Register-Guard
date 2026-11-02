@@ -172,7 +172,7 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 
 ### Stage 6 â€” Team module review and integration (RG-12)
 
-- [ ] **A23** Review Khaled's source-data PR for source URLs, coverage, review status, valid course IDs, and prerequisite rules. Do not mark screenshots verified on your own.
+- [x] **A23** Review Khaled's source-data PR for source URLs, coverage, review status, valid course IDs, and prerequisite rules. Do not mark screenshots verified on your own.
 - [ ] **A24** Review Khaled's name matcher/retriever PR for matching behavior, valid `source_ref`, and no eligibility decisions.
 - [x] **A25** Review Abdullah's workflow PR: `run_advisor` contract, fallback, deterministic calls, and no LLM changes to statuses.
 - [ ] **A26** Review Rakan's test PR: synthetic data only, edge cases, meaningful checks, and test results.
@@ -197,13 +197,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field | Current value |
 |---|---|
-| Current task | A10-A28 â€” local Core and Agent integration; future web platform deferred |
-| State | IN PROGRESS |
+| Current task | A23 â€” PR #5 merged into `integration/Ammar`; PR #6 deferred |
+| State | MERGED INTO INTEGRATION; PR #6 PENDING |
 | Active working branch | `integration/Ammar` |
 | Last passing test command | `python -m compileall -q src` - PASS; Core/Agent smoke checks - PASS; pytest with plugin autoload disabled - no tests collected |
-| Last PR checked | PR #4 - merged into `integration/Ammar` at `29f7c58`; PR #3 remains integrated at `7511634` |
+| Last PR checked | PR #5 - merged into `integration/Ammar` at `c5269a9`; PR #6 remains open and stacked on Khaled's branch |
 | Next merge gate | M5 |
-| Current blockers | Future web technology is not selected; Khaled source-reference catalog, matcher, and RAG are placeholders; Rakan regression-test PR is not present; full pytest is blocked by the installed Schemathesis/_pytest.subtests mismatch |
+| Current blockers | PR #6 must be retargeted and reviewed after PR #5; future web technology is not selected; Rakan regression-test PR is not present; full pytest is blocked by the installed Schemathesis/_pytest.subtests mismatch |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -458,6 +458,26 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Other branches reviewed:** No teammate branch was changed; Khaled and Rakan placeholders remain.
 - **Merge:** Not ready; future web technology is not selected and tests are not collected.
 - **What Ammar learned:** Removing the temporary frontend does not change the shared deterministic Core or Agent workflow.
+
+### 2026-11-02 - A23 - Review Khaled PR #5
+- **Branch:** `integration/Ammar`
+- **Status:** DONE locally; merge blocked by the project checklist
+- **Change:** Reviewed PR #5's six Khaled-owned data/documentation files and verified that it preserves explicit prerequisite coverage and project-confirmed special-rule metadata.
+- **Files:** `AMMAR_CODEX_ROADMAP.md` - recorded review evidence; no Khaled-owned file was edited.
+- **Tests:** `rtk python -m compileall -q src` - PASS; `rtk python -m unittest discover -v` - PASS with 0 tests; `rtk python -m pytest -q -p no:schemathesis` - no tests ran; merged-result catalog/JSON smoke check - PASS (`61` courses, `37` rules, `37` verified coverage, `24` needs_review coverage).
+- **Other branches reviewed:** `origin/feat/khaled-data-rag` at `bc497e3`; PR #6 targets that branch and remains stacked. `git fetch origin --prune` succeeded on 2026-11-02.
+- **Merge:** PR #5 remains open and unmerged because no teammate review or CI status is recorded. PR #6 was not merged or edited.
+- **What Ammar learned:** A clean merge simulation can prove the data fits the current Core, but the team merge gate still needs independent review evidence before remote merge.
+
+### 2026-11-02 - A23 - Merge Khaled PR #5
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED into integration branch; not merged into `main`
+- **Change:** Merged PR #5's six Khaled-owned academic data and documentation files into `integration/Ammar`.
+- **Files:** `data/knowledge/README.md`, `data/plan/KHALED_REGISTERGUARD_HANDOFF.md`, `data/plan/README.md`, `data/plan/academic_rules.json`, `data/plan/courses.csv`, `data/plan/plan_metadata.json`.
+- **Tests:** `rtk python -m compileall -q src` - PASS; catalog/JSON smoke check - PASS (`61` courses, `37` rules, `37` verified coverage, `24` needs_review coverage); `rtk python -m unittest discover -v` - PASS with 0 tests; `rtk python -m pytest -q` - BLOCKED by installed Schemathesis/_pytest.subtests mismatch; `rtk python -m pytest -q -p no:schemathesis` - no tests ran; `rtk git diff --check` - PASS.
+- **Other branches reviewed:** `origin/feat/khaled-data-rag` remains at `bc497e3`; PR #6 remains open against that branch and was not merged or edited. Remote fetch succeeded on 2026-11-02.
+- **Merge:** PR #5 merged remotely and locally at `c5269a953344a9cfe5ae784b26888d382a1bf243`; `integration/Ammar` is synchronized with `origin/integration/Ammar`.
+- **What Ammar learned:** Merging PR #5 makes Khaled's reviewed data available to the integration Core, but it does not implement the special academic rules or merge the dependent matcher PR.
 
 ## 11. Ready-to-use Codex prompts
 
