@@ -31,7 +31,7 @@ Snapshot last refreshed on 2026-11-03. This table is a reference only; always ru
 | Branch | Last checked ref | Use |
 | --- | --- | --- |
 | `main` | `origin/main` at `e715275` | Stable base. Do not edit directly. |
-| `integration/Ammar` | Current integration HEAD includes A17/A29 through `0feb031` | Shared integration branch. PRs #5 and #6 plus Ammar's special-rule work are integrated here. |
+| `integration/Ammar` | Current integration HEAD includes A17B through `f3b3245` | Shared integration branch. PRs #5 and #6 plus Ammar's complete deterministic Core rules are integrated here. |
 | `feat/khaled-data-rag` | `origin/feat/khaled-data-rag` at `bc497e3` | Khaled's data branch and the source branch for PR #5. |
 | `feat/khaled-course-matcher-rag` | `origin/feat/khaled-course-matcher-rag` at `bf3c1a1` | PR #6 source branch; merged into `integration/Ammar` at `333379e`. |
 | `feat/abdullah-agent-pr` | `origin/feat/abdullah-agent-pr` at `2cf3267` | Agent PR already merged into the integration branch. |
@@ -211,12 +211,12 @@ Update this table after every approved task. Do not claim a task is done based o
 | Field                     | Current value                                                                                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Current task              | A17B placement-exam exemptions and major-elective limit                                                                                                                                                             |
-| State                     | DONE LOCALLY; UNCOMMITTED AND NOT PUSHED; complete suite passes 59 tests                                                                                                                                             |
-| Active working branch     | `feat/ammar-placement-electives`                                                                                                                                                                                    |
+| State                     | MERGED AND PUSHED TO INTEGRATION; complete suite passes 59 tests                                                                                                                                                    |
+| Active working branch     | `integration/Ammar`                                                                                                                                                                                                |
 | Last passing test command | `python -m pytest -q` - PASS (59 combined Matcher/Core tests)                                                                                                                                                       |
 | Last PR checked           | GitHub reports no open PRs; PR #6 is merged at `333379e`; Ammar's feature work is integrated through `0feb031`                                                                                                    |
-| Next merge gate           | M3 - review and integrate the A17B Core/Contract branch after Ammar explicitly approves commit/push/merge                                                                                                            |
-| Current blockers          | No implementation blocker for A17B; commit, push, and merge still require Ammar's explicit approval                                                                                                                 |
+| Next merge gate           | M5 - integrate remaining reviewed team modules before a release PR to `main`                                                                                                                                        |
+| Current blockers          | No Ammar Core blocker; remaining end-to-end Agent, evidence, data-verification, and future UI work is outside this completed A17B merge                                                                              |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -578,13 +578,24 @@ This is not a record of completed work yet. Each new entry should include date, 
 ### 2026-11-03 - A17B - Placement exemptions and elective limits
 
 - **Branch:** `feat/ammar-placement-electives`
-- **Status:** DONE LOCALLY; uncommitted and not pushed
+- **Status:** COMMITTED at `f3b3245`; MERGED AND PUSHED to `integration/Ammar`
 - **Change:** Validated placement/elective rule data; implemented `0-49`, `50-79`, and `80-100` placement outcomes; kept exemptions separate from passed hours; enforced the three-course major-elective cap in direct checks and alternatives; added structured condition codes.
 - **Files:** `src/contracts.py`, `src/core/academic_rules.py`, `src/core/context_rules.py`, `src/core/checker.py`, `src/core/alternatives.py`, `src/core/__init__.py`, `src/core/README.md`, `README.md`, `tests/test_special_rules.py`, `AMMAR_CODEX_ROADMAP.md`.
 - **Tests:** Focused Core suite - PASS (29 tests); `python -m pytest -q` - PASS (59 tests); `python -m compileall -q src tests` - PASS; diff check - PASS.
 - **Other branches reviewed:** No teammate branch was modified; work started from synchronized `integration/Ammar` at `0034466` after a successful remote fetch.
-- **Merge:** Ready for local diff review. No commit, push, or merge performed without Ammar's separate approval.
+- **Merge:** Fast-forwarded into `integration/Ammar` after Ammar's explicit approval; not merged into `main`.
 - **What Ammar learned:** Placement exemptions can satisfy course prerequisites, but only the explicit completed/passed-hour input may satisfy the 90-hour gate.
+
+### 2026-11-03 - Integration - A17B into `integration/Ammar`
+
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED AND PUSHED; not merged into `main`
+- **Change:** Fast-forwarded the reviewed placement-exam and major-elective implementation from `feat/ammar-placement-electives` without conflicts or cross-owner edits.
+- **Files:** Ten Ammar-owned/shared Contract, Core, documentation, roadmap, and test files from `f3b3245`.
+- **Tests:** Pre-merge and post-merge `python -m pytest -q` - PASS (59 tests); `python -m compileall -q src tests` - PASS; diff checks - PASS.
+- **Other branches reviewed:** The feature branch was exactly one commit ahead of `origin/integration/Ammar`; remote refresh confirmed no target movement before merge.
+- **Merge:** Integration contains the complete A17B implementation. **DO NOT MERGE TO `main` YET** until the end-to-end phase is reviewed.
+- **What Ammar learned:** A fast-forward merge preserves the reviewed feature commit exactly and makes the updated Core contract available from the shared integration branch.
 
 ## 11. Ready-to-use Codex prompts
 
