@@ -30,14 +30,17 @@ def find_alternatives(
     for course_id in sorted(courses):
         if course_id in completed or course_id in desired:
             continue
-        check = check_eligibility(
+        # Include existing requests so a candidate cannot silently become a
+        # fourth major elective when the current plan already fills the cap.
+        checks = check_eligibility(
             completed_course_ids,
-            [course_id],
+            [*desired_course_ids, course_id],
             courses,
             prerequisites,
             academic_context=academic_context,
             academic_rules=rules_data,
-        )[0]
+        )
+        check = checks[-1]
         if check["status"] != "eligible":
             continue
 

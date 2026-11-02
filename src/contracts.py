@@ -26,6 +26,9 @@ ConditionCode = Literal[
     "completed_passed_credit_hours",
     "department_approval",
     "final_semester",
+    "placement_exam_score",
+    "placement_exam_exemption",
+    "major_elective_limit",
 ]
 ConditionStatus = Literal["failed", "unknown"]
 
@@ -60,6 +63,9 @@ class AcademicContext(TypedDict, total=False):
     completed_passed_credit_hours: int | None
     department_approvals: dict[str, TriState]
     is_final_semester: TriState
+    # Exam keys currently supported by reviewed rules: computer, arabic,
+    # english. Scores and an explicit exemption list must agree when both are
+    # provided. Exemptions satisfy prerequisites but never add passed hours.
     placement_exam_scores: dict[str, int | None]
     exempted_course_ids: list[str]
     target_credit_hours: int | None

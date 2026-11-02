@@ -15,6 +15,11 @@ from src.contracts import (
     Prerequisite,
 )
 from src.core.academic_rules import AcademicRules, load_academic_rules
+from src.core.context_rules import (
+    major_elective_issue,
+    placement_status,
+    resolve_placement_exemptions,
+)
 
 
 _COURSE_ID_PATTERN = re.compile(r"^\d{7}$")
@@ -176,6 +181,11 @@ def check_eligibility(
         for course_id in completed_course_ids
         if _valid_course_id(course_id)
     }
+    placement_exemptions = resolve_placement_exemptions(
+        academic_context,
+        rules_data,
+    )
+    prerequisite_satisfied = completed | placement_exemptions
     rules_by_course: dict[str, list[Prerequisite]] = {}
     for rule in prerequisites:
         rules_by_course.setdefault(rule["course_id"], []).append(rule)
@@ -244,11 +254,56 @@ def check_eligibility(
             )
             continue
 
+        course_placement_status, placement_issue = placement_status(
+            course_id,
+            academic_context,
+            rules_data,
+        )
+        if placement_issue is not None:
+            checks.append(
+                _check(
+                    course_id,
+                    "needs_review",
+                    placement_issue["reason"],
+                    source_refs=_unique_refs(
+                        course["source_ref"],
+                        placement_issue["source_ref"],
+                    ),
+                    unmet_conditions=[placement_issue],
+                )
+            )
+            continue
+        if course_placement_status == "exempted":
+            checks.append(
+                _check(
+                    course_id,
+                    "already_completed",
+                    (
+                        "Course requirement is already satisfied by a reviewed "
+                        "placement-exam exemption; this does not add passed hours."
+                    ),
+                    source_refs=_unique_refs(
+                        course["source_ref"],
+                        rules_data.placement_source_ref,
+                    ),
+                )
+            )
+            continue
+
         special_issues = _special_condition_issues(
             course_id,
             academic_context,
             rules_data,
         )
+        elective_issue = major_elective_issue(
+            course_id,
+            completed,
+            desired_course_ids,
+            courses,
+            rules_data,
+        )
+        if elective_issue is not None:
+            special_issues.append(elective_issue)
         if special_issues:
             has_failed_condition = any(
                 issue["status"] == "failed" for issue in special_issues
@@ -384,7 +439,27 @@ def check_eligibility(
             )
             continue
 
-        if required_id not in completed:
+        if required_id not in prerequisite_satisfied:
+            _, required_placement_issue = placement_status(
+                required_id,
+                academic_context,
+                rules_data,
+            )
+            if required_placement_issue is not None:
+                checks.append(
+                    _check(
+                        course_id,
+                        "needs_review",
+                        required_placement_issue["reason"],
+                        missing_prerequisites=[required_id],
+                        source_refs=_unique_refs(
+                            rule["source_ref"],
+                            required_placement_issue["source_ref"],
+                        ),
+                        unmet_conditions=[required_placement_issue],
+                    )
+                )
+                continue
             reason = f"Missing verified prerequisite: {required_id}."
             checks.append(
                 _check(
@@ -405,12 +480,22 @@ def check_eligibility(
             )
             continue
 
+        satisfaction_reason = (
+            f"Verified prerequisite satisfied by placement exemption: {required_id}."
+            if required_id in placement_exemptions
+            else f"Verified prerequisite completed: {required_id}."
+        )
         checks.append(
             _check(
                 course_id,
                 "eligible",
-                f"Verified prerequisite completed: {required_id}.",
-                source_refs=_unique_refs(rule["source_ref"]),
+                satisfaction_reason,
+                source_refs=_unique_refs(
+                    rule["source_ref"],
+                    rules_data.placement_source_ref
+                    if required_id in placement_exemptions
+                    else "",
+                ),
             )
         )
 

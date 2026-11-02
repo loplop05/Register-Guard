@@ -18,6 +18,7 @@ from src.knowledge.course_matcher import match_course
 def make_course(
     course_id: str,
     *,
+    category: str = "major_required",
     coverage_complete: bool = True,
     prerequisite_review_status: str = "verified",
 ) -> Course:
@@ -25,7 +26,7 @@ def make_course(
         "course_id": course_id,
         "name_ar": f"Test {course_id}",
         "credits": 3,
-        "category": "major_required",
+        "category": category,
         "review_status": "verified",
         "prerequisite_review_status": prerequisite_review_status,
         "prerequisite_coverage_complete": coverage_complete,
@@ -81,6 +82,13 @@ class AcademicRuleTests(unittest.TestCase):
         )
         self.assertEqual(self.rules.minimum_completed_passed_credit_hours, 90)
         self.assertIn("0420101", self.rules.final_semester_course_ids)
+        self.assertEqual(self.rules.maximum_major_elective_courses, 3)
+        self.assertEqual(self.rules.remedial_waiver_min_score, 50)
+        self.assertEqual(self.rules.following_course_waiver_min_score, 80)
+        self.assertEqual(
+            set(self.rules.placement_exams),
+            {"computer", "arabic", "english"},
+        )
 
     def test_invalid_academic_rule_file_is_rejected(self) -> None:
         invalid_data = {
@@ -88,6 +96,28 @@ class AcademicRuleTests(unittest.TestCase):
             "credit_and_approval_conditions": {},
             "course_specific_registration_conditions": {},
         }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "academic_rules.json"
+            path.write_text(json.dumps(invalid_data), encoding="utf-8")
+            with self.assertRaises(AcademicRulesValidationError):
+                load_academic_rules(path)
+
+    def test_invalid_elective_limit_is_rejected(self) -> None:
+        rules_path = Path("data/plan/academic_rules.json")
+        invalid_data = json.loads(rules_path.read_text(encoding="utf-8"))
+        invalid_data["elective_limits"]["major_elective"][
+            "maximum_completed_courses"
+        ] = -1
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "academic_rules.json"
+            path.write_text(json.dumps(invalid_data), encoding="utf-8")
+            with self.assertRaises(AcademicRulesValidationError):
+                load_academic_rules(path)
+
+    def test_non_contiguous_placement_ranges_are_rejected(self) -> None:
+        rules_path = Path("data/plan/academic_rules.json")
+        invalid_data = json.loads(rules_path.read_text(encoding="utf-8"))
+        invalid_data["placement_exams"]["results"][0]["score_max"] = 48
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "academic_rules.json"
             path.write_text(json.dumps(invalid_data), encoding="utf-8")
@@ -299,6 +329,236 @@ class AcademicRuleTests(unittest.TestCase):
         self.assertEqual(
             check["unmet_conditions"][0]["code"],
             "completed_passed_credit_hours",
+        )
+
+    def test_placement_score_boundaries_for_following_course(self) -> None:
+        remedial_id = "0120001"
+        following_id = "0125130"
+        courses = {
+            remedial_id: make_course(remedial_id, category="remedial"),
+            following_id: make_course(following_id),
+        }
+        prerequisites = [make_prerequisite(following_id, remedial_id)]
+        expected = {
+            49: "ineligible",
+            50: "eligible",
+            79: "eligible",
+            80: "already_completed",
+        }
+
+        for score, status in expected.items():
+            with self.subTest(score=score):
+                check = self.check_one(
+                    following_id,
+                    context={"placement_exam_scores": {"computer": score}},
+                    courses=courses,
+                    prerequisites=prerequisites,
+                )
+                self.assertEqual(check["status"], status)
+
+    def test_missing_or_invalid_placement_score_needs_review(self) -> None:
+        remedial_id = "0120001"
+        following_id = "0125130"
+        courses = {
+            remedial_id: make_course(remedial_id, category="remedial"),
+            following_id: make_course(following_id),
+        }
+        prerequisites = [make_prerequisite(following_id, remedial_id)]
+        contexts: list[AcademicContext | None] = [
+            None,
+            {"placement_exam_scores": {"computer": None}},
+            {"placement_exam_scores": {"computer": -1}},
+            {"placement_exam_scores": {"computer": 101}},
+        ]
+
+        for context in contexts:
+            with self.subTest(context=context):
+                check = self.check_one(
+                    following_id,
+                    context=context,
+                    courses=courses,
+                    prerequisites=prerequisites,
+                )
+                self.assertEqual(check["status"], "needs_review")
+                self.assertEqual(
+                    check["unmet_conditions"][0]["code"],
+                    "placement_exam_score",
+                )
+
+    def test_explicit_empty_exemption_list_means_not_exempted(self) -> None:
+        remedial_id = "0120001"
+        following_id = "0125130"
+        courses = {
+            remedial_id: make_course(remedial_id, category="remedial"),
+            following_id: make_course(following_id),
+        }
+        check = self.check_one(
+            following_id,
+            context={"exempted_course_ids": []},
+            courses=courses,
+            prerequisites=[make_prerequisite(following_id, remedial_id)],
+        )
+        self.assertEqual(check["status"], "ineligible")
+        self.assertEqual(
+            check["unmet_conditions"][0]["code"],
+            "missing_prerequisite",
+        )
+
+    def test_80_score_satisfies_later_prerequisite(self) -> None:
+        following_id = "0125130"
+        later_id = "1000001"
+        courses = {
+            following_id: make_course(following_id),
+            later_id: make_course(later_id),
+        }
+        check = self.check_one(
+            later_id,
+            context={"placement_exam_scores": {"computer": 80}},
+            courses=courses,
+            prerequisites=[make_prerequisite(later_id, following_id)],
+        )
+        self.assertEqual(check["status"], "eligible")
+        self.assertIn("placement exemption", check["reason"])
+
+    def test_explicit_exemption_satisfies_later_prerequisite(self) -> None:
+        following_id = "0125130"
+        later_id = "1000001"
+        courses = {
+            following_id: make_course(following_id),
+            later_id: make_course(later_id),
+        }
+        check = self.check_one(
+            later_id,
+            context={"exempted_course_ids": [following_id]},
+            courses=courses,
+            prerequisites=[make_prerequisite(later_id, following_id)],
+        )
+        self.assertEqual(check["status"], "eligible")
+
+    def test_conflicting_score_and_exemption_list_needs_review(self) -> None:
+        following_id = "0125130"
+        check = self.check_one(
+            following_id,
+            context={
+                "placement_exam_scores": {"computer": 80},
+                "exempted_course_ids": [],
+            },
+            courses={following_id: make_course(following_id)},
+        )
+        self.assertEqual(check["status"], "needs_review")
+        self.assertEqual(
+            check["unmet_conditions"][0]["code"],
+            "placement_exam_exemption",
+        )
+
+    def test_unreviewed_exemption_course_needs_review(self) -> None:
+        course_id = "1000001"
+        check = self.check_one(
+            course_id,
+            context={"exempted_course_ids": [course_id]},
+        )
+        self.assertEqual(check["status"], "needs_review")
+        self.assertEqual(
+            check["unmet_conditions"][0]["code"],
+            "placement_exam_exemption",
+        )
+
+    def test_79_score_does_not_satisfy_later_prerequisite(self) -> None:
+        following_id = "0125130"
+        later_id = "1000001"
+        courses = {
+            following_id: make_course(following_id),
+            later_id: make_course(later_id),
+        }
+        check = self.check_one(
+            later_id,
+            context={"placement_exam_scores": {"computer": 79}},
+            courses=courses,
+            prerequisites=[make_prerequisite(later_id, following_id)],
+        )
+        self.assertEqual(check["status"], "ineligible")
+        self.assertEqual(check["missing_prerequisites"], [following_id])
+
+    def test_exemption_does_not_increase_passed_hour_gate(self) -> None:
+        course_id = "0142490"
+        context: AcademicContext = {
+            "completed_passed_credit_hours": 89,
+            "department_approvals": {course_id: "yes"},
+            "placement_exam_scores": {"computer": 80},
+        }
+        check = self.check_one(course_id, context=context)
+        self.assertEqual(check["status"], "ineligible")
+        self.assertEqual(
+            check["unmet_conditions"][0]["code"],
+            "completed_passed_credit_hours",
+        )
+
+    def test_major_elective_third_allowed_and_fourth_rejected(self) -> None:
+        elective_ids = ["1000001", "1000002", "1000003", "1000004"]
+        courses = {
+            course_id: make_course(course_id, category="major_elective")
+            for course_id in elective_ids
+        }
+        third = self.check_one(
+            elective_ids[2],
+            courses=courses,
+            completed=elective_ids[:2],
+        )
+        self.assertEqual(third["status"], "eligible")
+
+        checks = check_eligibility(
+            elective_ids[:2],
+            elective_ids[2:],
+            courses,
+            [],
+            academic_rules=self.rules,
+        )
+        self.assertEqual(
+            [check["status"] for check in checks],
+            ["ineligible", "ineligible"],
+        )
+        self.assertTrue(
+            all(
+                check["unmet_conditions"][0]["code"]
+                == "major_elective_limit"
+                for check in checks
+            )
+        )
+
+    def test_duplicate_major_elective_request_counts_once(self) -> None:
+        elective_id = "1000003"
+        courses = {
+            "1000001": make_course("1000001", category="major_elective"),
+            "1000002": make_course("1000002", category="major_elective"),
+            elective_id: make_course(elective_id, category="major_elective"),
+        }
+        checks = check_eligibility(
+            ["1000001", "1000002"],
+            [elective_id, elective_id],
+            courses,
+            [],
+            academic_rules=self.rules,
+        )
+        self.assertEqual([check["status"] for check in checks], ["eligible", "eligible"])
+
+    def test_alternatives_respect_existing_major_elective_plan(self) -> None:
+        courses = {
+            "1000001": make_course("1000001", category="major_elective"),
+            "1000002": make_course("1000002", category="major_elective"),
+            "1000003": make_course("1000003", category="major_elective"),
+            "1000004": make_course("1000004", category="major_elective"),
+            "1000005": make_course("1000005"),
+        }
+        alternatives = find_alternatives(
+            ["1000001", "1000002"],
+            ["1000003"],
+            courses,
+            [],
+            academic_rules=self.rules,
+        )
+        self.assertEqual(
+            [alternative["course_id"] for alternative in alternatives],
+            ["1000005"],
         )
 
 

@@ -60,6 +60,8 @@ request = {
         "completed_passed_credit_hours": 90,
         "department_approvals": {"0142490": "yes"},
         "is_final_semester": "unknown",
+        "placement_exam_scores": {"computer": 80},
+        "exempted_course_ids": ["0120001", "0125130"],
     },
 }
 ```
@@ -68,6 +70,11 @@ The five configured training/project courses require at least 90 completed
 and passed credit hours plus course-specific department approval. Military
 Science (`0420101`) requires final-semester status. Missing facts produce
 `needs_review`; an explicitly failed condition produces `ineligible`.
+
+Placement scores from `0-49`, `50-79`, and `80-100` apply the reviewed
+remedial/following-course exemption levels. Exemptions may satisfy later
+prerequisites but never increase completed/passed hours. The Core also limits
+the combined completed and newly requested major electives to three.
 
 ## Modules and ownership
 

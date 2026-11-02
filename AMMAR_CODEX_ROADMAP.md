@@ -167,7 +167,7 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 - [x] **A15** Test `eligible`, `ineligible`, `already_completed`, `needs_review`, and same-term prerequisite requests.
 - [x] **A16** Confirm `alternatives.py` only returns verified eligible, not completed/requested, with up to 3 options; no unsupported seat claim.
 - [x] **A17** Extend the shared request/check contracts, implement the 90-hour, department-approval, and final-semester Core rules, and run regression tests for `0142230`, `0142231`, and `0142490`. Keep incomplete coverage as `needs_review`.
-- [ ] **A17B** Implement and test placement-exam exemptions and major-elective limits without treating exempted degree credits as completed/passed hours.
+- [x] **A17B** Implement and test placement-exam exemptions and major-elective limits without treating exempted degree credits as completed/passed hours.
 
 **Merge gate M3:** Core unit tests and review pass; no unverified course marked eligible; no files from another teammate modified. **Merge core PR**, then ask teammates to sync so Abdullah can integrate stable functions.
 
@@ -210,13 +210,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field                     | Current value                                                                                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current task              | Integrate A17/A29 and the complete reviewed project state into `integration/Ammar`                                                                                                                                  |
-| State                     | MERGED AND PUSHED TO INTEGRATION; complete current suite passes 45 tests                                                                                                                                            |
-| Active working branch     | `integration/Ammar`                                                                                                                                                                                                |
-| Last passing test command | `python -m pytest -q` - PASS (45 combined Matcher/Core tests)                                                                                                                                                       |
+| Current task              | A17B placement-exam exemptions and major-elective limit                                                                                                                                                             |
+| State                     | DONE LOCALLY; UNCOMMITTED AND NOT PUSHED; complete suite passes 59 tests                                                                                                                                             |
+| Active working branch     | `feat/ammar-placement-electives`                                                                                                                                                                                    |
+| Last passing test command | `python -m pytest -q` - PASS (59 combined Matcher/Core tests)                                                                                                                                                       |
 | Last PR checked           | GitHub reports no open PRs; PR #6 is merged at `333379e`; Ammar's feature work is integrated through `0feb031`                                                                                                    |
-| Next merge gate           | M5 - Abdullah Agent integration and Khaled RG-08/data verification before a release PR to `main`                                                                                                                   |
-| Current blockers          | Abdullah must sync from Integration, call the Matcher, collect/pass `academic_context`, repair Agent Arabic output, and add workflow tests; Khaled must deliver RG-08, verify remaining prerequisite coverage/source metadata, and refresh stale handoffs |
+| Next merge gate           | M3 - review and integrate the A17B Core/Contract branch after Ammar explicitly approves commit/push/merge                                                                                                            |
+| Current blockers          | No implementation blocker for A17B; commit, push, and merge still require Ammar's explicit approval                                                                                                                 |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -574,6 +574,17 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Other branches reviewed:** GitHub reports no open PRs. `origin/feat/abdullah-agent` is a divergent WIP branch with unreviewed data/dependency changes and must sync before a focused Agent PR. No RG-08 branch exists on the remote.
 - **Merge:** Integration is current and safe as a team base. **DO NOT MERGE TO `main` YET** because Agent context/Matcher wiring, workflow tests, RG-08, and remaining data verification are incomplete.
 - **What Ammar learned:** Integration now contains the reviewed Matcher, shared Contracts, and deterministic Core; the next dependency is teammate wiring and evidence, not more eligibility logic in the Agent.
+
+### 2026-11-03 - A17B - Placement exemptions and elective limits
+
+- **Branch:** `feat/ammar-placement-electives`
+- **Status:** DONE LOCALLY; uncommitted and not pushed
+- **Change:** Validated placement/elective rule data; implemented `0-49`, `50-79`, and `80-100` placement outcomes; kept exemptions separate from passed hours; enforced the three-course major-elective cap in direct checks and alternatives; added structured condition codes.
+- **Files:** `src/contracts.py`, `src/core/academic_rules.py`, `src/core/context_rules.py`, `src/core/checker.py`, `src/core/alternatives.py`, `src/core/__init__.py`, `src/core/README.md`, `README.md`, `tests/test_special_rules.py`, `AMMAR_CODEX_ROADMAP.md`.
+- **Tests:** Focused Core suite - PASS (29 tests); `python -m pytest -q` - PASS (59 tests); `python -m compileall -q src tests` - PASS; diff check - PASS.
+- **Other branches reviewed:** No teammate branch was modified; work started from synchronized `integration/Ammar` at `0034466` after a successful remote fetch.
+- **Merge:** Ready for local diff review. No commit, push, or merge performed without Ammar's separate approval.
+- **What Ammar learned:** Placement exemptions can satisfy course prerequisites, but only the explicit completed/passed-hour input may satisfy the 90-hour gate.
 
 ## 11. Ready-to-use Codex prompts
 
