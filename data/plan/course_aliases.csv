@@ -1,0 +1,195 @@
+﻿alias,course_id,language,review_status,source_ref
+عسكرية,0420101,ar,verified,project_confirmed_student_aliases
+Military Science,0420101,en,verified,project_suggested_english_translation
+عربي 101,0420115,ar,verified,project_confirmed_student_aliases
+الاتصال والتواصل عربي,0420115,ar,verified,project_confirmed_student_aliases
+Arabic Language Communication,0420115,en,verified,project_suggested_english_translation
+Arabic 101,0420115,en,verified,project_suggested_aliases
+انجليزي 101,0420123,ar,verified,project_confirmed_student_aliases
+الاتصال والتواصل انجليزي,0420123,ar,verified,project_confirmed_student_aliases
+English Language Communication,0420123,en,verified,project_suggested_english_translation
+English 101,0420123,en,verified,project_suggested_aliases
+وطنية,0420151,ar,verified,project_confirmed_student_aliases
+National Education,0420151,en,verified,project_suggested_english_translation
+حياتية,0420171,ar,verified,project_confirmed_student_aliases
+Life Skills,0420171,en,verified,project_suggested_english_translation
+قيادة,0420241,ar,verified,project_confirmed_student_aliases
+Leadership and Community Responsibility,0420241,en,verified,project_suggested_english_translation
+ريادة,0420261,ar,verified,project_confirmed_student_aliases
+ابتكار,0420261,ar,verified,project_confirmed_student_aliases
+Entrepreneurship and Innovation,0420261,en,verified,project_suggested_english_translation
+اسلامية,0420112,ar,verified,project_confirmed_student_aliases
+دين,0420112,ar,verified,project_confirmed_student_aliases
+Islamic Culture,0420112,en,verified,project_suggested_english_translation
+رياضة,0420134,ar,verified,project_confirmed_student_aliases
+صحة,0420134,ar,verified,project_confirmed_student_aliases
+Sports and Health,0420134,en,verified,project_suggested_english_translation
+انسانية,0420142,ar,verified,project_confirmed_student_aliases
+حضارة,0420142,ar,verified,project_confirmed_student_aliases
+Human Civilization,0420142,en,verified,project_suggested_english_translation
+القانون,0420155,ar,verified,project_confirmed_student_aliases
+Law in Our Lives,0420155,en,verified,project_suggested_english_translation
+رقمية,0420172,ar,verified,project_confirmed_student_aliases
+Digital Culture,0420172,en,verified,project_suggested_english_translation
+اسعافات,0420201,ar,verified,project_confirmed_student_aliases
+First Aid,0420201,en,verified,project_suggested_english_translation
+تنمنية,0420253,ar,verified,project_confirmed_student_aliases
+بيئة,0420253,ar,verified,project_confirmed_student_aliases
+Development and Environment,0420253,en,verified,project_suggested_english_translation
+تنمية,0420253,ar,verified,project_suggested_aliases
+لغة المانية,0420341,ar,verified,project_confirmed_student_aliases
+Fundamentals of the German Language,0420341,en,verified,project_suggested_english_translation
+علم نفس,0420392,ar,verified,project_confirmed_student_aliases
+نفس,0420392,ar,verified,project_confirmed_student_aliases
+Fundamentals of Psychology,0420392,en,verified,project_suggested_english_translation
+تفاضل,0101101,ar,verified,project_confirmed_student_aliases
+تفاضل وتكامل,0101101,ar,verified,project_confirmed_student_aliases
+Calculus1,0101101,en,verified,project_confirmed_student_aliases
+Calc1,0101101,en,verified,project_confirmed_student_aliases
+كالك,0101101,ar,verified,project_confirmed_student_aliases
+كالك 1,0101101,ar,verified,project_confirmed_student_aliases
+Calculus I,0101101,en,verified,project_suggested_english_translation
+Calculus 1,0101101,en,verified,project_suggested_aliases
+Calc 1,0101101,en,verified,project_suggested_aliases
+احصاء,0101140,ar,verified,project_confirmed_student_aliases
+احتمالات,0101140,ar,verified,project_confirmed_student_aliases
+Statistics and Probability,0101140,en,verified,project_confirmed_student_aliases
+Statistics,0101140,en,verified,project_confirmed_student_aliases
+Probability,0101140,en,verified,project_confirmed_student_aliases
+متقطعة,0112110,ar,verified,project_confirmed_student_aliases
+Discrete,0112110,en,verified,project_confirmed_student_aliases
+ديسكريت,0112110,ar,verified,project_confirmed_student_aliases
+Discrete Mathematics,0112110,en,verified,project_suggested_english_translation
+Discrete Math,0112110,en,verified,project_suggested_aliases
+جافا ون,0112120,ar,verified,project_confirmed_student_aliases
+مبادئ,0112120,ar,verified,project_confirmed_student_aliases
+Principles of Programming,0112120,en,verified,project_suggested_english_translation
+Programming Fundamentals,0112120,en,verified,project_suggested_aliases
+كينونية,0112220,ar,verified,project_confirmed_student_aliases
+OOP,0112220,en,verified,project_confirmed_student_aliases
+جافا تو,0112220,ar,verified,project_confirmed_student_aliases
+Object-Oriented Programming,0112220,en,verified,project_suggested_english_translation
+أخلاقيات المهنة,0114150,ar,verified,project_confirmed_student_aliases
+Communication Skills and Professional Ethics,0114150,en,verified,project_suggested_english_translation
+مقدمة,0125130,ar,verified,project_confirmed_student_aliases
+Introduction to Information Technology,0125130,en,verified,project_suggested_english_translation
+HTML,0125220,en,verified,project_confirmed_student_aliases
+Internet Application Programming (HTML),0125220,en,verified,project_suggested_english_translation
+Web Application Programming,0125220,en,verified,project_suggested_aliases
+بحوث,0142314,ar,verified,project_confirmed_student_aliases
+Operations Research,0142314,en,verified,project_suggested_english_translation
+تنقيب,0142334,ar,verified,project_confirmed_student_aliases
+Data mining,0142334,en,verified,project_confirmed_student_aliases
+mining,0142334,en,verified,project_confirmed_student_aliases
+استرجاع,0142335,ar,verified,project_confirmed_student_aliases
+IR,0142335,en,verified,project_confirmed_student_aliases
+Information Retrieval,0142335,en,verified,project_confirmed_student_aliases
+Principles of Information Retrieval,0142335,en,verified,project_suggested_english_translation
+ادراك,0142340,ar,verified,project_confirmed_student_aliases
+Cognitive,0142340,en,verified,project_confirmed_student_aliases
+Cognitive Science and Knowledge,0142340,en,verified,project_suggested_english_translation
+Cognitive Science,0142340,en,verified,project_suggested_aliases
+روبوتيكس,0142351,ar,verified,project_confirmed_student_aliases
+Robotics,0142351,en,verified,project_suggested_english_translation
+ML2,0142436,en,verified,project_confirmed_student_aliases
+مشين 2,0142436,ar,verified,project_confirmed_student_aliases
+Machine Learning Applications,0142436,en,verified,project_suggested_english_translation
+Applied Machine Learning,0142436,en,verified,project_suggested_aliases
+ML 2,0142436,en,verified,project_suggested_aliases
+Machine Learning 2,0142436,en,verified,project_suggested_aliases
+nlp,0142441,en,verified,project_confirmed_student_aliases
+اللغات الطبيعية,0142441,ar,verified,project_confirmed_student_aliases
+Natural Language Processing,0142441,en,verified,project_confirmed_student_aliases
+عصبونية,0142442,ar,verified,project_confirmed_student_aliases
+تعلم عميق,0142442,ar,verified,project_confirmed_student_aliases
+DL,0142442,en,verified,project_confirmed_student_aliases
+nueral,0142442,en,verified,project_confirmed_student_aliases
+Neural Networks and Deep Learning,0142442,en,verified,project_suggested_english_translation
+Neural,0142442,en,verified,project_suggested_aliases
+Deep Learning,0142442,en,verified,project_suggested_aliases
+Neural Networks,0142442,en,verified,project_suggested_aliases
+cv,0142443,en,verified,project_confirmed_student_aliases
+رؤية,0142443,ar,verified,project_confirmed_student_aliases
+Computer Vision,0142443,en,verified,project_suggested_english_translation
+تدريب,0142490,ar,verified,project_confirmed_student_aliases
+ميداني,0142490,ar,verified,project_confirmed_student_aliases
+Field Training,0142490,en,verified,project_suggested_english_translation
+منهجية,0142491,ar,verified,project_confirmed_student_aliases
+Project Development Methodology,0142491,en,verified,project_suggested_english_translation
+Graduation Project,0142492,en,verified,project_suggested_english_translation
+تراكيب,0112212,ar,verified,project_confirmed_student_aliases
+Data Structures,0112212,en,verified,project_confirmed_student_aliases
+alg,0112313,en,verified,project_confirmed_student_aliases
+Algorithms,0112313,en,verified,project_confirmed_student_aliases
+نظم,0142210,ar,verified,project_confirmed_student_aliases
+Computing Systems for Data Science and Artificial Intelligence,0142210,en,verified,project_suggested_english_translation
+احصاء ذكاء,0142211,ar,verified,project_confirmed_student_aliases
+Statistics and Probability in Artificial Intelligence,0142211,en,verified,project_suggested_english_translation
+بايثون ون,0142220,ar,verified,project_confirmed_student_aliases
+بايثون 1,0142220,ar,verified,project_confirmed_student_aliases
+python 1,0142220,en,verified,project_confirmed_student_aliases
+Programming for Data Science and Artificial Intelligence I,0142220,en,verified,project_suggested_english_translation
+Python One,0142220,en,verified,project_suggested_aliases
+data science,0142230,en,verified,project_confirmed_student_aliases
+Fundamentals of Data Science,0142230,en,verified,project_suggested_english_translation
+Fundamentals of Artificial Intelligence,0142231,en,verified,project_suggested_english_translation
+Artificial Intelligence Fundamentals,0142231,en,verified,project_suggested_aliases
+مشين ون,0142232,ar,verified,project_confirmed_student_aliases
+ML 1,0142232,en,verified,project_confirmed_student_aliases
+Machine Learning,0142232,en,verified,project_suggested_english_translation
+ML,0142232,en,verified,project_suggested_aliases
+Machine Learning 1,0142232,en,verified,project_suggested_aliases
+DB,0142251,en,verified,project_confirmed_student_aliases
+Data base,0142251,en,verified,project_confirmed_student_aliases
+قواعد بيانات,0142251,ar,verified,project_confirmed_student_aliases
+Databases,0142251,en,verified,project_suggested_english_translation
+Database,0142251,en,verified,project_suggested_aliases
+بايثون تو,0142321,ar,verified,project_confirmed_student_aliases
+python 2,0142321,en,verified,project_confirmed_student_aliases
+Programming for Data Science and Artificial Intelligence II,0142321,en,verified,project_suggested_english_translation
+Python Two,0142321,en,verified,project_suggested_aliases
+بيج داتا,0142433,ar,verified,project_confirmed_student_aliases
+BD,0142433,en,verified,project_confirmed_student_aliases
+Big data,0142433,en,verified,project_confirmed_student_aliases
+جبر,0101221,ar,verified,project_confirmed_student_aliases
+linear,0101221,en,verified,project_confirmed_student_aliases
+Linear Algebra I,0101221,en,verified,project_suggested_english_translation
+Linear Algebra 1,0101221,en,verified,project_suggested_aliases
+تحليل,0101272,ar,verified,project_confirmed_student_aliases
+numerical,0101272,en,verified,project_confirmed_student_aliases
+Numerical Analysis I,0101272,en,verified,project_suggested_english_translation
+Numerical Analysis 1,0101272,en,verified,project_suggested_aliases
+أمن,0142337,ar,verified,project_confirmed_student_aliases
+Data Security,0142337,en,verified,project_suggested_english_translation
+معالجو صور,0142338,ar,verified,project_confirmed_student_aliases
+صور,0142338,ar,verified,project_confirmed_student_aliases
+صور رقمية,0142338,ar,verified,project_confirmed_student_aliases
+Digital Image Processing,0142338,en,verified,project_suggested_english_translation
+معالجة صور,0142338,ar,verified,project_suggested_aliases
+Image Processing,0142338,en,verified,project_suggested_aliases
+قواعد ادفانس,0142339,ar,verified,project_confirmed_student_aliases
+data base 2,0142339,en,verified,project_confirmed_student_aliases
+قواعد بيانات 2,0142339,ar,verified,project_confirmed_student_aliases
+Advanced Databases,0142339,en,verified,project_suggested_english_translation
+Database 2,0142339,en,verified,project_suggested_aliases
+Advanced Database,0142339,en,verified,project_suggested_aliases
+العاب,0142410,ar,verified,project_confirmed_student_aliases
+Game Theory,0142410,en,verified,project_suggested_english_translation
+IOT,0142411,en,verified,project_confirmed_student_aliases
+Internet of Things Applications,0142411,en,verified,project_suggested_english_translation
+IoT Applications,0142411,en,verified,project_suggested_aliases
+Location-Based Systems,0142431,en,verified,project_suggested_english_translation
+البيانات المتقدمة,0142450,ar,verified,project_confirmed_student_aliases
+Advanced Data Analytics,0142450,en,verified,project_suggested_english_translation
+مواضيع 1,0142451,ar,verified,project_confirmed_student_aliases
+مواضيع مختارة 1,0142451,ar,verified,project_confirmed_student_aliases
+Selected Topics in Artificial Intelligence I,0142451,en,verified,project_suggested_english_translation
+مواضيع 2,0142453,ar,verified,project_confirmed_student_aliases
+مواضيع مختارة 2,0142453,ar,verified,project_confirmed_student_aliases
+Selected Topics in Artificial Intelligence II,0142453,en,verified,project_suggested_english_translation
+حاسوب استدراكي,0120001,ar,verified,project_confirmed_student_aliases
+Remedial Computer Skills,0120001,en,verified,project_suggested_english_translation
+عربي استدراكي,0420001,ar,verified,project_confirmed_student_aliases
+Remedial Arabic Language,0420001,en,verified,project_suggested_english_translation
+انجليزي استدراكي,0420002,ar,verified,project_confirmed_student_aliases
+Remedial English Language,0420002,en,verified,project_suggested_english_translation
