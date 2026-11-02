@@ -23,6 +23,21 @@
     "rules_beyond_course_prerequisites_apply_too": true,
     "unknown_prerequisite_coverage_must_not_be_assumed_empty": true
   },
+  "course_specific_registration_conditions": {
+    "0420101": {
+      "course_name_ar": "العلوم العسكرية",
+      "condition": "last_semester_only",
+      "applies_to": "all_students",
+      "student_must_be_in_final_semester": true,
+      "final_semester_input": "student_self_report_yes_no_unknown",
+      "if_not_final_semester": "ineligible",
+      "if_final_semester_unknown": "ask_or_return_needs_review",
+      "if_final_semester": "condition_satisfied_other_rules_still_apply",
+      "review_status": "verified",
+      "source_ref": "project_confirmed_rules",
+      "implementation_status": "pending_deterministic_core_and_agent_integration"
+    }
+  },
   "credit_and_approval_conditions": {
     "course_ids": [
       "0142490",
