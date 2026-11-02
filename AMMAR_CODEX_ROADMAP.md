@@ -211,10 +211,10 @@ Update this table after every approved task. Do not claim a task is done based o
 | Field                     | Current value                                                                                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Current task              | A17/A29 special-rule compatibility, documentation, and complete regression verification                                                                                                                            |
-| State                     | READY FOR PR; PR #6 is merged and Ammar's complete branch has passed 45 tests                                                                                                                                       |
+| State                     | PUSHED; READY FOR PR REVIEW; PR #6 is merged and Ammar's complete branch has passed 45 tests                                                                                                                        |
 | Active working branch     | `feat/ammar-special-rules`                                                                                                                                                                                         |
 | Last passing test command | `python -m pytest -q` - PASS (45 combined Matcher/Core tests)                                                                                                                                                       |
-| Last PR checked           | PR #6 merged into `integration/Ammar` at `333379e`; the live PR reports merged and the combined local branch is at the same merge commit                                                                         |
+| Last PR checked           | PR #6 merged into `integration/Ammar` at `333379e`; Ammar's feature branch is pushed at `29b9473`                                                                                                                  |
 | Next merge gate           | M3 - Core/contracts review before Abdullah integrates the new context                                                                                                                                              |
 | Current blockers          | Khaled must explicitly confirm full prerequisite coverage in catalog data; Abdullah must pass `academic_context` and call the merged Matcher; PR #6's handoff text is stale and remains Khaled-owned                |
 
@@ -534,18 +534,18 @@ This is not a record of completed work yet. Each new entry should include date, 
 ### 2026-11-03 - A17 - Special academic rules and safe coverage
 
 - **Branch:** `feat/ammar-special-rules`
-- **Status:** DONE locally; not committed or pushed
+- **Status:** DONE and included in pushed branch commit `29b9473`
 - **Change:** Added a backward-compatible academic context, structured unmet conditions, validated special-rule loading, deterministic 90-hour/approval/final-semester checks, and an explicit full-coverage safety flag.
 - **Files:** `src/contracts.py`, `src/core/academic_rules.py`, `src/core/catalog.py`, `src/core/checker.py`, `src/core/alternatives.py`, `src/core/__init__.py`, `src/core/README.md`, `tests/__init__.py`, `tests/test_special_rules.py`, `AMMAR_CODEX_ROADMAP.md`.
 - **Tests:** Initial A17 suite - PASS (13 tests); after PR #6 integration, combined `unittest` and pytest runs - PASS (44 Matcher/Core tests); default pytest - FAIL before collection because the installed Schemathesis plugin requires missing `_pytest.subtests`.
 - **Other branches reviewed:** PR #6 at `bf3c1a1`, Abdullah's merged PR #4 branch, and Abdullah's separate WIP branch; remote fetch succeeded on 2026-11-03.
-- **Merge:** Not ready. Khaled must provide explicit full prerequisite-coverage confirmation, Abdullah must pass the new optional academic context, and the diff still needs review before any commit/push/PR.
+- **Merge:** Ready for Core/Contract PR review. Khaled's coverage confirmation and Abdullah's Agent integration remain separate owner tasks and are not silently included.
 - **What Ammar learned:** Passing a known special condition is not enough for `eligible`; complete prerequisite coverage must also be confirmed by the data owner.
 
 ### 2026-11-03 - A24 - Merge RG-07 Course Matcher PR #6
 
 - **Branch:** `feat/ammar-special-rules`, updated to `origin/integration/Ammar` at `333379e`
-- **Status:** PR #6 MERGED into Integration; A17 work remains local and uncommitted
+- **Status:** PR #6 MERGED into Integration; A17 work was later committed and pushed at `29b9473`
 - **Change:** Re-reviewed and merged Khaled's six-file RG-07 matcher PR, then fast-forwarded the Ammar special-rules branch to the merge commit without overwriting local Core/Contract work.
 - **Files:** PR #6 added `data/plan/RG07_ALIAS_REVIEW.md`, `data/plan/course_aliases.csv`, `src/knowledge/RG07_HANDOFF.md`, `src/knowledge/course_matcher.py`, `src/knowledge/test_course_matcher.py`, and updated `src/knowledge/README.md`; one shared matcher-to-Core regression test was added in `tests/test_special_rules.py`.
 - **Tests:** Pre-merge matcher simulation - PASS (30 tests); combined local `unittest` - PASS (44 tests); `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 rtk python -m pytest -q` - PASS (44 tests); `rtk git diff --check` - PASS with line-ending warnings only.
@@ -556,12 +556,12 @@ This is not a record of completed work yet. Each new entry should include date, 
 ### 2026-11-03 - A17/A29 - Compatibility pass and branch delivery
 
 - **Branch:** `feat/ammar-special-rules`
-- **Status:** READY FOR PR; commit and push explicitly approved by Ammar
+- **Status:** PUSHED at `29b9473`; READY FOR PR REVIEW
 - **Change:** Made the new coverage flag backward-compatible while still fail-closed; aligned the root README, contribution workflow, and PR checklist with the merged Matcher and special-rule contracts; added repository-local pytest isolation for the broken global Schemathesis plugin.
 - **Files:** Ammar-owned/shared Contract, Core, root configuration/documentation, roadmap, PR template, and regression tests only. No Abdullah- or Khaled-owned working files were edited.
 - **Tests:** `python -m pytest -q` - PASS (45 tests); focused `unittest` - PASS (45 tests); `python -m compileall -q src tests` - PASS; `git -c core.safecrlf=false diff --check` - PASS.
 - **Other branches reviewed:** PR #6 is merged at `333379e`; the current branch is based on that integration commit. Remote state was refreshed on 2026-11-03.
-- **Merge:** Ready to push as a feature branch and open for review; not authorized or merged into `main`.
+- **Merge:** Feature branch pushed and ready to open for review; not authorized or merged into `integration/Ammar` or `main`.
 - **What Ammar learned:** Input is a matched course ID plus optional student facts; the Core validates rules and returns a fixed status; the Agent must pass these facts through without changing the status.
 
 ## 11. Ready-to-use Codex prompts
