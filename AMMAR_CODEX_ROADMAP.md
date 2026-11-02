@@ -26,12 +26,12 @@ Use a **future web client**, **deterministic Python rules**, a small source-back
 
 ## 2. Current repository snapshot - CHECK AGAIN BEFORE EVERY TASK
 
-Snapshot last refreshed on 2026-11-02. This table is a reference only; always run the refresh commands before work.
+Snapshot last refreshed on 2026-11-03. This table is a reference only; always run the refresh commands before work.
 
 | Branch | Last checked ref | Use |
 | --- | --- | --- |
 | `main` | `origin/main` at `e715275` | Stable base. Do not edit directly. |
-| `integration/Ammar` | `origin/integration/Ammar` at `333379e` | Shared integration branch. PRs #5 and #6 are merged here. |
+| `integration/Ammar` | Current integration HEAD includes A17/A29 through `0feb031` | Shared integration branch. PRs #5 and #6 plus Ammar's special-rule work are integrated here. |
 | `feat/khaled-data-rag` | `origin/feat/khaled-data-rag` at `bc497e3` | Khaled's data branch and the source branch for PR #5. |
 | `feat/khaled-course-matcher-rag` | `origin/feat/khaled-course-matcher-rag` at `bf3c1a1` | PR #6 source branch; merged into `integration/Ammar` at `333379e`. |
 | `feat/abdullah-agent-pr` | `origin/feat/abdullah-agent-pr` at `2cf3267` | Agent PR already merged into the integration branch. |
@@ -210,13 +210,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field                     | Current value                                                                                                                                                                                                     |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current task              | A17/A29 special-rule compatibility, documentation, and complete regression verification                                                                                                                            |
-| State                     | PUSHED; READY FOR PR REVIEW; PR #6 is merged and Ammar's complete branch has passed 45 tests                                                                                                                        |
-| Active working branch     | `feat/ammar-special-rules`                                                                                                                                                                                         |
+| Current task              | Integrate A17/A29 and the complete reviewed project state into `integration/Ammar`                                                                                                                                  |
+| State                     | MERGED AND PUSHED TO INTEGRATION; complete current suite passes 45 tests                                                                                                                                            |
+| Active working branch     | `integration/Ammar`                                                                                                                                                                                                |
 | Last passing test command | `python -m pytest -q` - PASS (45 combined Matcher/Core tests)                                                                                                                                                       |
-| Last PR checked           | PR #6 merged into `integration/Ammar` at `333379e`; Ammar's feature branch is pushed at `29b9473`                                                                                                                  |
-| Next merge gate           | M3 - Core/contracts review before Abdullah integrates the new context                                                                                                                                              |
-| Current blockers          | Khaled must explicitly confirm full prerequisite coverage in catalog data; Abdullah must pass `academic_context` and call the merged Matcher; PR #6's handoff text is stale and remains Khaled-owned                |
+| Last PR checked           | GitHub reports no open PRs; PR #6 is merged at `333379e`; Ammar's feature work is integrated through `0feb031`                                                                                                    |
+| Next merge gate           | M5 - Abdullah Agent integration and Khaled RG-08/data verification before a release PR to `main`                                                                                                                   |
+| Current blockers          | Abdullah must sync from Integration, call the Matcher, collect/pass `academic_context`, repair Agent Arabic output, and add workflow tests; Khaled must deliver RG-08, verify remaining prerequisite coverage/source metadata, and refresh stale handoffs |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -563,6 +563,17 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Other branches reviewed:** PR #6 is merged at `333379e`; the current branch is based on that integration commit. Remote state was refreshed on 2026-11-03.
 - **Merge:** Feature branch pushed and ready to open for review; not authorized or merged into `integration/Ammar` or `main`.
 - **What Ammar learned:** Input is a matched course ID plus optional student facts; the Core validates rules and returns a fixed status; the Agent must pass these facts through without changing the status.
+
+### 2026-11-03 - Integration - A17/A29 into `integration/Ammar`
+
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED AND PUSHED; not merged into `main`
+- **Change:** Fast-forwarded the complete reviewed `feat/ammar-special-rules` branch onto the integration branch, preserving merged PR #6 and adding the stable Contract/Core special-rule flow, shared tests, and aligned project documentation.
+- **Files:** 15 Ammar-owned/shared files from commits `29b9473` and `0feb031`; no conflict resolution and no teammate-owned working files changed.
+- **Tests:** Pre-merge and post-merge `python -m pytest -q` - PASS (45 tests); `python -m compileall -q src tests` - PASS; diff checks - PASS.
+- **Other branches reviewed:** GitHub reports no open PRs. `origin/feat/abdullah-agent` is a divergent WIP branch with unreviewed data/dependency changes and must sync before a focused Agent PR. No RG-08 branch exists on the remote.
+- **Merge:** Integration is current and safe as a team base. **DO NOT MERGE TO `main` YET** because Agent context/Matcher wiring, workflow tests, RG-08, and remaining data verification are incomplete.
+- **What Ammar learned:** Integration now contains the reviewed Matcher, shared Contracts, and deterministic Core; the next dependency is teammate wiring and evidence, not more eligibility logic in the Agent.
 
 ## 11. Ready-to-use Codex prompts
 
