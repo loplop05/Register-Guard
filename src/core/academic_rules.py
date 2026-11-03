@@ -146,7 +146,9 @@ def load_academic_rules(path: str | Path | None = None) -> AcademicRules:
             )
         rule = _required_mapping(raw_rule, f"course rule {course_id}")
         if rule.get("condition") != "last_semester_only":
-            continue
+            raise AcademicRulesValidationError(
+                f"Unsupported course-specific rule condition for {course_id}"
+            )
         if rule.get("student_must_be_in_final_semester") is not True:
             raise AcademicRulesValidationError(
                 f"Final-semester rule is incomplete for {course_id}"

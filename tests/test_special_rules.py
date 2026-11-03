@@ -10,7 +10,7 @@ from pathlib import Path
 from src.contracts import AcademicContext, Course, Prerequisite
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
 from src.core.alternatives import find_alternatives
-from src.core.catalog import load_catalog
+from src.core.catalog import _parse_courses, load_catalog
 from src.core.checker import check_eligibility
 from src.knowledge.course_matcher import match_course
 
@@ -101,6 +101,48 @@ class AcademicRuleTests(unittest.TestCase):
             path.write_text(json.dumps(invalid_data), encoding="utf-8")
             with self.assertRaises(AcademicRulesValidationError):
                 load_academic_rules(path)
+
+    def test_unsupported_course_specific_condition_is_rejected(self) -> None:
+        rules_path = Path("data/plan/academic_rules.json")
+        invalid_data = json.loads(rules_path.read_text(encoding="utf-8"))
+        invalid_data["course_specific_registration_conditions"]["0999999"] = {
+            "condition": "future_unhandled_rule",
+            "review_status": "verified",
+            "source_ref": "synthetic_test_source",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "academic_rules.json"
+            path.write_text(json.dumps(invalid_data), encoding="utf-8")
+            with self.assertRaisesRegex(
+                AcademicRulesValidationError,
+                "Unsupported course-specific rule condition",
+            ):
+                load_academic_rules(path)
+
+    def test_duplicate_catalog_header_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "courses.csv"
+            path.write_text(
+                "course_id,name_ar,credits,category,review_status,review_status,"
+                "source_ref,prerequisite_review_status,prerequisite_coverage_complete\n"
+                "1000001,Test,3,major_required,needs_review,verified,synthetic,"
+                "verified,true\n",
+                encoding="utf-8",
+            )
+            courses, errors = _parse_courses(path)
+        self.assertEqual(courses, {})
+        self.assertTrue(any("duplicate columns" in error for error in errors))
+
+    def test_unknown_completed_course_needs_review(self) -> None:
+        check = check_eligibility(
+            ["9999999"],
+            ["9999999"],
+            {},
+            [],
+            academic_rules=self.rules,
+        )[0]
+        self.assertEqual(check["status"], "needs_review")
+        self.assertEqual(check["unmet_conditions"][0]["code"], "unknown_course")
 
     def test_invalid_elective_limit_is_rejected(self) -> None:
         rules_path = Path("data/plan/academic_rules.json")

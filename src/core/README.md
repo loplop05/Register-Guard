@@ -39,3 +39,53 @@ the same current-plan count and cannot silently suggest a fourth elective.
 A reviewed prerequisite row is not automatically proof that the complete set
 of prerequisites is known. Eligibility requires both reviewed rows and an
 explicit `prerequisite_coverage_complete` confirmation from the data owner.
+
+## Shared interface contract
+
+`AuditRequest` is the input boundary shared with the Agent:
+
+```python
+{
+    "completed_course_ids": ["0101140"],  # canonical seven-digit strings
+    "desired_course_ids": ["0142490"],
+    "message": "Can I take Field Training?",
+    "academic_context": {
+        "completed_passed_credit_hours": 90,
+        "department_approvals": {"0142490": "yes"},
+        "is_final_semester": "unknown",
+        "placement_exam_scores": {"computer": 80},
+        "exempted_course_ids": ["0120001", "0125130"],
+    },
+}
+```
+
+`academic_context` is optional for ordinary courses. For restricted courses,
+missing facts stay unknown: `completed_passed_credit_hours` must be a
+non-negative integer, approvals use `yes`/`no`/`unknown`, and final-semester
+status uses the same three values. Placement scores use the reviewed exam keys
+(`computer`, `arabic`, `english`) and the `0-100` range. Exemptions can satisfy
+reviewed prerequisites but never add completed/passed hours. `target_credit_hours`
+and `study_level` are reserved for planner work and do not change current Core
+eligibility decisions.
+
+Each requested course returns a `CourseCheck` with `course_id`, `status`,
+`missing_prerequisites`, `source_refs`, `reason`, and `unmet_conditions`.
+Statuses are `eligible`, `ineligible`, `already_completed`, or `needs_review`.
+An unmet condition has a stable code, `failed` or `unknown` status, a valid
+`source_ref`, and a plain-English reason. A missing, ambiguous, unreviewed, or
+unsupported fact must never produce `eligible`.
+
+The surrounding `AuditReport` keeps the fixed keys `checks`, `alternatives`,
+`retrieved_evidence`, `answer`, and `warnings`. A fallback error report must
+use empty result lists, a safe user-facing answer, and a warning; it must not
+invent evidence or change a Core status. The Agent adapter must forward
+`request["academic_context"]` to both Core calls and keep technical diagnostics
+out of user-facing warnings.
+
+### Synthetic contract example
+
+With `completed_passed_credit_hours=89` and approval `yes` for `0142490`, the
+Core returns `ineligible`, with an unmet condition code of
+`completed_passed_credit_hours`. The report still has all five fixed keys and
+does not contain fabricated evidence. This example uses synthetic student
+facts only.

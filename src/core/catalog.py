@@ -71,6 +71,17 @@ def _read_rows(
     with handle:
         reader = csv.DictReader(handle)
         fieldnames = tuple(reader.fieldnames or ())
+        duplicate_columns = sorted(
+            {
+                column
+                for column in fieldnames
+                if fieldnames.count(column) > 1
+            }
+        )
+        if duplicate_columns:
+            return [], [
+                f"{path}: duplicate columns: {', '.join(duplicate_columns)}"
+            ]
         missing = [column for column in required_columns if column not in fieldnames]
         if missing:
             return [], [f"{path}: missing required columns: {', '.join(missing)}"]

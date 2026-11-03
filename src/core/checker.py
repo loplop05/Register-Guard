@@ -209,17 +209,6 @@ def check_eligibility(
 
         course_id = raw_course_id
         course = courses.get(course_id)
-        if course_id in completed:
-            checks.append(
-                _check(
-                    course_id,
-                    "already_completed",
-                    "Course is already in the completed-course list.",
-                    source_refs=_unique_refs(course["source_ref"] if course else ""),
-                )
-            )
-            continue
-
         if course is None:
             reason = "Course is not present in the reviewed pilot catalog."
             checks.append(
@@ -230,6 +219,17 @@ def check_eligibility(
                     unmet_conditions=[
                         _issue("unknown_course", "unknown", "", reason)
                     ],
+                )
+            )
+            continue
+
+        if course_id in completed:
+            checks.append(
+                _check(
+                    course_id,
+                    "already_completed",
+                    "Course is already in the completed-course list.",
+                    source_refs=_unique_refs(course["source_ref"]),
                 )
             )
             continue
