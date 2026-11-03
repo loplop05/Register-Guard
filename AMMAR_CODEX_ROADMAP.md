@@ -59,7 +59,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-02 — Audit the Core.** Inspect checker, catalog, alternatives, context rules, contracts, and academic-rule loader. Look for gaps; do not rewrite passing code for style. **Done when:** concrete risks are listed with file/function and recommended fix.
 - [X] **AM-03 — Close safety gaps.** Add or correct only Ammar-owned Core code and coordinated shared tests, if AM-02 proves a defect. Test unknown/incomplete data, same-term prerequisites, missing external IDs, 89/90-hour boundary, approval yes/no/unknown, placement scores 49/50/79/80, exemption handling, 3-elective limit across completed + requested, and alternatives. **Done when:** the appropriate regression tests pass and no unsupported `eligible` is produced.
 - [X] **AM-04 — Stabilize interfaces.** Document required `AuditRequest.academic_context` inputs, `CourseCheck` statuses/conditions, source refs, and fallback errors for teammate integration. Review compatibility; **do not edit `src/agent/**` or `src/knowledge/**`.** **Done when:** a small synthetic request and expected report shape are documented/tested.
-- [ ] **AM-05 — Prepare integration gate.** Build a short review checklist for pending Agent, Matcher, source data, and RAG PRs; record what tests must pass. **Done when:** review criteria are ready without prematurely merging.
+- [X] **AM-05 — Prepare integration gate.** Build a short review checklist for pending Agent, Matcher, source data, and RAG PRs; record what tests must pass. **Done when:** review criteria are ready without prematurely merging.
 
 ### LATER: Only when teammate dependencies are available
 
@@ -762,5 +762,16 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** Abdullah must forward `academic_context` to both Core calls and later integrate the reviewed Matcher; Khaled's modules were unchanged.
 - **Merge:** **DO NOT MERGE YET**; Agent integration, workflow tests, RG-08, and release review remain incomplete.
 - **Next:** AM-05 - prepare the integration gate checklist.
+
+### 2026-11-04 - AM-05 - Prepare integration gate
+
+- **Branch:** `integration/Ammar` at `24f2183`; remote refs and GitHub PR status refreshed.
+- **Status:** DONE locally; documentation only, uncommitted and not pushed.
+- **Change:** Added `docs/INTEGRATION_GATE_CHECKLIST.md` covering ownership, contracts, Agent, Matcher, source data, RAG, required tests, and the distinction between REVIEW READY and MERGE READY.
+- **Current gate:** GitHub PRs #1-#6 are closed and merged; no open PR or RG-08 branch is available. Agent context forwarding, workflow integration tests, RG-08 delivery, and release review remain incomplete.
+- **Tests:** interface unittest - PASS (2); Core unittest - PASS (32); Matcher unittest - PASS (30); `python -m pytest -q` - PASS (64); compileall - PASS; diff check - PASS.
+- **Team impact:** No teammate files or application code were changed. The checklist gives Abdullah and Khaled the acceptance criteria for their next work.
+- **Merge:** **DO NOT MERGE YET**; current blockers remain open.
+- **Next:** AM-06 - review Khaled's remaining RG-08 work when a real branch/PR exists.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
