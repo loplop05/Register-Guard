@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
+
+from langchain_core.messages import AIMessage, HumanMessage
 
 from src.agent.advisor_models import AdvisorDraft, EligibilityClaim
 from src.agent.advisor_rendering import (
@@ -14,11 +17,13 @@ from src.agent.advisor_validation import (
     validate_eligibility_draft,
 )
 from src.agent.core_adapter import run_core_for_ready_intake
+from src.agent.graph import build_advisor_graph
 from src.agent.request_understanding import (
     RequestUnderstanding,
     RequestedCourseOperation,
     resolve_understood_request,
 )
+from src.agent.core_adapter import run_advisor
 
 
 def _candidate(
@@ -93,6 +98,95 @@ def _validated_answer_state(state: dict) -> tuple[dict, dict]:
 
 
 class AgentIntegrationTests(unittest.TestCase):
+    def test_full_graph_with_fake_models_reaches_report(self) -> None:
+        message = (
+            "I completed Fundamentals of Artificial Intelligence and want it again."
+        )
+        candidate = _candidate(
+            "Fundamentals of Artificial Intelligence",
+            completed_course_references=[
+                "Fundamentals of Artificial Intelligence"
+            ],
+        )
+        expected_report = run_advisor(
+            {
+                "completed_course_ids": ["0142231"],
+                "desired_course_ids": ["0142231"],
+                "message": message,
+            }
+        )
+        expected_check = expected_report["checks"][0]
+        draft = AdvisorDraft(
+            intent="eligibility",
+            eligibility_claims=[
+                EligibilityClaim(
+                    course_id=expected_check["course_id"],
+                    status=expected_check["status"],
+                    missing_prerequisites=expected_check["missing_prerequisites"],
+                    source_refs=expected_check["source_refs"],
+                )
+            ],
+            proposed_answer="Synthetic graph explanation based on Core.",
+        )
+
+        class FakeStructuredModel:
+            def bind(self, **_: object) -> "FakeStructuredModel":
+                return self
+
+            def invoke(self, _messages: object) -> RequestUnderstanding:
+                return candidate
+
+        class FakeUnderstandingModel:
+            def with_structured_output(
+                self,
+                _schema: object,
+                *,
+                method: str,
+            ) -> FakeStructuredModel:
+                self.method = method
+                return FakeStructuredModel()
+
+        class FakeAdvisorModel:
+            def bind_tools(self, _tools: object) -> "FakeAdvisorModel":
+                return self
+
+            def bind(self, **_: object) -> "FakeAdvisorModel":
+                return self
+
+            def invoke(self, _messages: object) -> AIMessage:
+                return AIMessage(
+                    content="",
+                    tool_calls=[
+                        {
+                            "name": "submit_advisor_answer_tool",
+                            "args": draft.model_dump(mode="json"),
+                            "id": "synthetic-submit-1",
+                            "type": "tool_call",
+                        }
+                    ],
+                )
+
+        graph = build_advisor_graph()
+        with (
+            patch(
+                "src.agent.intake.get_llm",
+                return_value=FakeUnderstandingModel(),
+            ),
+            patch(
+                "src.agent.advisor_nodes.get_llm",
+                return_value=FakeAdvisorModel(),
+            ),
+        ):
+            result = graph.invoke(
+                {"messages": [HumanMessage(content=message)]},
+                {"configurable": {"thread_id": "synthetic-am08"}},
+            )
+
+        self.assertEqual(result["core_status"], "ready")
+        self.assertEqual(result["advisor_status"], "ready")
+        self.assertEqual(result["checks"][0]["status"], "already_completed")
+        self.assertTrue(result["answer"])
+
     def test_valid_name_match_reaches_core_and_rendering(self) -> None:
         candidate = _candidate(
             "Fundamentals of Artificial Intelligence",
