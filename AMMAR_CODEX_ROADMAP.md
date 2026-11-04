@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-11-03 (historical snapshot; verify GitHub again every session)
+**Status baseline:** 2026-11-04 (remote state and tests refreshed)
 
 ## 1. Mission
 
@@ -19,8 +19,8 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Last **reported** complete run: `python -m pytest -q` — **59 passed** |
-| Agent                 | Basic intake/Core workflow integrated; updated context/Matcher wiring still missing  |
+| Tests                 | Current local run: `python -m pytest -q` — **68 passed** |
+| Agent                 | PR #7 merged into `integration/Ammar`; review and boundary tests completed; full graph smoke still pending  |
 | Evidence/RAG          | RG-08 not integrated                                                                 |
 | UI                    | No current web frontend; technology not selected. Streamlit removed                  |
 | Release               | Newer integration work is **not merged into `main`**                         |
@@ -64,8 +64,8 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 ### LATER: Only when teammate dependencies are available
 
 - [ ] **AM-06 — Review Khaled's remaining work.** Confirm RG-08 evidence retrieval, valid source references, and prerequisite-coverage evidence. Review PR and tests before merging to `integration/Ammar`.
-- [ ] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
-- [ ] **AM-08 — End-to-end backend test.** Test `student input -> matching -> Agent -> Core -> explanation/report`, including valid, blocked, and `needs_review` cases. Verify evidence never changes a Core decision.
+- [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
+- [ ] **AM-08 — End-to-end backend test.** Boundary tests cover `student input -> matching -> Core -> explanation/report`, including valid, blocked, and `needs_review` cases. Full LangGraph smoke with fake LLMs remains pending; verify evidence never changes a Core decision.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
@@ -773,5 +773,26 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** No teammate files or application code were changed. The checklist gives Abdullah and Khaled the acceptance criteria for their next work.
 - **Merge:** **DO NOT MERGE YET**; current blockers remain open.
 - **Next:** AM-06 - review Khaled's remaining RG-08 work when a real branch/PR exists.
+
+### 2026-11-04 - AM-07 - Review Abdullah PR #7
+
+- **Branch:** `integration/Ammar` at `3b0e372`; remote refresh succeeded.
+- **Status:** DONE for the merged-PR review; no `src/agent/**` files changed.
+- **Review:** PR #7 resolves course references through the reviewed Matcher, forwards `academic_context` to both Core checks, keeps clarification and unknown references fail-closed, validates Advisor claims against Core results, and uses deterministic fallback rendering. The compatibility facade remains available through `src/agent/workflow.py`.
+- **Findings:** `tests/test_workflow.py` is empty; PR #7 did not add permanent Agent integration tests. The current catalog has 61 courses but zero explicit `prerequisite_coverage_complete=true` values, so the Core safely returns `needs_review` for otherwise plausible eligibility cases until Khaled confirms coverage.
+- **Tests:** Before review `python -m pytest -q` - PASS (64); after AM-08 boundary tests `python -m pytest -q` - PASS (68); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Merge:** PR #7 is already merged into `integration/Ammar`; **DO NOT MERGE TO `main` YET** because full graph tests, RG-08, and prerequisite-coverage confirmation remain incomplete.
+- **Next:** AM-08 - complete the full LangGraph smoke test with controlled fake LLMs.
+
+### 2026-11-04 - AM-08 - Agent/Core boundary integration tests
+
+- **Branch:** `integration/Ammar` at `3b0e372`; local test file is uncommitted and not pushed.
+- **Status:** IN PROGRESS; deterministic boundary coverage added, full graph/provider smoke still pending.
+- **Change:** Added four synthetic tests covering reviewed alias/name matching to Core, a valid `already_completed` result, a special-rule `needs_review` result, unknown-course clarification/fallback, and rejection of an Advisor claim that changes the Core status.
+- **Files:** `tests/test_agent_integration.py` only; no teammate-owned source files changed.
+- **Tests:** Focused `python -m pytest -q tests/test_agent_integration.py` - PASS (4 tests); full `python -m pytest -q` - PASS (68 tests); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Team impact:** Abdullah's Agent boundary is exercised without calling DeepSeek. Khaled must provide explicit prerequisite-coverage confirmation before positive eligibility cases can be expected from the integrated catalog.
+- **Merge:** **DO NOT MERGE YET**; the new tests need review/coordination, full LangGraph smoke remains, and the test file is uncommitted.
+- **Next:** AM-08 continuation - add a controlled fake-LLM graph invocation, then review with Abdullah and Khaled.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
