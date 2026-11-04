@@ -1,0 +1,4 @@
+interface:
+  display_name: "RegisterGuard alignment"
+  short_description: "Compare team branches, contracts, and PR state."
+  default_prompt: "Use $registerguard-alignment to refresh the RegisterGuard team alignment reference."

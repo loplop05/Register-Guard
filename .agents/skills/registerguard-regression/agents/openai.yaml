@@ -1,0 +1,4 @@
+interface:
+  display_name: "RegisterGuard regression"
+  short_description: "Run focused and full synthetic regression checks."
+  default_prompt: "Use $registerguard-regression to run the RegisterGuard verification gate."

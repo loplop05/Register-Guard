@@ -60,6 +60,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-03 — Close safety gaps.** Add or correct only Ammar-owned Core code and coordinated shared tests, if AM-02 proves a defect. Test unknown/incomplete data, same-term prerequisites, missing external IDs, 89/90-hour boundary, approval yes/no/unknown, placement scores 49/50/79/80, exemption handling, 3-elective limit across completed + requested, and alternatives. **Done when:** the appropriate regression tests pass and no unsupported `eligible` is produced.
 - [X] **AM-04 — Stabilize interfaces.** Document required `AuditRequest.academic_context` inputs, `CourseCheck` statuses/conditions, source refs, and fallback errors for teammate integration. Review compatibility; **do not edit `src/agent/**` or `src/knowledge/**`.** **Done when:** a small synthetic request and expected report shape are documented/tested.
 - [X] **AM-05 — Prepare integration gate.** Build a short review checklist for pending Agent, Matcher, source data, and RAG PRs; record what tests must pass. **Done when:** review criteria are ready without prematurely merging.
+- [X] **AM-11 — Optimize Codex workflow.** Create only the project-local alignment, Core-safety, and regression skills needed for recurring RegisterGuard work; add a concise team reference and a read-only Git snapshot helper. **Done:** all skill validators, helper checks, and the existing test gates pass; no application or teammate-owned source changed.
 
 ### LATER: Only when teammate dependencies are available
 
@@ -814,5 +815,26 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Interpretation:** The earlier global `pip check` conflicts are outside the repository dependency set. The project requirements resolve cleanly in isolation.
 - **Merge:** **DO NOT MERGE YET**; RG-08, prerequisite-coverage confirmation, UI decisions, and final release review remain incomplete.
 - **Next:** AM-06 when Khaled provides a real RG-08 branch/API; otherwise continue only with independent release documentation or synthetic Core tests.
+
+### 2026-11-04 - AM-11 - Optimize Codex workflow
+
+- **Branch:** `integration/Ammar` at `394acc3`, synchronized with `origin/integration/Ammar`; GitHub read-only review found PRs #1–#7 closed and merged and no open PRs.
+- **Status:** DONE locally; new workflow files are uncommitted and not pushed.
+- **Change:** Added three project-local skills under `.agents/skills/`: `registerguard-alignment` for branch/contract/PR refreshes, `registerguard-core-safety` for deterministic fail-closed Core audits, and `registerguard-regression` for focused/full synthetic verification. Added a read-only `collect_git_snapshot.py` helper and the concise `TEAM_PARALLEL_ALIGNMENT.md` resume reference.
+- **Research decision:** Consulted official OpenAI skill guidance and inspected public skill examples for Python, Git safety, and skill quality. No external skill was installed and no new MCP server was configured; the existing GitHub connector was used read-only for PR state.
+- **Files:** `.agents/skills/**`, `TEAM_PARALLEL_ALIGNMENT.md`, `AMMAR_CODEX_ROADMAP.md`. No `src/**`, `data/**`, teammate-owned files, commits, pushes, merges, or branch history changed.
+- **Validation:** `quick_validate.py` - PASS for all three skills; snapshot helper - PASS; helper `py_compile` - PASS; `python -m unittest tests.test_interface_contract -q` - PASS (2); `python -m unittest tests.test_special_rules -q` - PASS (32); `python -m unittest src.knowledge.test_course_matcher -q` - PASS (30); `python -m pytest -q` - PASS (69); `python -m compileall -q src tests .agents/skills` - PASS; `git diff --check` - PASS.
+- **Team impact:** Future sessions can refresh state, audit Core safety, and run regression gates without rereading the entire repository. Khaled's RG-08/coverage blockers and Abdullah's ownership boundaries remain unchanged.
+- **Merge:** **DO NOT MERGE YET**. The workflow change is local/uncommitted, and RG-08, complete prerequisite-coverage confirmation, UI decisions, and final release review remain open.
+- **Next:** AM-06 when Khaled provides a real RG-08 branch/API; otherwise use the new skills for independent documentation or synthetic regression work.
+
+### 2026-11-04 - Parallel sync - no new teammate changes
+
+- **Branch:** `integration/Ammar` at `394acc3`; `git fetch origin --prune` succeeded.
+- **Scope:** Compared only the recorded Khaled and Abdullah refs against their current remote refs. All five ranges had no new commits and no changed files; GitHub read-only search reported no open PRs.
+- **Result:** No new compatibility problems and no evidence-based Ammar-only Core/Contracts improvement. No application code or teammate-owned files were modified.
+- **Tests:** `python -m pytest -q` - PASS (69 tests).
+- **Merge:** **DO NOT MERGE YET**; existing RG-08, prerequisite-coverage, UI, and release-review blockers remain unchanged.
+- **Next:** AM-06 when Khaled provides a real RG-08 branch/API.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

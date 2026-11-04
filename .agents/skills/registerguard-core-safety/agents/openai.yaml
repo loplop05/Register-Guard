@@ -1,0 +1,4 @@
+interface:
+  display_name: "RegisterGuard core safety"
+  short_description: "Audit deterministic eligibility and fail-closed rules."
+  default_prompt: "Use $registerguard-core-safety to audit RegisterGuard Core safety."
