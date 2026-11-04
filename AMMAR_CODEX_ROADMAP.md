@@ -13,7 +13,7 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 
 ## 2. Current baseline — verify, do not assume
 
-| Area                  | Baseline status (2026-11-03)                                                         |
+| Area                  | Baseline status (2026-11-04)                                                         |
 | --------------------- | ------------------------------------------------------------------------------------ |
 | Academic catalog      | 61 courses, 37 prerequisite relations integrated                                     |
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
@@ -55,7 +55,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 
 ### NOW: Safe independent work, while Khaled and Abdullah finish
 
-- [ ] **AM-01 — Refresh state.** Check branch, working tree, remote refs/PRs, and exact test result. Compare current integration changes against `main`. **Done when:** status, test count, and blockers are recorded.
+- [X] **AM-01 — Refresh state.** Checked branch, working tree, remote refs/PRs, exact test result, and the integration-to-`main` diff. **Done:** status, test count, and blockers are recorded below.
 - [X] **AM-02 — Audit the Core.** Inspect checker, catalog, alternatives, context rules, contracts, and academic-rule loader. Look for gaps; do not rewrite passing code for style. **Done when:** concrete risks are listed with file/function and recommended fix.
 - [X] **AM-03 — Close safety gaps.** Add or correct only Ammar-owned Core code and coordinated shared tests, if AM-02 proves a defect. Test unknown/incomplete data, same-term prerequisites, missing external IDs, 89/90-hour boundary, approval yes/no/unknown, placement scores 49/50/79/80, exemption handling, 3-elective limit across completed + requested, and alternatives. **Done when:** the appropriate regression tests pass and no unsupported `eligible` is produced.
 - [X] **AM-04 — Stabilize interfaces.** Document required `AuditRequest.academic_context` inputs, `CourseCheck` statuses/conditions, source refs, and fallback errors for teammate integration. Review compatibility; **do not edit `src/agent/**` or `src/knowledge/**`.** **Done when:** a small synthetic request and expected report shape are documented/tested.
@@ -794,5 +794,25 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** Abdullah's Agent boundary is exercised without calling DeepSeek. Khaled must provide explicit prerequisite-coverage confirmation before positive eligibility cases can be expected from the integrated catalog.
 - **Merge:** **DO NOT MERGE YET**; the new test change is local and uncommitted, RG-08 is missing, and the catalog still lacks prerequisite-coverage confirmation.
 - **Next:** AM-06 - review Khaled's RG-08 work when a real branch/PR exists.
+
+### 2026-11-04 - AM-01 - Refresh state and release pre-audit
+
+- **Branch:** `integration/Ammar` at `6535094`, synchronized with `origin/integration/Ammar`; `origin/main` remains at `e715275` and is six commits behind the integration line. Working tree was clean at refresh time.
+- **Remote/PR status:** `git fetch origin --prune` succeeded. GitHub PR #7 is closed and merged at `3b0e372`; GitHub reports no open pull requests. The complete integration-to-`main` diff was reviewed at 52 changed files.
+- **Tests:** `python -m pytest -q` - PASS (69); focused interface unittest - PASS (2); Core unittest - PASS (32); Matcher unittest - PASS (30); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS; public import/Matcher/Catalog/Graph smoke - PASS.
+- **Dependency audit:** `python -m pip install --dry-run -r requirements.txt` resolved the project requirements. `python -m pip check` - FAIL because unrelated globally installed packages conflict (`schemathesis` wants pytest 9 while the project pins pytest 8; other global packages conflict on protobuf/Pillow). This environment result is not a repository test failure, but a clean release environment still needs verification.
+- **Release pre-audit:** Core-only eligibility authority, fail-closed statuses, synthetic-data boundary, no-secret source scan, and no official-registration claims passed static review. `README.md` still says Abdullah's Agent update is pending, and `docs/INTEGRATION_GATE_CHECKLIST.md` still reports 64 tests and pre-PR7 blockers; documentation drift must be corrected before release review.
+- **Blockers:** RG-08 is not delivered; all 61 catalog rows currently lack explicit complete prerequisite-coverage confirmation; UI technology/ownership is undecided; live DeepSeek evaluation was not run; the project has no release PR to `main`.
+- **Decision:** **DO NOT MERGE YET**. AM-01 is complete; this is a release pre-audit, not the final AM-10 release audit.
+- **Next:** Correct documentation drift, verify a clean isolated environment, then wait for Khaled's RG-08/coverage delivery before AM-06 and the final release audit.
+
+### 2026-11-04 - Release preparation - documentation and isolated environment
+
+- **Status:** DONE locally; no product code or teammate-owned files changed.
+- **Documentation:** Updated `README.md` to record PR #7 Agent integration and updated `docs/INTEGRATION_GATE_CHECKLIST.md` to record 69 tests, completed Agent gates, and the current RG-08/coverage blockers.
+- **Isolated verification:** Created a temporary Python 3.11 virtual environment, installed only `requirements.txt`, then ran `python -m pip check` - PASS (no broken requirements), `python -m pytest -q` - PASS (69 tests), and `python -m compileall -q src tests` - PASS. The temporary environment was removed after verification.
+- **Interpretation:** The earlier global `pip check` conflicts are outside the repository dependency set. The project requirements resolve cleanly in isolation.
+- **Merge:** **DO NOT MERGE YET**; RG-08, prerequisite-coverage confirmation, UI decisions, and final release review remain incomplete.
+- **Next:** AM-06 when Khaled provides a real RG-08 branch/API; otherwise continue only with independent release documentation or synthetic Core tests.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

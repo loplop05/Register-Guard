@@ -84,10 +84,10 @@ the combined completed and newly requested major electives to three.
 - `tests/**`: shared synthetic regression tests.
 
 There is no web frontend or RG-08 evidence retrieval implementation yet.
-Abdullah's Agent still needs a separate owner-reviewed update to call the
-Matcher and pass `academic_context` to the Core. Khaled must confirm complete
-prerequisite coverage before currently incomplete catalog rows can safely
-produce `eligible`.
+Abdullah's PR #7 Agent integration is merged and covered by synthetic boundary
+and full-graph tests. Khaled must still confirm complete prerequisite coverage
+before currently incomplete catalog rows can safely produce `eligible`, and
+RG-08 evidence retrieval is not integrated.
 
 ## Branch and PR workflow
 

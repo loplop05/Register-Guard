@@ -8,10 +8,11 @@ Eligibility remains owned by the deterministic Core.
 
 - Checked: 2026-11-04
 - Current branch: `integration/Ammar`
-- GitHub PRs #1-#6: closed and merged
+- GitHub PRs #1-#7: closed and merged
 - Open PRs: none
 - RG-08 branch/API: not delivered
-- Current local suite: 64 tests passed
+- Current local suite: 69 tests passed
+- PR #7 Agent review: completed; boundary and full-graph fake-model tests pass
 
 ## Gate 1 - Basic review
 
@@ -24,16 +25,16 @@ Eligibility remains owned by the deterministic Core.
 
 ## Gate 2 - Abdullah Agent work
 
-- [ ] Intake keeps completed and desired courses separate.
-- [ ] The Agent uses the reviewed Matcher API for one complete reference.
-- [ ] `ambiguous` and `not_found` lead to clarification, never a guessed ID.
-- [ ] `academic_context` is forwarded to both Core calls.
-- [ ] The Agent never changes Core statuses or creates eligibility decisions.
-- [ ] `eligible`, `ineligible`, `already_completed`, and `needs_review` are preserved.
-- [ ] Missing facts produce clarification or `needs_review`.
-- [ ] Fallback reports have empty result lists, safe user text, and no fabricated evidence.
-- [ ] Technical exception details do not appear in user-facing warnings.
-- [ ] Synthetic tests cover valid, blocked, and `needs_review` requests.
+- [X] Intake keeps completed and desired courses separate.
+- [X] The Agent uses the reviewed Matcher API for one complete reference.
+- [X] `ambiguous` and `not_found` lead to clarification, never a guessed ID.
+- [X] `academic_context` is forwarded to both Core calls.
+- [X] The Agent never changes Core statuses or creates eligibility decisions.
+- [X] `eligible`, `ineligible`, `already_completed`, and `needs_review` are preserved.
+- [X] Missing facts produce clarification or `needs_review`.
+- [X] Fallback reports have empty result lists, safe user text, and no fabricated evidence.
+- [X] Technical exception details do not appear in user-facing warnings.
+- [X] Synthetic tests cover valid, blocked, and `needs_review` requests.
 
 ## Gate 3 - Khaled Matcher and source data
 
@@ -78,5 +79,6 @@ Record the real result for every command. A zero-test run is not a pass.
 - **MERGE READY:** every relevant gate passes, the target/base is current, no overlap remains, and Ammar explicitly approves the merge.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
-Current decision: **DO NOT MERGE YET**. Agent context forwarding, workflow
-integration tests, RG-08 delivery, and release review remain incomplete.
+Current decision: **DO NOT MERGE YET**. RG-08 delivery, prerequisite-coverage
+confirmation, isolated-environment verification, UI decisions, and final
+release review remain incomplete.
