@@ -31,13 +31,46 @@ class AdvisorState(TypedDict, total=False):
     # Course Intake: original request and normalized request.
     request: AuditRequest
     resolved_request: AuditRequest | None
-    intake_status: Literal["ready", "needs_clarification", "error"]
+    intake_status: Literal[
+        "running",
+        "ready",
+        "needs_clarification",
+        "error",
+    ]
+    active_request_messages: list[str]
+    intake_boundary: Literal[
+        "new_request",
+        "clarification",
+        "uncertain",
+    ] | None
+
+    # Future request-understanding candidates and per-course operation tracking.
+    # These values are untrusted until deterministic Intake validation resolves
+    # their course references and request boundaries.
+    requested_course_operations: list[dict[str, object]]
+    course_operation_outcomes: list[dict[str, object]]
+    resolved_course_operations: list[dict[str, object]]
+    allowed_catalog_course_ids: list[str]
+    request_understanding_status: Literal[
+        "not_run",
+        "ready",
+        "needs_clarification",
+        "out_of_scope",
+        "error",
+    ]
+    request_understanding_error: str | None
+    request_understanding_candidate: dict[str, object] | None
 
     # Catalog data used by the deterministic Core.
     courses: dict[str, Course]
     prerequisites: list[Prerequisite]
 
     # Core-generated eligibility decisions.
+    core_status: Literal["not_run", "ready", "error"]
+    request_fingerprint: str | None
+    core_request_fingerprint: str | None
+    catalog_fingerprint: str | None
+    core_catalog_fingerprint: str | None
     checks: list[CourseCheck]
     alternatives: list[Alternative]
 
@@ -53,5 +86,21 @@ class AdvisorState(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
 
     # Student Advisor outputs.
+    advisor_intent: Literal[
+        "eligibility",
+        "course_information",
+        "mixed",
+        "out_of_scope",
+    ] | None
+
+    advisor_status: Literal[
+        "not_run",
+        "running",
+        "ready",
+        "error",
+    ]
+    advisor_tool_call_count: int
+    advisor_error: str | None
+    advisor_draft: dict[str, object] | None
     answer: str
     warnings: list[str]
