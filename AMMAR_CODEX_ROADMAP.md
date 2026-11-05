@@ -837,4 +837,11 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Merge:** **DO NOT MERGE YET**; existing RG-08, prerequisite-coverage, UI, and release-review blockers remain unchanged.
 - **Next:** AM-06 when Khaled provides a real RG-08 branch/API.
 
+### 2026-11-04 - Workspace cleanup
+
+- **Change:** Removed only ignored/generated cleanup targets: `.pytest_cache/`, `.uv-cache/`, all repository `__pycache__/` directories, all `.pyc` files, and the empty `output/` tree.
+- **Result:** 59 items removed (10 directories and 49 bytecode files). `rtk/history.db`, source, data, tests, docs, and project skills were preserved.
+- **Verification:** No cleanup targets remain; `git diff --check` - PASS. Tests were not rerun because only ignored caches and empty output directories were removed.
+- **Next:** Continue normal development; caches will be recreated automatically when tools run.
+
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
