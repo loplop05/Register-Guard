@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from dataclasses import asdict
 from collections.abc import Mapping
 
 from src.agent.state import AdvisorState
@@ -25,6 +26,8 @@ def _canonicalize_value(value: object) -> object:
         return _canonicalize_mapping(value)
     if isinstance(value, list):
         return [_canonicalize_value(item) for item in value]
+    if isinstance(value, (set, frozenset)):
+        return sorted(_canonicalize_value(item) for item in value)
     return value
 
 
@@ -58,28 +61,10 @@ def build_request_fingerprint(request: AuditRequest) -> str:
 def _canonicalize_academic_rules(
     academic_rules: AcademicRules,
 ) -> dict[str, object]:
-    """Return the executable academic-rule fields used by the current Core."""
+    """Fingerprint every academic rule field, including nested placement rules."""
 
-    return {
-        "credit_approval_course_ids": sorted(
-            academic_rules.credit_approval_course_ids
-        ),
-        "minimum_completed_passed_credit_hours": (
-            academic_rules.minimum_completed_passed_credit_hours
-        ),
-        "department_approval_required": (
-            academic_rules.department_approval_required
-        ),
-        "credit_approval_source_ref": (
-            academic_rules.credit_approval_source_ref
-        ),
-        "final_semester_course_ids": sorted(
-            academic_rules.final_semester_course_ids
-        ),
-        "final_semester_source_refs": dict(
-            sorted(academic_rules.final_semester_source_refs.items())
-        ),
-    }
+    return _canonicalize_mapping(asdict(academic_rules))
+
 
 
 def build_catalog_fingerprint(

@@ -1,11 +1,11 @@
 # RG-07 — Course Matcher | Team Handoff
 
-**Project:** RegisterGuard  
-**Owner:** Khaled  
-**Date:** 2026-11-02  
-**Status:** Implementation and local unit tests complete; team integration and PR review pending  
-**Module:** `src/knowledge/`  
-**Reviewers:** Ammar (Core / Contracts / integration) and Abdullah (Agent / Intake)
+- **Project:** RegisterGuard
+- **Owner:** Khaled
+- **Date:** 2026-11-02
+- **Status:** RG-07 merged into integration/Ammar; 69 project tests passed locally on 2026-11-04; further integration improvements tracked separately
+- **Module:** `src/knowledge/`
+- **Reviewers:** Ammar (Core / Contracts / integration) and Abdullah (Agent / Intake)
 
 ## 1. Delivery and Pull Request
 
@@ -14,10 +14,8 @@
 - **Baseline implementation commit:** `0f0d315` — `feat(knowledge): implement RG-07 course matcher and reviewed aliases`
 - **PR #6:** https://github.com/loplop05/Register-Guard/pull/6
 - **Dependency — Academic Data PR #5:** https://github.com/loplop05/Register-Guard/pull/5
-- **Current PR #6 base:** `feat/khaled-data-rag` (temporary *stacked PR* for isolated review).
-- **Final integration target:** `integration/Ammar` (Ammar owns the merge).
-
-**Do not merge PR #6 into `feat/khaled-data-rag`.** After Ammar merges PR #5 into `integration/Ammar`, inspect the merge strategy and commit/file diff before retargeting PR #6 to `integration/Ammar`. A squash merge may require an appropriate rebase or other history cleanup first. Khaled will coordinate that change step by step; no direct merge to `main`.
+- **PR #6 status:** RG-07 is incorporated into integration/Ammar (commit 0f0d315).
+- **Integration validation:** 69 project tests passed locally on 2026-11-04; remaining follow-up items are tracked separately.
 
 This handoff is **specific to RG-07**. The separate `data/plan/KHALED_REGISTERGUARD_HANDOFF.md` covers Academic Data / PR #5, not this module. RG-08 will receive its own independent handoff.
 
@@ -133,42 +131,40 @@ python -m unittest src.knowledge.test_course_matcher -v
 
 **Result:** `Ran 30 tests ... OK` — 30/30 passed. The checks cover catalog IDs, Arabic names, aliases, normalization, ambiguity, invalid inputs, source reference validation, and isolation of custom catalogs from default aliases. `git diff --cached --check` produced no whitespace errors before the baseline RG-07 commit. An additional 377 direct matching checks were performed during alias-bundle preparation; the 30-test local run is the confirmed repository-side test result.
 
-**Not yet validated:** End-to-end Agent extraction/integration; Core academic rule enforcement beyond earlier limited checks; PR merge into `integration/Ammar`; official university approval of the proposed English names; RG-08 syllabus retrieval. Passing matcher tests does not certify these aspects.
+**Integration update (2026-11-04):** RG-07 and Agent/Core changes are present in integration/Ammar. Local project test suite: 69 passed. Python compilation: PASS.
 
-## 6. Review and Integration Requests
+**Remaining verification:** Real LLM provider calls were not exercised by the synthetic integration tests; prerequisite coverage remains unconfirmed; placement-score intake and freshness edge cases need follow-up; RG-08 syllabus retrieval is not implemented.
 
-### Ammar — Core, contracts, and merge owner
+## 6. Current Integration Follow-up
 
-1. Review the source/result contract and ensure Core receives canonical IDs only.
-2. Keep eligibility decisions deterministic and separate from matching: prerequisites, required completed credits, department approval, Military Science final-semester rule, exemptions, and elective constraints must be enforced in Core/contracts as applicable.
-3. Merge **PR #5 first**, then coordinate inspection/retargeting of **PR #6** to `integration/Ammar` and review the final PR diff before merge.
-4. Confirm any needed shared contract changes with Abdullah; RG-07 deliberately does not modify `src/core/**` or `src/contracts.py`.
+### Ammar - Core and Integration
 
-### Abdullah — Agent/Intake owner
+- Verify prerequisite coverage against documented project sources.
+- Confirm special academic rules and placement behavior remain safe.
+- Review and merge approved follow-up fixes into integration/Ammar.
 
-1. Review `src/knowledge/README.md`, import `match_course`, and integrate **after** agreeing on the API/branch state.
-2. Extract a single complete course reference per call; do not pass whole conversational text directly to the matcher.
-3. Handle `ambiguous` (show candidates) and `not_found` (ask for full ID/name) without guessing or silently dropping requested courses.
-4. Preserve completed/desired distinctions, pass canonical strings to Core, and coordinate student academic-condition fields with Ammar.
-5. Hold final Evidence Agent / syllabus RAG integration until RG-08 delivers and documents its API.
+### Abdullah - Agent
 
-### Khaled — RG-07 owner
+- Verify freshness invalidation for placement and elective settings.
+- Review placement-score intake and add regression tests where needed.
+- Preserve deterministic Core decisions and RG-07 matcher behavior.
+- Integrate RG-08 evidence only after its API is available.
 
-1. Maintain alias/source provenance and update tests if catalog or alias data changes.
-2. Address concrete PR review findings on `feat/khaled-course-matcher-rag` without changing team-owned modules.
-3. Coordinate safe PR #6 retargeting after PR #5 is merged.
-4. Develop RG-08 separately on `feat/khaled-syllabus-rag`; prepare `src/knowledge/RG08_HANDOFF.md` for its own PR.
+### Khaled - Knowledge
 
-## 7. Release Checklist
+- Maintain RG-07 matcher and alias provenance.
+- Verify changes after team integration.
+- Develop RG-08 in a separate branch after final validation.
 
-- [x] 61-course ID/name coverage and reviewed alias CSV prepared.
-- [x] 30 matcher regression tests passed on Khaled's machine.
-- [x] Public API documented in `src/knowledge/README.md`.
-- [x] Baseline RG-07 implementation pushed (`0f0d315`); PR #6 opened for review.
-- [ ] Add **this handoff** to PR #6 in a separate commit and push; verify it appears under **Files changed**.
-- [ ] Team review completed (Ammar and Abdullah).
-- [ ] PR #5 merged; PR #6 safely retargeted and checked for duplicate commits/files.
-- [ ] PR #6 merged by Ammar into `integration/Ammar`.
-- [ ] Agent/Core integration and end-to-end behavior verified by the team.
+## 7. Integration Checklist
+
+- [x] RG-07 incorporated into integration/Ammar.
+- [x] Agent integration code merged.
+- [x] Local project suite: 69 tests passed.
+- [x] Python compilation passed.
+- [ ] Freshness and placement follow-ups verified.
+- [ ] Prerequisite coverage reviewed against project sources.
+- [ ] Final regression tests after approved fixes.
+- [ ] Final team verification completed.
 
 **Handoff principle:** RG-07 identifies courses; Abdullah's Agent manages conversation and clarification; Ammar's Core decides eligibility; RG-08 will separately supply sourced syllabus evidence. These responsibilities must not be conflated.

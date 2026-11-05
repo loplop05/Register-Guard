@@ -1,62 +1,62 @@
-﻿course_id,name_ar,credits,category,review_status,source_ref,prerequisite_review_status
-0420101,العلوم العسكرية,3,university_required,verified,student_study_plan_p1,needs_review
-0420115,الاتصال والتواصل باللغة العربية,3,university_required,verified,student_study_plan_p1,verified
-0420123,الاتصال والتواصل باللغة الإنجليزية,3,university_required,verified,student_study_plan_p1,verified
-0420151,التربية الوطنية,3,university_required,verified,student_study_plan_p1,needs_review
-0420171,مهارات حياتية,3,university_required,verified,student_study_plan_p1,needs_review
-0420241,القيادة والمسؤولية المجتمعية,3,university_required,verified,student_study_plan_p1,needs_review
-0420261,الريادة والابتكار,3,university_required,verified,student_study_plan_p1,needs_review
-0420112,الثقافة الإسلامية,3,university_elective,verified,student_study_plan_p1,needs_review
-0420134,الرياضة والصحة,3,university_elective,verified,student_study_plan_p1,needs_review
-0420142,الحضارة الإنسانية,3,university_elective,verified,student_study_plan_p1,needs_review
-0420155,القانون في حياتنا,3,university_elective,verified,student_study_plan_p1,needs_review
-0420172,الثقافة الرقمية,3,university_elective,verified,student_study_plan_p1,verified
-0420201,الإسعافات الأولية,3,university_elective,verified,student_study_plan_p1,needs_review
-0420253,التنمية والبيئة,3,university_elective,verified,student_study_plan_p1,needs_review
-0420341,أساسيات اللغة الألمانية,3,university_elective,verified,student_study_plan_p1,needs_review
-0420392,أساسيات علم النفس,3,university_elective,verified,student_study_plan_p1,needs_review
-0101101,تفاضل وتكامل (1),3,college_required,verified,student_study_plan_p1,needs_review
-0101140,إحصاء واحتمالات,3,college_required,verified,student_study_plan_p1,needs_review
-0112110,رياضيات متقطعة,3,college_required,verified,student_study_plan_p1,needs_review
-0112120,مبادئ البرمجة,3,college_required,verified,student_study_plan_p1,verified
-0112220,برمجة كينونية,3,college_required,verified,student_study_plan_p1,verified
-0114150,مهارات الاتصال وأخلاقيات المهنة,3,college_required,verified,student_study_plan_p1,verified
-0125130,مقدمة في تكنولوجيا المعلومات,3,college_required,verified,student_study_plan_p1,verified
-0125220,برمجة تطبيقات الإنترنت (HTML),3,college_required,verified,student_study_plan_p1,verified
-0142314,بحوث العمليات,3,major_required,verified,student_study_plan_p1,verified
-0142334,تنقيب البيانات,3,major_required,verified,student_study_plan_p1,verified
-0142335,مبادئ استرجاع المعلومات,3,major_required,verified,student_study_plan_p1,verified
-0142340,علم الإدراك والمعرفة,3,major_required,verified,student_study_plan_p1,verified
-0142351,الروبوتات,3,major_required,verified,student_study_plan_p2,verified
-0142436,تطبيقات التعلم الآلي,3,major_required,verified,student_study_plan_p2,verified
-0142441,معالجة اللغات الطبيعية,3,major_required,verified,student_study_plan_p2,verified
-0142442,الشبكات العصبونية والتعلم العميق,3,major_required,verified,student_study_plan_p2,verified
-0142443,الرؤية الحاسوبية,3,major_required,verified,student_study_plan_p2,verified
-0142490,تدريب ميداني,3,major_required,verified,student_study_plan_p2,needs_review
-0142491,منهجية بناء مشروع,1,major_required,verified,student_study_plan_p2,needs_review
-0142492,مشروع التخرج,3,major_required,verified,student_study_plan_p2,needs_review
-0112212,تراكيب البيانات,3,major_family_required,verified,student_study_plan_p2,verified
-0112313,الخوارزميات,3,major_family_required,verified,student_study_plan_p2,verified
-0142210,نظم الحوسبة لعلم البيانات والذكاء الاصطناعي,3,major_family_required,verified,student_study_plan_p2,verified
-0142211,الإحصاء والاحتمالات في الذكاء الاصطناعي,3,major_family_required,verified,student_study_plan_p2,verified
-0142220,برمجة علوم البيانات والذكاء الاصطناعي (1),3,major_family_required,verified,student_study_plan_p2,verified
-0142230,أساسيات علم البيانات,3,major_family_required,verified,student_study_plan_p2,verified
-0142231,أساسيات الذكاء الاصطناعي,3,major_family_required,verified,student_study_plan_p2,verified
-0142232,التعلم الآلي,3,major_family_required,verified,student_study_plan_p2,verified
-0142251,قواعد البيانات,3,major_family_required,verified,student_study_plan_p2,verified
-0142321,برمجة علوم البيانات والذكاء الاصطناعي (2),3,major_family_required,verified,student_study_plan_p2,verified
-0142433,البيانات الضخمة,3,major_family_required,verified,student_study_plan_p3,verified
-0101221,جبر خطي (1),3,supporting_required,verified,student_study_plan_p2,verified
-0101272,تحليل عددي (1),3,supporting_required,verified,student_study_plan_p2,verified
-0142337,أمن البيانات,3,major_elective,verified,student_study_plan_p2,verified
-0142338,معالجة الصور الرقمية,3,major_elective,verified,student_study_plan_p2,verified
-0142339,قواعد البيانات المتقدمة,3,major_elective,verified,student_study_plan_p2,verified
-0142410,نظرية الألعاب,3,major_elective,verified,student_study_plan_p2,verified
-0142411,تطبيقات إنترنت الأشياء,3,major_elective,verified,student_study_plan_p2,verified
-0142431,النظم المبنية على الموقع,3,major_elective,verified,student_study_plan_p2,verified
-0142450,تحليلات البيانات المتقدمة,3,major_elective,verified,student_study_plan_p2,verified
-0142451,مواضيع مختارة في الذكاء الاصطناعي (1),3,major_elective,verified,student_study_plan_p2,needs_review
-0142453,مواضيع مختارة في الذكاء الاصطناعي (2),3,major_elective,verified,student_study_plan_p2,needs_review
-0120001,مهارات الحاسوب الاستدراكية,3,remedial,verified,student_study_plan_p2,needs_review
-0420001,اللغة العربية الاستدراكية,3,remedial,verified,student_study_plan_p2,needs_review
-0420002,اللغة الإنجليزية الاستدراكية,3,remedial,verified,student_study_plan_p2,needs_review
+﻿course_id,name_ar,credits,category,review_status,source_ref,prerequisite_review_status,prerequisite_coverage_complete
+0420101,العلوم العسكرية,3,university_required,verified,student_study_plan_p1,verified,true
+0420115,الاتصال والتواصل باللغة العربية,3,university_required,verified,student_study_plan_p1,verified,true
+0420123,الاتصال والتواصل باللغة الإنجليزية,3,university_required,verified,student_study_plan_p1,verified,true
+0420151,التربية الوطنية,3,university_required,verified,student_study_plan_p1,verified,true
+0420171,مهارات حياتية,3,university_required,verified,student_study_plan_p1,verified,true
+0420241,القيادة والمسؤولية المجتمعية,3,university_required,verified,student_study_plan_p1,verified,true
+0420261,الريادة والابتكار,3,university_required,verified,student_study_plan_p1,verified,true
+0420112,الثقافة الإسلامية,3,university_elective,verified,student_study_plan_p1,verified,true
+0420134,الرياضة والصحة,3,university_elective,verified,student_study_plan_p1,verified,true
+0420142,الحضارة الإنسانية,3,university_elective,verified,student_study_plan_p1,verified,true
+0420155,القانون في حياتنا,3,university_elective,verified,student_study_plan_p1,verified,true
+0420172,الثقافة الرقمية,3,university_elective,verified,student_study_plan_p1,verified,true
+0420201,الإسعافات الأولية,3,university_elective,verified,student_study_plan_p1,verified,true
+0420253,التنمية والبيئة,3,university_elective,verified,student_study_plan_p1,verified,true
+0420341,أساسيات اللغة الألمانية,3,university_elective,verified,student_study_plan_p1,verified,true
+0420392,أساسيات علم النفس,3,university_elective,verified,student_study_plan_p1,verified,true
+0101101,تفاضل وتكامل (1),3,college_required,verified,student_study_plan_p1,verified,true
+0101140,إحصاء واحتمالات,3,college_required,verified,student_study_plan_p1,verified,true
+0112110,رياضيات متقطعة,3,college_required,verified,student_study_plan_p1,verified,true
+0112120,مبادئ البرمجة,3,college_required,verified,student_study_plan_p1,verified,true
+0112220,برمجة كينونية,3,college_required,verified,student_study_plan_p1,verified,true
+0114150,مهارات الاتصال وأخلاقيات المهنة,3,college_required,verified,student_study_plan_p1,verified,true
+0125130,مقدمة في تكنولوجيا المعلومات,3,college_required,verified,student_study_plan_p1,verified,true
+0125220,برمجة تطبيقات الإنترنت (HTML),3,college_required,verified,student_study_plan_p1,verified,true
+0142314,بحوث العمليات,3,major_required,verified,student_study_plan_p1,verified,true
+0142334,تنقيب البيانات,3,major_required,verified,student_study_plan_p1,verified,true
+0142335,مبادئ استرجاع المعلومات,3,major_required,verified,student_study_plan_p1,verified,true
+0142340,علم الإدراك والمعرفة,3,major_required,verified,student_study_plan_p1,verified,true
+0142351,الروبوتات,3,major_required,verified,student_study_plan_p2,verified,true
+0142436,تطبيقات التعلم الآلي,3,major_required,verified,student_study_plan_p2,verified,true
+0142441,معالجة اللغات الطبيعية,3,major_required,verified,student_study_plan_p2,verified,true
+0142442,الشبكات العصبونية والتعلم العميق,3,major_required,verified,student_study_plan_p2,verified,true
+0142443,الرؤية الحاسوبية,3,major_required,verified,student_study_plan_p2,verified,true
+0142490,تدريب ميداني,3,major_required,verified,student_study_plan_p2,verified,true
+0142491,منهجية بناء مشروع,1,major_required,verified,student_study_plan_p2,verified,true
+0142492,مشروع التخرج,3,major_required,verified,student_study_plan_p2,verified,true
+0112212,تراكيب البيانات,3,major_family_required,verified,student_study_plan_p2,verified,true
+0112313,الخوارزميات,3,major_family_required,verified,student_study_plan_p2,verified,true
+0142210,نظم الحوسبة لعلم البيانات والذكاء الاصطناعي,3,major_family_required,verified,student_study_plan_p2,verified,true
+0142211,الإحصاء والاحتمالات في الذكاء الاصطناعي,3,major_family_required,verified,student_study_plan_p2,verified,true
+0142220,برمجة علوم البيانات والذكاء الاصطناعي (1),3,major_family_required,verified,student_study_plan_p2,verified,true
+0142230,أساسيات علم البيانات,3,major_family_required,verified,student_study_plan_p2,verified,true
+0142231,أساسيات الذكاء الاصطناعي,3,major_family_required,verified,student_study_plan_p2,verified,true
+0142232,التعلم الآلي,3,major_family_required,verified,student_study_plan_p2,verified,true
+0142251,قواعد البيانات,3,major_family_required,verified,student_study_plan_p2,verified,true
+0142321,برمجة علوم البيانات والذكاء الاصطناعي (2),3,major_family_required,verified,student_study_plan_p2,verified,true
+0142433,البيانات الضخمة,3,major_family_required,verified,student_study_plan_p3,verified,true
+0101221,جبر خطي (1),3,supporting_required,verified,student_study_plan_p2,verified,true
+0101272,تحليل عددي (1),3,supporting_required,verified,student_study_plan_p2,verified,true
+0142337,أمن البيانات,3,major_elective,verified,student_study_plan_p2,verified,true
+0142338,معالجة الصور الرقمية,3,major_elective,verified,student_study_plan_p2,verified,true
+0142339,قواعد البيانات المتقدمة,3,major_elective,verified,student_study_plan_p2,verified,true
+0142410,نظرية الألعاب,3,major_elective,verified,student_study_plan_p2,verified,true
+0142411,تطبيقات إنترنت الأشياء,3,major_elective,verified,student_study_plan_p2,verified,true
+0142431,النظم المبنية على الموقع,3,major_elective,verified,student_study_plan_p2,verified,true
+0142450,تحليلات البيانات المتقدمة,3,major_elective,verified,student_study_plan_p2,verified,true
+0142451,مواضيع مختارة في الذكاء الاصطناعي (1),3,major_elective,verified,student_study_plan_p2,verified,true
+0142453,مواضيع مختارة في الذكاء الاصطناعي (2),3,major_elective,verified,student_study_plan_p2,verified,true
+0120001,مهارات الحاسوب الاستدراكية,3,remedial,verified,student_study_plan_p2,verified,true
+0420001,اللغة العربية الاستدراكية,3,remedial,verified,student_study_plan_p2,verified,true
+0420002,اللغة الإنجليزية الاستدراكية,3,remedial,verified,student_study_plan_p2,verified,true
