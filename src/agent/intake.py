@@ -16,6 +16,7 @@ from src.knowledge.course_matcher import match_course
 from langchain_core.exceptions import OutputParserException
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError
 from src.contracts import AcademicContext
+from src.core.academic_rules import load_academic_rules
 
 ARABIC_DIGITS = str.maketrans(
     "٠١٢٣٤٥٦٧٨٩",
@@ -604,9 +605,105 @@ def _ground_academic_context(
             )
         context["exempted_course_ids"] = normalized_exemptions
 
-    if candidate.placement_exam_scores or candidate.target_credit_hours is not None:
+    if candidate.placement_exam_scores:
+        rules = load_academic_rules()
+
+        exam_aliases = {
+            "computer": (
+                "\u0627\u0644\u062d\u0627\u0633\u0648\u0628",
+                "\u062d\u0627\u0633\u0648\u0628",
+                "\u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631",
+                "\u0643\u0645\u0628\u064a\u0648\u062a\u0631",
+                "computer",
+            ),
+            "arabic": (
+                "\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+                "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+                "\u0627\u0644\u0639\u0631\u0628\u064a",
+                "arabic",
+            ),
+            "english": (
+                "\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629",
+                "\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0627\u0646\u062c\u0644\u064a\u0632\u064a\u0629",
+                "\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629",
+                "\u0627\u0644\u0627\u0646\u062c\u0644\u064a\u0632\u064a\u0629",
+                "english",
+            ),
+        }
+
+        markers = "|".join(map(re.escape, (
+            "\u0627\u0645\u062a\u062d\u0627\u0646",
+            "\u0627\u062e\u062a\u0628\u0627\u0631",
+        )))
+        level = re.escape("\u0645\u0633\u062a\u0648\u0649")
+        in_words = "|".join(map(re.escape, (
+            "\u0641\u064a", "in", "on"
+        )))
+        score_words = "|".join(map(re.escape, (
+            "\u062c\u0628\u062a",
+            "\u0639\u0644\u0627\u0645\u062a\u064a",
+            "\u062f\u0631\u062c\u062a\u064a",
+            "\u0646\u062a\u064a\u062c\u062a\u064a",
+            "score", "scored", "is", "was",
+        )))
+
+        normalized_message = _ascii_text(student_message).casefold()
+        grounded_scores: dict[str, int] = {}
+
+        for exam, score in candidate.placement_exam_scores.items():
+            if (
+                exam not in rules.placement_exams
+                or exam not in exam_aliases
+                or isinstance(score, bool)
+                or not isinstance(score, int)
+                or not rules.placement_score_min <= score <= rules.placement_score_max
+            ):
+                raise AcademicContextGroundingError(
+                    "Unknown placement exam or invalid score."
+                )
+
+            aliases = "|".join(
+                re.escape(alias) for alias in exam_aliases[exam]
+            )
+
+            exam_phrase = (
+                rf"(?:\b(?:{markers})\s+"
+                rf"(?:{level}\s+)?(?:{aliases})\b"
+                rf"|\b(?:{aliases})\s+"
+                rf"(?:placement\s+)?(?:exam|test)\b)"
+            )
+
+            before = (
+                rf"(?<![\d.])(?P<score>\d{{1,3}})(?![\d.])\s+"
+                rf"(?:(?:{in_words})\s+)?{exam_phrase}"
+            )
+
+            after = (
+                rf"{exam_phrase}\s*"
+                rf"(?:[:=]\s*|(?:{score_words})\s+)?"
+                rf"(?<![\d.])(?P<score>\d{{1,3}})(?![\d.])"
+            )
+
+            explicit_scores = {
+                int(match.group("score"))
+                for pattern in (before, after)
+                for match in re.finditer(
+                    pattern, normalized_message, re.IGNORECASE
+                )
+            }
+
+            if explicit_scores != {score}:
+                raise AcademicContextGroundingError(
+                    "Placement score was not explicitly tied to its exam."
+                )
+
+            grounded_scores[exam] = score
+
+        context["placement_exam_scores"] = grounded_scores
+
+    if candidate.target_credit_hours is not None:
         raise AcademicContextGroundingError(
-            "Placement scores and target hours are not safely grounded yet."
+            "Target credit hours are not safely grounded yet."
         )
     if candidate.study_level is not None:
         if not candidate.study_level.strip() or candidate.study_level.casefold() not in student_message.casefold():
@@ -883,6 +980,25 @@ def extract_intake_data(state: AdvisorState) -> dict:
             extraction.completed_course_ids,
             extraction.completed_course_references,
         )
+
+        from src.agent.completed_course_grounding import (
+            completed_references_grounded,
+        )
+
+        if completed_ids and not completed_references_grounded(
+            completed_ids, student_message
+        ):
+            return {
+                "intake_status": "needs_clarification",
+                "resolved_request": None,
+                "needs_clarification": True,
+                "clarification_question": (
+                    "\u0634\u0648 \u0627\u0644\u0645\u0648\u0627\u062f "
+                    "\u0627\u0644\u0644\u064a \u0646\u062c\u062d\u062a "
+                    "\u0641\u064a\u0647\u0627\u061f"
+                ),
+            }
+
 
         desired_ids = _resolve_course_references(
             extraction.desired_course_ids,

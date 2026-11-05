@@ -710,6 +710,26 @@ def resolve_understood_request(state: object) -> dict[str, object]:
                 ),
             }
 
+        from src.agent.completed_course_grounding import (
+            completed_references_grounded,
+        )
+
+        student_text = "\n".join(
+            state_mapping.get("active_request_messages") or []
+        )
+        if not completed_references_grounded(
+            candidate.completed_course_references, student_text
+        ):
+            return {
+                "request_understanding_status": "needs_clarification",
+                "intake_status": "needs_clarification",
+                "resolved_request": None,
+                "needs_clarification": True,
+                "clarification_question": (
+                    "\u064a\u0631\u062c\u0649 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0627\u062f \u0627\u0644\u062a\u064a \u0646\u062c\u062d\u062a \u0641\u064a\u0647\u0627 \u0628\u0627\u0644\u0641\u0639\u0644\u060c \u0648\u0644\u064a\u0633 \u0627\u0644\u0645\u0648\u0627\u062f \u0627\u0644\u0645\u0633\u062c\u0644\u0629 \u062d\u0627\u0644\u064a\u064b\u0627."
+                ),
+            }
+
         completed_ids = _resolve_course_references(
             [], candidate.completed_course_references
         )

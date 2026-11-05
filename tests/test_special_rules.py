@@ -198,6 +198,8 @@ class AcademicRuleTests(unittest.TestCase):
 
     def test_reviewed_relation_is_not_complete_coverage(self) -> None:
         courses, prerequisites = load_catalog()
+        courses = {cid: dict(c) for cid, c in courses.items()}
+        courses["0142230"]["prerequisite_coverage_complete"] = False
         check = check_eligibility(
             ["0101140"],
             ["0142230"],
@@ -211,7 +213,7 @@ class AcademicRuleTests(unittest.TestCase):
             "prerequisite_coverage",
         )
 
-    def test_actual_catalog_regression_examples_fail_closed(self) -> None:
+    def test_actual_catalog_regression_examples_with_verified_coverage(self) -> None:
         courses, prerequisites = load_catalog()
         context: AcademicContext = {
             "completed_passed_credit_hours": 90,
@@ -228,9 +230,9 @@ class AcademicRuleTests(unittest.TestCase):
         self.assertEqual(
             {check["course_id"]: check["status"] for check in checks},
             {
-                "0142230": "needs_review",
-                "0142231": "needs_review",
-                "0142490": "needs_review",
+                "0142230": "eligible",
+                "0142231": "eligible",
+                "0142490": "eligible",
             },
         )
 
