@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-11-04 (remote state and tests refreshed)
+**Status baseline:** 2026-11-06 (remote state refreshed; Core safety fixes verified locally)
 
 ## 1. Mission
 
@@ -13,15 +13,15 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 
 ## 2. Current baseline — verify, do not assume
 
-| Area                  | Baseline status (2026-11-04)                                                         |
+| Area                  | Baseline status (2026-11-06)                                                         |
 | --------------------- | ------------------------------------------------------------------------------------ |
-| Academic catalog      | 61 courses, 37 prerequisite relations integrated                                     |
+| Academic catalog      | 61 courses with project-approved complete coverage; 37 prerequisite relations integrated |
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Current local run: `python -m pytest -q` — **69 passed** |
+| Tests                 | Current local run: `python -m pytest -q` — **159 passed** (includes uncommitted Core safety fixes) |
 | Agent                 | PR #7 merged and reviewed; full LangGraph smoke passes with controlled fake models  |
-| Evidence/RAG          | RG-08 not integrated                                                                 |
+| Evidence/RAG          | PR #8 pre-RAG coverage/grounding integrated; RG-08 syllabus evidence retrieval remains not integrated |
 | UI                    | No current web frontend; technology not selected. Streamlit removed                  |
 | Release               | Newer integration work is **not merged into `main`**                         |
 
@@ -61,6 +61,8 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-04 — Stabilize interfaces.** Document required `AuditRequest.academic_context` inputs, `CourseCheck` statuses/conditions, source refs, and fallback errors for teammate integration. Review compatibility; **do not edit `src/agent/**` or `src/knowledge/**`.** **Done when:** a small synthetic request and expected report shape are documented/tested.
 - [X] **AM-05 — Prepare integration gate.** Build a short review checklist for pending Agent, Matcher, source data, and RAG PRs; record what tests must pass. **Done when:** review criteria are ready without prematurely merging.
 - [X] **AM-11 — Optimize Codex workflow.** Create only the project-local alignment, Core-safety, and regression skills needed for recurring RegisterGuard work; add a concise team reference and a read-only Git snapshot helper. **Done:** all skill validators, helper checks, and the existing test gates pass; no application or teammate-owned source changed.
+
+- [X] **AM-03B — Core review items 1–4.** DONE locally on `integration/Ammar` by Ammar's explicit request. Validate placement action order and direct-call catalog records; explain/cite successful conditions using the existing contract. New safety suite: 57 passed; full suite: 159 passed. Uncommitted and not pushed.
 
 ### LATER: Only when teammate dependencies are available
 
@@ -843,5 +845,31 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Result:** 59 items removed (10 directories and 49 bytecode files). `rtk/history.db`, source, data, tests, docs, and project skills were preserved.
 - **Verification:** No cleanup targets remain; `git diff --check` - PASS. Tests were not rerun because only ignored caches and empty output directories were removed.
 - **Next:** Continue normal development; caches will be recreated automatically when tools run.
+
+### 2026-11-06 - AM-06 - Review and integrate Khaled PR #8 pre-RAG work
+
+- **Branch:** `integration/Ammar` at `c648db7`; synchronized with `origin/integration/Ammar` after merge.
+- **Status:** IN PROGRESS for AM-06; PR #8 pre-RAG review and integration complete, but RG-08 syllabus evidence retrieval is still outstanding.
+- **Change:** Reviewed and merged PR #8 into `integration/Ammar`, adding project-approved prerequisite coverage for all 61 courses, completed-course grounding safeguards, placement-score grounding, academic-rule freshness coverage, Arabic/Persian digit handling, and regression documentation/tests.
+- **Files:** `data/plan/courses.csv`, `docs/PRE_RAG_INTEGRATION_VALIDATION.md`, `src/agent/completed_course_grounding.py`, `src/agent/freshness.py`, `src/agent/intake.py`, `src/agent/request_understanding.py`, `src/knowledge/RG07_HANDOFF.md`, and five regression-test updates/additions.
+- **Tests:** PR-head `python -m pytest -q` - PASS (102); focused PR8 tests - PASS (65); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS; Matcher unittest - PASS (30); interface unittest - PASS (2).
+- **Other branches reviewed:** PR #8 `fix/khaled-pre-rag-integration` at `a954339`; target `integration/Ammar` at `a05769d` before merge; PR had no submitted reviews or comments; remote refreshed successfully.
+- **Merge:** PR #8 merged into `integration/Ammar` as `c648db7`; no README file was changed by the PR. Not merged into `main`.
+- **What Ammar learned:** The Core can now use the project-approved complete prerequisite-coverage flags, while the Agent rejects unsupported completed-course claims and stale academic context. RG-08 syllabus retrieval and independent university certification are still separate work.
+- **Next:** AM-06 continuation - review Khaled's RG-08 evidence retrieval/source references when that PR is available, then run the release audit only after the remaining blockers are resolved.
+
+### 2026-11-06 - AM-03B - Core safety review items 1–4
+
+- **Branch:** `integration/Ammar` at `da50c31`, synchronized with origin before editing; 31 commits ahead of `origin/main`. Ammar explicitly requested these edits directly on the integration branch.
+- **Status:** DONE locally; uncommitted and not pushed. Existing roadmap and team-alignment edits were preserved.
+- **Findings reproduced:** The initial new regression run had 41 failures and 11 passes against the existing implementation. Swapped placement actions were accepted, direct checker calls bypassed structural validation, and successful special-condition checks omitted explanations/citations.
+- **Change:** Enforced score-to-action ordering while allowing JSON row reordering; validated catalog containers, field types, sources, duplicate edges, and cycles at the direct checker boundary; kept absent coverage fail-closed for older callers. Successful results now explain and cite applicable passed conditions in existing `reason` and `source_refs` fields; `unmet_conditions` remains empty on success.
+- **Files:** `src/core/academic_rules.py`, `src/core/catalog.py`, `src/core/checker.py`, `src/core/README.md`, `tests/test_core_safety_review.py`, `AMMAR_CODEX_ROADMAP.md`.
+- **Tests:** Baseline full suite: 102 passed. Final new regression suite: 57 passed. Final `python -m pytest -q`: 159 passed, including Agent integration, shared interfaces, and Matcher tests. `python -m compileall -q src tests`: PASS. `git diff --check`: PASS.
+- **Branch/PR comparison:** Fetch succeeded; GitHub reported no open PRs. Khaled's PR8 source `a954339` and Abdullah's integrated Agent source `46fe613` contain no commits beyond this integration history. No teammate source/data, contracts, or dependency files were edited.
+- **Team impact:** Abdullah receives richer explanations with unchanged result keys. Khaled's valid catalog continues to load. Malformed catalogs cause every requested course to return `needs_review`, because even unrequested records can affect elective counting. Source validation checks presence/type, not independent policy certification.
+- **Input -> processing -> output:** Synthetic request plus catalog/rules -> validate records and evaluate deterministic conditions -> safe status, explanation, and citations.
+- **Merge:** REVIEW READY locally; no commit, push, or merge performed. Release to `main` still requires the remaining integration/release work.
+- **Next:** Review item 5 (GitHub Actions checks). Items 5–10 were not implemented as part of the approved items 1–4 scope; RG-08 remains a separate team dependency.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

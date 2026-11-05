@@ -40,6 +40,21 @@ A reviewed prerequisite row is not automatically proof that the complete set
 of prerequisites is known. Eligibility requires both reviewed rows and an
 explicit `prerequisite_coverage_complete` confirmation from the data owner.
 
+Direct `check_eligibility()` calls validate the in-memory catalog and
+prerequisite records before making decisions, even when the CSV loader was
+not used. Supplied coverage must be a real boolean; `"false"`, `"true"`, and
+`1` are invalid. Missing coverage remains unknown for older callers. Invalid
+record types, missing or blank sources, duplicate edges, and dependency cycles
+return `needs_review` for every requested course, with a `course_review`
+condition and validation details. These errors carry no invented citation.
+The entire catalog is checked because unrequested records can affect elective
+counts. An unresolved external prerequisite still produces `needs_review`
+for the affected course.
+
+Placement ranges must map increasing scores to no exemption, remedial-only
+exemption, then both exemptions. Reordering complete JSON rows is allowed;
+swapping actions between score ranges is rejected by the rules loader.
+
 ## Shared interface contract
 
 `AuditRequest` is the input boundary shared with the Agent:
@@ -74,6 +89,13 @@ Statuses are `eligible`, `ineligible`, `already_completed`, or `needs_review`.
 An unmet condition has a stable code, `failed` or `unknown` status, a valid
 `source_ref`, and a plain-English reason. A missing, ambiguous, unreviewed, or
 unsupported fact must never produce `eligible`.
+
+Successful checks explain the applicable passed credit-hour, approval,
+final-semester, elective, and placement conditions in `reason` and include
+their rule sources in `source_refs`, alongside prerequisite evidence.
+`unmet_conditions` remains empty on success. The shared result fields and
+status values are unchanged, so Agent callers can use the richer explanation
+without changing their interface.
 
 The surrounding `AuditReport` keeps the fixed keys `checks`, `alternatives`,
 `retrieved_evidence`, `answer`, and `warnings`. A fallback error report must

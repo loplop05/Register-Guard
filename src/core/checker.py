@@ -15,6 +15,7 @@ from src.contracts import (
     Prerequisite,
 )
 from src.core.academic_rules import AcademicRules, load_academic_rules
+from src.core.catalog import validate_catalog
 from src.core.context_rules import (
     major_elective_issue,
     placement_status,
@@ -158,6 +159,46 @@ def _check(
     }
 
 
+def _eligible_check(
+    course: Course,
+    academic_rules: AcademicRules,
+    prerequisite_reason: str,
+    source_refs: list[str],
+    *,
+    placement_not_exempted: bool,
+) -> CourseCheck:
+    """Explain passed conditions using the existing result contract.
+
+    Call only after all applicable checks pass. Successful conditions belong
+    in the explanation and citations, never in unmet_conditions.
+    """
+
+    course_id = course["course_id"]
+    reasons = [prerequisite_reason]
+    refs = [course["source_ref"], *source_refs]
+    if course_id in academic_rules.credit_approval_course_ids:
+        reasons.append(
+            f"At least {academic_rules.minimum_completed_passed_credit_hours} "
+            "completed and passed credit hours confirmed; department approval confirmed."
+        )
+        refs.append(academic_rules.credit_approval_source_ref)
+    if course_id in academic_rules.final_semester_course_ids:
+        reasons.append("Final semester requirement satisfied.")
+        refs.append(academic_rules.final_semester_source_refs[course_id])
+    if course["category"] == academic_rules.major_elective_category:
+        reasons.append(
+            "Completed and requested major electives are within the limit of "
+            f"{academic_rules.maximum_major_elective_courses}."
+        )
+        refs.append(academic_rules.elective_source_ref)
+    if placement_not_exempted:
+        reasons.append("Placement status confirmed: this course is not waived.")
+        refs.append(academic_rules.placement_source_ref)
+    return _check(
+        course_id, "eligible", " ".join(reasons), source_refs=_unique_refs(*refs)
+    )
+
+
 def check_eligibility(
     completed_course_ids: list[str],
     desired_course_ids: list[str],
@@ -172,10 +213,26 @@ def check_eligibility(
     Existing four-argument callers remain valid. Restricted courses fail
     closed when the optional academic context is missing. Desired courses are
     never added to the completed set, so same-term requests cannot satisfy a
-    prerequisite.
+    prerequisite. Malformed catalog records return needs_review for the whole
+    request; an omitted coverage flag remains an unknown course-level fact.
     """
 
     rules_data = academic_rules or load_academic_rules()
+    # Direct callers can bypass the CSV loader. Validate the complete catalog
+    # because even an unrequested course can affect the elective count.
+    catalog_errors = [
+        error for error in validate_catalog(courses, prerequisites)
+        if not error.startswith("warning:")
+    ]
+    if catalog_errors:
+        reason = "Catalog data failed validation. " + " ".join(catalog_errors)
+        return [
+            _check(
+                str(course_id), "needs_review", reason,
+                unmet_conditions=[_issue("course_review", "unknown", "", reason)],
+            )
+            for course_id in desired_course_ids
+        ]
     completed = {
         course_id
         for course_id in completed_course_ids
@@ -331,7 +388,7 @@ def check_eligibility(
         )
         if (
             course["prerequisite_review_status"] != "verified"
-            or not coverage_is_complete
+            or coverage_is_complete is not True
         ):
             reason = "Full prerequisite coverage for this course is not confirmed."
             checks.append(
@@ -407,11 +464,12 @@ def check_eligibility(
 
         if not rules:
             checks.append(
-                _check(
-                    course_id,
-                    "eligible",
+                _eligible_check(
+                    course,
+                    rules_data,
                     "Course has confirmed complete coverage and no applicable prerequisite rule.",
                     source_refs=_unique_refs(course["source_ref"]),
+                    placement_not_exempted=course_placement_status == "not_exempted",
                 )
             )
             continue
@@ -480,15 +538,15 @@ def check_eligibility(
             )
             continue
 
-        satisfaction_reason = (
+        satisfaction_reason = "Complete prerequisite coverage confirmed. " + (
             f"Verified prerequisite satisfied by placement exemption: {required_id}."
             if required_id in placement_exemptions
             else f"Verified prerequisite completed: {required_id}."
         )
         checks.append(
-            _check(
-                course_id,
-                "eligible",
+            _eligible_check(
+                course,
+                rules_data,
                 satisfaction_reason,
                 source_refs=_unique_refs(
                     rule["source_ref"],
@@ -496,6 +554,7 @@ def check_eligibility(
                     if required_id in placement_exemptions
                     else "",
                 ),
+                placement_not_exempted=course_placement_status == "not_exempted",
             )
         )
 

@@ -36,14 +36,18 @@ _PREREQUISITE_COLUMNS = (
     "review_status",
     "source_ref",
 )
-_VALID_REVIEW_STATUSES = {"verified", "needs_review"}
+_VALID_REVIEW_STATUSES = ("verified", "needs_review")
 _COURSE_ID_PATTERN = re.compile(r"^\d{7}$")
 
 
-def _is_course_id(value: str) -> bool:
+def _is_course_id(value: object) -> bool:
     """Return whether a course ID preserves the required seven digits."""
 
-    return bool(_COURSE_ID_PATTERN.fullmatch(value))
+    return isinstance(value, str) and bool(_COURSE_ID_PATTERN.fullmatch(value))
+
+
+def _has_text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
 
 
 class CatalogValidationError(ValueError):
@@ -270,19 +274,27 @@ def validate_catalog(
     """Return structural and review-status issues found in an in-memory catalog."""
 
     errors: list[str] = []
+    if not isinstance(courses, dict):
+        return ["courses must be a course-ID mapping"]
+    if not isinstance(rules, list):
+        return ["prerequisites must be a list of records"]
     for course_id, course in courses.items():
         if not _is_course_id(course_id):
             errors.append(f"course key {course_id!r} must be a seven-digit string")
+        if not isinstance(course, dict):
+            errors.append(f"course {course_id!r} must be a record")
+            continue
         if course.get("course_id") != course_id:
             errors.append(f"course key {course_id!r} does not match its course_id")
-        if not course.get("name_ar"):
-            errors.append(f"course {course_id}: name_ar is required")
-        if course.get("credits") is not None and (
-            not isinstance(course.get("credits"), int) or course.get("credits", 0) < 0
+        for field in ("name_ar", "category", "source_ref"):
+            if not _has_text(course.get(field)):
+                errors.append(f"course {course_id}: {field} must be non-empty text")
+        credits = course.get("credits")
+        if "credits" not in course or (
+            credits is not None
+            and (isinstance(credits, bool) or not isinstance(credits, int) or credits < 0)
         ):
             errors.append(f"course {course_id}: credits must be a non-negative integer or None")
-        if not course.get("source_ref"):
-            errors.append(f"course {course_id}: source_ref is required")
         if course.get("review_status") not in _VALID_REVIEW_STATUSES:
             errors.append(f"course {course_id}: invalid review_status")
         elif course["review_status"] == "needs_review":
@@ -293,27 +305,36 @@ def validate_catalog(
             errors.append(
                 f"warning: course {course_id} prerequisite coverage is marked needs_review"
             )
-        if not isinstance(course.get("prerequisite_coverage_complete"), bool):
+        # Older callers may omit coverage; omission stays unknown. A supplied
+        # value must be a real bool, never a truthy string or integer.
+        coverage = course.get("prerequisite_coverage_complete", False)
+        if not isinstance(coverage, bool):
             errors.append(
                 f"course {course_id}: prerequisite_coverage_complete must be boolean"
             )
-        elif not course["prerequisite_coverage_complete"]:
+        elif not coverage:
             errors.append(
                 f"warning: course {course_id} full prerequisite coverage is not confirmed"
             )
 
     seen_rules: set[tuple[str, str]] = set()
-    for rule in rules:
+    valid_edges: list[Prerequisite] = []
+    for index, rule in enumerate(rules):
+        if not isinstance(rule, dict):
+            errors.append(f"prerequisite {index} must be a record")
+            continue
         course_id = rule.get("course_id", "")
         required_id = rule.get("required_course_id", "")
-        pair = (course_id, required_id)
-        if pair in seen_rules:
-            errors.append(f"duplicate prerequisite {course_id} <- {required_id}")
-        seen_rules.add(pair)
         if not _is_course_id(course_id) or not _is_course_id(required_id):
             errors.append(
                 f"prerequisite IDs must be seven-digit strings: {course_id} <- {required_id}"
             )
+            continue
+        valid_edges.append(rule)
+        pair = (course_id, required_id)
+        if pair in seen_rules:
+            errors.append(f"duplicate prerequisite {course_id} <- {required_id}")
+        seen_rules.add(pair)
         if course_id not in courses:
             errors.append(f"prerequisite refers to unknown course {course_id}")
         if required_id not in courses:
@@ -332,10 +353,10 @@ def validate_catalog(
             errors.append(
                 f"warning: prerequisite {course_id} <- {required_id} is marked needs_review"
             )
-        if not rule.get("source_ref"):
-            errors.append(f"prerequisite {course_id} <- {required_id}: source_ref is required")
+        if not _has_text(rule.get("source_ref")):
+            errors.append(f"prerequisite {course_id} <- {required_id}: source_ref must be non-empty text")
 
-    for cycle in _find_cycles(courses, rules):
+    for cycle in _find_cycles(courses, valid_edges):
         errors.append(f"dependency cycle detected: {cycle}")
     return errors
 

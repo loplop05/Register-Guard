@@ -239,12 +239,12 @@ def load_academic_rules(path: str | Path | None = None) -> AcademicRules:
         ranges_by_action[action] = (result_min, result_max)
         ordered_ranges.append((result_min, result_max))
 
-    required_actions = {
+    required_actions = (
         "must_take_and_pass_remedial_course",
         "remedial_waived_following_course_can_be_taken",
         "remedial_and_following_course_waived",
-    }
-    if set(ranges_by_action) != required_actions:
+    )
+    if set(ranges_by_action) != set(required_actions):
         raise AcademicRulesValidationError(
             "placement results must define the three reviewed actions"
         )
@@ -262,6 +262,13 @@ def load_academic_rules(path: str | Path | None = None) -> AcademicRules:
             raise AcademicRulesValidationError(
                 "placement result ranges must be contiguous"
             )
+
+    # Threshold-based evaluation is safe only when higher scores grant more
+    # exemptions. JSON row order is irrelevant; action-to-range order is not.
+    if [ranges_by_action[action] for action in required_actions] != ordered_ranges:
+        raise AcademicRulesValidationError(
+            "placement actions must follow increasing score order"
+        )
 
     remedial_waiver_min = ranges_by_action[
         "remedial_waived_following_course_can_be_taken"
