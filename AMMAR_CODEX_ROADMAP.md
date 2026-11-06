@@ -61,7 +61,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-04 — Stabilize interfaces.** Document required `AuditRequest.academic_context` inputs, `CourseCheck` statuses/conditions, source refs, and fallback errors for teammate integration. Review compatibility; **do not edit `src/agent/**` or `src/knowledge/**`.** **Done when:** a small synthetic request and expected report shape are documented/tested.
 - [X] **AM-05 — Prepare integration gate.** Build a short review checklist for pending Agent, Matcher, source data, and RAG PRs; record what tests must pass. **Done when:** review criteria are ready without prematurely merging.
 - [X] **AM-11 — Optimize Codex workflow.** Create only the project-local alignment, Core-safety, and regression skills needed for recurring RegisterGuard work; add a concise team reference and a read-only Git snapshot helper. **Done:** all skill validators, helper checks, and the existing test gates pass; no application or teammate-owned source changed.
-- [X] **AM-12 — Install RegisterGuard UI Director.** Add the supplied project-local UI skill on an Ammar feature branch, align its implementation reference with the current repository and contract, and validate it without changing product code. **Done locally:** skill validation and 159 project tests passed; no commit or push.
+- [X] **AM-12 — Install RegisterGuard UI Director.** Add the supplied project-local UI skill on an Ammar feature branch, align its implementation reference with the current repository and contract, and validate it without changing product code. **Published:** skill validation and 159 project tests passed; branch `feat/ammar-ui-director-skill` pushed to origin on 2026-11-07.
 - [ ] **AM-13 — Prepare a document-based UI specification.** Use only the supplied UI Director references to define the student flow, screen content, and key interaction states before UI code. Any future visual review must be labeled separately and based on actual screens.
 
 - [X] **AM-03B — Core review items 1–4.** DONE locally on `integration/Ammar` by Ammar's explicit request. Validate placement action order and direct-call catalog records; explain/cite successful conditions using the existing contract. New safety suite: 57 passed; full suite: 159 passed. Uncommitted and not pushed.
@@ -883,5 +883,14 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** The skill preserves Core eligibility authority and existing Agent/knowledge boundaries. It does not choose a web technology or start AM-09.
 - **Merge:** DO NOT MERGE YET; the change is local and needs Ammar's review before any commit, push, PR, or integration.
 - **Next:** AM-13 - prepare a document-based UI specification from the supplied references; keep AM-09 implementation blocked until technology and ownership are confirmed against current team state.
+
+### 2026-11-07 - AM-12 - Publish UI Director branch
+
+- **Authorization:** Ammar explicitly requested publication of `feat/ammar-ui-director-skill`.
+- **Branch:** The first commit, `a7cfe58`, contains only the five UI Director skill files and this roadmap. `git ls-remote --heads origin feat/ammar-ui-director-skill` matched local `HEAD` after the push.
+- **Verification:** `quick_validate.py` - PASS (`Skill is valid!`); `python -m pytest -q` - PASS (159); `python -m compileall -q src tests .agents/skills/registerguard-ui-director` - PASS; staged `git diff --check` - PASS. No product code or teammate-owned files changed.
+- **Status:** Branch published to origin; no PR opened and no merge performed. This entry records the verified publication in a follow-up roadmap commit.
+- **Merge:** DO NOT MERGE YET; PR review and the project merge checklist have not been completed.
+- **Next:** AM-13 - prepare the document-based UI specification using only the supplied files.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
