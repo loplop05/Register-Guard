@@ -85,9 +85,9 @@ the combined completed and newly requested major electives to three.
 
 There is no web frontend or RG-08 evidence retrieval implementation yet.
 Abdullah's PR #7 Agent integration is merged and covered by synthetic boundary
-and full-graph tests. Khaled must still confirm complete prerequisite coverage
-before currently incomplete catalog rows can safely produce `eligible`, and
-RG-08 evidence retrieval is not integrated.
+and full-graph tests. Khaled's PR #8 added project-approved complete
+prerequisite coverage for all 61 pilot courses. This is not independent
+university certification; the Core still fails closed on incomplete coverage.
 
 ## Branch and PR workflow
 

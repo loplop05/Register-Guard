@@ -34,6 +34,10 @@ def _valid_course_id(value: object) -> bool:
     return isinstance(value, str) and bool(_COURSE_ID_PATTERN.fullmatch(value))
 
 
+def _valid_course_id_list(value: object) -> bool:
+    return isinstance(value, list) and all(_valid_course_id(item) for item in value)
+
+
 def _issue(
     code: ConditionCode,
     status: ConditionStatus,
@@ -217,6 +221,24 @@ def check_eligibility(
     request; an omitted coverage flag remains an unknown course-level fact.
     """
 
+    if not isinstance(desired_course_ids, list):
+        reason = "Desired course IDs must be a list of seven-digit strings."
+        return [
+            _check(
+                str(desired_course_ids), "needs_review", reason,
+                unmet_conditions=[_issue("invalid_course_id", "unknown", "", reason)],
+            )
+        ]
+    if not _valid_course_id_list(completed_course_ids):
+        reason = "Completed course IDs must be a list of seven-digit strings."
+        return [
+            _check(
+                str(course_id), "needs_review", reason,
+                unmet_conditions=[_issue("invalid_course_id", "unknown", "", reason)],
+            )
+            for course_id in desired_course_ids
+        ]
+
     rules_data = academic_rules or load_academic_rules()
     # Direct callers can bypass the CSV loader. Validate the complete catalog
     # because even an unrequested course can affect the elective count.
@@ -233,11 +255,7 @@ def check_eligibility(
             )
             for course_id in desired_course_ids
         ]
-    completed = {
-        course_id
-        for course_id in completed_course_ids
-        if _valid_course_id(course_id)
-    }
+    completed = set(completed_course_ids)
     placement_exemptions = resolve_placement_exemptions(
         academic_context,
         rules_data,

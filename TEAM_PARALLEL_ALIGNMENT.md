@@ -1,9 +1,9 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-11-06  (PR #8 review/merge, ref refresh, and test run completed)
-**Working branch:** `integration/Ammar`
-**Integration HEAD:** `c648db7` (`origin/integration/Ammar`)
-**Main base:** `origin/main` at `e715275` (six commits behind integration)
+**Last verified:** 2026-11-07 (remote refs, PRs, catalog coverage, and tests refreshed)
+**Working branch:** `feat/ammar-core-input-validation` (published feature branch)
+**Integration HEAD:** `d1342a4` (`origin/integration/Ammar`)
+**Main base:** `origin/main` at `e715275` (32 commits behind integration)
 
 This is a compact resume reference, not proof that a feature works. Re-run the
 baseline commands and inspect code before relying on any entry.
@@ -12,7 +12,8 @@ baseline commands and inspect code before relying on any entry.
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
-| Ammar | `integration/Ammar` -> `394acc3` | Shared integration branch; local baseline was clean before this workflow task. |
+| Ammar | `origin/integration/Ammar` -> `d1342a4` | Shared integration branch; current remote base for Ammar work. |
+| Ammar | `origin/feat/ammar-ui-director-skill` -> `8de7c63` | Published skill branch; not merged into integration. |
 | Ammar | `origin/main` -> `e715275` | Stable base; do not edit directly. |
 | Khaled | `origin/feat/khaled-data-rag` -> `bc497e3` | Historical data/RG-01–03 delivery; PR #5 is merged. No RG-08 implementation/API is present. |
 | Khaled | `origin/feat/khaled-course-matcher-rag` -> `bf3c1a1` | RG-07 source branch; PR #6 is merged into integration. |
@@ -21,8 +22,8 @@ baseline commands and inspect code before relying on any entry.
 | Abdullah | `origin/feat/abdullah-agent` -> `c3e111a` | Older WIP branch with unreviewed/divergent Agent and demo/data changes; do not integrate silently. |
 | Abdullah | `origin/feat/abdullah-agent-pr` -> `2cf3267` | Historical branch; no current integration action. |
 
-GitHub read-only status: PRs #1–#8 are closed and merged; PR #8 merged into
-`integration/Ammar` as `c648db7`.
+GitHub read-only status: no open PRs; PRs #7 and #8 were verified as merged.
+PR #8 merged into `integration/Ammar` as `c648db7`.
 
 ## Verified interfaces and ownership
 
@@ -61,29 +62,34 @@ GitHub read-only status: PRs #1–#8 are closed and merged; PR #8 merged into
 - Abdullah WIP refs: `c3e111a` -> `origin/feat/abdullah-agent` and `2cf3267` -> `origin/feat/abdullah-agent-pr`: **no new commits or files**.
 - Khaled pre-RAG ref: PR #8 head `a954339` was reviewed and merged into `integration/Ammar` as `c648db7`; 13 changed files, no README file changed.
 - GitHub PR #8 status: **closed and merged**; no new PR was created by this task.
-- New compatibility problems: **none found**.
-- Ammar-only Core/Contracts improvements: **none justified by new teammate changes**; no code was modified.
+- New compatibility problems from teammate branches: **none found**.
+- AM-14 addresses a separately reproduced Core input-validation defect on Ammar's local branch; no teammate source was modified.
+- Ammar's AM-14 branch validates request ID lists and is published separately from integration. Full local suite: 168 passed.
 
 ## Current blockers and next action
 
 - Khaled must deliver a real RG-08 API and reviewed evidence metadata before RG-08 review. PR #8 provides project-approved coverage confirmation, not independent university certification.
-- UI technology and ownership are undecided; no UI implementation is authorized.
+- UI technology is undecided. Current `AGENTS.md` lists UI ownership as pending, while an older roadmap entry records agreement; confirm the current owner before implementation.
 - A final release audit and release PR to `main` are still pending.
 
-Next independent task: review Khaled's RG-08 evidence/retrieval delivery when a
-real branch or PR exists; otherwise continue only with safe release
-documentation or synthetic Core regression work.
+Next Ammar action: review the published Core, documentation, UI-specification,
+and workflow diff in a PR against integration. Review Khaled's RG-08 delivery
+when a real PR exists.
 
 ## Verification and workflow assets
 
 - Baseline checks: `git status --short --branch`, `git branch -vv`,
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
   `git diff --name-status origin/main...HEAD`.
-- Last documented full suite: `python -m pytest -q` -> 102 passed;
-  isolated Python 3.11 requirements check and compile check passed in the
-  roadmap. Re-run before using this as release evidence.
-- Project-local skills created in this task: `registerguard-alignment`,
-  `registerguard-core-safety`, and `registerguard-regression`.
+- Current `origin/integration/Ammar` baseline: `python -m pytest -q` -> 159 passed.
+  Current local AM-14 branch: `python -m pytest -q` -> 168 passed; Core safety
+  suite -> 66 passed; Agent integration -> 5 passed. The earlier isolated
+  Python 3.11 requirements check is recorded in the roadmap, not rerun here.
+- Project-local skills on integration: `registerguard-alignment`,
+  `registerguard-core-safety`, and `registerguard-regression`. The UI Director
+  skill is published on a separate Ammar feature branch.
+- AM-13 UI specification and AM-17 Python workflow are on Ammar's published
+  feature branch. The workflow has not run on GitHub.
 - GitHub connector was used read-only for PR state. No new MCP server was
   configured. External skills were inspected but not installed.
 

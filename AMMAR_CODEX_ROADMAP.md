@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-11-06 (remote state refreshed; Core safety fixes verified locally)
+**Status baseline:** 2026-11-07 (integration remote refreshed; Ammar-only local checks verified)
 
 ## 1. Mission
 
@@ -13,16 +13,16 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 
 ## 2. Current baseline — verify, do not assume
 
-| Area                  | Baseline status (2026-11-06)                                                         |
+| Area                  | Baseline status (2026-11-07)                                                         |
 | --------------------- | ------------------------------------------------------------------------------------ |
 | Academic catalog      | 61 courses with project-approved complete coverage; 37 prerequisite relations integrated |
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Current local run: `python -m pytest -q` — **159 passed** (includes uncommitted Core safety fixes) |
+| Tests                 | Integration baseline: **159 passed**; Ammar feature branch: **168 passed** |
 | Agent                 | PR #7 merged and reviewed; full LangGraph smoke passes with controlled fake models  |
 | Evidence/RAG          | PR #8 pre-RAG coverage/grounding integrated; RG-08 syllabus evidence retrieval remains not integrated |
-| UI                    | No current web frontend; technology not selected. Streamlit removed                  |
+| UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
 | Release               | Newer integration work is **not merged into `main`**                         |
 
 Never call a component "done" based only on a commit, file, or this table. Check current code, PRs, and test output first.
@@ -61,6 +61,11 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-04 — Stabilize interfaces.** Document required `AuditRequest.academic_context` inputs, `CourseCheck` statuses/conditions, source refs, and fallback errors for teammate integration. Review compatibility; **do not edit `src/agent/**` or `src/knowledge/**`.** **Done when:** a small synthetic request and expected report shape are documented/tested.
 - [X] **AM-05 — Prepare integration gate.** Build a short review checklist for pending Agent, Matcher, source data, and RAG PRs; record what tests must pass. **Done when:** review criteria are ready without prematurely merging.
 - [X] **AM-11 — Optimize Codex workflow.** Create only the project-local alignment, Core-safety, and regression skills needed for recurring RegisterGuard work; add a concise team reference and a read-only Git snapshot helper. **Done:** all skill validators, helper checks, and the existing test gates pass; no application or teammate-owned source changed.
+- [X] **AM-14 — Validate Core request ID lists.** Reject malformed completed-course input and malformed desired-course containers before eligibility or alternatives can be produced. **Verified:** 66 focused Core safety tests and 168 full tests passed; published on Ammar's feature branch.
+- [X] **AM-15 — Refresh current-state documentation.** Correct the README, integration checklist, and team alignment reference using PR #8, 61/61 project-approved coverage, current refs, and exact test output. **Published:** 168 tests passed; no teammate-owned files changed.
+- [X] **AM-13 — Prepare a document-based UI specification.** Define the student flow, screen content, states, contract mapping, RTL rules, and later visual gates using only the supplied UI Director references and current contracts. **Published:** `docs/UI_SCREEN_SPEC.md`; no UI code or Figma screen was reviewed.
+- [X] **AM-17 — Prepare automated Python PR checks.** Add an Ammar-owned GitHub Actions workflow for Python 3.11 dependency, test, and syntax checks on team PRs and integration/main pushes. **Published:** YAML parsed and 168 local tests passed; GitHub Actions run NOT RUN until a matching PR, target-branch push, or manual dispatch.
+- [X] **AM-18 — Publish the Ammar feature branch.** Commit the verified AM-14, AM-15, AM-13, and AM-17 changes on `feat/ammar-core-input-validation` and push that branch to `origin`. No merge or PR is included.
 
 - [X] **AM-03B — Core review items 1–4.** DONE locally on `integration/Ammar` by Ammar's explicit request. Validate placement action order and direct-call catalog records; explain/cite successful conditions using the existing contract. New safety suite: 57 passed; full suite: 159 passed. Uncommitted and not pushed.
 
@@ -871,5 +876,66 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Input -> processing -> output:** Synthetic request plus catalog/rules -> validate records and evaluate deterministic conditions -> safe status, explanation, and citations.
 - **Merge:** REVIEW READY locally; no commit, push, or merge performed. Release to `main` still requires the remaining integration/release work.
 - **Next:** Review item 5 (GitHub Actions checks). Items 5–10 were not implemented as part of the approved items 1–4 scope; RG-08 remains a separate team dependency.
+
+### 2026-11-07 - AM-14 - Fail-closed request ID lists
+
+- **Branch:** `feat/ammar-core-input-validation`, created from `origin/integration/Ammar` at `d1342a4`; fetch succeeded and GitHub reported no open PRs. Khaled's PR8 source and Abdullah's integrated Agent branch have no commits beyond integration.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Finding:** A scalar `completed_course_ids="0420151"` made an already completed course return `eligible`. New synthetic regressions reproduced nine failures before the fix.
+- **Change:** Validate completed-course ID lists and desired-course containers at the deterministic Core boundary. Invalid input returns `needs_review`; alternatives return an empty list. Valid four-argument callers and existing result keys remain supported.
+- **Files:** `src/core/checker.py`, `src/core/alternatives.py`, `tests/test_core_safety_review.py`, and this roadmap. No Khaled or Abdullah source files changed.
+- **Tests:** New focused regression before fix - FAIL (9); final `python -m pytest -q tests/test_core_safety_review.py` - PASS (66); `python -m pytest -q tests/test_agent_integration.py` - PASS (5); full `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Team impact:** Abdullah's direct Agent adapter now receives fail-closed Core checks for malformed request shapes. Khaled's catalog and source data are unchanged.
+- **Input -> processing -> output:** Synthetic course-ID lists -> validate shape and ID format before checking rules -> safe `needs_review` or the normal deterministic result.
+- **Merge:** DO NOT MERGE YET; this is local work and no PR review or release audit has been completed.
+- **Next:** AM-15 - refresh Ammar-owned current-state documentation while Khaled's RG-08 remains pending.
+
+### 2026-11-07 - AM-15 - Refresh current-state documentation
+
+- **Branch:** `feat/ammar-core-input-validation` from `origin/integration/Ammar` at `d1342a4`; remote refresh succeeded, GitHub reported no open PRs, and no new commits appeared on Khaled's PR8 or Abdullah's integrated Agent source branches.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Change:** Updated the root README, team alignment reference, and integration checklist to reflect PR #8's project-approved prerequisite coverage for all 61 courses, current branch refs, and measured tests. Historical roadmap entries were preserved. UI technology and current ownership remain unresolved in the active instructions.
+- **Files:** `README.md`, `TEAM_PARALLEL_ALIGNMENT.md`, `docs/INTEGRATION_GATE_CHECKLIST.md`, and this roadmap. Earlier AM-14 Core/test edits remain in the same working tree; no Khaled or Abdullah implementation files changed.
+- **Tests:** `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. Current catalog count: 61 courses, 37 prerequisite relations, and 61 complete-coverage flags.
+- **Team impact:** Khaled's RG-08 remains pending; Abdullah's Agent contract is unchanged. The checklist now distinguishes project-approved coverage from independent university certification.
+- **Input -> processing -> output:** Fresh Git/PR/test/catalog evidence -> update current documentation -> accurate team reference and merge gate.
+- **Merge:** DO NOT MERGE YET; changes are local, the UI-skill branch also edits the roadmap, and no PR review or release audit has occurred.
+- **Next:** AM-13 - prepare a document-based UI specification using the supplied files; keep UI implementation deferred.
+
+### 2026-11-07 - AM-13 - Document-based UI screen specification
+
+- **Branch:** `feat/ammar-core-input-validation` from `origin/integration/Ammar` at `d1342a4`; remote fetch succeeded and GitHub reported no open PRs. The published UI Director branch changes only its skill files and the roadmap relative to integration.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Change:** Added a four-view student journey with required selection, result, source/alternative, error, loading, and retry states. Mapped the existing `AuditRequest` and `AuditReport` fields, including optional academic facts, Core-only statuses, source limits, Arabic RTL, and LTR course IDs. This is a planning artifact; no frontend or Figma visual review was performed.
+- **Files:** `docs/UI_SCREEN_SPEC.md` and this roadmap. Earlier AM-14 and AM-15 local edits remain in the same working tree; no teammate implementation or data files changed.
+- **Verification:** Compared the specification with `src/contracts.py`, the published UI Director references, and a synthetic `run_advisor` report; `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. Browser screenshots and Figma review - NOT RUN because no frontend or Figma file is present.
+- **Team impact:** Khaled's RG-08 can add real evidence later without changing Core status. Abdullah's Agent continues to supply the report; the future UI must render it without inventing decisions.
+- **Input -> processing -> output:** Supplied design references plus current contracts -> define screens and states -> implementation-ready planning document.
+- **Merge:** DO NOT MERGE YET; work is local and no PR, UI ownership decision, or visual QA exists.
+- **Next:** Review an Ammar-owned automated test gate for team PRs while RG-08 remains pending.
+
+### 2026-11-07 - AM-17 - Prepare automated Python PR checks
+
+- **Branch:** `feat/ammar-core-input-validation` from `origin/integration/Ammar` at `d1342a4`; remote fetch succeeded and GitHub reported no open PRs. No newer Khaled or Abdullah commits appeared beyond integration.
+- **Status:** DONE locally; workflow not committed or pushed, so no GitHub Actions run exists yet.
+- **Change:** Added `.github/workflows/python-checks.yml` for PRs to `integration/Ammar` or `main`, pushes to those branches, and manual dispatch. It uses Python 3.11, existing requirements, `pip check`, the synthetic full suite, and compile checks. Permissions are read-only; no new project dependency was added.
+- **Files:** `.github/workflows/python-checks.yml` and this roadmap. Earlier AM-14, AM-15, and AM-13 edits remain local; no teammate source or academic data changed.
+- **Tests:** Local YAML parse - PASS (three events, six steps); `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. GitHub Actions execution - NOT RUN.
+- **Team impact:** Once published and integrated, the same Python gate can check Khaled and Abdullah PRs automatically. The workflow does not grant merge permission or certify academic sources.
+- **Input -> processing -> output:** A PR or target-branch push -> install current requirements and run checks -> visible pass/fail status on GitHub.
+- **Merge:** DO NOT MERGE YET; no workflow run or PR review exists, and Ammar must approve integration separately.
+- **Next:** Review the combined Ammar-only local diff and prepare a clean publication plan; keep RG-08 and teammate-owned modules untouched.
+
+### 2026-11-07 - AM-18 - Publish Ammar's feature branch
+
+- **Branch:** `feat/ammar-core-input-validation`, based on `origin/integration/Ammar` at `d1342a4`; remote fetch succeeded and GitHub showed no open PRs before publication.
+- **Status:** Published to `origin` by Ammar's explicit commit-and-push request; no PR or merge was made.
+- **Change:** Committed the previously verified AM-14 Core input guard, AM-15 documentation refresh, AM-13 UI screen specification, and AM-17 Python workflow as one Ammar-owned feature branch.
+- **Files:** `src/core/checker.py`, `src/core/alternatives.py`, `tests/test_core_safety_review.py`, `README.md`, `TEAM_PARALLEL_ALIGNMENT.md`, `docs/INTEGRATION_GATE_CHECKLIST.md`, `docs/UI_SCREEN_SPEC.md`, `.github/workflows/python-checks.yml`, and this roadmap.
+- **Verification:** `python -m pytest -q` - PASS (168); Core safety - PASS (66); Agent integration - PASS (5); compile check, YAML parse, and `git diff --check` - PASS. GitHub Actions run - NOT RUN at publication.
+- **Team impact:** No Khaled or Abdullah source/data files or contracts changed. The branch is ready for a separate PR review against `integration/Ammar`; the UI-skill branch also edits this roadmap and will need an overlap review.
+- **Input -> processing -> output:** Reviewed Ammar-owned diff -> commit and push the feature branch -> a remote branch that teammates can inspect.
+- **Merge:** DO NOT MERGE YET; there is no reviewed PR or GitHub Actions run, and `main` remains separate.
+- **Next:** Review a PR from this branch to `integration/Ammar` when requested; wait for Khaled's RG-08 delivery before its integration review.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

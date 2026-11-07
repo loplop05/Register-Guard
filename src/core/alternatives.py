@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from src.contracts import AcademicContext, Alternative, Course, Prerequisite
 from src.core.academic_rules import AcademicRules, load_academic_rules
-from src.core.checker import check_eligibility
+from src.core.checker import _valid_course_id_list, check_eligibility
 
 
 def find_alternatives(
@@ -19,7 +19,11 @@ def find_alternatives(
 ) -> list[Alternative]:
     """Return stable, currently eligible alternatives from the partial catalog."""
 
-    if limit <= 0:
+    if (
+        limit <= 0
+        or not _valid_course_id_list(completed_course_ids)
+        or not _valid_course_id_list(desired_course_ids)
+    ):
         return []
 
     completed = set(completed_course_ids)

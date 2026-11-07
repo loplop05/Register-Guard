@@ -124,6 +124,50 @@ def test_malformed_unrequested_record_blocks_decisions(rules):
     assert check['source_refs'] == []
 
 
+@pytest.mark.parametrize('completed_ids', [
+    '1000001', None, ['bad'], [123], {'course': '1000001'},
+])
+def test_malformed_completed_input_stays_needs_review(completed_ids, rules):
+    courses = {'1000001': make_course('1000001')}
+
+    check = check_eligibility(completed_ids, ['1000001'], courses, [],
+                              academic_rules=rules)[0]
+
+    assert check['status'] == 'needs_review'
+    assert check['unmet_conditions'][0]['code'] == 'invalid_course_id'
+    assert find_alternatives(completed_ids, [], courses, [],
+                             academic_rules=rules) == []
+
+
+@pytest.mark.parametrize('desired_ids', [
+    '1000001', None, {'course': '1000001'},
+])
+def test_malformed_desired_container_stays_needs_review(desired_ids, rules):
+    courses = {'1000001': make_course('1000001')}
+
+    checks = check_eligibility([], desired_ids, courses, [],
+                               academic_rules=rules)
+
+    assert len(checks) == 1
+    assert checks[0]['status'] == 'needs_review'
+    assert checks[0]['unmet_conditions'][0]['code'] == 'invalid_course_id'
+    assert find_alternatives([], desired_ids, courses, [],
+                             academic_rules=rules) == []
+
+
+def test_malformed_completed_input_cannot_become_eligible_through_agent():
+    from src.agent.core_adapter import run_advisor
+
+    report = run_advisor({
+        'completed_course_ids': '0420151',
+        'desired_course_ids': ['0420151'],
+        'message': 'Synthetic completed-course check.',
+    })
+
+    assert report['checks'][0]['status'] == 'needs_review'
+    assert report['alternatives'] == []
+
+
 @pytest.mark.parametrize('field,value', [
     ('source_ref', ''), ('source_ref', '  '), ('source_ref', 7),
     ('required_course_id', 1000001), ('required_course_id', []),
