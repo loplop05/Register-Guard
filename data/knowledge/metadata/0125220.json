@@ -1,0 +1,315 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0125220",
+  "canonical_course_id": "0125220",
+  "course_name_ar": "برمجة تطبيقات الإنترنت (HTML)",
+  "course_name_en": "Internet Application Programming (HTML)",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 8,
+    "group_total": 8,
+    "overall_completed_count": 31,
+    "overall_catalog_count": 61,
+    "counting_note": "prepared for review, not RAG ingestion approved"
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_related_course_syllabus",
+    "original_filename": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+    "sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+    "original_course_id": "0133232",
+    "original_course_name": "Web Application Programming (1)",
+    "source_study_plan": "2024/2025",
+    "original_source_program": "Cybersecurity",
+    "original_course_category": "major_required (mandatory requirements selected)",
+    "physical_pdf_page_count": 5,
+    "source_language": "English with Arabic university header",
+    "external_university_authentication": "official 0133232 public university PDF also located; same exact binary not independently compared",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "claims": [
+          "0125220 is 3 credits and college_required"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "claims": [
+          "0125220 requires 0112120"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "claims": [
+          "Core owns eligibility"
+        ]
+      },
+      {
+        "path": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+        "claims": [
+          "0133232 source identity, outcomes, weekly topics, assessment, PBL tasks and references"
+        ]
+      }
+    ],
+    "independent_official_comparator": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638682222047500044.pdf",
+      "title": "University-hosted 0125220 Internet Application Programming course plan",
+      "source_course_id": "0125220",
+      "study_plan_year": "2021/2022",
+      "page_count_reported": 4,
+      "source_original_pdf_sha256": null,
+      "binary_copy_available": false,
+      "confirmation": [
+        "same canonical course ID",
+        "course name Internet Application Programming",
+        "3 credits",
+        "prerequisite named Principles of Programming",
+        "similar HTML5 CSS3 and JavaScript brief description"
+      ],
+      "limitations": [
+        "source PDF parsed on public university site; original binary not downloaded and hashed",
+        "weekly syllabus differs from uploaded 0133232",
+        "no authorized identity remapping of 0133232 to 0125220"
+      ]
+    },
+    "official_course_description_crosscheck": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638682214426848907.pdf",
+      "course_id": "0125220",
+      "same_brief_description_theme": true
+    }
+  },
+  "original_source": {
+    "filename": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+    "sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+    "page_count": 5,
+    "original_course_id": "0133232",
+    "plan_year": "2024/2025",
+    "source_locator": "physical pages 1-5 of uploaded PDF",
+    "preservation_policy": "preserve unmodified outside active RAG corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0125220.pdf",
+    "proposed_active_pdf_path": "data/knowledge/raw/0125220.pdf",
+    "active_pdf_sha256": "1f651057a2604fa8f6126d795e1b6e2aedab8ccd756186792251e1a185854f5a",
+    "active_pdf_page_count": 4,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard 0125220 comparative candidate - uploaded source 0133232/2024-2025 - NOT RAG APPROVED",
+    "adaptation_status": "candidate_source_mismatch_needs_manual_review",
+    "ingestion_approved": false,
+    "install_as_active_rag_pdf": false,
+    "retrieval_scope": "none_pending_source_identity_approval",
+    "source_content_eligible_after_review": true,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0112120"
+    ],
+    "canonical_required_course_names_ar": [
+      "مبادئ البرمجة"
+    ],
+    "canonical_relationship": "0125220 -> 0112120",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1|tree_2023",
+    "official_exact_id_source_declared_text": "Principles of Programming",
+    "official_exact_id_prerequisite_comparison": "matches_name_in_catalog",
+    "uploaded_source_declared_ids": null,
+    "uploaded_source_declared_text": "Computer Programming",
+    "uploaded_source_page": 1,
+    "uploaded_source_prerequisite_comparison": "needs_review_generic_name_different_course_code",
+    "status": "core_verified_from_official_exact_course_source_but_uploaded_source_not_equivalent_proven",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0112120"
+    ],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "rules_source": [
+      "data/plan/courses.csv",
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ],
+    "eligibility_decision_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_provenance",
+      "canonical_course_id": "0125220",
+      "source_file": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "always_metadata_only",
+      "source_locator": "user-uploaded source 0133232 physical pp.1"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0125220",
+      "source_file": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "blocked_source_course_id_mismatch",
+      "source_locator": "user-uploaded source 0133232 physical pp.1"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0125220",
+      "source_file": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "blocked_source_course_id_mismatch",
+      "source_locator": "user-uploaded source 0133232 physical pp.2"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0125220",
+      "source_file": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_page": null,
+      "original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "blocked_source_course_id_mismatch",
+      "source_locator": "user-uploaded source 0133232 physical pp.3,4"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0125220",
+      "source_file": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+      "source_pages": [
+        2,
+        3,
+        4
+      ],
+      "source_page": null,
+      "original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "blocked_source_course_id_mismatch",
+      "source_locator": "user-uploaded source 0133232 physical pp.2,3,4"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_pbl",
+      "canonical_course_id": "0125220",
+      "source_file": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+      "source_pages": [
+        4,
+        5
+      ],
+      "source_page": null,
+      "original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "blocked_source_course_id_mismatch",
+      "source_locator": "user-uploaded source 0133232 physical pp.4,5"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "canonical_course_id": "0125220",
+      "source_file": "0125220_برمجة تطبيقات الإنترنت_(HTML).pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "blocked_source_course_id_mismatch",
+      "source_locator": "user-uploaded source 0133232 physical pp.1"
+    },
+    {
+      "section_id": "08",
+      "section_name": "alignment_and_core_rules",
+      "canonical_course_id": "0125220",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "source_identity_verified_for_canonical_course": false,
+      "retrieval_gate": "always_metadata_only",
+      "source_locator": "canonical Core rules only"
+    }
+  ],
+  "excluded_from_rag": [
+    "ALL SECTIONS pending source identity and version alignment",
+    "01 identity and source provenance always",
+    "08 Core prerequisites and eligibility always",
+    "source 0133232 prerequisite as canonical 0125220 policy",
+    "unverified weekly plan equivalence",
+    "unverified project-based learning equivalence",
+    "source 2024/2025 grading rules as 2023/2024 grading",
+    "new source textbook references as belonging to older course"
+  ],
+  "source_alignment": {
+    "status": "needs_review_course_id_program_year_and_category_mismatch",
+    "course_id_matches_uploaded_source": false,
+    "source_course_id": "0133232",
+    "canonical_course_id": "0125220",
+    "source_course_title": "Web Application Programming (1)",
+    "canonical_course_title": "Internet Application Programming (HTML)",
+    "title_semantic_similarity": true,
+    "source_credits_match": true,
+    "source_study_plan_year": "2024/2025",
+    "canonical_plan_year": "2023/2024",
+    "source_program": "Cybersecurity",
+    "canonical_program": "Artificial Intelligence",
+    "source_category": "mandatory major requirement",
+    "canonical_category": "college_required",
+    "canonical_prerequisite_verified_by_independent_university_document": true,
+    "source_weekly_content_same_as_exact_code_official_course": false,
+    "human_review_required": true,
+    "content_original_source_sha256": "c1c0a025ee80b42fc52969bdaee1283e925f77798fd543c7b1286cda0b043345",
+    "cross_version_merge_permitted": false,
+    "review_tasks": [
+      "Confirm 0133232 content can be used for 0125220 despite different canonical course code/program/year",
+      "Prefer the university-hosted exact-code 0125220 course syllabus as active source if available",
+      "Download and hash exact-code source to satisfy citation requirements before enabling RAG",
+      "Do not combine different weekly/PBL plans into one purported official syllabus",
+      "Record human reviewer and approval date if cross-source mapping is approved"
+    ]
+  },
+  "review_status": "needs_review_uploaded_syllabus_0133232_not_canonical_0125220",
+  "pdf_sha256": "1f651057a2604fa8f6126d795e1b6e2aedab8ccd756186792251e1a185854f5a"
+}

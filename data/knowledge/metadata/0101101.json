@@ -1,0 +1,293 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "project_adapted_university_branded_historical_course_plan",
+  "course_id": "0101101",
+  "canonical_course_id": "0101101",
+  "course_name_ar": "تفاضل وتكامل (1)",
+  "course_name_en": "Calculus 1",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 1,
+    "group_total": 8,
+    "overall_completed_count": 24,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_provided_university_branded_course_plan",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0101101_تفاضل وتكامل (1).pdf",
+    "sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+    "original_source_plan_year": "2021/2022",
+    "source_study_plan": "2021/2022",
+    "original_course_id": "0101101",
+    "original_course_name": "Calculus 1",
+    "original_program": "Bachelor of Mathematics",
+    "original_department": "Mathematics Department",
+    "physical_pdf_page_count": 3,
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "canonical ID",
+          "Arabic name",
+          "3 credits",
+          "college_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "project-reviewed course-to-course edges",
+        "claims": [
+          "no inbound direct prerequisite row for 0101101",
+          "0142314 requires 0101101 (downstream only)"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "0101101 not listed in course-specific credit/approval or last-semester exceptions",
+          "general Core eligibility policy still applies"
+        ]
+      },
+      {
+        "path": "0101101_تفاضل وتكامل (1).pdf",
+        "source_ref": "user_supplied_pdf_sha256:46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+        "claims": [
+          "2021/2022 printed study plan",
+          "source identity",
+          "source prerequisite None",
+          "description",
+          "learning outcomes",
+          "weekly topics",
+          "historical assessment",
+          "historical resources"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_description_not_equivalent_to_official_2023_2024_syllabus": true
+  },
+  "original_source": {
+    "filename": "0101101_تفاضل وتكامل (1).pdf",
+    "sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+    "page_count": 3,
+    "year": "2021/2022",
+    "plan_year": "2021/2022",
+    "source_type": "university_branded_user_supplied_course_plan",
+    "source_university": "Al-Zaytoonah University of Jordan",
+    "source_program": "Bachelor of Mathematics",
+    "source_department": "Mathematics Department",
+    "source_locator": "original PDF pp. 1–3; user provided",
+    "preservation_policy": "preserve original unchanged outside active data/knowledge/raw corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0101101.pdf",
+    "active_pdf_path": "data/knowledge/raw/0101101.pdf",
+    "active_pdf_sha256": "eea29baa790a7e58de3822e55a126b605b9fdf74a550a1736822512a87ab14bd",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard — Calculus 1 Project Adaptation (2023/2024 catalog; source syllabus 2021/2022)",
+    "not_official_syllabus": true,
+    "adaptation_status": "project_content_adapted_from_historical_source_with_year_and_program_caveats",
+    "rag_retrieval_scope": "source_based_education_only_sections_02_03_04_historical_05_07",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "status": "matches_no_direct_prerequisite",
+    "source_declared_ids": [],
+    "source_declared_text": "None (source PDF page 1)",
+    "source_page": 1,
+    "rule_source": "data/plan/prerequisites.csv; data/plan/courses.csv prerequisite_coverage_complete=true",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false,
+    "dependent_courses_not_prerequisites": [
+      {
+        "course_id": "0142314",
+        "course_name_ar": "بحوث العمليات",
+        "relation": "0142314 requires 0101101"
+      }
+    ]
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "rules_source": [
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ],
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "project catalog; original p. 1",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": false,
+      "review_required": false,
+      "usage_notes": "metadata and source origin only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "source p. 1",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "2021/2022 historical source: source-only course content"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "source p. 2",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "K1-K6, S1-S2, C1, with original program mappings"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "source pp. 2-3",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "weeks 1-16; source explicitly supplies the weekly schedule"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "source p. 2",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "historical traditional theory 30/20/50; must label year"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "source p. 2 outcomes only, no activities timetable",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "S1/S2/C1 outcome statements are already under section 03; no detailed tasks"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "source p. 1",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "historical books/websites, no claim of current availability"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "canonical_course_id": "0101101",
+      "source_file": "0101101_تفاضل وتكامل (1).pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "read-only 2023/2024 project catalog and rules; source p. 1",
+      "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Core-only prereqs and downstream dependency; never syllabus RAG"
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity and source provenance",
+    "06 no independently specified practical activity schedule; outcome references belong to 03",
+    "08 prerequisite/core rule alignment and downstream eligibility relation",
+    "source metadata, study plan labels and university policy assertions",
+    "eligibility, registration and prerequisites even if present in original syllabus"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_course_title_matches": true,
+    "course_credits_match": true,
+    "source_category_as_printed": "FACULTY MANDATORY REQUIREMENT",
+    "canonical_category": "college_required",
+    "category_comparison": "aligned in meaning; labels differ in phrasing",
+    "original_source_academic_year": "2021/2022",
+    "canonical_plan_year": "2023/2024",
+    "original_source_program": "Bachelor of Mathematics",
+    "canonical_project_program": "Artificial Intelligence",
+    "content_equivalence_across_years_and_programs": "not_independently_verified; used provisionally after matching ID/title/credits/subject",
+    "source_prerequisite": "None",
+    "canonical_course_prerequisite_ids": [],
+    "prerequisite_comparison": "matches",
+    "historical_assessment": "traditional_theory_midterm_30_participation_20_final_50",
+    "notes": [
+      "Original source has 2021/2022 printed plan, not the canonical 2023/2024 AI plan.",
+      "Original is a Mathematics Department Bachelor of Mathematics course plan; course identity matches canonical ID, title and credits.",
+      "Source brief description mentions Finite integration and Infinite integration but weekly topics do not assign dedicated integration weeks; no schedule fabricated.",
+      "Source-listed bibliography may contain dated or inconsistent edition/year combinations; preserved as historical statements without independent validation.",
+      "Historical 2021/2022 assessment does not establish current grading policy.",
+      "A verified edge 0142314 -> 0101101 is downstream, never a direct prerequisite of this course.",
+      "University-branded uploaded PDF was not independently authenticated online.",
+      "Source content subject to project owner educational review before final RAG ingestion."
+    ]
+  },
+  "review_status": "source_content_transcribed_and_identity_aligned_provisional_cross_year_program",
+  "pdf_sha256": "eea29baa790a7e58de3822e55a126b605b9fdf74a550a1736822512a87ab14bd"
+}

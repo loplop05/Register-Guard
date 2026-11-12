@@ -1,0 +1,320 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "project_adapted_user_supplied_university_branded_syllabus",
+  "course_id": "0101140",
+  "canonical_course_id": "0101140",
+  "course_name_ar": "إحصاء واحتمالات",
+  "course_name_en": "Statistic and Probability",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 2,
+    "group_total": 8,
+    "overall_completed_count": 25,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_provided_university_branded_jnqf_course_syllabus",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0101140_إحصاء واحتماالت.pdf",
+    "sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+    "original_source_plan_year": "2023/2024",
+    "source_study_plan": "2023/2024, 1st semester",
+    "production_year": "2021-2022",
+    "revision_date": "October 2023",
+    "original_course_id": "0101140",
+    "original_course_name": "Statistic and Probability",
+    "original_department": "Mathematics",
+    "original_program_code": "0101",
+    "physical_pdf_page_count": 6,
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "course ID",
+          "Arabic name",
+          "3 credits",
+          "college_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "project-approved course-to-course edges",
+        "claims": [
+          "no direct course prerequisite edge for 0101140",
+          "four downstream dependencies"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "no course-specific 90-credit/approval or final-term exception applies",
+          "general Core conditions remain authoritative"
+        ]
+      },
+      {
+        "path": "0101140_إحصاء واحتماالت.pdf",
+        "source_ref": "user_supplied_pdf_sha256:f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+        "claims": [
+          "source course identity and original dates",
+          "description",
+          "ILOs",
+          "schedule",
+          "historical assessments",
+          "learning resources"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_description_not_equivalent_to_official_project_adaptation": true
+  },
+  "original_source": {
+    "filename": "0101140_إحصاء واحتماالت.pdf",
+    "sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+    "page_count": 6,
+    "year": "2023/2024",
+    "plan_year": "2023/2024",
+    "production_year": "2021-2022",
+    "revision_date": "October 2023",
+    "source_type": "university_branded_user_supplied_jnqf_syllabus",
+    "source_university": "Al-Zaytoonah University of Jordan",
+    "source_department": "Mathematics",
+    "original_program_code": "0101",
+    "source_locator": "original PDF physical pages 1–6, user-provided",
+    "preservation_policy": "preserve original unchanged outside the active data/knowledge/raw corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0101140.pdf",
+    "active_pdf_path": "data/knowledge/raw/0101140.pdf",
+    "active_pdf_sha256": "80be047b53601dd1c8d6b38926702947cce0611572b714a4c2082f50602fc40f",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard - Statistic and Probability Project Adaptation (2023/2024 catalog and 2023/2024 source academic year)",
+    "not_official_syllabus": true,
+    "adaptation_status": "project_content_adapted_from_source_subject_to_document_review",
+    "rag_retrieval_scope": "source_based_educational_sections_02_03_04_06_and_historical_05_07",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "status": "source_prerequisite_blank; project_no_direct_prerequisite_with_coverage_complete",
+    "source_declared_ids": null,
+    "source_declared_text": "blank (not stated in source)",
+    "source_page": 2,
+    "rule_source": "data/plan/prerequisites.csv; data/plan/courses.csv prerequisite_coverage_complete=true",
+    "comparison": "not_stated_in_source",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false,
+    "dependent_courses_not_prerequisites": [
+      {
+        "course_id": "0142211",
+        "course_name_ar": "الإحصاء والاحتمالات في الذكاء الاصطناعي",
+        "relation": "0142211 requires 0101140"
+      },
+      {
+        "course_id": "0142230",
+        "course_name_ar": "أساسيات علم البيانات",
+        "relation": "0142230 requires 0101140"
+      },
+      {
+        "course_id": "0101221",
+        "course_name_ar": "جبر خطي (1)",
+        "relation": "0101221 requires 0101140"
+      },
+      {
+        "course_id": "0101272",
+        "course_name_ar": "تحليل عددي (1)",
+        "relation": "0101272 requires 0101140"
+      }
+    ]
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "rules_source": [
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ],
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF pp. 1, 2",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Project metadata; source course identification, years, blank prerequisite field"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        3
+      ],
+      "source_page": 3,
+      "source_locator": "original PDF pp. 3",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Source p. 3 English/Arabic description, paraphrased faithfully"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_page": 3,
+      "source_locator": "original PDF pp. 3, 4",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Source ILO1-k to ILO7-c, paraphrased faithfully"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        4,
+        5
+      ],
+      "source_page": 4,
+      "source_locator": "original PDF pp. 4, 5",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Source schedule header p. 4 and all topic rows p. 5; weeks 1–16"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        5,
+        6
+      ],
+      "source_page": 5,
+      "source_locator": "original PDF pp. 5, 6",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Historical 30/30/40 source grading policy; year qualifier required"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        4,
+        5,
+        6
+      ],
+      "source_page": 4,
+      "source_locator": "original PDF pp. 4, 5, 6",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Face-to-face lecture, SPSS listed in week 11, online activities, quizzes, homework; no extra lab schedule"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        3,
+        6
+      ],
+      "source_page": 3,
+      "source_locator": "original PDF pp. 3, 6",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Textbook, two references, supporting services; historical qualifier required"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "canonical_course_id": "0101140",
+      "source_file": "0101140_إحصاء واحتماالت.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF pp. 2",
+      "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Read-only project catalog/rules and source p. 2; Core only"
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity and provenance",
+    "08 Core prerequisite and eligibility alignment",
+    "prerequisites, registration conditions and downstream eligibility decisions",
+    "transient instructor names and contact details, individual teaching timetables",
+    "source attendance/disciplinary policies as current official university rules",
+    "source assessment percentages without historical qualifiers"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_prerequisite_field": "blank",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_comparison": "not_stated_in_source_no_canonical_direct_edge",
+    "source_category_as_printed": "not explicitly identified in source as canonical requirement category",
+    "canonical_category": "college_required",
+    "source_academic_year": "2023/2024",
+    "source_production_year": "2021-2022",
+    "source_revision_date": "October 2023",
+    "canonical_plan_year": "2023/2024",
+    "source_original_program_code": "0101",
+    "canonical_project_program": "Artificial Intelligence",
+    "content_equivalence_across_programs": "not_independently_verified; source ID/title/credits and academic year match",
+    "historical_assessment": "online_activities_30_midterm_30_final_40",
+    "notes": [
+      "The printed blank prerequisite is not a source statement that the course has no prerequisites.",
+      "No direct prerequisite edge for 0101140 exists in the project-reviewed prerequisite list, with coverage complete.",
+      "Four downstream courses require 0101140; direction is not reversed.",
+      "Academic year 2023/2024, production 2021-2022 and revision October 2023 are retained distinctly.",
+      "Historical grading proportions are not guaranteed current rules.",
+      "Source week 11 names SPSS; no new practical lab or assignment was invented.",
+      "One source page lists PLO mappings for Mathematics rather than the canonical AI specialization; course content reuse is not proof of identical program outcomes.",
+      "University-branded PDF was user provided; no independent web authentication was performed.",
+      "Educational content remains subject to final human review before RAG indexing."
+    ]
+  },
+  "review_status": "source_content_transcribed_identity_aligned_review_pending_before_rag_ingestion",
+  "pdf_sha256": "80be047b53601dd1c8d6b38926702947cce0611572b714a4c2082f50602fc40f"
+}
