@@ -1,0 +1,587 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "syllabus_content_source",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142340",
+  "canonical_course_id": "0142340",
+  "course_name_ar": "علم الإدراك والمعرفة",
+  "course_name_en": "Cognitive and Knowledge Science",
+  "credit_hours": 3,
+  "catalog_category": "major_required",
+  "collection": {
+    "category": "major_required",
+    "group_course_number": 4,
+    "group_total": 12,
+    "overall_completed_count": 15,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "original_filename": "0142340_علم الإدراك والمعرفة.pdf",
+    "sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+    "source_type": "university_course_plan",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": "2021/2022",
+    "original_course_id": "0142340",
+    "original_course_name": "Cognitive and Knowledge Science",
+    "original_department": "Artificial Intelligence Department",
+    "original_course_category": "Mandatory requirements checked (physical p. 1)",
+    "original_prerequisite": "Principles of Artificial Intelligence (name only; no printed prerequisite ID)",
+    "original_prerequisite_course_ids": [],
+    "physical_pdf_page_count": 5,
+    "printed_page_count": "1/5 through 5/5",
+    "source_language": "English educational content with Arabic institutional headings",
+    "original_preservation": "Retain unchanged in personal Syllabus_Of_Courses archive outside active RAG corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142340.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142340.pdf",
+    "active_pdf_sha256": "65c15857b92c76fac59af3349435718c1b92a9beb890982b5264bb2a4512e15d",
+    "active_pdf_page_count": 4,
+    "label": "RegisterGuard — 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic editorial summary is nonofficial, not a university translation",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [],
+    "source_declared_names": [
+      "Principles of Artificial Intelligence"
+    ],
+    "source_to_canonical_match_type": "source subject/title matches canonical catalog subject; original does not print numeric ID",
+    "canonical_required_course_ids": [
+      "0142231"
+    ],
+    "canonical_required_course_names_ar": [
+      "أساسيات الذكاء الاصطناعي"
+    ],
+    "canonical_required_course_names_en": [
+      "Principles of Artificial Intelligence"
+    ],
+    "status": "subject_name_correspondence_and_project_canonical_numeric_link",
+    "rule_source": "data/plan/prerequisites.csv (feat/khaled-syllabus-rag); student_study_plan_p1|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "additional_alignment": {
+    "source_course_id_matches_canonical": true,
+    "source_course_name_corresponds_to_catalog": true,
+    "source_study_plan_differs_from_project_plan": true,
+    "source_category_corresponds_to_project_major_required": true,
+    "source_prerequisite_numeric_id_provided": false,
+    "source_to_project_2023_2024_content_equivalence": "not_independently_verified",
+    "learning_outcome_count": 15,
+    "learning_outcome_groups": {
+      "knowledge": 6,
+      "skills": 6,
+      "competences": 3
+    },
+    "source_face_to_face_week_count": 16,
+    "source_asynchronous_week_count": 16,
+    "source_does_not_assign_midterm_to_numbered_week": true,
+    "assessment_historical_year": "2021/2022",
+    "original_software": "YAP Prolog Compiler"
+  },
+  "historical_assessment_by_learning_style": {
+    "fully_electronic": {
+      "first_exam": 0,
+      "midterm": 30,
+      "participation": 0,
+      "asynchronous": 30,
+      "final": 40
+    },
+    "blended": {
+      "first_exam": 0,
+      "midterm": 30,
+      "participation": 0,
+      "asynchronous": 30,
+      "final": 40
+    },
+    "traditional_theory": {
+      "first_exam": 20,
+      "midterm": 20,
+      "participation": 10,
+      "asynchronous": 0,
+      "final": 50
+    },
+    "traditional_practical": {
+      "first_exam": 0,
+      "midterm": 30,
+      "participation": 30,
+      "asynchronous": 0,
+      "final": 40
+    }
+  },
+  "content_source_page_map": {
+    "identity": [
+      1
+    ],
+    "course_description": [
+      1
+    ],
+    "learning_outcomes": [
+      2
+    ],
+    "weekly_topics_face_to_face": [
+      3,
+      4
+    ],
+    "weekly_topics_asynchronous": [
+      4,
+      5
+    ],
+    "historical_assessment": [
+      2
+    ],
+    "practical_activities": [
+      4,
+      5
+    ],
+    "learning_resources": [
+      1
+    ],
+    "academic_plan_and_prerequisite": [
+      1
+    ]
+  },
+  "weekly_schedule": {
+    "lecture_week_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "asynchronous_week_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "paired_weekly_topics": [
+      {
+        "week": 1,
+        "lecture_topic": "Knowledge-based systems: knowledge, representation, reasoning; motivation and the role of logic.",
+        "async_activity": "Homework 1, chapter 1: introduction to knowledge-based systems.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 1–14"
+      },
+      {
+        "week": 2,
+        "lecture_topic": "First-Order Logic: introduction, syntax and semantics.",
+        "async_activity": "Homework 2, chapter 2: First-Order Logic.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 15–22"
+      },
+      {
+        "week": 3,
+        "lecture_topic": "First-Order Logic continued: pragmatics; explicit and implicit belief.",
+        "async_activity": "Homework 3, chapter 2: First-Order Logic.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 22–28"
+      },
+      {
+        "week": 4,
+        "lecture_topic": "Expressing knowledge: knowledge engineering, vocabulary, basic facts and complex facts.",
+        "async_activity": "Homework 4, chapter 3: expressing knowledge.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 31–34"
+      },
+      {
+        "week": 5,
+        "lecture_topic": "Expressing knowledge continued: terminological facts, entailments, abstract individuals and other facts.",
+        "async_activity": "Homework 5, chapter 3: expressing knowledge.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 34–45"
+      },
+      {
+        "week": 6,
+        "lecture_topic": "Resolution: the propositional case; handling variables and quantifiers.",
+        "async_activity": "Homework 6, chapter 4: resolution.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 50–63"
+      },
+      {
+        "week": 7,
+        "lecture_topic": "Reasoning with Horn clauses: Horn clauses and SLD resolution.",
+        "async_activity": "Homework 7, chapter 5: reasoning with Horn clauses.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 85–90"
+      },
+      {
+        "week": 8,
+        "lecture_topic": "Horn-clause reasoning: SLD derivations, backward chaining, forward chaining and the first-order case.",
+        "async_activity": "Homework 8, chapter 5: reasoning with Horn clauses.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Textbook 1, pp. 91–95"
+      },
+      {
+        "week": 9,
+        "lecture_topic": "The Prolog language: family relationships, programs extended with rules and recursive rules.",
+        "async_activity": "Homework 9, supplementary reference 2: Prolog language.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Supplementary ref. 2, pp. 3–19"
+      },
+      {
+        "week": 10,
+        "lecture_topic": "The Prolog language continued: how Prolog answers questions; declarative and procedural meanings.",
+        "async_activity": "Homework 10, supplementary reference 2: Prolog language.",
+        "lecture_original_page": 3,
+        "async_original_page": 4,
+        "textbook_reference": "Supplementary ref. 2, pp. 19–25"
+      },
+      {
+        "week": 11,
+        "lecture_topic": "The Prolog language continued: selected review questions and exercises.",
+        "async_activity": "Homework 11, supplementary reference 2: Prolog language.",
+        "lecture_original_page": 4,
+        "async_original_page": 4,
+        "textbook_reference": "Supplementary ref. 2, pp. 14, 19, 24"
+      },
+      {
+        "week": 12,
+        "lecture_topic": "Prolog syntax and meaning: data objects, matching and declarative meaning of programs.",
+        "async_activity": "Homework 12, supplementary reference 2: Prolog syntax and meaning.",
+        "lecture_original_page": 4,
+        "async_original_page": 4,
+        "textbook_reference": "Supplementary ref. 2, pp. 27–42"
+      },
+      {
+        "week": 13,
+        "lecture_topic": "Prolog syntax and meaning: procedural meaning, monkey-and-banana example, order of clauses and goals.",
+        "async_activity": "Homework 13, supplementary reference 2: Prolog syntax and meaning.",
+        "lecture_original_page": 4,
+        "async_original_page": 5,
+        "textbook_reference": "Supplementary ref. 2, pp. 43–59"
+      },
+      {
+        "week": 14,
+        "lecture_topic": "Prolog and logic: remarks on their relationship; exercises.",
+        "async_activity": "Homework 14, supplementary reference 2: Prolog syntax and meaning.",
+        "lecture_original_page": 4,
+        "async_original_page": 5,
+        "textbook_reference": "Textbook 1, pp. 60–62"
+      },
+      {
+        "week": 15,
+        "lecture_topic": "Revision, examples, assignments and homework discussion.",
+        "async_activity": "Revision, examples and assignments; homework discussion.",
+        "lecture_original_page": 4,
+        "async_original_page": 5,
+        "textbook_reference": "No pages specified"
+      },
+      {
+        "week": 16,
+        "lecture_topic": "Final Exam.",
+        "async_activity": "Final Exam.",
+        "lecture_original_page": 4,
+        "async_original_page": 5,
+        "textbook_reference": "No pages specified"
+      }
+    ]
+  },
+  "learning_outcomes": [
+    {
+      "code": "K1",
+      "group": "Knowledge",
+      "text": "Understand the main concepts of knowledge-based systems and cognitive science.",
+      "associated_program_outcome_code": "MK4",
+      "original_source_page": 2
+    },
+    {
+      "code": "K2",
+      "group": "Knowledge",
+      "text": "Understand the language of First-Order Logic.",
+      "associated_program_outcome_code": "MK4",
+      "original_source_page": 2
+    },
+    {
+      "code": "K3",
+      "group": "Knowledge",
+      "text": "Understand how to express knowledge.",
+      "associated_program_outcome_code": "MK4",
+      "original_source_page": 2
+    },
+    {
+      "code": "K4",
+      "group": "Knowledge",
+      "text": "Understand the concept of resolution.",
+      "associated_program_outcome_code": "MK4",
+      "original_source_page": 2
+    },
+    {
+      "code": "K5",
+      "group": "Knowledge",
+      "text": "Understand reasoning with Horn clauses.",
+      "associated_program_outcome_code": "MK4",
+      "original_source_page": 2
+    },
+    {
+      "code": "K6",
+      "group": "Knowledge",
+      "text": "Understand the Prolog language.",
+      "associated_program_outcome_code": "MK4",
+      "original_source_page": 2
+    },
+    {
+      "code": "S1",
+      "group": "Skills",
+      "text": "Represent knowledge and use knowledge-based reasoning to solve problems.",
+      "associated_program_outcome_code": "MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S2",
+      "group": "Skills",
+      "text": "Apply First-Order Logic syntax and semantics to objects, facts and atomic sentences.",
+      "associated_program_outcome_code": "MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S3",
+      "group": "Skills",
+      "text": "Use vocabulary, basic facts and complex facts to represent knowledge in First-Order Logic.",
+      "associated_program_outcome_code": "MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S4",
+      "group": "Skills",
+      "text": "Apply propositional resolution, derivations and entailment, including variables and quantifiers.",
+      "associated_program_outcome_code": "MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S5",
+      "group": "Skills",
+      "text": "Apply reasoning with Horn clauses.",
+      "associated_program_outcome_code": "MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S6",
+      "group": "Skills",
+      "text": "Use Prolog syntax and semantics to answer questions and develop knowledge-based systems.",
+      "associated_program_outcome_code": "MS4",
+      "original_source_page": 2
+    },
+    {
+      "code": "C1",
+      "group": "Competences",
+      "text": "Apply cognitive and knowledge-science concepts to solve real-life problems.",
+      "associated_program_outcome_code": "MC1",
+      "original_source_page": 2
+    },
+    {
+      "code": "C2",
+      "group": "Competences",
+      "text": "Build smart applications based on cognitive and knowledge science.",
+      "associated_program_outcome_code": "MC3",
+      "original_source_page": 2
+    },
+    {
+      "code": "C3",
+      "group": "Competences",
+      "text": "Create knowledge-based applications meeting labor-market requirements and needs.",
+      "associated_program_outcome_code": "MC3",
+      "original_source_page": 2
+    }
+  ],
+  "rag_sections": [
+    {
+      "id": "01",
+      "section_id": "01",
+      "title": "identity_and_source_provenance",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "02",
+      "section_id": "02",
+      "title": "course_description",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "03",
+      "section_id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        2
+      ]
+    },
+    {
+      "id": "04",
+      "section_id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        3,
+        4,
+        5
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "05",
+      "section_id": "05",
+      "title": "historical_assessment",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        2
+      ],
+      "historical_context_required": true
+    },
+    {
+      "id": "06",
+      "section_id": "06",
+      "title": "practical_activities",
+      "original_pages": [
+        4,
+        5
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "07",
+      "section_id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        1
+      ],
+      "historical_context_required": true
+    },
+    {
+      "id": "08",
+      "section_id": "08",
+      "title": "alignment_and_retrieval_boundaries",
+      "original_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142340_علم الإدراك والمعرفة.pdf",
+      "citation_original_sha256": "5f843b710c8dfc05752901af0bf7bde825d70c0dac55acee070eafcc813f19af",
+      "citation_course_id": "0142340",
+      "citation_original_page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "citation_required_fields": [
+    "source_file",
+    "source_page",
+    "canonical_course_id",
+    "section_id",
+    "original_source.sha256"
+  ],
+  "excluded_from_rag": [
+    "identity_and_source_provenance",
+    "project and original year as course-content evidence",
+    "prerequisite, registration and eligibility",
+    "instructor and class timetable details",
+    "historical assessments by default",
+    "historical references by default",
+    "source alignment and project catalog policy"
+  ],
+  "review_status": "reviewed_exact_course_identity_project_authorized_prerequisite_name_only_in_source",
+  "needs_official_prerequisite_numeric_mapping_confirmation": false,
+  "needs_additional_cross_plan_content_review": true,
+  "source_alignment": {
+    "content_version_status": "older_source_used_as_provisional_project_course_content_reference",
+    "original_year_preserved": true,
+    "source_preservation_required": true
+  },
+  "extraction_note": "Five physical source PDF pages; all 15 learning outcomes retained; both 16-week tables retained; source has no numbered midterm week and a named-only prerequisite."
+}
