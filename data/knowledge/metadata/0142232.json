@@ -1,0 +1,193 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142232",
+  "course_name_ar": "التعلم الآلي",
+  "course_name_en": "Machine Learning",
+  "credit_hours": 3,
+  "catalog_category": "major_family_required",
+  "source": {
+    "original_filename": "0142232_التعلم اآللي.pdf",
+    "sha256": "f4c08c1f44430b5436cdc2a639d3e337003d70a633c4e8c823e3d1e70ba8ec6f",
+    "source_type": "university_course_plan",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": "2024/2025",
+    "source_academic_year": null,
+    "source_semester": null,
+    "source_document_production": null,
+    "source_revision_date": null,
+    "original_course_id": "0135240",
+    "original_course_name": "Machine learning",
+    "original_course_category": "mandatory_requirements_checked",
+    "original_prerequisite": "Computing Systems for Data Science and Artificial Intelligence (0135203) AND Data Science and Artificial Intelligence Programming 1 (0135232)",
+    "original_prerequisite_course_ids": [
+      "0135203",
+      "0135232"
+    ],
+    "physical_pdf_page_count": 5,
+    "printed_total_page_count": 4,
+    "page_numbering_anomaly": "Source physical p. 5 prints page 5/4.",
+    "pages_with_substantive_content": 5,
+    "text_language": "English content with Arabic university letterhead",
+    "source_available": "Original kept by user outside active RAG corpus in Syllabus_Of_Courses"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142232.pdf",
+    "active_pdf_sha256": "5aa3a77b3e70be0cb52e2a81b4d9b78dc41a964d82f21ffc86e62811ad9dc383",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard - 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic overview is an editorial summary of source p. 1; not an official translation.",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [
+      "0135203",
+      "0135232"
+    ],
+    "source_declared_names": [
+      "Computing Systems for Data Science and Artificial Intelligence",
+      "Data Science and Artificial Intelligence Programming 1"
+    ],
+    "source_to_canonical_name_only_candidates": {
+      "0135203": "0142210",
+      "0135232": "0142220"
+    },
+    "source_course_mapping_officially_confirmed": false,
+    "canonical_required_course_ids": [
+      "0142210"
+    ],
+    "canonical_required_course_names_ar": [
+      "نظم الحوسبة لعلم البيانات والذكاء الاصطناعي"
+    ],
+    "status": "source_two_old_code_prerequisites_vs_one_project_approved_direct_edge",
+    "canonical_missing_source_requirement": "0142220 not a direct prerequisite of 0142232 in approved 2023/2024 plan",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core"
+  },
+  "additional_alignment": {
+    "source_study_plan_mismatch": true,
+    "source_course_id_mismatch": true,
+    "source_course_id": "0135240",
+    "canonical_course_id": "0142232",
+    "source_category": "mandatory_requirements_checked",
+    "canonical_category": "major_family_required",
+    "category_label_differs": true,
+    "requires_identity_confirmation": true,
+    "requires_project_content_review": true,
+    "grading_mode_ambiguity": "Source traditional-theory column has 30/20/40, while separate practical column has PBL 10%; do not infer one current policy.",
+    "weekly_schedule_anomaly": "An extra Practical Sessions row following week 9 does not have a numbered week."
+  },
+  "content_source_page_map": {
+    "identity": [
+      1
+    ],
+    "course_description": [
+      1
+    ],
+    "learning_outcomes": [
+      3
+    ],
+    "weekly_topics": [
+      4,
+      5
+    ],
+    "assessment": [
+      3,
+      4,
+      5
+    ],
+    "activities": [
+      1,
+      4
+    ],
+    "learning_resources": [
+      1,
+      2
+    ],
+    "academic_plan_and_prerequisite": [
+      1
+    ]
+  },
+  "rag_sections": [
+    {
+      "id": "01",
+      "title": "identity",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "02",
+      "title": "course_description",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        3
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        4,
+        5
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "05",
+      "title": "assessment_snapshot",
+      "original_pages": [
+        3,
+        4,
+        5
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "06",
+      "title": "activities",
+      "original_pages": [
+        1,
+        4
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        1,
+        2
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "08",
+      "title": "source_alignment",
+      "original_pages": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "retrieval_allowed": false
+    }
+  ],
+  "review_status": "provisional_title_matched_source_id_and_prerequisite_conflict",
+  "needs_additional_content_review": true,
+  "needs_official_course_id_mapping_confirmation": true,
+  "extraction_note": "The university document physically has 5 pages while its footer states 5/4 on last page; an extra practical session is not assigned a week number; Arabic headings use presentation-form glyphs in source text layer."
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "rg08_syllabus_profile_v1",
+  "record_type": "syllabus_content_source",
+  "canonical_plan": "2023/2024",
+  "canonical_course_id": "0112212",
+  "canonical_course_name_ar": "تراكيب البيانات",
+  "canonical_course_name_en": "Data Structures",
+  "canonical_course_category": "major_family_required",
+  "credits": 3,
+  "active_pdf": "data/knowledge/raw/0112212.pdf",
+  "adaptation_status": "project_adaptation_not_official",
+  "original_source": {
+    "file_name": "خطة المادة الدراسية-تراكيب بيانات 20241.pdf",
+    "sha256": "d19437b6837bf8e9dd90ea907e8cfdb8fa2cfe8499cfc6b9f6be2cc5edd0ce59",
+    "source_course_id": "0112212",
+    "source_course_name": "تراكيب البيانات / Data Structures",
+    "source_plan_display": "2021/2022 (RTL display may appear reversed)",
+    "source_page_count": 3,
+    "source_kind": "university_syllabus"
+  },
+  "course_identity_check": "matched",
+  "core_rules_only": {
+    "prerequisite_course_ids": [
+      "0112220"
+    ],
+    "prerequisite_check": "matched_original_source_p1",
+    "eligibility_authority": "deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "id": "description",
+      "source_pages": [
+        1
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "learning_outcomes",
+      "source_pages": [
+        2
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "weekly_topics",
+      "source_pages": [
+        2,
+        3
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "assessment_snapshot",
+      "source_pages": [
+        2
+      ],
+      "retrieval_allowed": true,
+      "historical_context_required": true
+    },
+    {
+      "id": "practice_activities",
+      "source_pages": [
+        3
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "learning_resources",
+      "source_pages": [
+        1
+      ],
+      "retrieval_allowed": true,
+      "historical_context_required": true
+    }
+  ],
+  "excluded_from_rag": [
+    "canonical academic plan",
+    "prerequisite and eligibility",
+    "faculty contacts",
+    "office hours",
+    "section schedules",
+    "course policy alignment"
+  ],
+  "source_alignment": {
+    "source_plan_differs_from_project_plan": true,
+    "content_version_status": "older_source_assumed_usable_for_project_content_only",
+    "content_equivalence_to_2023_2024": "not_independently_verified",
+    "prerequisite_conflict_detected": false,
+    "source_preservation_required": true
+  },
+  "review_note": "Project-normalized, source-page-grounded profile; no university endorsement implied."
+}

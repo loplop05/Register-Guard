@@ -1,0 +1,188 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142321",
+  "course_name_ar": "برمجة علوم البيانات والذكاء الاصطناعي (2)",
+  "course_name_en": "Data Science and Artificial Intelligence Programming 2",
+  "credit_hours": 3,
+  "catalog_category": "major_family_required",
+  "source": {
+    "original_filename": "0142321_برمجة علوم البيانات والذكاء االصطناعي (2).pdf",
+    "sha256": "3a81d66209424698c463b654ce1dfc1ec47f43982be00f063e678c434ee483ec",
+    "source_type": "university_course_syllabus",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": null,
+    "source_academic_year": "2024/2025",
+    "source_semester": "1st semester",
+    "date_of_production": "2021-2022",
+    "date_of_revision": "21/10/2024",
+    "original_course_id": "0142321",
+    "original_course_name": "Data Science and Artificial Intelligence programming 2",
+    "original_course_category": null,
+    "original_prerequisite": "Data Science and Artificial Intelligence programming 1 (0142220)",
+    "original_prerequisite_course_ids": [
+      "0142220"
+    ],
+    "physical_pdf_page_count": 8,
+    "printed_page_count": null,
+    "text_language": "English plus Arabic description",
+    "source_available": "Original kept separately in user desktop Syllabus_Of_Courses archive, outside active RAG corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142321.pdf",
+    "active_pdf_sha256": "e683f7fb300628743a6a9f4178d55c3ec97bde03d2feb0576c6ee80bbaef3c03",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard - 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic description is an editorial summary of source pp. 2-3, not a verbatim university translation.",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [
+      "0142220"
+    ],
+    "source_declared_names": [
+      "Data Science and Artificial Intelligence programming 1"
+    ],
+    "source_to_canonical_match_type": "exact_course_id",
+    "canonical_required_course_ids": [
+      "0142220"
+    ],
+    "canonical_required_course_names_ar": [
+      "برمجة علوم البيانات والذكاء الاصطناعي (1)"
+    ],
+    "status": "matches_core_prerequisite",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core"
+  },
+  "additional_alignment": {
+    "source_academic_year_differs_from_canonical_plan": true,
+    "source_course_id_mismatch": false,
+    "source_credit_hours_mismatch": false,
+    "source_ilo_anomaly": "Weekly source p.6 uses ILO2-s for week 4, while learning-outcome listing on p.4 says ILO2-k.",
+    "source_final_exam_week_number_not_specified": true,
+    "source_grading_snapshot": "Online activities 20%; midterm 30%; final 50% (historical source p.7)."
+  },
+  "content_source_page_map": {
+    "identity": [
+      1,
+      2
+    ],
+    "course_description": [
+      2,
+      3
+    ],
+    "educational_objectives": [
+      3
+    ],
+    "learning_outcomes": [
+      3,
+      4,
+      5
+    ],
+    "weekly_topics": [
+      6,
+      7
+    ],
+    "assessment": [
+      6,
+      7
+    ],
+    "activities": [
+      6,
+      7
+    ],
+    "learning_resources": [
+      3
+    ],
+    "academic_plan_and_prerequisite": [
+      2
+    ]
+  },
+  "rag_sections": [
+    {
+      "id": "01",
+      "title": "identity",
+      "original_pages": [
+        1,
+        2
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "02",
+      "title": "course_description",
+      "original_pages": [
+        2,
+        3
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        3,
+        4,
+        5
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        6,
+        7
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "05",
+      "title": "assessment_snapshot",
+      "original_pages": [
+        6,
+        7
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "06",
+      "title": "activities",
+      "original_pages": [
+        6,
+        7
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        3
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "08",
+      "title": "source_alignment",
+      "original_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "retrieval_allowed": false
+    }
+  ],
+  "review_status": "canonical_identity_and_prerequisite_match; source_year_differs",
+  "needs_additional_content_review": false,
+  "extraction_note": "Original 8-page PDF is text-selectable. Derived three-page PDF intentionally summarizes content and preserves source-page references; excludes staff contacts and administrative details from retrieval."
+}

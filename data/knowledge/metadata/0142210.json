@@ -1,0 +1,103 @@
+{
+  "schema_version": "rg08_syllabus_v1",
+  "canonical_course_id": "0142210",
+  "canonical_course_name_ar": "نظم الحوسبة لعلم البيانات والذكاء الاصطناعي",
+  "canonical_course_name_en": "Computing Systems for Data Science and Artificial Intelligence",
+  "canonical_study_plan": "2023/2024",
+  "course_category": "major_family_required",
+  "credits": 3,
+  "source": {
+    "source_filename": "Computing systems for data science and artificial intelligence-2024-2025.pdf",
+    "original_course_id": "0142210",
+    "original_course_title": "Computing systems for data science and artificial intelligence",
+    "original_academic_year": "2024/2025",
+    "original_semester": "2nd Semester",
+    "date_of_production_as_printed": "2021-2022",
+    "revision_date_as_printed": "17/10/2023",
+    "original_pages": 7,
+    "sha256": "4841c22a49e0cf9d0dfffdcc23258e60fdd68955688125e5158dab490f334e02",
+    "source_type": "user-supplied university-branded course syllabus",
+    "external_authentication": "not performed",
+    "original_language": "English and Arabic (Arabic text extraction has encoding defects)"
+  },
+  "project_alignment": {
+    "status": "identity_and_prerequisite_match",
+    "review_date": "2026-11-12",
+    "course_identity_matches_catalog": true,
+    "prerequisites_in_source": [
+      {
+        "course_id": "0142230",
+        "name_en": "Basics of data science"
+      }
+    ],
+    "canonical_prerequisite_ids": [
+      "0142230"
+    ],
+    "prerequisite_comparison": "match",
+    "special_rules_changed": false,
+    "canonical_academic_rules_changed": false,
+    "source_year_differs_from_canonical_plan": true,
+    "course_content_equivalence_to_2023_plan": "not independently verified; project accepts as course-content source",
+    "notes": "The source is 2024/2025 semester 2; display canonical plan 2023/2024 only as RegisterGuard mapping context."
+  },
+  "active_document": {
+    "filename": "0142210.pdf",
+    "relative_path": "data/knowledge/raw/0142210.pdf",
+    "sha256": "cef50f18c61c1927a05109e493b9b988722bb289d08b5afa2d58d80bf95630d7",
+    "description": "RegisterGuard unified project-adapted course description (not university-issued)",
+    "citation_policy": "When citing university syllabus facts use original source page numbers; do not confuse with adapted-PDF page numbers.",
+    "rag_sections": [
+      "course_description",
+      "educational_objectives",
+      "intended_learning_outcomes",
+      "weekly_topics",
+      "assessment",
+      "teaching_methods",
+      "learning_resources"
+    ],
+    "rag_exclusions": [
+      "project_alignment_prerequisite_authority",
+      "eligibility_decisions",
+      "course_policies_as_current_academic_rules",
+      "source_instructor_contact_details"
+    ]
+  },
+  "source_page_map": {
+    "identity_and_prerequisite": [
+      2
+    ],
+    "course_description": [
+      2,
+      3
+    ],
+    "textbooks_and_references": [
+      3
+    ],
+    "educational_objectives": [
+      3
+    ],
+    "learning_outcomes": [
+      3,
+      4
+    ],
+    "program_learning_outcomes": [
+      5
+    ],
+    "weekly_topics": [
+      5,
+      6
+    ],
+    "grading_and_teaching_methods": [
+      6
+    ],
+    "assessments_and_equipment": [
+      7
+    ]
+  },
+  "extraction_notes": [
+    "Arabic text in source p. 3 has malformed character mappings under ordinary PDF extraction; Arabic text in the adaptation is an editorial summary derived from its clear English description, not verbatim extraction.",
+    "ILO7-D is shown as slash / in source, so no outcome was supplied.",
+    "The midterm row is unnumbered between weeks 6 and 7; no exact exam week was inferred.",
+    "Document production year and displayed academic year are preserved separately."
+  ]
+}
