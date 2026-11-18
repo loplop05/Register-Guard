@@ -1,0 +1,394 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420001",
+  "canonical_course_id": "0420001",
+  "course_name_ar": "اللغة العربية الاستدراكية",
+  "course_name_en": "Remedial Arabic Language",
+  "english_title_provenance": "editorial translation; original Arabic title is authoritative",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "remedial",
+  "collection": {
+    "category": "remedial",
+    "group_course_number": 2,
+    "group_total": 3,
+    "overall_completed_count": 33,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_docx",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420001_اللغة العربية االستدراكية.docx",
+    "sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+    "source_study_plan": "2026/2027 as visibly rendered",
+    "printed_plan_year_literal": "2026\\2027 (visual bidi representation)",
+    "raw_docx_cell_text_order": "2027\\2026",
+    "source_study_plan_year_field": "page 1, visually 2026\\2027; underlying DOCX runs may reverse due RTL",
+    "original_course_id": "0420001",
+    "original_course_name_ar": "اللّغة العربية الاستدراكية",
+    "original_source_program": "متطلب جامعة إجباري (source specialty field)",
+    "original_source_department": "قسم العلوم الأساسية",
+    "original_faculty": "كلية الآداب / Faculty of Arts",
+    "original_source_category_literal": "متطلب جامعة إجباري in specialty field; multiple checkmarks in course-type row; ambiguous",
+    "physical_rendered_page_count": 5,
+    "source_language": "Arabic with English labels",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p2",
+        "claims": [
+          "canonical ID 0420001, title, 3 hours, remedial category, direct prerequisite coverage reviewed"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "0420115 requires 0420001; no direct required_course_id for 0420001"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Arabic placement 0-49, 50-79, 80-100; remedial credits excluded from degree total; Core-only eligibility"
+        ]
+      },
+      {
+        "path": "0420001_اللغة العربية االستدراكية.docx",
+        "source_ref": "user_supplied_docx_sha256:f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+        "claims": [
+          "identity and category p1",
+          "description and textbook p1",
+          "outcomes and assessment p2",
+          "weekly topics pp3-4",
+          "activities pp4-5",
+          "references pp1-2"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420001_اللغة العربية االستدراكية.docx",
+    "sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+    "page_count": 5,
+    "year": "2026/2027",
+    "plan_year": "2026/2027",
+    "source_type": "DOCX provided by user; rendered to five pages for page citations",
+    "source_locator": "original DOCX rendered page labels 1-5",
+    "preservation_policy": "retain original DOCX unchanged in non-indexed archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420001.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420001.pdf",
+    "active_pdf_sha256": "29c7bca6ec68edc9c9debba67700d670079edf5087199ca10cb6f6461974b757",
+    "active_pdf_page_count": 4,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard 0420001 project adaptation; not a university-issued 2023/2024 syllabus",
+    "adaptation_status": "source_content_adapted_category_conflict_pending_human_review",
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_review",
+    "ingestion_approved": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": null,
+    "source_declared_text": "blank prerequisite cell on p1",
+    "source_page": 1,
+    "status": "source_blank_and_no_canonical_direct_edges",
+    "comparison": "no_direct_source_core_prerequisite_conflict",
+    "direct_prerequisite_coverage_complete": true,
+    "downstream_course_ids_requiring_this_course": [
+      "0420115"
+    ],
+    "rule_source": "data/plan/prerequisites.csv; 2023/2024 project study plan",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "downstream_course_ids_requiring_this_course": [
+      "0420115"
+    ],
+    "arabic_placement_exam_special_case": {
+      "exam": "arabic",
+      "remedial_course_id": "0420001",
+      "following_course_id": "0420115",
+      "score_ranges": [
+        {
+          "min": 0,
+          "max": 49,
+          "rule": "must_take_and_pass_remedial_course"
+        },
+        {
+          "min": 50,
+          "max": 79,
+          "rule": "remedial_waived_following_course_can_be_taken"
+        },
+        {
+          "min": 80,
+          "max": 100,
+          "rule": "remedial_and_following_course_waived"
+        }
+      ],
+      "passed_remedial_unlocks_following_course": true,
+      "exempted_following_course_satisfies_later_prerequisites": true,
+      "score_80_plus_degree_credit_award": "not_specified_for_project",
+      "remedial_credits_excluded_from_133_degree_hours": true,
+      "source": "data/plan/academic_rules.json -> placement_exams",
+      "never_answer_registration_with_rag": true
+    },
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOCX rendered physical pages 1",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOCX rendered physical pages 1",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original DOCX rendered physical pages 2",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_page": 3,
+      "source_locator": "original DOCX rendered physical pages 3,4",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original DOCX rendered physical pages 2",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical_assessment_not_current_policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        4,
+        5
+      ],
+      "source_page": 4,
+      "source_locator": "original DOCX rendered physical pages 4,5",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original DOCX rendered physical pages 1,2",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "historical_resources_after_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "alignment_and_usage_notes",
+      "canonical_course_id": "0420001",
+      "source_file": "0420001_اللغة العربية االستدراكية.docx",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_page": 1,
+      "source_locator": "original DOCX rendered physical pages 1,2,3,4,5",
+      "original_source_sha256": "f206425a0bc28071627f1b74522091ab382e9af6c0f69fe2fdea38440c748c7f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_core_only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3
+    ],
+    "6": [
+      3
+    ],
+    "7": [
+      3,
+      4
+    ],
+    "8": [
+      4
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      4
+    ],
+    "2": [
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      5
+    ],
+    "7": [
+      5
+    ],
+    "8": [
+      5
+    ]
+  },
+  "excluded_from_rag": [
+    "section_01_identity",
+    "section_05_historical_grading",
+    "section_08_alignment",
+    "all_registration_rules",
+    "placement_exam_rules",
+    "current_instructor_and_section_data",
+    "source_p3_masters_grading_note"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_original_study_plan_year": "2026/2027 (visually printed; see raw order caveat)",
+    "canonical_plan_year": "2023/2024",
+    "source_category_as_printed": "متطلب جامعة إجباري; inconsistent checkbox row",
+    "canonical_category": "remedial",
+    "category_comparison": "source_university_required_vs_canonical_remedial; human review required",
+    "source_prerequisite_claim": "blank prerequisite cell on source page 1",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_comparison": "no direct edges in canonical reviewed plan; blank original does not prove unrestricted eligibility",
+    "downstream_edges": [
+      "0420115 -> 0420001"
+    ],
+    "special_placement_rules_separate_from_prerequisites": true,
+    "source_original_program": "Basic Sciences - Faculty of Arts; source specialty field: compulsory university requirement",
+    "canonical_project_program": "AI specialization",
+    "cross_program_course_content_equivalence": "provisional; original 2026/2027 is later than canonical 2023/2024",
+    "historical_assessment": {
+      "mode": "fully electronic learning",
+      "midterm_percent": 30,
+      "participation_percent": 0,
+      "asynchronous_activities_percent": 30,
+      "final_exam_percent": 40,
+      "source_page": 2
+    },
+    "notes": [
+      "DOCX visually shows 2026\\2027 while raw table text is 2027\\2026 due right-to-left layout.",
+      "Source classification does not match canonical category; separate human review required.",
+      "Week 1-8 only; no 9-16 weekly topics or activities provided.",
+      "Blank K4, S4, C4, C5 in source not filled.",
+      "Source p3 contains a masters grading note unrelated to this undergraduate course, excluded from adaptation.",
+      "Source title is Arabic; English title is a non-authoritative translation.",
+      "No current teacher contact details or section times included."
+    ]
+  },
+  "review_status": "source_content_transcribed_category_conflict_needs_human_review",
+  "pdf_sha256": "29c7bca6ec68edc9c9debba67700d670079edf5087199ca10cb6f6461974b757",
+  "qa": {
+    "docx_source_rendered_page_count": 5,
+    "generated_pdf_page_count": 4,
+    "sections_in_order": true,
+    "source_sha256_verified": true,
+    "active_pdf_sha256_verified": true,
+    "arabic_unicode_output_test_passed": true,
+    "no_new_weeks_invented": true,
+    "files_not_committed_to_repository": true
+  }
+}
