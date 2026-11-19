@@ -1,0 +1,375 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420261",
+  "canonical_course_id": "0420261",
+  "course_name_ar": "الريادة والابتكار",
+  "course_name_en": "Entrepreneurship and Innovation",
+  "english_title_provenance": "project_translation_not_present_as_course_name_in_source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_required",
+  "collection": {
+    "category": "university_required",
+    "group_course_number": 1,
+    "group_total": 7,
+    "overall_completed_count": 37,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_pdf",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420261_الريادة والابتكار.pdf",
+    "sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+    "source_study_plan": "2025/2026",
+    "printed_plan_year_literal": "2025/2026 as extracted from logical PDF text; RTL visual presentation may appear reversed",
+    "source_plan_year_direction_note": "PDF logical text reads 2025/2026; apparent visual order depends on Arabic bidirectional layout",
+    "original_course_id": "0420261",
+    "original_course_name": "الريادة والابتكار",
+    "original_source_program": "جميع تخصصات الجامعة",
+    "original_source_department": "قسم العلوم الأساسية (الإنسانية والعلمية)",
+    "original_faculty": "كلية الآداب",
+    "physical_pdf_page_count": 4,
+    "source_language": "Arabic with English bibliographic entries",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "canonical course ID",
+          "Arabic title",
+          "3 credits",
+          "university_required",
+          "verified prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "project reviewed edge list",
+        "claims": [
+          "no direct edge with 0420261 as course_id"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Core owns registration eligibility; RAG covers course content only"
+        ]
+      },
+      {
+        "path": "0420261_الريادة والابتكار.pdf",
+        "source_ref": "user_supplied_pdf_sha256:1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+        "claims": [
+          "identity/description/references p1",
+          "outcomes/assessment/weeks 1-6 p2",
+          "weeks 7-14/activities weeks 1-6 p3",
+          "activities weeks 7-14 p4"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420261_الريادة والابتكار.pdf",
+    "sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+    "page_count": 4,
+    "year": "2025/2026",
+    "plan_year": "2025/2026",
+    "source_type": "user_supplied_university_branded_pdf",
+    "source_locator": "physical PDF pages 1-4",
+    "preservation_policy": "retain original file unchanged outside active indexed corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420261.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420261.pdf",
+    "active_pdf_sha256": "24bd39d099fb3873ed55eecb8b0fcb0706e6b0a821248471c449e70ce2860c54",
+    "active_pdf_page_count": 4,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned adaptation — NOT university issued",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "لا يوجد",
+    "source_page": 1,
+    "status": "explicit_no_source_prerequisite_matches_complete_core_edge_coverage",
+    "comparison": "matches",
+    "direct_prerequisite_coverage_complete": true,
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false,
+    "do_not_infer_eligibility_from_no_direct_prerequisite": true
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical page(s) 1",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata/Core only; exclude from RAG"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical page(s) 1",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course content only, after human review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical page(s) 2",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course content only, after human review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical page(s) 2,3",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course content only, after human review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical page(s) 2",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical grading only; exclude as current policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_page": 3,
+      "source_locator": "original PDF physical page(s) 3,4",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course content only, after human review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_learning_resources",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical page(s) 1",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "historical source resources, after review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420261",
+      "source_file": "0420261_الريادة والابتكار.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical page(s) 1,2,3,4",
+      "original_source_sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata/Core only; exclude from RAG"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      2
+    ],
+    "2": [
+      2
+    ],
+    "3": [
+      2
+    ],
+    "4": [
+      2
+    ],
+    "5": [
+      2
+    ],
+    "6": [
+      2
+    ],
+    "7": [
+      3
+    ],
+    "8": [
+      3
+    ],
+    "9": [
+      3
+    ],
+    "10": [
+      3
+    ],
+    "11": [
+      3
+    ],
+    "12": [
+      3
+    ],
+    "13": [
+      3
+    ],
+    "14": [
+      3
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3
+    ],
+    "6": [
+      3
+    ],
+    "7": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4
+    ],
+    "10": [
+      4
+    ],
+    "11": [
+      4
+    ],
+    "12": [
+      4
+    ],
+    "13": [
+      4
+    ],
+    "14": [
+      4
+    ]
+  },
+  "excluded_from_rag": [
+    "section 01 identity/provenance/old plan and prerequisite data",
+    "section 05 historical assessments; no current grading-policy claims",
+    "section 08 deterministic eligibility and core-only checks",
+    "instructor/office/current schedule and online platform details",
+    "source note regarding masters degree assessment",
+    "original PDF as duplicate active indexed source"
+  ],
+  "source_alignment": {
+    "identity_status": "course_id_title_credits_category_match",
+    "prerequisite_status": "explicit_no_prerequisite_matches_core_no_direct_edges",
+    "source_year_vs_plan": "source_2025_2026_vs_project_2023_2024",
+    "plan_year_visual_direction_note": "bidi display of RTL PDF may reverse appearance; logical extraction is 2025/2026",
+    "source_content_matches_canonical_year_independently_verified": false,
+    "human_review_required": true,
+    "notes": [
+      "Source says \"لا يوجد\" for prerequisite on p1; canonical prerequisite coverage complete and no direct edge in reviewed CSV.",
+      "Course content and original study plan year retained separately; no automatic claim of unchanged content across academic years.",
+      "Source p2 has fully online historical assessment of 30% midterm / 30% participation / 40% final; async field left blank in this mode.",
+      "Weeks of midterm/final not specified as numbered weeks in original p3.",
+      "The Arabic title is source supplied; English label is a project translation.",
+      "No GitHub files, plan rules, Core or Agent code modified."
+    ]
+  },
+  "review_status": "identity_prerequisite_aligned_pending_human_content_review",
+  "pdf_sha256": "24bd39d099fb3873ed55eecb8b0fcb0706e6b0a821248471c449e70ce2860c54",
+  "qa": {
+    "active_pdf_page_count": 4,
+    "original_pdf_page_count": 4,
+    "source_hash_verified": true,
+    "active_pdf_hash_verified": true,
+    "eight_sections_present": true,
+    "weekly_topics_count": 14,
+    "source_backed_activities_count": 14,
+    "excluded_core_and_policy_from_rag": true,
+    "source_plan_preserved": true,
+    "human_review_pending": true,
+    "git_mutation_performed": false
+  }
+}

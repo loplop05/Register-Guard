@@ -1,0 +1,771 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420151",
+  "canonical_course_id": "0420151",
+  "course_name_ar": "التربية الوطنية",
+  "course_name_en": "National Education",
+  "english_title_provenance": "project_translation_not_official_source_course_title",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_required",
+  "collection": {
+    "category": "university_required",
+    "group_course_number": 4,
+    "group_total": 7,
+    "overall_completed_count": 40,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_legacy_doc",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420151_التربية الوطنية.doc",
+    "sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+    "source_study_plan": "2024/2025",
+    "printed_plan_year_literal": "2024-2025",
+    "original_course_id": "0420151",
+    "original_course_name": "التربية الوطنية",
+    "original_source_program": "متطلب جامعة إجباري",
+    "original_source_department": "قسم العلوم الأساسية/الإنسانية",
+    "original_faculty": "كلية الآداب",
+    "printed_form_page_count": 7,
+    "local_libreoffice_render_page_count": 6,
+    "pagination_note": "Original DOC displayed 7 printed QF04/0408 pages; LibreOffice reflow generates 6 PDF pages and changes dynamic footer count. Cite original displayed 1/7–7/7.",
+    "source_language": "Arabic",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "course ID 0420151",
+          "Arabic title",
+          "3 credits",
+          "university_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "no direct edge",
+        "claims": [
+          "no registered direct prerequisite for 0420151"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Core-only registration authority; syllabus cannot override canonical plan"
+        ]
+      },
+      {
+        "path": "0420151_التربية الوطنية.doc",
+        "source_ref": "user_supplied_DOC_sha256:67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+        "claims": [
+          "identity p1",
+          "description p1",
+          "learning outcomes p2",
+          "weekly topics pp3-6",
+          "activities pp6-7",
+          "references pp1-2"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420151_التربية الوطنية.doc",
+    "sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+    "page_count": 7,
+    "page_count_definition": "original uploaded DOC QF04/0408 printed form pages 1/7..7/7; local LibreOffice reflows to 6",
+    "year": "2024/2025",
+    "plan_year": "2024/2025",
+    "source_type": "user_supplied_university_branded_legacy_DOC",
+    "source_locator": "original DOC printed QF04/0408 pages 1–7",
+    "preservation_policy": "retain original DOC unchanged in a non-indexed secure archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420151.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420151.pdf",
+    "active_pdf_sha256": "f8c0aabe1053abe8cbb52f7748102e10c2f7b8e6565eea223387ef12de4432a8",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned course profile, NOT university issued",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_after_human_review_only",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "لا يوجد",
+    "source_page": 1,
+    "status": "explicit_no_prerequisite_source_and_core_no_direct_edges",
+    "comparison": "matches_no_direct_prerequisite",
+    "direct_prerequisite_coverage_complete": true,
+    "rule_source": "data/plan/prerequisites.csv + data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false,
+    "do_not_infer_eligibility_from_no_direct_prerequisite": true
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original printed QF04/0408 pages 1 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "excluded / metadata or historical Core-only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original printed QF04/0408 pages 1 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate educational content only after human approval"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original printed QF04/0408 pages 2 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate educational content only after human approval"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_page": 3,
+      "source_locator": "original printed QF04/0408 pages 3, 4, 5, 6 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate educational content only after human approval"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original printed QF04/0408 pages 2, 3 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "excluded / metadata or historical Core-only"
+    },
+    {
+      "section_id": "06",
+      "section_name": "asynchronous_tasks",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        6,
+        7
+      ],
+      "source_page": 6,
+      "source_locator": "original printed QF04/0408 pages 6, 7 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate educational content only after human approval"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original printed QF04/0408 pages 1, 2 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate educational content only after human approval"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420151",
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_page": 1,
+      "source_locator": "original printed QF04/0408 pages 1, 2, 3, 4, 5, 6, 7 of 7",
+      "original_source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "excluded / metadata or historical Core-only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3,
+      4
+    ],
+    "6": [
+      4
+    ],
+    "7": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4,
+      5
+    ],
+    "10": [
+      5
+    ],
+    "11": [
+      5
+    ],
+    "12": [
+      5
+    ],
+    "13": [
+      5
+    ],
+    "14": [
+      5
+    ],
+    "15": [
+      5,
+      6
+    ],
+    "16": [
+      6
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      6
+    ],
+    "2": [
+      6
+    ],
+    "3": [
+      6
+    ],
+    "4": [
+      6
+    ],
+    "5": [
+      6
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6,
+      7
+    ],
+    "9": [
+      7
+    ],
+    "10": [
+      7
+    ],
+    "11": [
+      7
+    ],
+    "12": [
+      7
+    ],
+    "13": [
+      7
+    ],
+    "14": [
+      7
+    ],
+    "15": [
+      7
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "summary_ar": "التربية الوطنية: المفاهيم والأهداف والمرتكزات.",
+      "source_pages": [
+        3
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 2,
+      "summary_ar": "جغرافية الأردن: المفهوم والموقع والحدود والمساحة والمدن والسكان والتضاريس والموارد الطبيعية.",
+      "source_pages": [
+        3
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 3,
+      "summary_ar": "الأردن في العهد الهاشمي: النهضة العربية الكبرى، مراسلات الحسين–مكماهون، الثورة العربية الكبرى سنة 1916، تأسيس الإمارة والقانون الأساسي 1928.",
+      "source_pages": [
+        3
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 4,
+      "summary_ar": "عهد الملك عبد الله الأول: الاستقلال، المشاريع الوحدوية، والأردن وحرب 1948.",
+      "source_pages": [
+        3
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 5,
+      "summary_ar": "عهد الملك طلال ثم الملك الحسين: منجزات وأحداث تاريخية منها تعريب قيادة الجيش، الاتحاد العربي عام 1958، وحرب 1967.",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 6,
+      "summary_ar": "معركة الكرامة 1968، مشروع المملكة المتحدة، حرب أكتوبر 1973، ومعاهدة وادي عربة.",
+      "source_pages": [
+        4
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 7,
+      "summary_ar": "عهد الملك عبد الله الثاني: الإنجازات والأوراق النقاشية الملكية والمبادرات والهاشميون والقدس.",
+      "source_pages": [
+        4
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 8,
+      "summary_ar": "النظام السياسي في الأردن: التطور الدستوري والدساتير التاريخية والسلطات الثلاث.",
+      "source_pages": [
+        4
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 9,
+      "summary_ar": "اختصاصات السلطات التنفيذية والتشريعية والقضائية، وامتحان منتصف الفصل المدرج في المصدر.",
+      "source_pages": [
+        4,
+        5
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 10,
+      "summary_ar": "التطور الديمقراطي في الأردن والميثاق الوطني لسنة 1991.",
+      "source_pages": [
+        5
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 11,
+      "summary_ar": "الأحزاب السياسية الأردنية: المراحل التاريخية وقانون الأحزاب لسنة 2022 كما ورد بالمصدر.",
+      "source_pages": [
+        5
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 12,
+      "summary_ar": "قانون الانتخاب لسنة 2022 والنظام الانتخابي والدوائر الانتخابية كما وردت بالمصدر.",
+      "source_pages": [
+        5
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 13,
+      "summary_ar": "السياسة الخارجية الأردنية: الأسس والمرتكزات وهياكل صنع القرار.",
+      "source_pages": [
+        5
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 14,
+      "summary_ar": "تحديات الأمن المجتمعي: الخارجية والداخلية والاقتصادية والثقافية والتعليمية والبيئية.",
+      "source_pages": [
+        5
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 15,
+      "summary_ar": "الإعلام الأردني التقليدي والإلكتروني والإعلام والتنمية المستدامة.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 16,
+      "summary_ar": "الامتحان النهائي (سجل تقييم تاريخي، وليس موضوعًا تعليميًا).",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    }
+  ],
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "task_summary_ar": "واجب حول المواطنة الفاعلة.",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 2,
+      "task_summary_ar": "واجب حول مجريات النهضة العربية الفكرية والعملية.",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 3,
+      "task_summary_ar": "منتدى حوار حول أبرز أحداث الثورة العربية الكبرى.",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 4,
+      "task_summary_ar": "واجب حول أبرز إنجازات الملك طلال بن عبد الله.",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 5,
+      "task_summary_ar": "واجب حول تعريب قيادة الجيش العربي.",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 6,
+      "task_summary_ar": "حوار حول أبرز إنجازات الملك عبد الله الثاني والأوراق النقاشية.",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 7,
+      "task_summary_ar": "واجب للمقارنة بين الدساتير الأردنية الثلاثة المشار إليها في المصدر.",
+      "source_pages": [
+        6
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 8,
+      "task_summary_ar": "واجب وحوار حول اختصاصات السلطات الثلاث، ومنها السلطة التشريعية.",
+      "source_pages": [
+        6,
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 9,
+      "task_summary_ar": "واجب وحوار حول التحول الديمقراطي في الأردن ومخرجاته.",
+      "source_pages": [
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 10,
+      "task_summary_ar": "واجب حول تحديات الأمن المجتمعي.",
+      "source_pages": [
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 11,
+      "task_summary_ar": "حوار حول موضوع التطرف.",
+      "source_pages": [
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 12,
+      "task_summary_ar": "حوار حول أهداف السياسة الخارجية الأردنية.",
+      "source_pages": [
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 13,
+      "task_summary_ar": "واجب حول تاريخ الأحزاب الأردنية قبل الاستقلال وبعده.",
+      "source_pages": [
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 14,
+      "task_summary_ar": "منتدى حواري حول التحديات الاقتصادية والاجتماعية والاستثمار والبطالة.",
+      "source_pages": [
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    },
+    {
+      "week": 15,
+      "task_summary_ar": "منتدى حواري حول مخاطر المخدرات.",
+      "source_pages": [
+        7
+      ],
+      "source_file": "0420151_التربية الوطنية.doc",
+      "source_sha256": "67df781f35b06d71faf3e0de051b827748b5d5a1cdd3a7116f0db6e044e22acf"
+    }
+  ],
+  "learning_outcomes": {
+    "K": [
+      {
+        "code": "K1",
+        "summary_ar": "فهم أهداف التربية الوطنية وأهمية المشاركة فيها والتوازن بين الحقوق والواجبات بحسب الدستور الأردني.",
+        "source_page": 2
+      },
+      {
+        "code": "K2",
+        "summary_ar": "معرفة النظام السياسي الأردني ومرتكزاته وآلية اتخاذ القرار والتحديات المذكورة بالمصدر.",
+        "source_page": 2
+      },
+      {
+        "code": "K3",
+        "summary_ar": "فهم مفهوم الأمن المجتمعي وصلته بالتطرف والعنف وأساليب تعزيز السلم المجتمعي.",
+        "source_page": 2
+      }
+    ],
+    "S": [
+      {
+        "code": "S1",
+        "summary_ar": "تكوين اتجاهات سلوكية إيجابية واحترام القيم والعادات وأداء الواجبات الوطنية بحسب صياغة المصدر.",
+        "source_page": 2
+      },
+      {
+        "code": "S2",
+        "summary_ar": "تنمية الانتماء وتحمل المسؤولية والمشاركة العملية بحسب أهداف المساق المعلنة.",
+        "source_page": 2
+      },
+      {
+        "code": "S3",
+        "summary_ar": "فهم المنهج الديمقراطي واكتساب مهارات ممارسته كما يوردها المصدر.",
+        "source_page": 2
+      }
+    ],
+    "C": [
+      {
+        "code": "C1",
+        "summary_ar": "التواصل والتفاعل والعمل بروح الفريق.",
+        "source_page": 2
+      },
+      {
+        "code": "C2",
+        "summary_ar": "المشاركة في صناعة القرارات واتخاذها.",
+        "source_page": 2
+      },
+      {
+        "code": "C3",
+        "summary_ar": "تبادل الآراء واحترام الرأي المختلف.",
+        "source_page": 2
+      }
+    ]
+  },
+  "historical_assessment": {
+    "source_pages": [
+      2,
+      3
+    ],
+    "full_online": {
+      "midterm": 30,
+      "participation": 0,
+      "asynchronous": 30,
+      "final": 40
+    },
+    "blended": {
+      "midterm": 30,
+      "participation": 0,
+      "asynchronous": 30,
+      "final": 40
+    },
+    "face_to_face_theory": {
+      "midterm": 30,
+      "participation": 30,
+      "asynchronous": 0,
+      "final": 40
+    },
+    "face_to_face_practical": {
+      "midterm": 30,
+      "participation": 30,
+      "asynchronous": 0,
+      "final": 40
+    },
+    "current_policy_assertion": false,
+    "rag_retrieval_allowed": false
+  },
+  "excluded_from_rag": [
+    "section 01 identity/source provenance",
+    "section 05 historical grading and policy",
+    "section 08 Core and registration authority",
+    "masters-level assessment note",
+    "dated political/legal claims as current law",
+    "exam-only week 16",
+    "duplicate original DOC as second indexed source"
+  ],
+  "source_alignment": {
+    "identity_status": "exact_catalog_id_title_credits_and_category_match",
+    "classification_status": "source_university_required_matches_catalog",
+    "prerequisite_status": "source_explicit_no_prerequisite_and_core_no_direct_edges_coverage_complete",
+    "source_year_vs_plan": "original_2024_2025_vs_project_2023_2024",
+    "source_version_conflicts": [],
+    "source_document_warnings": [
+      "original 2024/2025 plan is newer than canonical 2023/2024 project plan; do not assume identical content",
+      "DOC displayed as 7 printed form pages; LibreOffice reflow has six physical pages; dynamic page-count footer changes during conversion",
+      "source historical legal/political dates and academic evaluations not independently verified as current",
+      "source lecture timetable mentions week 9 midterm and week 16 final exam; exclude exams from substantive educational retrieval"
+    ],
+    "source_content_matches_canonical_identity_provisionally": true,
+    "final_human_review_required": true
+  },
+  "review_status": "identity_aligned_newer_source_year_pending_human_review",
+  "pdf_sha256": "f8c0aabe1053abe8cbb52f7748102e10c2f7b8e6565eea223387ef12de4432a8",
+  "qa": {
+    "active_pdf_page_count": 3,
+    "original_doc_printed_page_count": 7,
+    "local_source_conversion_page_count": 6,
+    "source_hash_verified": true,
+    "active_pdf_hash_verified": true,
+    "eight_sections_present": true,
+    "weekly_topic_rows": 16,
+    "source_backed_activities_count": 15,
+    "core_only_policy_excluded_from_rag": true,
+    "human_review_pending": true,
+    "git_mutation_performed": false
+  }
+}

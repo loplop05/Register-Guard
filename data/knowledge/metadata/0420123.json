@@ -1,0 +1,354 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420123",
+  "canonical_course_id": "0420123",
+  "course_name_ar": "الاتصال والتواصل باللغة الإنجليزية",
+  "course_name_en": "Communication Skills in English",
+  "english_title_provenance": "supplied_txt_line_5",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_required",
+  "collection": {
+    "category": "university_required",
+    "group_course_number": 5,
+    "group_total": 7,
+    "overall_completed_count": 41,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_unverified_undated_plain_text_excerpt",
+    "original_filename": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+    "sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+    "university_issued_source_available": false,
+    "external_university_authentication": "not_performed",
+    "source_study_plan": null,
+    "original_course_id": null,
+    "original_course_title": "Communication Skills in English",
+    "original_credit_hours": null,
+    "original_category": null,
+    "original_prerequisite_field": null,
+    "original_page_count": null,
+    "source_line_count": 32,
+    "source_language": "English text, Arabic section headings and grade labels",
+    "source_identity_evidence": "English course title in text; canonical seven-digit ID appears only in filename, not source body",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag"
+  },
+  "original_source": {
+    "filename": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+    "sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+    "page_count": null,
+    "year": null,
+    "plan_year": null,
+    "source_type": "user_supplied_unverified_undated_TXT",
+    "source_locator": "original UTF-8 TXT line numbers (1-based), no page boundaries",
+    "source_page_reference_available": false,
+    "preservation_policy": "preserve original TXT unchanged outside active indexed corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420123.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420123.pdf",
+    "active_pdf_sha256": "653835d5cc4b766493929989cba8a74b92425baf9310e318a125cc96bad9b0a8",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned course profile, NOT university issued",
+    "adaptation_status": "unverified_txt_source_identity_pending_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_until_source_identity_confirmation_and_outcome_text_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0420002"
+    ],
+    "canonical_required_course_names_ar": [
+      "اللغة الإنجليزية الاستدراكية"
+    ],
+    "source_declared_ids": null,
+    "source_declared_text": "Not provided in source",
+    "source_page": null,
+    "source_lines": null,
+    "status": "prerequisite_not_stated_in_undated_txt",
+    "comparison": "core_only_0420002_not_confirmed_by_source",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0420002"
+    ],
+    "prerequisite_coverage_complete": true,
+    "english_placement_exam_applies": true,
+    "english_placement_exam_results": [
+      {
+        "score_range": "0-49",
+        "action": "must_take_and_pass_remedial_course"
+      },
+      {
+        "score_range": "50-79",
+        "action": "remedial_waived_following_course_can_be_taken"
+      },
+      {
+        "score_range": "80-100",
+        "action": "remedial_and_following_course_waived"
+      }
+    ],
+    "english_80_plus_degree_credit_award": "not_specified_for_project",
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_source_provenance",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": 5,
+      "source_line_end": 5,
+      "source_locator": "TXT lines 5-5; no page numbering",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_provided_or_metadata_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": 7,
+      "source_line_end": 7,
+      "source_locator": "TXT lines 7-7; no page numbering",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "disabled_pending_human_source_identity_confirmation"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": 10,
+      "source_line_end": 25,
+      "source_locator": "TXT lines 10-25; no page numbering",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "disabled_pending_human_source_identity_confirmation"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics_progression",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_locator": "Not provided in source / metadata-only core alignment",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_provided_or_metadata_core_only"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment_snapshot",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": 26,
+      "source_line_end": 32,
+      "source_locator": "TXT lines 26-32; no page numbering",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_provided_or_metadata_core_only"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_training_activities",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": 7,
+      "source_line_end": 7,
+      "source_locator": "TXT lines 7-7; no page numbering",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "disabled_pending_human_source_identity_confirmation"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_learning_resources",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_locator": "Not provided in source / metadata-only core alignment",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_provided_or_metadata_core_only"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420123",
+      "source_file": "0420123_االتصال والتواصل باللغة اإلنجليزية.txt",
+      "source_pages": [],
+      "source_page": null,
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_locator": "Not provided in source / metadata-only core alignment",
+      "original_source_sha256": "368a545df222149bbf2d78ea1cdb4850c1e64b62375a3aac31250320812ca3d6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_provided_or_metadata_core_only"
+    }
+  ],
+  "weekly_topics": null,
+  "week_to_source_pages": {},
+  "asynchronous_activities": null,
+  "activity_to_source_pages": {},
+  "course_description": {
+    "text": "This course aims to develop the student’s ability and accuracy in using professional English language while developing their skills in verbal communication by learning effective listening skills along with verbal and non-verbal communication. The course uses a scientific and practical training, with an emphasis on comprehension and comprehension skills in speaking, reading and writing. In addition, students will be trained on job interviewing, performing roles, storytelling and dialogue, persuasion, conflict resolution skills and CV writing. In doing so, students will be encouraged to think critically and participate actively in class discussions through group work methods.",
+    "source_lines": [
+      7
+    ],
+    "verbatim_from_source": true
+  },
+  "learning_outcomes": {
+    "knowledge_clear": [
+      "Know the components and concept of basic communication skills such as listening, dressing and confidence",
+      "Listen effectively, persuade others, ask questions and develop sound dialogue."
+    ],
+    "knowledge_malformed_verbatim": "Negotiate and deal with conflicts professionDesign and build a professional presentation.ally.",
+    "knowledge_malformed_source_line": 14,
+    "skills": [
+      "Deal with positive and negative situations with social intelligence and in professional manner.",
+      "Design and build a professional presentation.",
+      "Prepare a CV in both Arabic and English in a professional manner",
+      "Work in a team efficiently and effectively."
+    ],
+    "competences": [
+      "Practice self-promotion skills along with job search, resume writing, and personal interviews skills.",
+      "Practice the concept of building and developing professional and personal relationships and networks.",
+      "Form appositive impression during the various personal and professional interviews."
+    ],
+    "competence_typo_source_line": 25,
+    "source_lines": {
+      "knowledge": [
+        10,
+        14
+      ],
+      "skills": [
+        15,
+        20
+      ],
+      "competences": [
+        21,
+        25
+      ]
+    },
+    "unnumbered_source_outcomes": true,
+    "new_outcomes_added": false
+  },
+  "practical_training_from_description": {
+    "items": [
+      "Job interviewing and role plays",
+      "Storytelling and dialogue",
+      "Persuasion and conflict resolution",
+      "CV writing",
+      "Critical-thinking participation and group discussions"
+    ],
+    "source_lines": [
+      7
+    ],
+    "has_separate_assignment_brief": false,
+    "week_numbers_available": false
+  },
+  "historical_assessment": {
+    "source_year": null,
+    "midterm_percent": 30,
+    "coursework_percent": 30,
+    "coursework_description": "assignments and short quizzes",
+    "final_percent": 40,
+    "source_lines": [
+      26,
+      32
+    ],
+    "current_policy_not_verified": true,
+    "rag_retrieval_allowed": false
+  },
+  "source_references": null,
+  "excluded_from_rag": [
+    "all sections until human identity and source review",
+    "01 identity and source provenance",
+    "03 damaged knowledge statement pending original correction",
+    "04 no weekly schedule supplied",
+    "05 undated grading snapshot",
+    "07 no references provided",
+    "08 all prerequisite, exemptions and eligibility rules",
+    "undated values as current academic policy"
+  ],
+  "source_alignment": {
+    "catalog_identity": {
+      "id": "0420123",
+      "arabic_title": "الاتصال والتواصل باللغة الإنجليزية",
+      "credit_hours": 3,
+      "category": "university_required"
+    },
+    "source_title_present": true,
+    "source_course_id_in_body": false,
+    "course_id_from_filename_only": true,
+    "source_credit_hours_present": false,
+    "source_category_present": false,
+    "source_year_present": false,
+    "source_course_identity_confirmed": false,
+    "source_prerequisite_present": false,
+    "content_plausibly_matches_catalog_title": true,
+    "educational_content_equivalence_with_canonical_plan": "not_verifiable_from_undated_txt",
+    "notes": [
+      "TXT has no university header, official code, credits, study-plan year, weekly schedule or reference list.",
+      "Knowledge line 14 is corrupted; preserve verbatim, do not auto-repair.",
+      "Competence line 25 contains “appositive”; preserve verbatim.",
+      "Description contains repeated “comprehension and comprehension”; preserve.",
+      "Core prerequisite 0420002 and English placement exemptions are not mentioned in TXT.",
+      "Assessment is undated and cannot be treated as current grading policy."
+    ]
+  },
+  "review_status": "needs_human_review_unverified_txt_source_identity_and_corrupted_outcomes",
+  "pdf_sha256": "653835d5cc4b766493929989cba8a74b92425baf9310e318a125cc96bad9b0a8",
+  "qa": {
+    "source_sha256_checked": true,
+    "pdf_sha256_checked": true,
+    "course_id_in_catalog_checked": true,
+    "source_identity_confirmed": false,
+    "original_line_numbers_verified": true,
+    "pdf_sections_expected": 8,
+    "pdf_page_count": 2,
+    "original_txt_lines": 32,
+    "rag_ingestion_approved": false,
+    "local_render_review_required": false,
+    "pdf_visual_review_completed": true,
+    "no_core_changes": true,
+    "no_git_commit_or_push": true
+  }
+}
