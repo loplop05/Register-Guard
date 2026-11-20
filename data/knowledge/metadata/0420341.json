@@ -1,0 +1,577 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0420341",
+  "canonical_course_id": "0420341",
+  "course_name_ar": "أساسيات اللغة الألمانية",
+  "course_name_en": "German Language Fundamentals",
+  "english_title_provenance": "project descriptive label, not source title; original printed English title retained below",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "canonical_plan": "2023/2024",
+  "collection": {
+    "name": "university_electives",
+    "group_number": 7,
+    "course_position": 9,
+    "group_size": 9,
+    "overall_prepared": 52,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": "0420341_أساسيات اللغة الألمانية.pdf",
+    "original_course_id": "0420341",
+    "original_course_title": "Principals of Garman Language-Sec1-3",
+    "original_source_pages": 5,
+    "sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+    "source_study_plan_as_printed": null,
+    "source_category_checked": null,
+    "source_prerequisite_field": null,
+    "reference_form_header": "QF04/0408-4.0E",
+    "reference_form_footer": "QF04/0508",
+    "source_type": "user_supplied_university_branded_PDF",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": "0420341_أساسيات اللغة الألمانية.pdf",
+    "sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+    "page_count": 5,
+    "year": null,
+    "year_as_printed": null,
+    "plan_year": null,
+    "year_status": "not_provided_in_source",
+    "source_type": "user_supplied_university_branded_PDF",
+    "preservation_policy": "preserve original unchanged outside active RAG raw corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420341.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420341.pdf",
+    "active_pdf_sha256": "6899c9d8555ec71909b3c6c9ec9edf6e40f93f359b92c60c4b25efb60bdcc279",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "source_content_prepared_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_pending_human_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": null,
+    "source_page": 1,
+    "status": "source_prerequisite_blank_core_no_direct_edges",
+    "comparison": "source_does_not_assert_none",
+    "rule_source": "data/plan/prerequisites.csv and data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 2,
+      "source_pages": [
+        2,
+        3
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "04",
+      "section_name": "topic_progression_empty_weekly_meeting_table",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 4,
+      "source_pages": [
+        4,
+        5
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        4
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 5,
+      "source_pages": [
+        5
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 2,
+      "source_pages": [
+        2,
+        5
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0420341",
+      "source_file": "0420341_أساسيات اللغة الألمانية.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "original_source_sha256": "dce13b0f3ed030c6a377285d574f25b6b6ae0ed372955bee084a8d767174f213",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_en": "Students should introduce themselves appropriately.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "K2",
+        "text_en": "Students should recognize numbers and use them in relevant situations.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "K3",
+        "text_en": "Students should name the surrounding objects.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "K4",
+        "text_en": "Students should be able to shop for food, order in a restaurant, express likes or dislikes.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "K5",
+        "text_en": "Students should describe houses, furniture and neighbors.",
+        "source_pages": [
+          3
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_en": "Students should be able to use the main verbs (To be and to have) plus other mainly used regular and irregular verbs.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S2",
+        "text_en": "Students should be able to use definite and indefinite articles.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S3",
+        "text_en": "Students should be able to use personal pronouns.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S4",
+        "text_en": "Students should be able to use negation and possessive pronouns.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S5",
+        "text_en": "Students should be able to use indefinite pronouns.",
+        "source_pages": [
+          3
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_en": "Students should be able to construct a grammatically correct sentence using the basics given in the course.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "C2",
+        "text_en": "Students should be able to make use of the gained vocabulary to speak in authentic situations.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "C3",
+        "text_en": "Students should be able to get used to working in pairs and/or groups to achieve certain tasks.",
+        "source_pages": [
+          3
+        ]
+      }
+    ]
+  },
+  "weekly_topics": [],
+  "week_to_source_pages": {},
+  "source_weekly_meeting_rows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "source_weekly_meeting_topic_cells_empty": true,
+  "missing_source_meeting_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "asynchronous_activities": [
+    {
+      "week_group": "1+2+3",
+      "weeks": [
+        1,
+        2,
+        3
+      ],
+      "label_de": "Start auf Deutsch",
+      "activity_de": "Internationale Wörter auf Deutsch verstehen, jemanden begrüßen, sich und andere vorstellen, nach Namen und Herkunft fragen, buchstabieren.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week_group": "4+5+6",
+      "weeks": [
+        4,
+        5,
+        6
+      ],
+      "label_de": "Lektion 1: Im Café",
+      "activity_de": "Ein Gespräch beginnen, sich und andere vorstellen, zählen, etwas bestellen und bezahlen, Telefonnummern nennen und verstehen.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week_group": "7+8+9",
+      "weeks": [
+        7,
+        8,
+        9
+      ],
+      "label_de": "Lektion 2: Im Sprachkurs",
+      "activity_de": "Nach Gegenständen fragen, Gegenstände benennen, im Kurs etwas nachfragen.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week_group": "10+11+12",
+      "weeks": [
+        10,
+        11,
+        12
+      ],
+      "label_de": "Lektion 3: Städte – Länder – Sprachen",
+      "activity_de": "Über Städte und Sehenswürdigkeiten sprechen, über Länder und Sprachen sprechen, die geografische Lage angeben, eine Grafik auswerten, einen Ich-Text schreiben.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week_group": "13+14+15",
+      "weeks": [
+        13,
+        14,
+        15
+      ],
+      "label_de": "Lektion 4: Menschen und Häuser",
+      "activity_de": "Eine Wohnung beschreiben, über Personen und Sachen sprechen.",
+      "source_pages": [
+        5
+      ]
+    }
+  ],
+  "activity_to_source_pages": {
+    "1": [
+      5
+    ],
+    "2": [
+      5
+    ],
+    "3": [
+      5
+    ],
+    "4": [
+      5
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      5
+    ],
+    "7": [
+      5
+    ],
+    "8": [
+      5
+    ],
+    "9": [
+      5
+    ],
+    "10": [
+      5
+    ],
+    "11": [
+      5
+    ],
+    "12": [
+      5
+    ],
+    "13": [
+      5
+    ],
+    "14": [
+      5
+    ],
+    "15": [
+      5
+    ]
+  },
+  "historical_assessment": {
+    "historical_only": true,
+    "source_pages": [
+      3,
+      4
+    ],
+    "mode": "fully_electronic",
+    "midterm": "30%",
+    "participation_or_practical": "10%",
+    "asynchronous": "20%",
+    "final": "40%",
+    "master_degree_note_applicable_to_bachelor": false,
+    "total_percent": 100
+  },
+  "references_and_resources": [
+    {
+      "type": "main_textbook",
+      "title": "Studio d A1",
+      "authors": [
+        "Funk",
+        "Kuhn",
+        "Demme"
+      ],
+      "year": 2005,
+      "publisher": "Cornelsen Verlag",
+      "parts": "Kursbuch, Lektion 1–5; companion Arbeitsbuch",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "supporting_website",
+      "source_literal": "DW",
+      "url": null,
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "activity_reference",
+      "source_literal": "Pages in a book / e-learning platform / video / website (first grouped activity row only)",
+      "source_pages": [
+        5
+      ]
+    }
+  ],
+  "excluded_from_rag": [
+    "section 01 identity/source provenance",
+    "section 05 historical assessment as current policy",
+    "section 08 Core registration/eligibility",
+    "all course content until human ingestion approval",
+    "blank schedule interpreted as populated",
+    "unverified external URLs",
+    "source generic Master degree policy"
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": true,
+    "course_name_semantically_matches_catalog": true,
+    "course_name_exact_match": false,
+    "course_name_mismatch_description": "source literal contains English typos and section suffix; canonical Arabic name comes from Catalog",
+    "credits_match_catalog": true,
+    "category_match": null,
+    "source_category_as_checked": null,
+    "canonical_category": "university_elective",
+    "source_academic_year_as_printed": null,
+    "source_year_independent_from_canonical_year": true,
+    "source_prerequisite_text": null,
+    "canonical_required_course_ids": [],
+    "prerequisite_comparison": "source_blank_core_no_direct_prerequisites",
+    "source_pdf_page_count": 5,
+    "learning_outcome_count": 13,
+    "weekly_meeting_rows_present": 16,
+    "weekly_meeting_rows_with_topics": 0,
+    "activities_week_groups": 5,
+    "activities_covered_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "missing_week_16_activity": true,
+    "book_mentions_lesson_5_without_activity_details": true,
+    "form_header_footer_identifier_inconsistent": true,
+    "notes": [
+      "Source and canonical course IDs match, with 3 credit hours.",
+      "Original source title literally says \"Principals of Garman Language-Sec1-3\"; apparent spelling mistakes, do not silently equate it to an officially corrected source title.",
+      "English source category/course-type checkbox is blank, whereas the canonical Catalog identifies this course as university_elective.",
+      "Source study-plan number/year is blank; 2005 is the book publication year, not the syllabus plan year.",
+      "Source prerequisite/co-requisite field is blank. Core has no direct edge for 0420341 and course prerequisite coverage is marked complete; absence from the source is not evidence of no academic conditions.",
+      "Source p.4 lists weeks 1–16 but every meeting-topic cell is blank. Source p.5 lists five grouped asynchronous activity units covering weeks 1–15; not equivalent to populated weekly meeting topics.",
+      "Book description includes Lektion 1–5, but activity details include Start auf Deutsch and Lektion 1–4 only. Do not invent content for Lektion 5.",
+      "Historical fully-electronic assessment values midterm 30, participation 10, asynchronous 20, final 40; general Master's note excluded from bachelor rules.",
+      "Form header QF04/0408-4.0E but footer QF04/0508; mismatch recorded as an inconsistent printed form reference.",
+      "All RAG sections and ingestion remain disabled pending final human review."
+    ]
+  },
+  "review_status": "needs_human_review_missing_year_blank_category_and_weekly_schedule_source_title_typo",
+  "ingestion_approved": false,
+  "pdf_sha256": "6899c9d8555ec71909b3c6c9ec9edf6e40f93f359b92c60c4b25efb60bdcc279",
+  "qa": {
+    "all_eight_sections_present": true,
+    "source_pdf_page_count": 5,
+    "source_hash_recorded": true,
+    "active_pdf_hash_matches": true,
+    "active_pdf_page_count": 2,
+    "learning_outcome_count": 13,
+    "weekly_meeting_row_count": 16,
+    "weekly_meeting_rows_with_topics": 0,
+    "activities_grouped_row_count": 5,
+    "activity_weeks_covered": 15,
+    "all_rag_retrieval_disabled_pending_review": true,
+    "core_rules_unchanged": true
+  }
+}
