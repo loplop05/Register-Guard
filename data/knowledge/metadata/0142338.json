@@ -1,0 +1,680 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0142338",
+  "canonical_course_id": "0142338",
+  "course_name_ar": "معالجة الصور الرقمية",
+  "course_name_en": "Digital Image Processing",
+  "english_title_provenance": "source English title semantically corresponds to canonical Arabic title; source number is different",
+  "credit_hours": 3,
+  "catalog_category": "major_elective",
+  "canonical_plan": "2023/2024",
+  "collection": {
+    "name": "major_electives",
+    "group_number": 8,
+    "course_position": 2,
+    "group_size": 9,
+    "overall_prepared": 54,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": "0142338_معالجة الصور الرقمية.docx",
+    "original_course_id": "0112356",
+    "original_course_title": "Digital Image Processing",
+    "original_source_pages": 8,
+    "sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+    "source_study_plan_as_printed": "2023/2024",
+    "source_semester_as_printed": "1st Semester",
+    "source_category_checked": null,
+    "source_prerequisite_field": "Visual programming (0114223)",
+    "date_of_production_as_printed": "2021-2022",
+    "date_of_revision_as_printed": "16/10/2023",
+    "source_type": "user_supplied_university_branded_DOCX",
+    "page_reference_method": "original Word document rendered by LibreOffice to 8-page PDF; verify against Word source; rendering can vary by environment",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": "0142338_معالجة الصور الرقمية.docx",
+    "sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+    "page_count": 8,
+    "year": "2023/2024",
+    "year_as_printed": "2023/2024",
+    "plan_year": "2023/2024",
+    "semester": "1st Semester",
+    "production_as_printed": "2021-2022",
+    "revision_as_printed": "16/10/2023",
+    "preservation_policy": "preserve original DOCX unchanged outside active RAG raw corpus",
+    "source_type": "user_supplied_university_branded_DOCX",
+    "page_reference_method": "rendered DOCX page numbers, not immutable publisher PDF pages"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142338.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142338.pdf",
+    "active_pdf_sha256": "db4a448d8f03f82bc08d33a8cda9a0967e40763dd05f4afda5e77e0a98dc1dad",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "blocking_source_course_id_and_prerequisite_id_mismatches_needs_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_source_identity_and_prerequisite_not_confirmed",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0112110"
+    ],
+    "canonical_required_course_names_ar": [
+      "رياضيات متقطعة"
+    ],
+    "source_declared_ids": [
+      "0114223"
+    ],
+    "source_declared_text": "Visual programming (0114223)",
+    "source_page": 2,
+    "status": "blocking_source_course_id_and_prerequisite_id_mismatch",
+    "comparison": "different courses and course codes; source is from CS program 114; no official equivalence established",
+    "rule_source": "data/plan/prerequisites.csv and data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0112110"
+    ],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 2,
+      "source_pages": [
+        2,
+        3
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        4
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "04",
+      "section_name": "topic_progression",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 5,
+      "source_pages": [
+        5,
+        6,
+        7
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 7,
+      "source_pages": [
+        7,
+        8
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 6,
+      "source_pages": [
+        6,
+        7,
+        8
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        8
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0142338",
+      "source_file": "0142338_معالجة الصور الرقمية.docx",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "original_source_sha256": "104a3fc8e4820fa979044a467375572f248740b9a434965baa9d29a6130f53ac",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    }
+  ],
+  "course_educational_objectives": [
+    {
+      "code": "CEO1",
+      "text_en": "Fundamental Understanding of Image Processing",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "code": "CEO2",
+      "text_en": "Proficiency in MATLAB as a tool for image processing to implement various image processing algorithms.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "code": "CEO3",
+      "text_en": "Problem-Solving and Critical Thinking Skills in applying the knowledge of image processing to analyze and solve real-world problems.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "code": "CEO4",
+      "text_en": "Capability of enhancing image quality by applying various techniques.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "code": "CEO5",
+      "text_en": "Develop the ability to work on image processing projects, experiment with different algorithms, and conduct research or independent exploration in the field.",
+      "source_pages": [
+        3
+      ]
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "ILO1-k",
+        "text_en": "Understanding of the fundamental principles of image processing, including concepts such as image representation, pixel operations, spatial domain processing, frequency domain processing, and basic image transforms",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "ILO2-k",
+        "text_en": "Gain in-depth knowledge of various image enhancement and restoration methods. This includes understanding the theory and application of techniques like histogram equalization, contrast stretching, noise reduction, image filtering, and deconvolution.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "ILO3-k",
+        "text_en": "Learn Image Analysis and Feature Extraction techniques, which includes segmenting images into meaningful regions, detecting objects or features of interest, and extracting relevant information.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "ILO4-s",
+        "text_en": "Develop the analytical thinking ability to analyze complex image processing problems critically, and identify the specific issues within an image, formulate solutions, and select appropriate algorithms",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "ILO5-s",
+        "text_en": "Critically evaluate the results of image processing techniques, and assess the quality of processed images, identify artifacts or errors, and iteratively refine their approaches.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "ILO6-s",
+        "text_en": "Gain proficiency in designing and implementing image processing algorithms, including translating theoretical knowledge into practical code, debugging, and optimizing algorithms.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "ILO7-c",
+        "text_en": "Use image processing tools and software, with a focus on MATLAB to apply these tools to manipulate and process images effectively",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "ILO8-c",
+        "text_en": "Apply problem-solving skills to adapt and extend existing algorithms to suit specific image processing tasks.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "ILO9-c",
+        "text_en": "Apply image processing techniques to real-world problems by selecting and implementing the appropriate methods to solve specific image processing challenges.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "ILO10-c",
+        "text_en": "Present the findings and solutions clearly and concisely, both in written reports and oral presentations.",
+        "source_pages": [
+          4
+        ]
+      }
+    ]
+  },
+  "learning_outcomes_missing": {
+    "source_label": "ILO6-d",
+    "source_pages": [
+      4
+    ],
+    "source_status": "transferable_skills_label_present_but_description_blank",
+    "retrieval_allowed": false
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "first_lecture_en": "Elements of Visual Perception Structure of the Human Eye Image Formation in the Eye",
+      "second_lecture_en": "Brightness Adaptation and Discrimination Light and the Electromagnetic Spectrum",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 2,
+      "first_lecture_en": "Image Sensing and Acquisition Image Acquisition Using a Single Sensing Element Image Acquisition Using Sensor Strips",
+      "second_lecture_en": "Image Acquisition Using Sensor Arrays A Simple Image Formation Model Image Sampling and Quantization Basic Concepts in Sampling and Quantization",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 3,
+      "first_lecture_en": "Representing Digital Images Linear vs. Coordinate Indexing Spatial and Intensity Resolution Image Interpolation",
+      "second_lecture_en": "Some Basic Relationships Between Pixels Neighbors of a Pixel Adjacency, Connectivity, Regions, and Boundaries Distance Measures",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 4,
+      "first_lecture_en": "Introduction to the Basic Mathematical Tools Used in Digital Image Processing Elementwise versus Matrix Operations Linear versus Nonlinear Operations",
+      "second_lecture_en": "Spatial Operations Single-Pixel Operations Neighborhood Operations Geometric Transformations Image Registration Vector and Matrix Operations Image Transforms",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 5,
+      "first_lecture_en": "Fundamentals of Spatial Filtering The Mechanics of Linear Spatial Filtering",
+      "second_lecture_en": "Spatial Correlation and Convolution Separable Filter Kernels",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 6,
+      "first_lecture_en": "Digital image Representation Reading, Displaying, Writing Images using MATLAB Data Classes, Image Types using MATLAB",
+      "second_lecture_en": "Converting Between data classes and Image Types Introduction to M Function Programming using MATLAB",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 7,
+      "first_lecture_en": "Enhancement Using Arithmetic and Logic operations Combining Spatial Enhancement Methods Basics of Spatial Filters",
+      "second_lecture_en": "Smoothening and Sharpening Spatial Filters Intensity Transformation Function (MATLAB)",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 9,
+      "first_lecture_en": "Histogram Processing and Function Plotting Image Enhancement in the Frequency Domain",
+      "second_lecture_en": "Introduction to Fourier Transform and the frequency Domain Computing and Visualizing the 2D DFT (MATLAB)",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 10,
+      "first_lecture_en": "Smoothing Frequency Domain Filters",
+      "second_lecture_en": "Sharpening Frequency Domain Filters Homomorphic Filtering",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 11,
+      "first_lecture_en": "Image Restoration: Periodic Noise Reduction by Frequency Domain",
+      "second_lecture_en": "Filtering Linear Position-Invariant Degradations Estimation of Degradation Function",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 12,
+      "first_lecture_en": "Image Compression: Coding Interpixel and Psychovisual Redundancy",
+      "second_lecture_en": "Image Compression models Compression standards",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 13,
+      "first_lecture_en": "Image Segmentation: Detection of Discontinuities",
+      "second_lecture_en": "Edge linking and boundary detection Object Recognition:",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 14,
+      "first_lecture_en": "Thresholding Patterns and Pattern Classes",
+      "second_lecture_en": "Decision-Theoretic Methods",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": false,
+      "project_discussion": false
+    },
+    {
+      "week": 15,
+      "first_lecture_en": "Projects Discussion",
+      "second_lecture_en": "Projects Discussion",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": false,
+      "project_discussion": true
+    },
+    {
+      "week": 16,
+      "first_lecture_en": "Final Exam",
+      "second_lecture_en": "Final Exam",
+      "source_pages": [
+        7
+      ],
+      "assessment_only": true,
+      "project_discussion": false
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      6
+    ],
+    "2": [
+      6
+    ],
+    "3": [
+      6
+    ],
+    "4": [
+      6
+    ],
+    "5": [
+      6
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "9": [
+      7
+    ],
+    "10": [
+      7
+    ],
+    "11": [
+      7
+    ],
+    "12": [
+      7
+    ],
+    "13": [
+      7
+    ],
+    "14": [
+      7
+    ],
+    "15": [
+      7
+    ],
+    "16": [
+      7
+    ]
+  },
+  "source_midterm_row": {
+    "label_as_printed": "Midterm Exam (30%)",
+    "week_number_as_printed": null,
+    "position": "Between numbered weeks 7 and 9",
+    "source_pages": [
+      7
+    ]
+  },
+  "missing_source_week_numbers": [
+    8
+  ],
+  "source_activity_details": {
+    "weekly_table_second_lecture_topics_as_assignments": false,
+    "week_15_project_discussion": true,
+    "source_pages": [
+      6,
+      7,
+      8
+    ],
+    "course_specific_project_brief": "not_provided_in_source",
+    "methodology": [
+      "Lecture",
+      "Flipped learning",
+      "Learning through projects",
+      "Learning through problem solving",
+      "Participatory learning"
+    ],
+    "source_tools": [
+      "MATLAB"
+    ],
+    "generic_assessment_tools": [
+      "Homework",
+      "Quizzes",
+      "Practice Labs",
+      "Discussion Forums",
+      "Periodic reports"
+    ],
+    "note": "Named tools and learning methods are source backed, but no individual project rubric/assignment brief is supplied."
+  },
+  "historical_assessment": {
+    "historical_only": true,
+    "source_pages": [
+      7,
+      8
+    ],
+    "online_activities": "20%",
+    "midterm": "30%",
+    "final_exam": "50%",
+    "total_percent": 100,
+    "source_midterm_week_as_printed": null,
+    "eligibility_rule": false
+  },
+  "references_and_resources": [
+    {
+      "type": "main_textbook",
+      "citation": "Gonzalez, Rafael C., and Richard E. Woods, Digital Image Processing, Pearson (2018).",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "reference",
+      "citation": "R. C. Gonzalez, R. E. Woods, and S. L. Eddins, Digital Image Processing Using Matlab, Pearson-Prentice-Hall (2004).",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "reference",
+      "citation": "Anil K. Jain, Fundamentals of Digital Image Processing, Pearson Education (2001).",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "reference",
+      "citation": "B. Chanda and D. Dutta Majumdar, Digital Image Processing and Analysis, PHI (2003).",
+      "source_pages": [
+        3
+      ]
+    }
+  ],
+  "excluded_from_rag": [
+    "section 01 metadata/identity",
+    "section 05 historical grading as present policy",
+    "section 08 core registration/eligibility",
+    "all sections pending human approval due to identity/prerequisite conflicts",
+    "blank ILO6-d outcome",
+    "fabricated week-8 topic or precise placement",
+    "generic policies misrepresented as current registration rules",
+    "unverified equivalence between source CS and canonical AI elective"
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": false,
+    "source_printed_course_id": "0112356",
+    "source_to_catalog_equivalence_established": false,
+    "course_name_semantically_matches_catalog": true,
+    "course_name_exact_match": false,
+    "credits_match_catalog": true,
+    "category_match": null,
+    "core_prerequisites_match_source": false,
+    "source_program": "Computer Science",
+    "source_program_code": "114",
+    "source_course_code_mismatch_blocking": true,
+    "source_prerequisite_code_mismatch_blocking": true,
+    "source_study_plan_is_canonical_year": true,
+    "human_review_required": true,
+    "notes": [
+      "BLOCKING identity mismatch: canonical course 0142338 vs source-printed 0112356 (original rendered pp. 1-2); title similarity and same credit hours do not prove official equivalence.",
+      "BLOCKING prerequisite mismatch: approved Core edge 0142338 -> 0112110 (Discrete Mathematics / رياضيات متقطعة) vs source Visual programming (0114223) (rendered p. 2). They are different courses; do not substitute or merge them.",
+      "Source academic program is Computer Science (program code 114), not a documented major_elective designation for the canonical AI 2023/2024 catalog.",
+      "Source year 2023/2024 1st Semester, production 2021-2022 and revision 16/10/2023; source dates remain separate from project plan and do not establish course-code equivalence.",
+      "Source Intended Learning Outcomes table lists ILO1-k through ILO10-c (10 populated items) and a blank ILO6-d transferable-skills row on rendered p. 4; it is not counted as a completed outcome.",
+      "Source weekly table explicitly numbers weeks 1-7, 9-16 and includes an unnumbered Midterm Exam (30%) between week 7 and 9; do not silently create a week-8 instructional topic.",
+      "Source week 15 states Projects Discussion, week 16 Final Exam; specific week-by-week second lecture topics are sourced but must not be relabeled as graded assignments.",
+      "Historical grading is Online Activities 20%, Midterm 30%, Final Exam 50% (rendered pp. 7-8); not current Core academic policy.",
+      "Generic course policy about 15% absences, retakes and submissions is source historical information only; never feed into registration eligibility.",
+      "RAG ingestion and all eight section retrieval flags must stay false pending human identity and prerequisite reconciliation."
+    ]
+  },
+  "review_status": "needs_human_review_blocking_course_id_and_prerequisite_id_mismatches",
+  "ingestion_approved": false,
+  "qa": {
+    "source_opened": true,
+    "source_page_count_verified": true,
+    "core_catalog_verified_against_branch": true,
+    "core_prerequisites_verified_against_branch": true,
+    "pdf_sections_count": 8,
+    "course_code_conflict_documented": true,
+    "prerequisite_conflict_documented": true,
+    "fabricated_week8": false,
+    "invented_ILO6d": false,
+    "all_rag_retrieval_flags_false": true,
+    "active_pdf_sha256_verified": true,
+    "markdown_hash_verified": true
+  },
+  "pdf_sha256": "db4a448d8f03f82bc08d33a8cda9a0967e40763dd05f4afda5e77e0a98dc1dad"
+}

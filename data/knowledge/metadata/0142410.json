@@ -1,0 +1,547 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0142410",
+  "canonical_course_id": "0142410",
+  "course_name_ar": "نظرية الألعاب",
+  "course_name_en": "Game Theory",
+  "english_title_provenance": "project-generated descriptive English label",
+  "credit_hours": 3,
+  "catalog_category": "major_elective",
+  "canonical_plan": "2023/2024",
+  "collection": {
+    "name": "major_electives",
+    "group_number": 8,
+    "course_position": 5,
+    "group_size": 9,
+    "overall_prepared": 57,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": null,
+    "original_course_id": null,
+    "original_course_title": null,
+    "original_source_pages": null,
+    "source_line_count": null,
+    "sha256": null,
+    "source_study_plan_as_printed": null,
+    "source_semester_as_printed": null,
+    "source_category_checked": null,
+    "source_prerequisite_field": null,
+    "source_type": "project_generated_no_official_source",
+    "source_provenance_status": "no_original_syllabus_supplied",
+    "page_reference_method": "not_applicable_no_original_source",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": null,
+    "sha256": null,
+    "page_count": null,
+    "source_line_count": null,
+    "year": null,
+    "year_as_printed": null,
+    "plan_year": null,
+    "semester": null,
+    "source_type": "project_generated_no_official_source",
+    "preservation_policy": "no_original_source_available",
+    "page_reference_method": "not_applicable"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142410.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142410.pdf",
+    "active_pdf_sha256": "5dca11a02237448ec6530800cbc4331d9066b7206107b8ff37dd8c0adeb734b6",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — GENERATED draft; NOT a University-issued syllabus",
+    "adaptation_status": "generated_course_content_without_original_source_pending_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_pending_human_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0142232"
+    ],
+    "canonical_required_course_names_ar": [
+      "التعلم الآلي"
+    ],
+    "source_declared_ids": [],
+    "source_declared_text": null,
+    "source_line": null,
+    "source_page": null,
+    "source_assumed_prior_knowledge": [],
+    "status": "core_prerequisite_verified_no_syllabus_source",
+    "comparison": "Core establishes 0142410 -> 0142232; no original syllabus exists for comparison",
+    "rule_source": "data/plan/prerequisites.csv and data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0142232"
+    ],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "04",
+      "section_name": "topic_progression",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment_not_provided_with_illustrative_proposal",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0142410",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    }
+  ],
+  "course_learning_objectives": [
+    "Model strategic interactions using players, actions, payoffs and normal-form game matrices.",
+    "Identify dominated strategies, best responses and pure-strategy Nash equilibria.",
+    "Compute and interpret mixed-strategy equilibria in simple two-player games.",
+    "Represent sequential interactions with game trees and analyze them via backward induction.",
+    "Explain repeated games, commitment, incentives and the role of incomplete information.",
+    "Compare cooperative solutions and introductory bargaining or coalition-formation concepts.",
+    "Analyze practical AI scenarios such as multi-agent coordination, auctions and strategic learning.",
+    "Design and present a small computational game-theory experiment using appropriate simulation tools."
+  ],
+  "learning_outcomes": {
+    "General": [
+      {
+        "code": "LO1",
+        "text_en": "Model strategic interactions using players, actions, payoffs and normal-form game matrices.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO2",
+        "text_en": "Identify dominated strategies, best responses and pure-strategy Nash equilibria.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO3",
+        "text_en": "Compute and interpret mixed-strategy equilibria in simple two-player games.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO4",
+        "text_en": "Represent sequential interactions with game trees and analyze them via backward induction.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO5",
+        "text_en": "Explain repeated games, commitment, incentives and the role of incomplete information.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO6",
+        "text_en": "Compare cooperative solutions and introductory bargaining or coalition-formation concepts.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO7",
+        "text_en": "Analyze practical AI scenarios such as multi-agent coordination, auctions and strategic learning.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO8",
+        "text_en": "Design and present a small computational game-theory experiment using appropriate simulation tools.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      }
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topic_en": "Foundations of game theory: strategic decision-making and AI agents",
+      "suggested_practice_en": "Define players, strategies and payoffs for a real-world AI interaction",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 2,
+      "topic_en": "Normal-form games: payoff matrices and common game archetypes",
+      "suggested_practice_en": "Construct Prisoner’s Dilemma and coordination game matrices",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 3,
+      "topic_en": "Best responses and strictly/weakly dominated strategies",
+      "suggested_practice_en": "Mark best responses and eliminate dominated actions where valid",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 4,
+      "topic_en": "Pure-strategy Nash equilibrium and existence intuition",
+      "suggested_practice_en": "Find equilibria for small two-player games",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 5,
+      "topic_en": "Mixed strategies and expected utility",
+      "suggested_practice_en": "Solve a 2×2 mixed-strategy example",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 6,
+      "topic_en": "Zero-sum games and minimax concepts",
+      "suggested_practice_en": "Analyze a simple adversarial game and minimax payoff",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 7,
+      "topic_en": "Extensive-form games and backward induction",
+      "suggested_practice_en": "Draw a decision tree; compute a subgame-perfect outcome",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 8,
+      "topic_en": "Review and mid-course learning checkpoint",
+      "suggested_practice_en": "Submit short case analysis and receive feedback",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 9,
+      "topic_en": "Repeated games, cooperation and reciprocity",
+      "suggested_practice_en": "Simulate repeated Prisoner’s Dilemma strategies",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 10,
+      "topic_en": "Bayesian games: types, beliefs and incomplete information",
+      "suggested_practice_en": "Work through a simplified signaling/uncertainty scenario",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 11,
+      "topic_en": "Cooperative games, coalitions and value allocation",
+      "suggested_practice_en": "Calculate contributions in a small coalition example",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 12,
+      "topic_en": "Mechanism design and auctions",
+      "suggested_practice_en": "Compare first-price and second-price auction incentives",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 13,
+      "topic_en": "Applications to multi-agent AI and strategic learning",
+      "suggested_practice_en": "Model incentives in a multi-agent learning environment",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 14,
+      "topic_en": "Student project demonstration and synthesis",
+      "suggested_practice_en": "Present simulation results, assumptions and limitations",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    }
+  ],
+  "week_to_source_lines": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": [],
+    "8": [],
+    "9": [],
+    "10": [],
+    "11": [],
+    "12": [],
+    "13": [],
+    "14": []
+  },
+  "source_weekly_meeting_rows": [],
+  "source_weekly_meeting_topic_cells_empty": false,
+  "asynchronous_activities": [
+    {
+      "week_group": "Weeks 2–4",
+      "label_en": "Strategic game modeling",
+      "activity_en": "Create payoff matrices, identify best responses and verify pure Nash equilibria.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 5–6",
+      "label_en": "Mixed-strategy and zero-sum exercise",
+      "activity_en": "Use expected payoffs and optional Python calculations to explore equilibrium choices.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 7–9",
+      "label_en": "Sequential and repeated games",
+      "activity_en": "Build a game tree and simulate cooperation strategies across repeated rounds.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 10–11",
+      "label_en": "Incomplete-information and coalition study",
+      "activity_en": "Analyze belief-dependent choices and a simple cooperative allocation.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Week 12",
+      "label_en": "Auction design workshop",
+      "activity_en": "Model bids and incentives under two simplified auction formats.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 13–14",
+      "label_en": "Multi-agent AI mini-project",
+      "activity_en": "Simulate a multi-agent game; report incentives, equilibrium behavior and assumptions.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    }
+  ],
+  "historical_assessment": {
+    "not_provided_in_source": true,
+    "historical_only": false,
+    "source_pages": [],
+    "official_current_or_past_policy_verified": false
+  },
+  "references_and_resources": [
+    {
+      "type": "Suggested textbook",
+      "description": "Martin J. Osborne, An Introduction to Game Theory (a standard academic reference; edition not prescribed).",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "type": "Suggested textbook",
+      "description": "Yoav Shoham and Kevin Leyton-Brown, Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations.",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "type": "Suggested academic reference",
+      "description": "Noam Nisan et al. (eds.), Algorithmic Game Theory, for selected algorithmic and mechanism-design topics.",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "type": "Suggested learning tool",
+      "description": "Python notebooks or a simple spreadsheet for payoff matrices and strategy simulations; not an official required platform.",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    }
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": true,
+    "canonical_course_id": "0142410",
+    "source_printed_course_id": null,
+    "source_to_catalog_equivalence_established": false,
+    "course_name_semantically_matches_catalog": true,
+    "course_name_exact_match": null,
+    "credits_match_catalog": true,
+    "category_match": true,
+    "canonical_category": "major_elective",
+    "source_category_as_checked": null,
+    "source_course_credits_as_printed": null,
+    "source_academic_year_as_printed": null,
+    "source_year_independent_from_canonical_year": null,
+    "source_prerequisite_text": null,
+    "canonical_required_course_ids": [
+      "0142232"
+    ],
+    "source_declared_prerequisite_ids": [],
+    "source_to_core_prerequisite_match": null,
+    "source_format": "generated_project_authored_draft",
+    "learning_objective_count": 8,
+    "weekly_course_weeks": 14,
+    "numbered_lab_count": 0,
+    "notes": [
+      "No original syllabus or official course description supplied.",
+      "The generated curriculum items are suggestions, not university-approved source content.",
+      "Verified Core prerequisite: 0142410 -> 0142232 (التعلم الآلي).",
+      "All retrieval flags disabled until human review."
+    ]
+  },
+  "excluded_from_rag": [
+    "all generated course descriptions, outcomes, topics and activities until human approval",
+    "all generated assessment proposals (not official or historical)",
+    "registration and prerequisite decisions, which belong to Deterministic Core",
+    "sections 01 and 08 (metadata and Core use only)"
+  ],
+  "review_status": "generated_no_university_source_pending_human_review",
+  "ingestion_approved": false,
+  "pdf_sha256": "5dca11a02237448ec6530800cbc4331d9066b7206107b8ff37dd8c0adeb734b6",
+  "qa": {
+    "original_source_present": false,
+    "generated_draft_flagged": true,
+    "all_eight_sections_present": true,
+    "retrieval_allowed_false_for_all_sections": true,
+    "active_pdf_sha256_verified": true,
+    "markdown_hash_verified": true,
+    "pdf_visual_review_complete": true,
+    "verified_core_prerequisite": "0142232"
+  },
+  "proposed_assessment": {
+    "provenance": "project_generated_illustrative_only",
+    "not_official": true,
+    "weights": [
+      {
+        "component": "Problem sets and written analyses",
+        "percent": 20
+      },
+      {
+        "component": "Practical simulations and exercises",
+        "percent": 20
+      },
+      {
+        "component": "Mid-course checkpoint",
+        "percent": 20
+      },
+      {
+        "component": "Multi-agent game mini-project",
+        "percent": 15
+      },
+      {
+        "component": "Final assessment",
+        "percent": 25
+      }
+    ],
+    "total_percent": 100
+  }
+}
