@@ -34,8 +34,10 @@ Updated: 2026-11-26 (Asia/Amman)
 
 ## Latest verified checks
 
-- `rtk pytest -q`: PASS — 168 tests.
-- Focused Core/interface suite: PASS — 100 tests.
+- On the feature branch before integration, `rtk pytest -q`: PASS — 168 tests.
+- On `integration/Ammar` after the isolated AM-19 integration, `rtk pytest -q`:
+  PASS — 159 tests.
+- Focused Core/interface suite on the feature branch: PASS — 100 tests.
 - `rtk python -m compileall -q src tests`: PASS.
 - `rtk git diff --check`: PASS before and after AM-19 edits.
 - `rtk python -m pip check`: FAIL in the shared environment because unrelated
