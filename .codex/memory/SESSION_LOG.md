@@ -18,3 +18,15 @@
   eligible request. Also recorded medium/low optimization backlog items.
 - Next: agree the two safety decisions, add focused regressions, then review
   Khaled's RG-08 work separately.
+
+## 2026-11-26 — Integrate AM-19 into `integration/Ammar`
+
+- Refreshed origin and confirmed no GitHub pull requests were returned for the
+  repository.
+- Committed AM-19 separately as `899bbb6`, then cherry-picked only that commit
+  into `integration/Ammar` as `1eeef21`.
+- The roadmap had one expected history conflict; the newer Ammar-owned roadmap
+  entries were preserved. No source, contract, data, Agent, Matcher, or UI
+  files were changed.
+- The remote integration branch was not pushed. Team members should sync from
+  `origin/integration/Ammar` after publication by Ammar.

@@ -4,14 +4,15 @@ Updated: 2026-11-26 (Asia/Amman)
 
 ## Current Git state
 
-- Active branch: `feat/ammar-core-input-validation`.
-- Local HEAD: `0f88f00`, tracking `origin/feat/ammar-core-input-validation`.
-- Working tree was clean before AM-19; AM-19 documentation files are the only
-  intended new local changes.
+- Active branch: `integration/Ammar`.
+- Local HEAD: `1eeef21`, one local AM-19 integration commit ahead of
+  `origin/integration/Ammar`.
+- Working tree is clean after the isolated AM-19 integration.
 - `origin/integration/Ammar` is at `d1342a4`.
 - `origin/main` is at the older project baseline; the active branch is 33
   commits ahead and 0 behind according to the local comparison.
-- No commit, push, merge, rebase, reset, or force-push was performed by AM-19.
+- AM-19 was committed as `899bbb6` on the feature branch and integrated here as
+  `1eeef21`. No push, rebase, reset, or force-push was performed.
 
 ## Completed and verified
 

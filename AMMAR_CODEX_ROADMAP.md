@@ -941,14 +941,15 @@ This is not a record of completed work yet. Each new entry should include date, 
 
 ### 2026-11-26 - AM-19 - Persistent project memory and initial Ammar audit
 
-- **Branch:** `feat/ammar-core-input-validation` at `0f88f00`; fetch succeeded; the worktree was clean before this task. No commit, push, merge, rebase, reset, or force-push was performed.
-- **Status:** DONE for memory initialization and initial audit; application behavior unchanged.
+- **Branch:** `integration/Ammar` at local commit `1eeef21`; fetch succeeded. The isolated AM-19 source commit was `899bbb6` on `feat/ammar-core-input-validation`.
+- **Status:** DONE for memory initialization, initial audit, and local integration; application behavior unchanged. The remote integration branch was not pushed.
 - **Change:** Created `.codex/memory/PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `ENGINEERING_DECISIONS.md`, `IMPLEMENTATION_STATUS.md`, `CODE_QUALITY.md`, `KNOWN_ISSUES.md`, and `SESSION_LOG.md`, plus `.codex/skills/registerguard-engineering/SKILL.md`.
 - **Audit scope:** `src/contracts.py`, `src/core/**`, root configuration/workflow files, and shared Core/interface tests. Confirmed that the Core remains the only eligibility authority and that current synthetic behavior is fail-closed for tested cases.
 - **Findings:** A malformed direct `academic_context` can raise `AttributeError`; an unreviewed completed prerequisite record can satisfy a dependent course and return `eligible`. Both are recorded for focused regression and policy/contract coordination before implementation. Medium/low maintainability and reproducibility items are also recorded.
 - **Tests:** `rtk pytest -q` — PASS (168); focused Core/interface suite — PASS (100); `rtk python -m compileall -q src tests` — PASS; `rtk git diff --check` — PASS before and after AM-19 edits. `rtk python -m pip check` — FAIL because unrelated globally installed packages conflict with protobuf, pytest, and Pillow requirements; use an isolated environment for dependency verification.
 - **Team impact:** No teammate-owned source or data changed. Khaled's RG-08 work remains a separate review dependency; Abdullah's Agent contract is unchanged; UI ownership remains undecided.
-- **Merge:** DO NOT MERGE YET. The memory files are local changes and the two High Core findings remain unresolved; no PR review or release audit was performed.
-- **Next:** AM-19 follow-up — agree the completed-prerequisite policy, add focused tests, harden malformed Core context handling, then rerun the full gate before AM-06/AM-10.
+- **Integration:** Local AM-19 commit `1eeef21` is applied to `integration/Ammar`; no teammate-owned files were changed.
+- **Release:** DO NOT MERGE YET into `main`. The two High Core findings remain unresolved, no remote integration push was made, and no release audit was performed.
+- **Next:** Push only after Ammar's confirmation; then agree the completed-prerequisite policy, add focused tests, harden malformed Core context handling, and rerun the full gate before AM-06/AM-10.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
