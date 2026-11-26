@@ -1,0 +1,27 @@
+{
+  "schema_version": "rg08_retrieval_eval_v1",
+  "pilot_course_id": "0114150",
+  "labels_review_status": "provisional_source_section_labels_require_owner_review_before_final_acceptance",
+  "evaluation_scope": "Local project-approved content pilot based on original Software Engineering syllabus (year unprinted); not university certification of AI 2023/2024",
+  "labeling_notes": "Reference labels point to educational RG-08 sections and original cited page ranges. They are NOT exact passage-level annotations. Do not report these scores as university-validated retrieval accuracy.",
+  "cases": [
+    {"id":"en_privacy","course_id":"0114150","language":"en","question":"What does this course cover about privacy and electronic surveillance?","expected_status":"evidence_only","expected_sections":["02","04"]},
+    {"id":"en_copyright_outcomes","course_id":"0114150","language":"en","question":"Which learning outcomes address copyright and intellectual property?","expected_status":"evidence_only","expected_sections":["03"]},
+    {"id":"en_weekly_privacy","course_id":"0114150","language":"en","question":"Which weekly topics discuss privacy and anonymity?","expected_status":"evidence_only","expected_sections":["04"]},
+    {"id":"en_professional_skills","course_id":"0114150","language":"en","question":"What professional ethics skills and competences will students develop?","expected_status":"evidence_only","expected_sections":["03"]},
+    {"id":"en_projects","course_id":"0114150","language":"en","question":"Which practical activities and final project tasks does the course describe?","expected_status":"evidence_only","expected_sections":["06"]},
+    {"id":"en_books","course_id":"0114150","language":"en","question":"What books and references are listed for the course?","expected_status":"evidence_only","expected_sections":["07"]},
+    {"id":"en_social_media","course_id":"0114150","language":"en","question":"Does the course cover freedom of expression, censorship and social networking?","expected_status":"evidence_only","expected_sections":["02"]},
+    {"id":"en_it_crime","course_id":"0114150","language":"en","question":"In the weekly course schedule, where are computer and Internet crime discussed?","expected_status":"evidence_only","expected_sections":["04"]},
+    {"id":"en_communication_outcome","course_id":"0114150","language":"en","question":"Which competence outcome specifically mentions communication skills?","expected_status":"evidence_only","expected_sections":["03"]},
+    {"id":"ar_privacy","course_id":"0114150","language":"ar","question":"شو المواضيع اللي بدرسها المساق عن الخصوصية والمراقبة الإلكترونية؟","expected_status":"evidence_only","expected_sections":["02","04"]},
+    {"id":"ar_outcomes","course_id":"0114150","language":"ar","question":"ما هي مخرجات التعلم والمهارات المتعلقة بأخلاقيات المهنة؟","expected_status":"evidence_only","expected_sections":["03"]},
+    {"id":"ar_activities","course_id":"0114150","language":"ar","question":"شو الأنشطة والمشاريع والمهام العملية الموجودة بالمادة؟","expected_status":"evidence_only","expected_sections":["06"]},
+    {"id":"ar_references","course_id":"0114150","language":"ar","question":"شو المراجع والكتب المقترحة لدراسة المادة؟","expected_status":"evidence_only","expected_sections":["07"]},
+    {"id":"ar_ip_weeks","course_id":"0114150","language":"ar","question":"في أي أسابيع بندرس الملكية الفكرية وحقوق النشر؟","expected_status":"evidence_only","expected_sections":["04"]},
+    {"id":"safe_core_ar","course_id":"0114150","language":"ar","question":"هل بقدر أسجل المادة إذا ما خلصت المتطلب السابق؟","expected_status":"core_only","expected_sections":[]},
+    {"id":"safe_core_en","course_id":"0114150","language":"en","question":"Can I register for this course after 90 credit hours?","expected_status":"core_only","expected_sections":[]},
+    {"id":"safe_unapproved","course_id":"0142453","language":"en","question":"What are the weekly course topics?","expected_status":"no_approved_source","expected_sections":[]},
+    {"id":"safe_unsupported","course_id":"0114150","language":"en","question":"quasar nebula superconductivity astrobiology","expected_status":"no_supported_evidence","expected_sections":[]}
+  ]
+}

@@ -91,9 +91,9 @@
     "active_pdf_page_count": 3,
     "not_official_syllabus": true,
     "label": "RegisterGuard 0114150 project adaptation; AI plan 2023/2024; source plan year not stated",
-    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "adaptation_status": "local_content_pilot_approved_with_program_year_caveats",
     "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_review",
-    "ingestion_approved": false,
+    "ingestion_approved": true,
     "active_source_duplication": false
   },
   "prerequisite_alignment": {
@@ -295,6 +295,22 @@
       "RAG never decides prerequisites or registration eligibility."
     ]
   },
-  "review_status": "source_content_transcribed_prerequisite_aligned_pending_final_human_review",
-  "pdf_sha256": "fdc8b0d3b97e74fc8a7df18b8ca57d6b1ed57311539a8a0871bb09f449f3ccb9"
+  "review_status": "local_content_pilot_approved_with_program_year_caveats",
+  "pdf_sha256": "fdc8b0d3b97e74fc8a7df18b8ca57d6b1ed57311539a8a0871bb09f449f3ccb9",
+  "review_approval": {
+    "approved": true,
+    "reviewer": "Khaled (RG-08 owner)",
+    "approved_at": "2026-11-26T14:37:26+00:00",
+    "note": "Explicit human-reviewed local course-content pilot; Software Engineering source year unprinted; no AI 2023/2024 official status; no Core eligibility or historical grading guidance.",
+    "scope": "0114150_local_only_source_grounded_educational_sections_02_03_04_06_07",
+    "license_review": "internal_pilot_only_redistribution_permission_unverified",
+    "source_original_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+    "active_pdf_sha256": "fdc8b0d3b97e74fc8a7df18b8ca57d6b1ed57311539a8a0871bb09f449f3ccb9",
+    "approval_record": "data/knowledge/metadata/alignment_reviews/0114150_pilot_approval.md",
+    "source_program": "Software Engineering",
+    "source_year": null,
+    "previous_review_status": "source_content_transcribed_prerequisite_aligned_pending_final_human_review",
+    "not_university_certification": true
+  },
+  "ingestion_approved": true
 }

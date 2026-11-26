@@ -1,67 +1,18 @@
-# RegisterGuard — RG-08 Worklog
+# RG-08 — Consolidated worklog
 
-**Owner:** Khaled
-**Branch:** `feat/khaled-syllabus-rag`
-**Canonical plan:** `2023/2024`
-**Last updated:** 2026-11-12
-**Status:** Documentation baseline only; no RAG implementation yet.
+Owner: Khaled | Updated 2026-11-26 | Branch `feat/khaled-syllabus-rag`
 
-## Development and decision log
+## History
+- 2026-11-12: defined source version/provenance, single active PDF, Core-only rules and local RAG architecture. Preserve original sources and record discrepancies; missing prerequisites are not proof of absence.
+- Syllabus preparation: eight groups uploaded through 141a30f. Known group commits: 36e42f2 supporting required, 6a99803 university required, 28bc590 university elective, 141a30f major elective. 61 catalog/metadata records; generated/missing-source records remain nonofficial.
+- November 26 local implementation: audit, corpus, BM25, optional dense/hybrid, service API, pilot admission, evaluation and experimental quote/coverage/generation stages through V16. Retain dependency-linked diagnostics and tests; do not treat them as stable Agent API.
+- Local pilot 0114150 only: 7 chunks reported; owner approval restricted to internal content evaluation; permission to redistribute unverified. 60 courses blocked.
+- Preflight: pytest collection import failure in test_rg08_evaluation.py repaired locally; reported 186 RG08 tests and 345 full-project tests passed (8.81 seconds for full suite), compile and index checks passed. Not post-merge results.
+- Live diagnostic: 12 executed, 3 positive drafts of 4, 4 unsupported abstentions, 2 Core routes, 2 logistics abstentions, simulated Ollama outage abstention. No execution errors reported. Arabic IP false abstention; Arabic cybersecurity English answer. Trace showed wrong quote selected despite relevant top hit; coverage rejected it. Temporary PYTHONPATH solved external-script import error.
+- Fresh audit: 61 records, 51 matching active hashes, 6 mismatches, 4 missing/legacy active hashes, 1 approved and 60 blocked. See limitations; no hash rewrites or additional approval.
+- Sync: merged origin/integration/Ammar 53cc8b5 into local 3f28fad; nine incoming documentation/skill files, no conflict reported. Core issues remain Ammar-owned.
+- File organization: 54 audited files verified by local script, 9 archived, 45 retained including refreshed CSVs; no source edits, permanent deletions or index rebuild reported. Backup RG08_Organization_20261126_202905_377.
+- Source review: three generated draft meanings supported by original PDF; no independent human/blind approval. See docs/RG08_EVIDENCE_REVIEW.md.
 
-### 2026-11-12 — Architecture and version policy proposal
-
-- Reviewed the connected GitHub branch and existing `src/knowledge` and `data/knowledge` READMEs.
-- Reconfirmed that `data/plan/**` remains read-only for RG-08 and the Core alone makes eligibility decisions.
-- Proposed local multilingual hybrid retrieval (multilingual embeddings + BM25), source/page citations, and Ollama Qwen3 4B for optional grounded generation.
-- Agreed **content-first syllabus reuse** across plan-year labels, with original syllabus year/ID preserved in metadata and content review required for any mismatch. Did **not** assert different versions are factually identical.
-- Explicitly separated university/official source content from AI-generated draft material. Drafts cannot be cited as university syllabi.
-- Prepared `RG08_ROADMAP.md` and this worklog **outside the repository**; neither was committed or pushed.
-
-### 2026-11-12 — Mandatory syllabus prerequisite audit and derivative policy
-
-- Confirmed each incoming source needs identity and prerequisite review against **the specific course's canonical 2023/2024 edge(s)** among 37 verified relations; also check independent Core special conditions when relevant.
-- Explicitly **do not modify** original syllabus PDFs, `data/plan/**`, or Core/Agent eligibility logic.
-- For differences, create a separately labeled **unofficial RegisterGuard alignment note** (or clearly marked derived PDF upon request), and document both source claim and canonical rule with page/source references.
-- Missing prerequisite text in a syllabus means `not_stated`, never a verified absence of prerequisites; cross-year matching is content-only, not academic policy equivalence.
-- This updates the planning documents only. No corpus ingestion, validation run, commit, push, PR, or merge has been performed.
-
-### 2026-11-12 ? Single active syllabus PDF policy
-
-- Approved one active PDF per course inside `raw/`.
-- Extracted text goes into `processed/extracted/`.
-- Retrieval chunks go into `processed/chunks/`.
-- Syllabus alignment reviews go into `metadata/alignment_reviews/`.
-- Original university documents remain unmodified and preserved.
-- Any project adaptation must be labeled as unofficial.
-- RAG remains limited to course-content questions.
-- Canonical 2023/2024 academic rules remain unchanged.
-
-## Task tracker
-
-| Task | Status | Evidence or blocker |
-|---|---|---|
-| RG08-00 baseline and scope | Design proposed | Full local baseline run pending |
-| RG08-01 collect/source audit | Pending | Awaiting syllabus PDFs and review |
-| RG08-02 extraction/OCR | Pending | No implementation |
-| RG08-03 chunks/index | Pending | No implementation |
-| RG08-04 retrieval eval | Pending | No evaluation set |
-| RG08-05 grounded answers | Pending | No implementation |
-| RG08-06 Agent contract | Pending | Coordinate with Abdullah |
-| RG08-07 final handoff/PR | Pending | Depends on completion |
-
-## Log template for each future work session
-
-```text
-DATE:
-TASK ID:
-BRANCH / BASE COMMIT:
-SOURCES INPUT:
-FILES CREATED / CHANGED:
-DESIGN DECISION / WHY:
-SOURCE MAPPING / REVIEW:
-TEST COMMANDS AND REAL RESULTS:
-KNOWN FAILURES / LIMITATIONS:
-IMPACT ON AMMAR / ABDULLAH:
-GIT ACTIONS (commit/push/PR):
-NEXT STEP:
-```
+## Current checkpoint
+Documentation patch prepared. Handoff review, post-sync tests, publication/allowlist review, RG08 commit, push and PR pending. No new RG08 commit/push performed by documentation package. Record actual test outputs and commit IDs after execution, not anticipated results.

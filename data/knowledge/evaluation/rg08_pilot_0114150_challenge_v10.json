@@ -1,0 +1,28 @@
+{
+  "schema_version": "rg08_fresh_challenge_v10",
+  "pilot_course_id": "0114150",
+  "annotation_status": "author_provisional_requires_independent_human_review",
+  "purpose": "New questions after v9, not tuned or approved as a blind acceptance set",
+  "cases": [
+    {"id":"fresh_en_codes","language":"en","label":"positive","question":"Which professional ethics codes are introduced to IT students?"},
+    {"id":"fresh_en_ip","language":"en","label":"positive","question":"Does the course discuss copyright and intellectual property rights?"},
+    {"id":"fresh_en_week","language":"en","label":"positive","question":"Which weekly topic addresses privacy and anonymity?"},
+    {"id":"fresh_en_present","language":"en","label":"positive","question":"Does the syllabus include presentations and ethics case-study activities?"},
+    {"id":"fresh_en_books","language":"en","label":"positive","question":"Does the reference list include a book by George Reynolds?"},
+    {"id":"fresh_en_crime","language":"en","label":"positive","question":"What topics mention computer or Internet crime in this course?"},
+    {"id":"fresh_ar_authors","language":"ar","label":"positive","question":"هل من مراجع المساق كتاب لجورج رينولدز عن أخلاقيات تكنولوجيا المعلومات؟"},
+    {"id":"fresh_ar_privacy","language":"ar","label":"positive","question":"هل المادة بتحكي عن المراقبة الإلكترونية وخصوصية المستخدمين؟"},
+    {"id":"fresh_ar_project","language":"ar","label":"positive","question":"هل في أنشطة مثل مشاريع جماعية وعروض تقديمية؟"},
+    {"id":"fresh_ar_software","language":"ar","label":"positive","question":"هل بتناقش المادة اتخاذ القرارات الأخلاقية بتطوير البرمجيات؟"},
+    {"id":"fresh_en_lecture","language":"en","label":"negative","question":"Which week teaches hands-on Kubernetes cluster configuration?"},
+    {"id":"fresh_en_attendance","language":"en","label":"negative","question":"What are the official mandatory attendance penalties in December 2026?"},
+    {"id":"fresh_en_room","language":"en","label":"negative","question":"What room number is assigned to the second midterm this semester?"},
+    {"id":"fresh_en_model","language":"en","label":"negative","question":"Does the weekly lecture plan include a separate communication-theory and rhetoric unit?"},
+    {"id":"fresh_en_privacy_practical","language":"en","label":"negative","question":"Which software must students install to perform a practical phishing simulation?"},
+    {"id":"fresh_en_lab","language":"en","label":"negative","question":"Does week 9 require implementing a convolutional neural network in PyTorch?"},
+    {"id":"fresh_ar_derivatives","language":"ar","label":"negative","question":"أي أسبوع من هالمادة بشرح تفاضل دوال التنشيط بالشبكات العصبية؟"},
+    {"id":"fresh_ar_exam","language":"ar","label":"negative","question":"شو موعد الامتحان النهائي وساعة بدايته للفصل الحالي؟"},
+    {"id":"fresh_ar_fees","language":"ar","label":"negative","question":"كم سعر الساعة المعتمدة لهالمادة بفصل ٢٠٢٦ الحالي؟"},
+    {"id":"fresh_ar_sports","language":"ar","label":"negative","question":"هل بتدرّس المادة قوانين التحكيم في كرة السلة الاحترافية؟"}
+  ]
+}
