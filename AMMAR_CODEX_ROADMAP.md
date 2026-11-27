@@ -977,11 +977,12 @@ This is not a record of completed work yet. Each new entry should include date, 
 ### 2026-11-27 - AM-20 - Verify and provision Khaled's exact RG08 index
 
 - **Branch:** `integration/Ammar` at `fe83818`, matching `origin/integration/Ammar`; existing roadmap/alignment edits were preserved.
-- **Status:** DONE for local internal verification; no commit, push, merge, Agent edit, Knowledge edit, or release approval.
+- **Status:** DONE and published for integration review in PR #11; Ammar explicitly approved merging it into `integration/Ammar`. No release to `main` is approved.
 - **Change:** Moved the supplied index package outside Git/OneDrive, set user `RG08_INDEX`, verified exact index/selector pins and schema, provisioned `qwen3:4b` plus `intfloat/multilingual-e5-small`, reproduced and explained the rebuild mismatch, and added `RG08_INDEX_VERIFICATION_REPORT.md`.
 - **Mismatch result:** Both indexes have identical 486 chunks. Only eight provenance hashes and 60 profile `metadata_sha256` fields differ because `core.autocrlf=true` changed LF source bytes to CRLF. Replacing only those hash fields reproduces the exact evaluated bytes and pinned SHA-256.
 - **Tests:** Focused API/pipeline `python -m pytest -q tests/test_rg08_api.py tests/test_rg08_retrieval_first_probe.py` - PASS (47); live English/Arabic and fail-closed routing smoke - PASS; isolated `.venv` `pip check` - PASS; isolated full `python -m pytest -q` - PASS (332); `python -m compileall -q src tests` - PASS. Global Python still has unrelated protobuf/pytest/Pillow conflicts.
 - **Handoff:** Abdullah can initialize `KnowledgeAPI` from `RG08_INDEX` and implement the safe Agent adapter. Raw evidence stays internal and all eligibility/prerequisite decisions stay with Core.
+- **Publication:** [PR #11](https://github.com/loplop05/Register-Guard/pull/11) targets `integration/Ammar`; final GitHub merge state must be verified after the merge action.
 - **Blockers:** The separately named final handoff ZIP was not found; Agent adapter/tests, source authorization, independent evidence review, UI safety, and release audit remain open.
 - **Merge:** **DO NOT MERGE TO `main` YET**. This is local integration provisioning, not student-facing approval.
 - **Next:** Abdullah implements the adapter and synthetic non-disclosure/Core-routing tests; Ammar reviews before AM-10.

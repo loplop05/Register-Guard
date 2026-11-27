@@ -47,3 +47,5 @@
   still contains unrelated dependency conflicts and should not be used.
 - Added `RG08_INDEX_VERIFICATION_REPORT.md`. No teammate source, commit, push,
   merge, or release action was performed.
+- Ammar later explicitly approved publication to `integration/Ammar`; the
+  verified documentation/status scope was committed and opened as PR #11.
