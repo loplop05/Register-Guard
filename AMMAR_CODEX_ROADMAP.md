@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-11-07 (integration remote refreshed; Ammar-only local checks verified)
+**Status baseline:** 2026-11-27 (PRs #9 and #10 merged into integration; post-merge checks verified)
 
 ## 1. Mission
 
@@ -13,15 +13,15 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 
 ## 2. Current baseline — verify, do not assume
 
-| Area                  | Baseline status (2026-11-07)                                                         |
+| Area                  | Baseline status (2026-11-27)                                                         |
 | --------------------- | ------------------------------------------------------------------------------------ |
 | Academic catalog      | 61 courses with project-approved complete coverage; 37 prerequisite relations integrated |
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Integration baseline: **159 passed**; Ammar feature branch: **168 passed** |
+| Tests                 | Post-merge integration baseline: **332 passed**; focused API/pipeline: **47 passed**; live bilingual smoke passed |
 | Agent                 | PR #7 merged and reviewed; full LangGraph smoke passes with controlled fake models  |
-| Evidence/RAG          | PR #8 pre-RAG coverage/grounding integrated; RG-08 syllabus evidence retrieval remains not integrated |
+| Evidence/RAG          | PRs #9 and #10 integrated; exact evaluated index and selector verified locally; internal live API smoke passed |
 | UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
 | Release               | Newer integration work is **not merged into `main`**                         |
 
@@ -67,12 +67,13 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-17 — Prepare automated Python PR checks.** Add an Ammar-owned GitHub Actions workflow for Python 3.11 dependency, test, and syntax checks on team PRs and integration/main pushes. **Published:** YAML parsed and 168 local tests passed; GitHub Actions run NOT RUN until a matching PR, target-branch push, or manual dispatch.
 - [X] **AM-18 — Publish the Ammar feature branch.** Commit the verified AM-14, AM-15, AM-13, and AM-17 changes on `feat/ammar-core-input-validation` and push that branch to `origin`. No merge or PR is included.
 - [X] **AM-19 — Establish persistent project memory and initial Ammar audit.** Added `.codex/memory/**` and `.codex/skills/registerguard-engineering/SKILL.md`; audited Ammar-owned contracts/Core/configuration without changing application behavior. Verified 168 full tests and 100 focused Core/interface tests; recorded two High follow-up findings and a prioritized optimization backlog.
+- [X] **AM-20 — Verify and provision Khaled's exact RG08 index.** Preserved the authorized package outside Git, matched the pinned index and selector hashes, confirmed the rebuild mismatch is caused only by LF/CRLF-dependent embedded provenance hashes, provisioned local models, passed 47 focused and 332 full tests, and recorded the internal-only handoff in `RG08_INDEX_VERIFICATION_REPORT.md`.
 
 - [X] **AM-03B — Core review items 1–4.** DONE locally on `integration/Ammar` by Ammar's explicit request. Validate placement action order and direct-call catalog records; explain/cite successful conditions using the existing contract. New safety suite: 57 passed; full suite: 159 passed. Uncommitted and not pushed.
 
 ### LATER: Only when teammate dependencies are available
 
-- [ ] **AM-06 — Review Khaled's remaining work.** Confirm RG-08 evidence retrieval, valid source references, and prerequisite-coverage evidence. Review PR and tests before merging to `integration/Ammar`.
+- [X] **AM-06 — Review Khaled's RG-08 work.** PRs #9 and #10 reviewed and merged into `integration/Ammar` on 2026-11-27. Structural provenance and course isolation tests pass for the internal API; exact evaluated index provisioning and independent semantic review remain later gates.
 - [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
 - [X] **AM-08 — End-to-end backend test.** Tested `student input -> matching -> Agent -> Core -> explanation/report` with valid, blocked, and `needs_review` cases using synthetic data and controlled fake models. Advisor claims cannot change Core status; live DeepSeek and RG-08 remain outside this test.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
@@ -84,8 +85,8 @@ If an item is already supported by fresh evidence, mark it DONE and cite the evi
 
 | Owner                     | Waiting for                                                                        | Ammar's action                                       |
 | ------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| **Khaled**          | RG-08 evidence/RAG, prerequisite-coverage confirmation, consistent source refs     | Review when PR is ready; do not implement his module |
-| **Abdullah**        | Pass `academic_context`, use Matcher, clarify missing facts, broaden Agent tests | Review when PR is ready; do not implement his module |
+| **Khaled**          | Exact evaluated index delivered; line-ending rebuild mismatch confirmed. Source authorization and independent evidence review remain | Keep the evaluated artifact internal and coordinate semantic/source review |
+| **Abdullah**        | Add a safe Agent adapter to the internal Knowledge API, with synthetic routing and non-disclosure tests | Use `data/knowledge/RG08_API_HANDOFF.md`; keep evidence internal |
 | **UI owner / team** | UI technology and ownership decision                                               | Keep Core contracts ready; no UI implementation yet  |
 
 After any teammate PR, compare **branch + target + changed files + contracts + dependencies + tests + source safety**. Never infer "merged" from "pushed".
@@ -951,5 +952,38 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Integration:** Local AM-19 commit `1eeef21` is applied to `integration/Ammar`; no teammate-owned files were changed.
 - **Release:** DO NOT MERGE YET into `main`. The two High Core findings remain unresolved, no remote integration push was made, and no release audit was performed.
 - **Next:** Push only after Ammar's confirmation; then agree the completed-prerequisite policy, add focused tests, harden malformed Core context handling, and rerun the full gate before AM-06/AM-10.
+
+### 2026-11-27 - AM-06 - Review Khaled PR #9 RG-08 pilot
+
+- **Branch/PR:** `integration/Ammar` at `53cc8b5`; PR #9 head `origin/feat/khaled-syllabus-rag` at `7a0a4bc`, targeting `integration/Ammar`. Remote fetch succeeded. A separate `origin/feat/khaled-rag-full-corpus` ref at `53de8e1` was not mixed into this review.
+- **Status:** IN PROGRESS; reviewed but not merged. GitHub has no CI checks for the PR. A formal `REQUEST_CHANGES` review was submitted because the required diff gate fails.
+- **Scope/ownership:** 239 changed files, including RG-08 code, metadata, adapted PDFs, tests, and documentation. No `src/core/**`, `src/contracts.py`, `src/agent/**`, `data/plan/**`, or root dependency changes were found in the PR diff. The Core remains the only eligibility authority. The pilot documents remain internal-only and not student-facing.
+- **Verified evidence:** Exact PR-head worktree: `rtk pytest -q` - PASS (345); RG-08 subset - PASS (186, 129 deselected); `rtk run python -m compileall -q src tests` - PASS; read-only audit - PASS (61 catalog records, 61 metadata records, 1 approved course, 60 blocked). GitHub metadata: PR open, target correct, mergeable, no CI checks, no prior reviews before this review.
+- **Blocker:** `rtk proxy git diff --check 53cc8b5...7a0a4bc` - FAIL. Ten added Markdown lines in `data/knowledge/metadata/alignment_reviews/0112220.md`, `0114150.md`, `0125130.md`, and `0125220.md` contain trailing whitespace; added PDFs also produce diff-check noise without a PDF attribute. Khaled-owned files were not edited.
+- **Team impact:** Abdullah may use the documented evidence-only `retrieve_syllabus()` boundary after a trusted pilot index is provisioned; no Agent integration was performed. Ammar/Core contracts are unchanged. Source permissions, human/blind evidence review, and student-facing generation remain blocked by the handoff.
+- **Merge:** DO NOT MERGE YET into `integration/Ammar` until the diff gate is corrected or an explicit repository exception is coordinated and rerun on the exact PR head. This PR is not a release to `main`.
+- **Next:** Khaled - clean the four review documents and coordinate PDF diff handling, then rerun full tests and diff checks. Ammar - re-review PR #9; after integration, run the post-merge regression and continue AM-10 only after remaining release gates are addressed.
+
+### 2026-11-27 - AM-06 - Merge Khaled PRs #9 and #10 for Abdullah's handoff
+
+- **Result:** PR #9 merged into `integration/Ammar` as `7c34e7d`; PR #10 merged afterward as `fe83818`. GitHub confirms both closed and merged. Local `integration/Ammar` fast-forwarded to `fe83818`, matching origin; the pre-existing roadmap and alignment edits remain uncommitted.
+- **Reviewed scope:** PR #9 delivered the 61-record RG-08 pilot corpus, retrieval service, metadata, PDFs and tests. PR #10 added the full-corpus internal `KnowledgeAPI`, index builder, source-scoped evidence handling, evaluation and Abdullah handoff. The #10 branch contains #9; its incremental diff had 70 changed files. Neither PR changed `src/contracts.py`, `src/core/**`, `src/agent/**`, `data/plan/**` or root `requirements.txt`.
+- **Tests:** PR #9 head: 186 RG-08 and 345 full tests passed. PR #10 head: 72 focused and 332 full tests passed; compilation passed. After both merges on integration: 72 focused RG-08, 5 Agent integration, 2 interface and 332 full tests passed; `python -m compileall -q src tests` and local `git diff --check` passed. GitHub CI checks were absent.
+- **Accepted exception:** The combined PR diff retained ten trailing-space lines in four Khaled review documents and PDF text-diff noise. Ammar explicitly requested the merges after that issue was reported. PR #10's incremental diff check passed; this exception is recorded for later cleanup, not described as a passing combined diff gate.
+- **Index gate:** A local PyMuPDF 1.28.2 rebuild produced 61 profiles, 56 educational courses, 5 limited profiles and 486 chunks, but its SHA-256 did not match the API's pinned `5112242e...` digest, even with LF checkout. The evaluated index was not present locally; live KnowledgeAPI retrieval and Ollama evaluation were NOT RUN. Without the exact artifact the API returns `no_index` or `invalid_index`.
+- **Team impact:** Abdullah can now base an Agent adapter on `origin/integration/Ammar` and `data/knowledge/RG08_API_HANDOFF.md`; keep candidate evidence out of student-facing responses. Khaled must supply and verify the authorized evaluated index and investigate the rebuild mismatch. Ammar's Core remains the only eligibility authority. No release to `main` or student-facing approval was made.
+- **Next:** Abdullah implements and tests the safe adapter. Khaled coordinates index provisioning and hash reconciliation. Ammar reviews that integration and the outstanding Core/release gates before AM-10.
+
+### 2026-11-27 - AM-20 - Verify and provision Khaled's exact RG08 index
+
+- **Branch:** `integration/Ammar` at `fe83818`, matching `origin/integration/Ammar`; existing roadmap/alignment edits were preserved.
+- **Status:** DONE for local internal verification; no commit, push, merge, Agent edit, Knowledge edit, or release approval.
+- **Change:** Moved the supplied index package outside Git/OneDrive, set user `RG08_INDEX`, verified exact index/selector pins and schema, provisioned `qwen3:4b` plus `intfloat/multilingual-e5-small`, reproduced and explained the rebuild mismatch, and added `RG08_INDEX_VERIFICATION_REPORT.md`.
+- **Mismatch result:** Both indexes have identical 486 chunks. Only eight provenance hashes and 60 profile `metadata_sha256` fields differ because `core.autocrlf=true` changed LF source bytes to CRLF. Replacing only those hash fields reproduces the exact evaluated bytes and pinned SHA-256.
+- **Tests:** Focused API/pipeline `python -m pytest -q tests/test_rg08_api.py tests/test_rg08_retrieval_first_probe.py` - PASS (47); live English/Arabic and fail-closed routing smoke - PASS; isolated `.venv` `pip check` - PASS; isolated full `python -m pytest -q` - PASS (332); `python -m compileall -q src tests` - PASS. Global Python still has unrelated protobuf/pytest/Pillow conflicts.
+- **Handoff:** Abdullah can initialize `KnowledgeAPI` from `RG08_INDEX` and implement the safe Agent adapter. Raw evidence stays internal and all eligibility/prerequisite decisions stay with Core.
+- **Blockers:** The separately named final handoff ZIP was not found; Agent adapter/tests, source authorization, independent evidence review, UI safety, and release audit remain open.
+- **Merge:** **DO NOT MERGE TO `main` YET**. This is local integration provisioning, not student-facing approval.
+- **Next:** Abdullah implements the adapter and synthetic non-disclosure/Core-routing tests; Ammar reviews before AM-10.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-11-26 (Asia/Amman)
+Updated: 2026-11-27 (Asia/Amman)
 
 ## KI-001 — Direct Core malformed academic context crash
 
@@ -31,10 +31,25 @@ Updated: 2026-11-26 (Asia/Amman)
   installed packages.
 - Workaround: use a clean Python 3.11 virtual environment and install only
   `requirements.txt`.
+- Current local status: the ignored project `.venv` is configured and its
+  `pip check` passes.
 
 ## KI-004 — Release blockers remain open
 
-- RG-08 syllabus evidence is not integrated into this branch.
+- RG-08 is integrated and the exact index works locally, but the Agent adapter,
+  independent semantic/source review, and student-facing non-disclosure review
+  remain open.
 - UI technology and ownership are undecided.
 - No final release audit or reviewed PR to `main` exists.
 - These are project state blockers, not defects in the deterministic Core.
+
+## KI-005 — RG08 rebuild hash depends on checkout line endings
+
+- Status: Root cause confirmed; evaluated artifact remains authoritative.
+- Reproduction: build the full index with `core.autocrlf=true` on this Windows
+  checkout.
+- Result: all 486 chunks match, but eight provenance hashes and 60 profile
+  metadata hashes differ because the builder hashes raw CRLF bytes.
+- Workaround: use the exact evaluated index. Do not change API pins or silently
+  republish a local rebuild. If rebuild reproducibility is later required,
+  coordinate line-ending attributes with Khaled first.

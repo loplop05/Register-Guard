@@ -1,15 +1,13 @@
 # Implementation status
 
-Updated: 2026-11-26 (Asia/Amman)
+Updated: 2026-11-27 (Asia/Amman)
 
 ## Current Git state
 
 - Active branch: `integration/Ammar`.
-- Local HEAD: `1eeef21`, one local AM-19 integration commit ahead of
-  `origin/integration/Ammar`.
-- Working tree is clean after the isolated AM-19 integration.
-- `origin/integration/Ammar` is at `d1342a4`.
-- `origin/main` is at the older project baseline; the active branch is 33
+- Local HEAD and `origin/integration/Ammar`: `fe83818`.
+- Working tree contains Ammar-owned documentation/status updates only.
+- `origin/main` is at the older project baseline; the active branch is 50
   commits ahead and 0 behind according to the local comparison.
 - AM-19 was committed as `899bbb6` on the feature branch and integrated here as
   `1eeef21`. No push, rebase, reset, or force-push was performed.
@@ -22,11 +20,13 @@ Updated: 2026-11-26 (Asia/Amman)
 - Agent/Core synthetic integration coverage.
 - Ammar branch publication and Python PR workflow.
 - AM-19 persistent memory files and project-local engineering skill.
+- Khaled's RG08 PRs #9 and #10 are integrated. The exact evaluated index and
+  selector hashes are verified locally, the runtime models are provisioned,
+  and live internal English/Arabic API smoke passes.
 
 ## In progress or pending
 
-- AM-06: review and integrate Khaled's remaining RG-08 syllabus evidence work
-  when a reviewable PR/target is available.
+- Abdullah's RG08 Agent adapter and non-disclosure/Core-routing tests remain.
 - AM-09: future UI integration is blocked by technology and ownership choice.
 - AM-10: final release audit to `main` is not ready.
 - AM-19 follow-up: resolve the two High Core findings in
@@ -38,12 +38,14 @@ Updated: 2026-11-26 (Asia/Amman)
 - On `integration/Ammar` after the isolated AM-19 integration, `rtk pytest -q`:
   PASS — 159 tests.
 - Focused Core/interface suite on the feature branch: PASS — 100 tests.
+- Current integration full suite: PASS — 332 tests.
+- Focused RG08 API/pipeline suite: PASS — 47 tests.
+- Isolated `.venv` full suite: PASS — 332 tests; `pip check`: PASS.
 - `rtk python -m compileall -q src tests`: PASS.
 - `rtk git diff --check`: PASS before and after AM-19 edits.
 - `rtk python -m pip check`: FAIL in the shared environment because unrelated
   global packages require conflicting protobuf, pytest, and Pillow ranges.
-  This is an environment issue; isolated requirements verification remains a
-  release follow-up.
+  This is a global-environment issue; the configured project `.venv` passes.
 
 ## Next recommended order
 
@@ -52,5 +54,5 @@ Updated: 2026-11-26 (Asia/Amman)
 2. Add a typed/fail-closed boundary for malformed `academic_context` and test
    direct Core calls.
 3. Re-run the full synthetic gate and isolated dependency check.
-4. Review Khaled's RG-08 branch/PR separately.
+4. Review Abdullah's RG08 Agent adapter when available.
 5. Only after team blockers clear, run AM-10 release audit.
