@@ -1,0 +1,169 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142433",
+  "course_name_ar": "البيانات الضخمة",
+  "course_name_en": "Big Data",
+  "credit_hours": 3,
+  "catalog_category": "major_family_required",
+  "source": {
+    "original_filename": "0142433_البيانات الضخمة.pdf",
+    "sha256": "551842e926b92d76785a7e8c55a20c196a32159ac4a9ff785443d5340b7ee8af",
+    "source_type": "university_course_plan",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": "2024/2025",
+    "original_course_id": "0135321",
+    "original_course_name": "Big Data",
+    "original_course_category": "Mandatory University Requirement checkbox marked (p. 1); inconsistent with canonical catalog",
+    "original_prerequisite": "Databases (no numeric ID in source)",
+    "original_prerequisite_course_ids": [],
+    "physical_pdf_page_count": 4,
+    "printed_page_count": "1/4 through 4/4",
+    "text_language": "English with Arabic form headings",
+    "source_available": "Original kept separately in user Desktop/Syllabus_Of_Courses archive, outside RAG corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142433.pdf",
+    "active_pdf_sha256": "a76dd38416665da9db395f90eb41e06dae187ccbb52ca8080166342bbff872ee",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard - 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic description is an editorial summary, not verbatim or official translation",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [],
+    "source_declared_names": [
+      "Databases"
+    ],
+    "source_to_canonical_match_type": "different_direct_prerequisite_subject",
+    "canonical_required_course_ids": [
+      "0142334"
+    ],
+    "canonical_required_course_names_ar": [
+      "تنقيب البيانات"
+    ],
+    "canonical_required_course_names_en": [
+      "Data Mining"
+    ],
+    "status": "source_conflict_databases_vs_core_data_mining",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p3|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "additional_alignment": {
+    "source_course_id_mismatch": true,
+    "source_study_plan_mismatch": true,
+    "identity_match_status": "provisional_not_officially_confirmed",
+    "source_category_disagrees_with_project_catalog": true,
+    "source_description_starts_mid_sentence": true,
+    "assessment_format_ambiguous": true,
+    "requires_official_mapping_confirmation": true
+  },
+  "content_source_page_map": {
+    "identity": [
+      1
+    ],
+    "course_description": [
+      1
+    ],
+    "learning_outcomes": [
+      2
+    ],
+    "weekly_topics": [
+      2,
+      3
+    ],
+    "assessment": [
+      2
+    ],
+    "activities": [
+      3,
+      4
+    ],
+    "learning_resources": [
+      1
+    ],
+    "academic_plan_and_prerequisite": [
+      1
+    ]
+  },
+  "rag_sections": [
+    {
+      "id": "01",
+      "title": "identity",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "02",
+      "title": "course_description",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        2,
+        3
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "05",
+      "title": "assessment_historical",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "06",
+      "title": "practical_activities",
+      "original_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "08",
+      "title": "source_alignment",
+      "original_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "retrieval_allowed": false
+    }
+  ],
+  "review_status": "provisional_source_course_id_mapping_and_documented_prerequisite_conflict",
+  "needs_official_identity_mapping_confirmation": true,
+  "needs_additional_content_review": true,
+  "extraction_note": "Original source is four pages with extractable English text; page 1 description starts mid-sentence. RAG never indexes identity/prerequisite/alignment text."
+}

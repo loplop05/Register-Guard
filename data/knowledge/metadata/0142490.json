@@ -1,0 +1,233 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "project_rules_only_course_profile_no_official_syllabus",
+  "course_id": "0142490",
+  "canonical_course_id": "0142490",
+  "course_name_ar": "تدريب ميداني",
+  "course_name_en": "Field Training (project-facing translation, not verified official English title)",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "major_required",
+  "collection": {
+    "category": "major_required",
+    "group_course_number": 10,
+    "group_total": 12,
+    "overall_completed_count": 21,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "project_canonical_catalog_and_core_rule_data_only",
+    "university_issued_source_available": false,
+    "original_filename": null,
+    "sha256": null,
+    "source_study_plan": null,
+    "original_course_id": null,
+    "original_course_name": null,
+    "original_prerequisite": null,
+    "physical_pdf_page_count": null,
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p2",
+        "claims": [
+          "course id",
+          "Arabic name",
+          "3 credits",
+          "major_required"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "verified course-to-course relationships",
+        "claims": [
+          "no direct course prerequisite listed for 0142490; prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "rule_key": "credit_and_approval_conditions",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "90 passed credit hours",
+          "department approval required",
+          "in-progress courses excluded",
+          "self-report / unknown review handling"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_description_not_equivalent_to_official_syllabus": true,
+    "no_original_source_pdf_pages": true
+  },
+  "original_source": {
+    "filename": null,
+    "sha256": null,
+    "page_count": null,
+    "year": null,
+    "source_type": "project_plan_data_only",
+    "source_locator": "GitHub data/plan/courses.csv; data/plan/prerequisites.csv; data/plan/academic_rules.json — no original university syllabus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142490.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142490.pdf",
+    "active_pdf_sha256": "e542fb085f8a3b3cc4052ad3957c0e5ad2bd4b9cf842c7951cf1ccdcb8797ce3",
+    "active_pdf_page_count": 1,
+    "label": "RegisterGuard — 2023/2024 Field Training Project Profile (not university issued)",
+    "not_official_syllabus": true,
+    "adaptation_status": "project_only_missing_academic_content",
+    "rag_retrieval_scope": "none_until_official_content_received",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "status": "none_direct_in_reviewed_prerequisites_csv; additional_noncourse_rules_apply",
+    "source_declared_ids": null,
+    "source_declared_names": null,
+    "rule_source": "data/plan/prerequisites.csv; data/plan/courses.csv (prerequisite_coverage_complete=true)",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "minimum_completed_passed_credit_hours": 90,
+    "currently_enrolled_credit_hours_count": false,
+    "department_approval_required": true,
+    "all_conditions_required": true,
+    "department_approval_input": "student_self_report_yes_no_unknown",
+    "require_department_approval_proof": false,
+    "if_student_reports_no_approval": "report_department_approval_missing",
+    "if_approval_unknown": "ask_or_return_needs_review",
+    "core_source": "data/plan/academic_rules.json -> credit_and_approval_conditions",
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false,
+    "other_applicable_rules_still_apply": true
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "project catalog source; not a syllabus",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "official course description unavailable",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable, no lecture calendar assumed",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "read-only project sources; Core-only",
+      "canonical_course_id": "0142490",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity & provenance",
+    "02 no verified educational description",
+    "03 no verified learning outcomes",
+    "04 no verified weekly schedule",
+    "05 no verified assessments",
+    "06 no verified activities",
+    "07 no verified references",
+    "08 Core academic rules / registration decisions"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "course_category_from_project_catalog": "major_required",
+    "official_syllabus_available": false,
+    "original_academic_year": null,
+    "no_direct_course_prerequisite": true,
+    "additional_registration_conditions_present": true,
+    "needs_official_content_review_before_educational_rag_ingestion": true,
+    "project_facing_document_is_unofficial": true,
+    "notes": [
+      "No academic teaching description, official outcomes or field training schedule supplied.",
+      "No content sections should be indexed until authoritative evidence is supplied.",
+      "90-hour and department-approval conditions are owned by Core, never by RAG."
+    ]
+  },
+  "review_status": "project_core_rules_verified_official_academic_content_missing",
+  "pdf_sha256": "e542fb085f8a3b3cc4052ad3957c0e5ad2bd4b9cf842c7951cf1ccdcb8797ce3"
+}

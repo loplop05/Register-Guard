@@ -1,0 +1,35 @@
+{
+  "schema_version": "rg08_gate_probes_v1",
+  "pilot_course_id": "0114150",
+  "label_status": "provisional manual topic labels; local pilot only",
+  "positive_queries": [
+    "How does the course address ethical obligations of IT workers?",
+    "What are the professional responsibilities of developers?",
+    "Are privacy laws and online surveillance discussed?",
+    "What does the source say about Internet censorship?",
+    "What is taught about intellectual property rights?",
+    "Does the weekly curriculum explore unethical computer use?",
+    "Which practical exercises involve ethical case studies?",
+    "What student skills are expected in professional conduct?",
+    "هل يشرح المساق مسؤوليات العاملين في تكنولوجيا المعلومات؟",
+    "هل بنتعلم عن حماية الخصوصية والتجسس الإلكتروني؟",
+    "شو المواضيع الموجودة عن أخلاقيات التطوير البرمجي؟",
+    "هل فيه مواضيع عن حقوق الملكية الفكرية؟"
+  ],
+  "negative_queries": [
+    "What is the clinical treatment for pneumonia?",
+    "Explain stages of volcanic eruption and lava formation.",
+    "How do magnetars produce X-ray bursts?",
+    "Describe the chemical structure of chlorophyll molecules.",
+    "What is the best way to replace a washing machine motor?",
+    "Explain synaptic transmission in the human brain.",
+    "How is the gravitational constant measured experimentally?",
+    "What training plan helps improve marathon speed?",
+    "Explain the architecture of a spacecraft thruster.",
+    "What determines melting points of igneous rocks?",
+    "شو هي أسباب انفجار البراكين تحت البحر؟",
+    "كيف بنحسب المسافة بين النجوم البعيدة؟",
+    "كيف تتغذى الخلايا العصبية في الدماغ؟",
+    "شو طرق علاج ارتفاع ضغط الدم؟"
+  ]
+}

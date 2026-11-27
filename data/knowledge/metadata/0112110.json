@@ -1,0 +1,295 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "project_adapted_user_supplied_university_branded_syllabus",
+  "course_id": "0112110",
+  "canonical_course_id": "0112110",
+  "course_name_ar": "رياضيات متقطعة",
+  "course_name_en": "Discrete Mathematics",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 3,
+    "group_total": 8,
+    "overall_completed_count": 26,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_course_plan",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0112110_رياضيات متقطعة.pdf",
+    "sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+    "source_study_plan": "2021/2022",
+    "original_course_id": "0112110",
+    "original_course_name": "Discrete Mathematics",
+    "original_source_program": "Computer Science",
+    "original_department": "Computer Science Department",
+    "physical_pdf_page_count": 3,
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "course ID",
+          "Arabic title",
+          "credits",
+          "college_required",
+          "prerequisite_coverage_complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "project_reviewed_prerequisite_edges",
+        "claims": [
+          "no direct required_course_id row for course 0112110",
+          "0142338 requires 0112110"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "0112110 absent from listed 90-credit+approval and final-semester exceptions",
+          "Core authority retained"
+        ]
+      },
+      {
+        "path": "0112110_رياضيات متقطعة.pdf",
+        "source_ref": "user_supplied_pdf_sha256:0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+        "claims": [
+          "identity",
+          "2021/2022 plan year",
+          "description",
+          "learning outcomes",
+          "topics",
+          "historical grading",
+          "references"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag"
+  },
+  "original_source": {
+    "filename": "0112110_رياضيات متقطعة.pdf",
+    "sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+    "page_count": 3,
+    "year": "2021/2022",
+    "plan_year": "2021/2022",
+    "source_type": "user_supplied_university_branded_course_plan",
+    "source_locator": "physical PDF pp. 1–3",
+    "preservation_policy": "preserve unchanged outside active data/knowledge/raw corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0112110.pdf",
+    "active_pdf_path": "data/knowledge/raw/0112110.pdf",
+    "active_pdf_sha256": "4c30665d1a808f94c6c9c8b3481bd34a2eb98eda2e6c9e4bcc546f7acc1012f9",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard — Discrete Mathematics Project Adaptation (project plan 2023/2024; original 2021/2022)",
+    "not_official_syllabus": true,
+    "adaptation_status": "source_content_adapted_requires_final_human_review",
+    "rag_retrieval_scope": "sections_02_03_04_07_and_historical_05_only",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "status": "no_direct_canonical_prerequisite; source_field_dash_not_stated",
+    "source_declared_ids": null,
+    "source_declared_text": "dashes / not stated (original p.1)",
+    "source_page": 1,
+    "rule_source": "data/plan/prerequisites.csv; courses.csv prerequisite_coverage_complete=true",
+    "comparison": "not_stated_in_source",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false,
+    "dependent_courses_not_prerequisites": [
+      {
+        "course_id": "0142338",
+        "course_name_ar": "معالجة الصور الرقمية",
+        "relation": "0142338 requires 0112110",
+        "source_ref": "student_study_plan_p2|tree_2023"
+      }
+    ]
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "rules_source": [
+      "data/plan/courses.csv",
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ],
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Identity and project provenance only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Faithful source-based description"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical pp. 2",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "12 source outcomes: K1-K4, S1-S4, C1-C4"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical pp. 2,3",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Original weekly schedule 1–16; week 2 continues onto page 3"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1,2",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Historically qualified traditional-theory assessment 30%/20%/50%; only with year context"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        1,
+        2,
+        3
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1,2,3",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "No specific practical tasks/assignments stated; generic classroom and participation only"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Primary book, three references, e-learning site as historical materials"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "canonical_course_id": "0112110",
+      "source_file": "0112110_رياضيات متقطعة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1",
+      "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Core-only, prerequisite field p.1 and separate project data"
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity/provenance and official policy claims",
+    "08 project Core prerequisite/eligibility alignment",
+    "06 non-provided specific practical tasks",
+    "course prerequisite and eligibility advice",
+    "source printed dashes as an official no-prerequisite declaration",
+    "instructor contact and timetable records",
+    "historical assessment data without explicit year qualifier"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_study_plan_year": "2021/2022",
+    "canonical_plan_year": "2023/2024",
+    "source_category_as_printed": "faculty mandatory requirement",
+    "canonical_category": "college_required",
+    "category_comparison": "equivalent functional category label for project, not independent curricular certification",
+    "source_prerequisite_field": "dashes / no named course (p.1)",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_comparison": "not_stated_in_source_no_canonical_direct_edge",
+    "source_original_program": "Computer Science",
+    "canonical_project_program": "Artificial Intelligence",
+    "content_equivalence_across_years_and_programs": "not_independently_verified",
+    "historical_assessment": "traditional theory: midterm 30, participation 20, final 50",
+    "notes": [
+      "Course identity, title, credits match; 2021/2022 source retained distinctly from 2023/2024 project plan.",
+      "The source has dashes in prerequisite field; project has no direct edge and marks coverage complete. Do not assert absence of every possible registration condition.",
+      "The 0142338 -> 0112110 edge is downstream; never reverse it.",
+      "Source traditional-theory percentages are historical and cannot be guaranteed for current grading.",
+      "Source references are sourced from original p.1; number representation, logic, proof, sets and counting from pp.1-3.",
+      "No detailed labs or course-specific practical deliverables were provided.",
+      "University-branded PDF was supplied by user, not independently authenticated.",
+      "Final human review is required before educational RAG indexing."
+    ]
+  },
+  "review_status": "source_content_transcribed_identity_aligned_review_pending_before_rag_ingestion",
+  "pdf_sha256": "4c30665d1a808f94c6c9c8b3481bd34a2eb98eda2e6c9e4bcc546f7acc1012f9"
+}

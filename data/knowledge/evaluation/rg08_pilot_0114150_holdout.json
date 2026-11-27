@@ -1,0 +1,25 @@
+{
+  "schema_version": "rg08_gate_probes_v1",
+  "pilot_course_id": "0114150",
+  "label_status": "provisional independent holdout topic labels; not used to select threshold",
+  "positive_queries": [
+    "What ethics issues arise when developing software products?",
+    "Is freedom of expression included in the syllabus?",
+    "What case studies and research projects are used?",
+    "Do students examine professional codes of conduct?",
+    "ما المهارات الخاصة بمواجهة المعضلات الأخلاقية في العمل؟",
+    "هل يتطرق المساق إلى الجرائم الإلكترونية؟"
+  ],
+  "negative_queries": [
+    "How are glaciers formed in polar regions?",
+    "Describe the life cycle of a flowering plant.",
+    "Which medications treat bacterial infections?",
+    "Explain how a telescope lens is polished.",
+    "What are the rules of professional basketball?",
+    "What does a quark-gluon plasma consist of?",
+    "كيف بتنتج النحلات العسل داخل الخلية؟",
+    "ما هي مراحل تكون الزلازل؟",
+    "كيف أزرع الطماطم في فصل الشتاء؟",
+    "شو الفرق بين الصخور النارية والرسوبية؟"
+  ]
+}

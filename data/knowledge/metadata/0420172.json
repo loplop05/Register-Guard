@@ -1,0 +1,795 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420172",
+  "canonical_course_id": "0420172",
+  "course_name_ar": "الثقافة الرقمية",
+  "course_name_en": "Digital Culture",
+  "english_title_provenance": "project_translation_not_explicitly_printed",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "collection": {
+    "category": "university_elective",
+    "group_course_number": 2,
+    "group_total": 9,
+    "overall_completed_count": 45,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_PDF",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420172_الثقافة الرقمية.pdf",
+    "sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+    "original_source_pages": 8,
+    "original_course_id": "0420172",
+    "original_course_title": "الثقافة الرقمية",
+    "source_study_plan_as_rendered": "2024/2023",
+    "source_study_plan_interpretation": "RTL order ambiguous; possible intended 2023/2024, NOT silently normalized",
+    "source_category_checked": "university_elective",
+    "original_prerequisite_field": "blank underscores",
+    "source_languages": [
+      "Arabic",
+      "English reference names and websites"
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "reference_form": "QF04/0408-4.0"
+  },
+  "original_source": {
+    "filename": "0420172_الثقافة الرقمية.pdf",
+    "sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+    "page_count": 8,
+    "page_count_definition": "physical PDF pages; printed internal numbering 1/6 through 6/6 is inconsistent",
+    "year_as_printed": "2024/2023",
+    "year": "2024/2023 (RTL display order unverified)",
+    "plan_year": "2024/2023 (RTL display order unverified)",
+    "source_type": "user_supplied_university_branded_PDF",
+    "source_locator": "physical pages 1–8",
+    "preservation_policy": "retain original PDF unchanged in separate non-indexed local archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420172.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420172.pdf",
+    "active_pdf_sha256": "37995f27a44eba6a801cec7e0aa7b3503b2ca5ce7acd09e1e4a8ccfbb4e260be",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned course profile, NOT university issued",
+    "adaptation_status": "source_content_adapted_pending_prerequisite_source_omission_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_before_final_human_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0120001"
+    ],
+    "canonical_required_course_names_ar": [
+      "مهارات الحاسوب الاستدراكية"
+    ],
+    "source_declared_ids": null,
+    "source_declared_text": "blank line (underscores) for previous prerequisite",
+    "source_page": 1,
+    "status": "source_does_not_state_canonical_prerequisite",
+    "comparison": "missing_from_source_not_explicit_contradiction",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0120001"
+    ],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "placement_exam_related": "computer exam waivers may affect remedial 0120001; determine eligibility only from academic_rules.json/Core",
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        1,
+        2,
+        8
+      ],
+      "source_page": 1,
+      "source_locator": "original uploaded PDF physical pages 1, 2, 8 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_or_historical_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original uploaded PDF physical pages 1 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_source_prerequisite_and_year_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        4
+      ],
+      "source_page": 4,
+      "source_locator": "original uploaded PDF physical pages 4 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_source_prerequisite_and_year_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        5,
+        6
+      ],
+      "source_page": 5,
+      "source_locator": "original uploaded PDF physical pages 5, 6 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_source_prerequisite_and_year_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        5
+      ],
+      "source_page": 5,
+      "source_locator": "original uploaded PDF physical pages 5 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_or_historical_core_only"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        6,
+        7
+      ],
+      "source_page": 6,
+      "source_locator": "original uploaded PDF physical pages 6, 7 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_source_prerequisite_and_year_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source_page": 2,
+      "source_locator": "original uploaded PDF physical pages 2, 3, 5, 6, 7 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_source_prerequisite_and_year_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420172",
+      "source_file": "0420172_الثقافة الرقمية.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "source_page": 1,
+      "source_locator": "original uploaded PDF physical pages 1, 2, 3, 4, 5, 6, 7, 8 of 8; printed page numbers internally inconsistent",
+      "original_source_sha256": "f390cce631b66880740ccce02cbdd0a3cf0053fbe88e2afd0a16b2fb20f39073",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_or_historical_core_only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      5
+    ],
+    "2": [
+      5
+    ],
+    "3": [
+      5
+    ],
+    "4": [
+      5
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      5
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6
+    ],
+    "9": [
+      6
+    ],
+    "10": [
+      6
+    ],
+    "11": [
+      6
+    ],
+    "12": [
+      6
+    ],
+    "13": [
+      6
+    ],
+    "14": [
+      6
+    ],
+    "15": [
+      6
+    ],
+    "16": [
+      6
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      6
+    ],
+    "2": [
+      6
+    ],
+    "3": [
+      6
+    ],
+    "4": [
+      6
+    ],
+    "5": [
+      7
+    ],
+    "6": [
+      7
+    ],
+    "7": [
+      7
+    ],
+    "8": [
+      7
+    ],
+    "9": [
+      7
+    ],
+    "10": [
+      7
+    ],
+    "11": [
+      7
+    ],
+    "12": [
+      7
+    ],
+    "13": [
+      7
+    ],
+    "14": [
+      7
+    ],
+    "15": [
+      7
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topic_ar": "الأجهزة وعمليات البرامج / البرمجيات",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 2,
+      "topic_ar": "معرفة المعلومات والبيانات",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 3,
+      "topic_ar": "إنشاء المحتوى الرقمي",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 4,
+      "topic_ar": "التواصل والتعاون الأخلاقي عبر الإنترنت",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 5,
+      "topic_ar": "الاتصال العام وإدارة العلاقات",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 6,
+      "topic_ar": "السلامة الرقمية والأمن السيبراني",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 7,
+      "topic_ar": "حقوق الملكية الفكرية وإدارة الخصوصية",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 8,
+      "topic_ar": "هوية المواطن الرقمية",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 9,
+      "topic_ar": "الاستعمال المتوازن والصحي للتكنولوجيا",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 10,
+      "topic_ar": "الذكاء الاصطناعي",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 11,
+      "topic_ar": "البيانات الضخمة",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 12,
+      "topic_ar": "التقنيات الرقمية الأساسية",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 13,
+      "topic_ar": "إنترنت الأشياء",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 14,
+      "topic_ar": "الكفاءات المهنية",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 15,
+      "topic_ar": "مراجعة المادة",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 16,
+      "topic_ar": "الامتحان النهائي (كما ورد بجدول المصدر)",
+      "source_pages": [
+        6
+      ]
+    }
+  ],
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "activity_ar": "اذكر نوعًا من الحواسيب غير مذكور في المادة، مع توضيح بسطرين.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 2,
+      "activity_ar": "اذكر مثالًا يوضح الفرق بين البيانات والمعلومات.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 3,
+      "activity_ar": "مناقشة أنواع المحتوى الرقمي التي قد تزيد زيارات الموقع.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 4,
+      "activity_ar": "امتحان قصير: اختيار من متعدد وصح أو خطأ على الوحدات الأولى حتى الثالثة.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 5,
+      "activity_ar": "مشاهدة فيديو تطور وسائل الاتصال وذكر الوسائل المستخدمة في الماضي والحاضر.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 6,
+      "activity_ar": "حدد شروط وأسس بناء كلمة مرور قوية.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 7,
+      "activity_ar": "اذكر أنواع حقوق الملكية الفكرية مع شرح مختصر.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 8,
+      "activity_ar": "امتحان قصير: اختيار من متعدد وصح أو خطأ على الوحدات الرابعة حتى السادسة.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 9,
+      "activity_ar": "عدد خمسة أضرار أو مخاطر للاستخدام غير المتوازن للتكنولوجيا.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 10,
+      "activity_ar": "امتحان قصير: اختيار من متعدد وصح أو خطأ على الوحدات السابعة حتى التاسعة.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 11,
+      "activity_ar": "وضح الفرق بين الواقع الافتراضي VR والواقع المعزز AR.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 12,
+      "activity_ar": "اختر تقنية رقمية حديثة من المقرر واشرح استعمالها في الأعمال.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 13,
+      "activity_ar": "اذكر ثلاثة تطبيقات لإنترنت الأشياء غير المذكورة في المادة.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 14,
+      "activity_ar": "وضح الفرق بين المهارات والكفاءات المهنية، مع مثال لكل منها.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 15,
+      "activity_ar": "مراجعة المادة الدراسية كاملة.",
+      "source_pages": [
+        7
+      ]
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_ar": "معرفة البيانات والمعلومات والمحتوى الرقمي وأسس التقنيات والاتجاهات الرقمية، بما فيها البيانات الضخمة والذكاء الاصطناعي والواقع الافتراضي وإنترنت الأشياء، ودورها في القرار والاقتصاد.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "K2",
+        "text_ar": "فهم مبادئ الأمن السيبراني ومعرفة مفهوم التهديدات السيبرانية.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "K3",
+        "text_ar": "فهم كيفية تطبيق حقوق النشر والتراخيص على البيانات والمعلومات والمحتوى الرقمي.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_ar": "الوصول إلى مصادر البيانات وإنشاء محتوى رقمي بصيغ مختلفة والتفاعل معه واستعماله ومشاركته عبر تقنيات مختلفة.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "S2",
+        "text_ar": "إدارة العلاقات المهنية وتنميتها، وإجراء تواصل وحوار أخلاقي عبر الإنترنت.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "S3",
+        "text_ar": "استعمال ممارسات الأمن السيبراني لحماية البيانات والأجهزة والصحة النفسية والاجتماعية.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_ar": "تقييم مصداقية مصادر البيانات والمحتوى الرقمي، وبناء وإدارة الهوية الرقمية وإنتاج محتوى أخلاقي وملائم.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "C2",
+        "text_ar": "تحديد نقاط الضعف والتهديدات السيبرانية المحتملة في الشبكات واقتراح حلول لتحسين الحماية.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "C3",
+        "text_ar": "تحديد أساليب حماية الإبداعات الرقمية من السرقة والتغيير غير المصرح به، واختيار الأدوات الرقمية المتخصصة.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "C4",
+        "text_ar": "تقييم المخاطر الصحية للاستعمال غير المتوازن للتكنولوجيا وإدارة وقت الشاشة والتواصل الاجتماعي.",
+        "source_pages": [
+          4
+        ]
+      }
+    ]
+  },
+  "historical_assessment": {
+    "source_pages": [
+      5
+    ],
+    "historical_only": true,
+    "delivery_modes": [
+      {
+        "mode": "التعلم الإلكتروني",
+        "first_exam": "0%",
+        "second_midterm_exam": "30%",
+        "participation_practical": "0%",
+        "asynchronous_activities": "20%",
+        "final_exam": "50%"
+      },
+      {
+        "mode": "التعلم المدمج",
+        "first_exam": "0%",
+        "second_midterm_exam": "30%",
+        "participation_practical": "0%",
+        "asynchronous_activities": "30%",
+        "final_exam": "40%"
+      },
+      {
+        "mode": "الوجاهي — مواد نظرية",
+        "first_exam": "20%",
+        "second_midterm_exam": "20%",
+        "participation_practical": "10%",
+        "asynchronous_activities": "0%",
+        "final_exam": "50%"
+      },
+      {
+        "mode": "الوجاهي — مواد عملية",
+        "first_exam": "0%",
+        "second_midterm_exam": "20%",
+        "participation_practical": "30%",
+        "asynchronous_activities": "0%",
+        "final_exam": "50%"
+      }
+    ],
+    "selected_source_delivery_mode": "full online"
+  },
+  "references_and_resources": {
+    "source_pages": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "printed_publications": [
+      "الكتاب المقرر: «الحياة الرقمية: الثقافة والسلطة والتغير الاجتماعي في عصر الإنترنت»، تي في ريد، ترجمة نشوى ماهر كرم الله، 2018 (ص PDF 2).",
+      "Microsoft، «Parts of computer»، مؤرشف 2013 (مرجع مساعد رقم 1، ص PDF 2).",
+      "الإسكوا / الأمم المتحدة، «آليات لبناء محتوى عربي تفاعلي متعدد الوسائط للمجتمعات المحلية»، 2011 (ص PDF 2).",
+      "أوليغ عوكي، «التعاون عبر الإنترنت»، 2019 (ص PDF 2).",
+      "عبد الرزاق محمد الدليمي، «مدخل إلى وسائل الإعلام الجديد»، 2012 (ص PDF 2).",
+      "منال طلعت محمود، «مقدمة في علم الاتصال»، 2002 (ص PDF 2).",
+      "خالد كاظم أبو دوح، «الأمن السيبراني للدول والأفراد: أمر لا بد منه»، المجلة العربية، أبريل 2018 (ص PDF 2).",
+      "مصطفى إبراهيم، «الأمن السيبراني وأثره في الأمن الوطني العراقي»، 2021؛ ومرجع «السيبرانية هاجس العصر» المنسوب لمنى الأشقر جبور، مع اضطراب تنسيق المصدر (ص PDF 2)."
+    ],
+    "selected_website_examples": [
+      {
+        "name": "Cisco — What is cybersecurity?",
+        "url_as_source": "https://www.cisco.com/c/ar_ae/products/security/what-is-cybersecurity.html",
+        "source_page": 3
+      },
+      {
+        "name": "WIPO — Intellectual property and digital content",
+        "url_as_source": "https://www.wipo.int/ip-outreach/ar/ipday/2016/ip_digital.html",
+        "source_page": 3
+      },
+      {
+        "name": "Oracle — What is AI?",
+        "url_as_source": "https://www.oracle.com/ae-ar/artificial-intelligence/what-is-ai/",
+        "source_page": 3
+      },
+      {
+        "name": "NASA in Arabic — How the Internet of Things works",
+        "url_as_source": "https://nasainarabic.net/main/articles/view/how-the-internet-of-things-works",
+        "source_page": 3
+      },
+      {
+        "name": "UNESCO — Digital skills, work, and inclusion",
+        "url_as_source": "https://en.unesco.org/news/digital-skills-critical-jobs-and-social-inclusion",
+        "source_page": 3
+      }
+    ],
+    "website_caveat": "source lists roughly 41 URLs with some RTL/order/formatting corruption; examples are not comprehensive and are not live verified"
+  },
+  "excluded_from_rag": [
+    "section 01 identity provenance and prerequisite metadata",
+    "section 05 historical grading policy",
+    "section 08 Core alignment and eligibility",
+    "all source content while human review is pending",
+    "course prerequisite 0120001 and computer placement-waiver decisions",
+    "transient lecturer contact details, meeting times and signature fields",
+    "unverified/partially malformed website URLs as authoritative live resources"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_category_as_printed": "university_elective",
+    "canonical_category": "university_elective",
+    "category_match": true,
+    "source_prerequisite_field": "blank underscore line",
+    "canonical_prerequisite_ids": [
+      "0120001"
+    ],
+    "prerequisite_comparison": "source_omits_core_prerequisite_not_explicit_contradiction",
+    "source_academic_year_as_printed": "2024/2023",
+    "source_year_bidi_note": "literal visual/text sequence 2024/2023; could represent 2023/2024 in RTL; requires confirmation",
+    "page_numbering_note": "8 physical PDF pages; internal QF04 page count 1/6–6/6 and blank last physical page",
+    "topic_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "activity_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "notes": [
+      "Source original p. 1 categorizes this as University Elective (matching project).",
+      "Do not infer no prerequisite from blank source; Core lists 0120001.",
+      "Computer placement exceptions are Core-only; syllabus does not establish eligibility.",
+      "No new weekly topics or tasks added; 15 tasks came from source pp. 6–7.",
+      "Grading table historical; no current university policy claim.",
+      "Course source year needs bidi review before final ingestion."
+    ]
+  },
+  "review_status": "needs_human_review_source_prerequisite_omission_and_year_display",
+  "pdf_sha256": "37995f27a44eba6a801cec7e0aa7b3503b2ca5ce7acd09e1e4a8ccfbb4e260be",
+  "qa": {
+    "pdf_page_count": 3,
+    "source_pdf_page_count": 8,
+    "pdf_hash_matches_metadata": true,
+    "all_eight_sections_present": true,
+    "original_source_hash_present": true,
+    "all_rag_retrieval_disabled_pending_review": true,
+    "core_rules_unchanged": true,
+    "source_outcome_count": 10,
+    "weekly_topic_count": 16,
+    "asynchronous_activity_count": 15
+  }
+}

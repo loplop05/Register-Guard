@@ -1,0 +1,496 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "syllabus_content_source",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142436",
+  "canonical_course_id": "0142436",
+  "course_name_ar": "تطبيقات التعلم الآلي",
+  "course_name_en": "Machine Learning Applications (RegisterGuard project descriptor; not the source title)",
+  "credit_hours": 3,
+  "catalog_category": "major_required",
+  "collection": {
+    "category": "major_required",
+    "group_course_number": 5,
+    "group_total": 12,
+    "overall_completed_count": 16,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "original_filename": "0142436_تطبيقات التعلم اآللي.pdf",
+    "sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+    "source_type": "university_course_plan",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": "2026/2027",
+    "original_course_id": "0135445",
+    "original_course_name": "Applications of Machine and Deep Learning",
+    "original_department": "Artificial Intelligence Department",
+    "original_course_category": "Mandatory University Requirement appears selected in printed form; verify categorization",
+    "original_prerequisite": "Machine Learning (no numeric course ID printed)",
+    "original_prerequisite_course_ids": [],
+    "physical_pdf_page_count": 4,
+    "printed_page_count": "1/4 to 4/4",
+    "source_language": "English educational content with bilingual university heading",
+    "original_preservation": "Keep unchanged outside RAG active corpus in local Syllabus_Of_Courses archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142436.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142436.pdf",
+    "active_pdf_sha256": "93e1d1863c764ab091cfae09e437b891cd49afc30dc8456023b6a0522fedb546",
+    "active_pdf_page_count": 4,
+    "label": "RegisterGuard — 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic summary is RegisterGuard editorial, not official university translation",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false,
+    "source_to_project_identity_provisional": true
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [],
+    "source_declared_names": [
+      "Machine Learning"
+    ],
+    "source_to_canonical_match_type": "subject/title correspondence only; original source prints no prerequisite ID",
+    "canonical_required_course_ids": [
+      "0142232"
+    ],
+    "canonical_required_course_names_ar": [
+      "التعلم الآلي"
+    ],
+    "canonical_required_course_names_en": [
+      "Machine Learning"
+    ],
+    "status": "subject_name_correspondence_and_project_canonical_numeric_link",
+    "rule_source": "data/plan/prerequisites.csv (feat/khaled-syllabus-rag), student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "additional_alignment": {
+    "source_course_id_matches_canonical": false,
+    "source_course_name_corresponds_to_catalog": "partial_subject_correspondence; source explicitly includes deep learning",
+    "source_study_plan_differs_from_project_plan": true,
+    "source_category_corresponds_to_project_major_required": "unverified; source form appears to tick mandatory university requirement",
+    "source_to_project_2023_2024_content_equivalence": "not_independently_verified",
+    "review_status": "provisional_identity_and_content_alignment",
+    "requires_manual_review_before_production_rag_ingestion": true,
+    "learning_outcome_count": 8,
+    "learning_outcome_groups": {
+      "knowledge": 3,
+      "skills": 3,
+      "competences": 2
+    },
+    "learning_outcome_S3_PLO_missing_in_source": true,
+    "source_week_count": 16,
+    "historical_assessment_traditional_theory_total_percent": 90,
+    "historical_assessment_theory_totals_100_percent": false,
+    "historical_assessment_traditional_practical_total_percent": 100,
+    "source_declares_deep_learning_content": true
+  },
+  "historical_assessment_by_learning_style": {
+    "fully_electronic": {
+      "project_based_learning": null,
+      "lab_experiments": null,
+      "final_exam": null
+    },
+    "blended": {
+      "project_based_learning": null,
+      "lab_experiments": null,
+      "final_exam": null
+    },
+    "traditional_theory": {
+      "project_based_learning": 30,
+      "lab_experiments": 30,
+      "final_exam": 30,
+      "printed_total": 90
+    },
+    "traditional_practical": {
+      "project_based_learning": 30,
+      "lab_experiments": 30,
+      "final_exam": 40,
+      "printed_total": 100
+    }
+  },
+  "content_source_page_map": {
+    "identity": [
+      1
+    ],
+    "course_description": [
+      1
+    ],
+    "learning_outcomes": [
+      2
+    ],
+    "weekly_topics": [
+      3,
+      4
+    ],
+    "historical_assessment": [
+      3
+    ],
+    "practical_activities": [
+      3,
+      4
+    ],
+    "learning_resources": [
+      2
+    ],
+    "academic_plan_and_prerequisite": [
+      1
+    ]
+  },
+  "weekly_schedule": {
+    "week_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "topics": [
+      {
+        "week": 1,
+        "lecture_topic": "Review of data science and machine-learning concepts.",
+        "practical_activity": "Lecture and lab; no numbered lab experiment stated.",
+        "original_source_page": 3
+      },
+      {
+        "week": 2,
+        "lecture_topic": "Review of NumPy and pandas.",
+        "practical_activity": "Lab 1: introduction to data analysis with NumPy and pandas.",
+        "original_source_page": 3
+      },
+      {
+        "week": 3,
+        "lecture_topic": "Review of NumPy and pandas (continued).",
+        "practical_activity": "Lab 1 (continued); Assignment 1 (5 marks).",
+        "original_source_page": 3
+      },
+      {
+        "week": 4,
+        "lecture_topic": "Handling missing data and removing duplicates.",
+        "practical_activity": "Lab 2: handle missing data and remove duplicates using pandas.",
+        "original_source_page": 3
+      },
+      {
+        "week": 5,
+        "lecture_topic": "Data discretization and transformation.",
+        "practical_activity": "Lab 3: discretization and transformation using pandas; Assignment 2 (5 marks).",
+        "original_source_page": 3
+      },
+      {
+        "week": 6,
+        "lecture_topic": "Data visualization with matplotlib and seaborn.",
+        "practical_activity": "Lab 4: visualization using matplotlib and seaborn; Assignment 3 (5 marks).",
+        "original_source_page": 3
+      },
+      {
+        "week": 7,
+        "lecture_topic": "Project-based learning (PBL), phase 1: select a dataset; preprocess, analyse and visualize data.",
+        "practical_activity": "PBL phase 1; lecture and lab.",
+        "original_source_page": 4
+      },
+      {
+        "week": 8,
+        "lecture_topic": "Supervised-learning models.",
+        "practical_activity": "Lecture and lab.",
+        "original_source_page": 4
+      },
+      {
+        "week": 9,
+        "lecture_topic": "Supervised-learning models (continued).",
+        "practical_activity": "Lab 5: classification and regression modelling; Assignment 4 (5 marks).",
+        "original_source_page": 4
+      },
+      {
+        "week": 10,
+        "lecture_topic": "PBL phase 2: select the machine-learning algorithm; develop and evaluate the model.",
+        "practical_activity": "PBL phase 2; lecture and lab.",
+        "original_source_page": 4
+      },
+      {
+        "week": 11,
+        "lecture_topic": "Unsupervised-learning models.",
+        "practical_activity": "Lab 6: clustering modelling; Assignment 5 (5 marks).",
+        "original_source_page": 4
+      },
+      {
+        "week": 12,
+        "lecture_topic": "Introduction to neural networks.",
+        "practical_activity": "Lab 7: build a feed-forward neural network.",
+        "original_source_page": 4
+      },
+      {
+        "week": 13,
+        "lecture_topic": "Convolutional neural networks.",
+        "practical_activity": "Lecture and lab.",
+        "original_source_page": 4
+      },
+      {
+        "week": 14,
+        "lecture_topic": "Convolutional neural networks (continued).",
+        "practical_activity": "Lab 8: build a CNN; Assignment 6 (5 marks).",
+        "original_source_page": 4
+      },
+      {
+        "week": 15,
+        "lecture_topic": "PBL phase 3: project discussions and presentations.",
+        "practical_activity": "PBL presentations; lecture and lab.",
+        "original_source_page": 4
+      },
+      {
+        "week": 16,
+        "lecture_topic": "Final examination.",
+        "practical_activity": "Final examination; no lab activity specified.",
+        "original_source_page": 4
+      }
+    ]
+  },
+  "learning_outcomes": [
+    {
+      "id": "K1",
+      "group": "Knowledge",
+      "outcome": "Understand fundamental machine-learning libraries: pandas, NumPy, matplotlib and scikit-learn.",
+      "PLO_code": "MK2",
+      "original_source_page": 2
+    },
+    {
+      "id": "K2",
+      "group": "Knowledge",
+      "outcome": "Understand complete data-preprocessing techniques before starting a machine-learning project.",
+      "PLO_code": "MK2",
+      "original_source_page": 2
+    },
+    {
+      "id": "K3",
+      "group": "Knowledge",
+      "outcome": "Understand the principles of neural networks.",
+      "PLO_code": "MK2",
+      "original_source_page": 2
+    },
+    {
+      "id": "S1",
+      "group": "Skills",
+      "outcome": "Use Python libraries to speed up machine-learning programs.",
+      "PLO_code": "MS1",
+      "original_source_page": 2
+    },
+    {
+      "id": "S2",
+      "group": "Skills",
+      "outcome": "Implement basic machine-learning algorithms, including KNN and SVM, with scikit-learn.",
+      "PLO_code": "MS1",
+      "original_source_page": 2
+    },
+    {
+      "id": "S3",
+      "group": "Skills",
+      "outcome": "Implement neural-network models using PyTorch and TensorFlow.",
+      "PLO_code": null,
+      "original_source_page": 2
+    },
+    {
+      "id": "C1",
+      "group": "Competences",
+      "outcome": "Complete a real-life machine-learning project from scratch using Python.",
+      "PLO_code": "MC1",
+      "original_source_page": 2
+    },
+    {
+      "id": "C2",
+      "group": "Competences",
+      "outcome": "Design, train and deploy deep-learning models for real-world applications.",
+      "PLO_code": "MC1",
+      "original_source_page": 2
+    }
+  ],
+  "rag_sections": [
+    {
+      "id": "01",
+      "section_id": "01",
+      "title": "identity_and_source_provenance",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "02",
+      "section_id": "02",
+      "title": "course_description",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "03",
+      "section_id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        2
+      ]
+    },
+    {
+      "id": "04",
+      "section_id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "05",
+      "section_id": "05",
+      "title": "historical_assessment",
+      "original_pages": [
+        3
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        3
+      ],
+      "historical_context_required": true
+    },
+    {
+      "id": "06",
+      "section_id": "06",
+      "title": "practical_activities",
+      "original_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "07",
+      "section_id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        2
+      ],
+      "historical_context_required": true
+    },
+    {
+      "id": "08",
+      "section_id": "08",
+      "title": "alignment_and_retrieval_boundaries",
+      "original_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "retrieval_allowed": false,
+      "citation_source_file": "0142436_تطبيقات التعلم اآللي.pdf",
+      "citation_original_sha256": "1b1a13e61f45a907b4fef4574ff87d856ff91b2d3da2ef76103cdbc0809be81e",
+      "citation_course_id": "0142436",
+      "citation_original_page_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "citation_required_fields": [
+    "source_file",
+    "source_page",
+    "canonical_course_id",
+    "section_id",
+    "original_source.sha256"
+  ],
+  "retrieval_policy": {
+    "allow_content_sections": [
+      "02",
+      "03",
+      "04",
+      "06"
+    ],
+    "never_index_sections": [
+      "01",
+      "08"
+    ],
+    "exclude_by_default": [
+      "05",
+      "07"
+    ],
+    "core_registration_questions_excluded": true,
+    "production_ingestion_blocked_pending_identity_and_syllabus_equivalence_review": true,
+    "do_not_index_source_pdf_separately": true
+  },
+  "source_alignment": {
+    "status": "provisional",
+    "identity_status": "different_original_numeric_id",
+    "course_title_status": "source_expands_scope_to_deep_learning",
+    "prerequisite_status": "source_name_matches_canonical_subject_but_no_original_number",
+    "category_status": "original_category_checkbox_ambiguous_or_different",
+    "assessment_status": "traditional_theory_amounts_sum_to_90_not_100",
+    "readiness": "prepared_for_review_not_certified_as_2023_2024_equivalent"
+  },
+  "excluded_from_rag": [
+    "identity and provenance",
+    "course prerequisites/eligibility/registration rules",
+    "lecturer schedules, room and contacts",
+    "historical grading policy by default",
+    "historical bibliographic resources by default",
+    "alignment policy notes"
+  ],
+  "extraction_note": "Four physical source pages. Eight outcomes, 16 weekly slots, eight numbered lab experiments and three PBL phases retained. Source ID 0135445 and deep-learning extension must be reviewed for equivalence."
+}

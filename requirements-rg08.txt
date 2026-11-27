@@ -1,0 +1,4 @@
+# Install in project's existing venv, after coordinating root dependency policy with Ammar
+pymupdf>=1.24,<2
+# Optional embedding/hybrid mode: sentence-transformers>=3,<6
+# Ollama (local-only) requires no Python package; model must be installed locally

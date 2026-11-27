@@ -1,0 +1,919 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0420253",
+  "canonical_course_id": "0420253",
+  "course_name_ar": "التنمية والبيئة",
+  "course_name_en": "Development and Environment",
+  "english_title_provenance": "project translation, not printed as the English course title in the source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "collection": {
+    "name": "university_electives",
+    "group_number": 7,
+    "course_position": 6,
+    "group_size": 9,
+    "overall_prepared": 49,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": "0420253_التنمية والبيئة.pdf",
+    "original_course_id": "0420253",
+    "original_course_title": "التنمية والبيئة",
+    "original_source_pages": 12,
+    "sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+    "source_study_plan_as_printed": "2025/2024",
+    "source_category_checked": "university_elective",
+    "source_prerequisite_field": "لا يوجد",
+    "reference_form": "QF04/0408-4.0",
+    "source_type": "user_supplied_university_branded_PDF",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": "0420253_التنمية والبيئة.pdf",
+    "sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+    "page_count": 12,
+    "page_count_definition": "12 physical PDF pages; pp. 11–12 only template/blank content; internal QF form counts are inconsistent",
+    "year": "2025/2024 as printed (orientation unverified)",
+    "year_as_printed": "2025/2024",
+    "plan_year": "2025/2024 (literal display)",
+    "year_order_status": "not_chronologically_normalized_RTL_ambiguity",
+    "source_type": "user_supplied_university_branded_PDF",
+    "preservation_policy": "preserve original outside active RAG raw corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420253.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420253.pdf",
+    "active_pdf_sha256": "fb24edf9d77d1cc42da2dbb7b806568c7c2aa15e63055bf8de9dca8cb3603c1e",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "source_backed_pending_final_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_pending_final_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "لا يوجد",
+    "source_page": 1,
+    "status": "direct_prerequisite_alignment_matches",
+    "comparison": "source_says_none_core_no_direct_edges",
+    "rule_source": "data/plan/prerequisites.csv and courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "physical PDF pages [1] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "core_or_provenance_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_locator": "physical PDF pages [1, 2] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_final_document_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 4,
+      "source_pages": [
+        4
+      ],
+      "source_locator": "physical PDF pages [4] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_final_document_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 5,
+      "source_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "source_locator": "physical PDF pages [5, 6, 7, 8] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_final_document_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 4,
+      "source_pages": [
+        4,
+        5
+      ],
+      "source_locator": "physical PDF pages [4, 5] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical_assessment_only"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 9,
+      "source_pages": [
+        9,
+        10
+      ],
+      "source_locator": "physical PDF pages [9, 10] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_final_document_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        5,
+        6
+      ],
+      "source_locator": "physical PDF pages [3, 5, 6] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_final_document_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420253",
+      "source_file": "0420253_التنمية والبيئة.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "source_locator": "physical PDF pages [1, 5, 6, 7, 8, 9, 10] of 12 (not internal form pagination)",
+      "original_source_sha256": "d32b2614e77b35e9c76c9104b9d1d1679b2a18be3ea486699885c0bb0053205c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "core_or_provenance_only"
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_ar": "معرفة مفاهيم وأهداف التنمية المستدامة والاستدامة البيئية والعلاقة بينهما.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "K2",
+        "text_ar": "فهم الأبعاد الاقتصادية والاجتماعية والبيئية لأهداف التنمية المستدامة العالمية ومقاصدها.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "K3",
+        "text_ar": "الوعي بمشكلات تلوث الهواء والمياه والتربة والإجراءات الوقائية للحد منها وأثرها في الاستدامة البيئية.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "K4",
+        "text_ar": "الإلمام بمداخل الاستدامة البيئية من منظور تربوي وإسلامي وقانوني وإعلامي.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_ar": "اقتراح حلول لمواجهة تحديات التنمية المستدامة والاستدامة البيئية.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "S2",
+        "text_ar": "ابتكار مشاريع ريادية تتعلق بالتنمية المستدامة والاستدامة البيئية.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "S3",
+        "text_ar": "تقييم أثر السياسات الاقتصادية والاجتماعية في تحقيق أهداف التنمية المستدامة ومقاصدها.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "S4",
+        "text_ar": "المشاركة في مجموعات عمل لتنفيذ بحوث لحل المشكلات البيئية ودعم الاستدامة.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_ar": "العمل ضمن فرق لتنفيذ مشاريع بحثية مرتبطة بحل المشكلات البيئية والتنمية المستدامة.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "C2",
+        "text_ar": "تطوير استراتيجيات تحافظ على الموارد البيئية.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "C3",
+        "text_ar": "التواصل بفعالية مع مؤسسات المجتمع المحلي حول القضايا البيئية المرتبطة بأهداف التنمية المستدامة.",
+        "source_pages": [
+          4
+        ]
+      }
+    ]
+  },
+  "week_to_source_pages": {
+    "1": [
+      5
+    ],
+    "2": [
+      5
+    ],
+    "3": [
+      5
+    ],
+    "4": [
+      5
+    ],
+    "5": [
+      6
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6
+    ],
+    "9": [
+      6
+    ],
+    "10": [
+      7
+    ],
+    "11": [
+      7
+    ],
+    "13": [
+      7
+    ],
+    "14": [
+      7
+    ],
+    "15": [
+      7
+    ],
+    "16": [
+      8
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      9
+    ],
+    "2": [
+      9
+    ],
+    "3": [
+      9
+    ],
+    "4": [
+      9
+    ],
+    "5": [
+      9
+    ],
+    "6": [
+      9
+    ],
+    "7": [
+      9
+    ],
+    "8": [
+      9
+    ],
+    "9": [
+      9
+    ],
+    "10": [
+      9
+    ],
+    "11": [
+      9
+    ],
+    "12": [
+      9
+    ],
+    "13": [
+      10
+    ],
+    "14": [
+      10
+    ],
+    "15": [
+      10
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topics": "الإطار المفاهيمي: مفهوم التنمية وخصائصها وأهدافها.",
+      "source_pages": [
+        5
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 2,
+      "topics": "أنواع التنمية: الاقتصادية والبشرية والاجتماعية.",
+      "source_pages": [
+        5
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 3,
+      "topics": "التنمية الثقافية والتنمية البيئية.",
+      "source_pages": [
+        5
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 4,
+      "topics": "أهداف التنمية المستدامة: الأهداف 1–6، من القضاء على الفقر إلى المياه النظيفة والنظافة الصحية.",
+      "source_pages": [
+        5
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 5,
+      "topics": "أهداف التنمية المستدامة: الأهداف 7–12، من الطاقة النظيفة إلى الاستهلاك والإنتاج المسؤولَين.",
+      "source_pages": [
+        6
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 6,
+      "topics": "أهداف التنمية المستدامة: الأهداف 13–17، من العمل المناخي إلى الشراكات.",
+      "source_pages": [
+        6
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 7,
+      "topics": "الاستدامة البيئية: مفهوم البيئة والغلاف الجوي.",
+      "source_pages": [
+        6
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 8,
+      "topics": "الغلاف المائي والتربة، ومكونات النظام الحيوي الحية وغير الحية.",
+      "source_pages": [
+        6
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 9,
+      "topics": "الأنظمة البيئية الطبيعية الرئيسة: اليابسة والبيئات الرطبة والبيئات المائية.",
+      "source_pages": [
+        6
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 10,
+      "topics": "مفهوم تلوث البيئة وأنواعه: البيولوجي والكيميائي والإشعاعي.",
+      "source_pages": [
+        7
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 11,
+      "topics": "المشكلات البيئية: التصحر والتغير المناخي.",
+      "source_pages": [
+        7
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 12,
+      "topics": "غير مذكور في المصدر؛ جدول اللقاءات ينتقل مباشرة من الأسبوع 11 إلى 13.",
+      "source_pages": [],
+      "is_assessment_only": false,
+      "source_topic_missing": true,
+      "editorial_placeholder_not_source_row": true
+    },
+    {
+      "week": 13,
+      "topics": "التخلص من النفايات ومعالجتها، وشبكات المياه والصرف الصحي، وتزايد استخدام المواد الكيميائية السامة.",
+      "source_pages": [
+        7
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 14,
+      "topics": "الانفجار السكاني، والسكان والموارد الطبيعية، والأمن الغذائي، والمياه العذبة، والتنوع البيولوجي.",
+      "source_pages": [
+        7
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 15,
+      "topics": "نماذج من التلوث: تلوث الهواء والماء والتربة.",
+      "source_pages": [
+        7
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    },
+    {
+      "week": 16,
+      "topics": "الاختبار النهائي.",
+      "source_pages": [
+        8
+      ],
+      "is_assessment_only": true,
+      "source_topic_missing": false,
+      "editorial_placeholder_not_source_row": false
+    }
+  ],
+  "source_weekly_meeting_rows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16
+  ],
+  "missing_source_meeting_weeks": [
+    12
+  ],
+  "asynchronous_activities": [
+    {
+      "activity_number": 1,
+      "activity": "البحث عبر الإنترنت والمواقع الإلكترونية عن مفهوم التنمية المستدامة.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 2,
+      "activity": "إعداد تقرير عن أبعاد التنمية البيئية ومؤشراتها في دولة عربية.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 3,
+      "activity": "إعداد ورقة بحثية قصيرة عن أهداف التنمية المستدامة ومقاصدها.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 4,
+      "activity": "قراءة موضوعات حول مواجهة مشكلة التلوث والآثار المترتبة عليها.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 5,
+      "activity": "اختبار قصير عن أهداف التنمية المستدامة.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 6,
+      "activity": "كتابة تقرير عن فيديو معروض حول التلوث الإشعاعي.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 7,
+      "activity": "إعداد عرض PowerPoint عن التلوث البيولوجي.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 8,
+      "activity": "كتابة تقرير عن فيديو معروض عن تلوث التربة.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 9,
+      "activity": "إعداد تقرير عن الإدارة البيئية ودورها في استدامة الموارد البيئية.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 10,
+      "activity": "مشاهدة فيديو عن دور التكنولوجيا الحديثة في استدامة الموارد البيئية.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 11,
+      "activity": "اختبار قصير عن المشكلات البيئية.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 12,
+      "activity": "إعداد فيديو جماعي عن أهم المشكلات البيئية في الأردن.",
+      "source_pages": [
+        9
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 13,
+      "activity": "قراءة نقدية وكتابة فقرة لتحليل مقالة عن مداخل الاستدامة البيئية.",
+      "source_pages": [
+        10
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 14,
+      "activity": "مشاهدة فيديو حول الاستدامة البيئية من منظور تربوي وإسلامي.",
+      "source_pages": [
+        10
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    },
+    {
+      "activity_number": 15,
+      "activity": "مشاهدة فيديو حول الاستدامة البيئية من منظور قانوني وإعلامي.",
+      "source_pages": [
+        10
+      ],
+      "number_is_activity_index_not_verified_meeting_week": true
+    }
+  ],
+  "historical_assessment": {
+    "historical_only": true,
+    "source_pages": [
+      4,
+      5
+    ],
+    "delivery_modes": [
+      {
+        "mode": "التعلم الإلكتروني",
+        "midterm": "30%",
+        "participation_or_practical": "0%",
+        "asynchronous": "30%",
+        "final": "40%"
+      },
+      {
+        "mode": "التعلم المدمج",
+        "midterm": "30%",
+        "participation_or_practical": "0%",
+        "asynchronous": "30%",
+        "final": "40%"
+      },
+      {
+        "mode": "الوجاهي — نظري",
+        "midterm": "40%",
+        "participation_or_practical": "10%",
+        "asynchronous": "0%",
+        "final": "50%"
+      },
+      {
+        "mode": "الوجاهي — عملي",
+        "midterm": "30%",
+        "participation_or_practical": "30%",
+        "asynchronous": "0%",
+        "final": "40%"
+      }
+    ]
+  },
+  "references_and_resources": [
+    {
+      "type": "assigned_textbook",
+      "text": "المهنا، محمد؛ والمكيشة، نايف حمود (2017). البيئة والتنمية. شركة خالد الشقري للنشر والتوزيع، السعودية.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "assigned_textbook",
+      "text": "الشواورة، علي سالم (2025). المدخل إلى علم البيئة. دار المسيرة، الأردن؛ بيانات كما تظهر بالمصدر دون تحقق خارجي.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_website",
+      "text": "الأمم المتحدة: أهداف التنمية المستدامة — https://www.un.org/sustainabledevelopment/ar/sustainable-development-goals",
+      "source_pages": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "طنطاوي، رمضان عبد الحميد (2008). التربية البيئية تربية حتمية. دار الثقافة، عمّان.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "السعود، راتب سلامة (2010). الإنسان والبيئة: دراسة في التربية البيئية. دار الثقافة، عمّان.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "ربيع وآخرون (2007). التربية البيئية. دار الثقافة، عمّان.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "أبودية، أيوب (2008). علم البيئة وفلسفتها. دار ورد، الأردن.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "الصباريني، محمد؛ والحمد، رشيد (1994). الإنسان والبيئة (التربية البيئية). الكويت.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "مخلف، عارف (2007). الإدارة البيئية. دار اليازوري، الأردن.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "الفريجات، غالب (2008). مؤشرات وقضايا التربية البيئية. الانتشار العربي، لبنان.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "supporting_website",
+      "text": "www.afedmag.com / arsco.org — مواقع مساندة كما وردت في المصدر.",
+      "source_pages": [
+        3
+      ]
+    }
+  ],
+  "excluded_from_rag": [
+    "section 01 identity and provenance",
+    "section 05 assessment as a current policy",
+    "section 08 Core eligibility and academic rules",
+    "all sections pending final human RAG ingestion approval",
+    "source-derived clinical/health instructions not provided beyond environmental education scope"
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": true,
+    "course_name_matches_catalog": true,
+    "credits_match_catalog": true,
+    "source_category_as_checked": "university_elective",
+    "canonical_category": "university_elective",
+    "category_match": true,
+    "source_academic_year_as_printed": "2025/2024",
+    "source_year_independent_from_canonical_year": true,
+    "source_prerequisite_field": "لا يوجد",
+    "canonical_required_course_ids": [],
+    "prerequisite_comparison": "matches_none",
+    "source_pages_with_substance": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "source_blank_or_template_only_pages": [
+      11,
+      12
+    ],
+    "physical_source_page_count": 12,
+    "internal_form_page_count_inconsistent": true,
+    "source_topic_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16
+    ],
+    "missing_source_topic_weeks": [
+      12
+    ],
+    "activity_index_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "notes": [
+      "The catalog and original PDF p. 1 both classify this course as university elective, 3 credits, code 0420253; no category conflict.",
+      "The source says لا يوجد for prerequisite (p. 1), and canonical direct prerequisite file has no edge for 0420253 with complete verified coverage. General Core rules still apply.",
+      "The source plan is displayed as 2025/2024 on p. 1; potential RTL chronology not independently validated. Canonical AI plan 2023/2024 is separate.",
+      "There are 12 physical PDF pages, but inherited template pagination also shows 1/6 and 6/6 and other mixed labels. Cite physical PDF pages, not internal template counters.",
+      "Original meeting schedule skips week 12 entirely: after week 11 on physical p. 7 comes week 13. Week 12 placeholder in adapted PDF is editorial and not a source-authored row.",
+      "The source actually has 15 weekly meeting rows, including week 16 final exam. There are 15 numbered asynchronous activity rows on physical pp. 9–10; their numbering need not align with the absent meeting week 12.",
+      "The expected-outcome wording beside some asynchronous activities is not necessarily identical to the task topic, especially activities 5 to 7; preserve the actual task titles rather than harmonize them.",
+      "Physical PDF pp. 11–12 contain repeated template labels/page counters without substantive syllabus data.",
+      "The historical e-learning assessment is 30% midterm, 0% participation, 30% asynchronous activities, 40% final; other modality percentages are source snapshots, never current Core rules.",
+      "Course information was derived from the supplied university-branded PDF; no independent official source authentication performed.",
+      "RAG ingestion pending final human review; retrieval_allowed=false for all sections, and metadata-only prerequisites/eligibility always excluded."
+    ]
+  },
+  "review_status": "needs_human_review_before_rag_ingestion_source_pagination_and_week12_gap",
+  "ingestion_approved": false,
+  "pdf_sha256": "fb24edf9d77d1cc42da2dbb7b806568c7c2aa15e63055bf8de9dca8cb3603c1e",
+  "qa": {
+    "all_eight_sections_present": true,
+    "source_pdf_page_count": 12,
+    "source_hash_recorded": true,
+    "active_pdf_hash_matches": true,
+    "active_pdf_page_count": 3,
+    "learning_outcome_count": 11,
+    "actual_source_weekly_meeting_row_count": 15,
+    "editorial_missing_week_count": 1,
+    "activities_row_count": 15,
+    "all_rag_retrieval_disabled_pending_review": true,
+    "core_rules_unchanged": true
+  }
+}

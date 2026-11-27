@@ -1,0 +1,447 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0120001",
+  "canonical_course_id": "0120001",
+  "course_name_ar": "مهارات الحاسوب الاستدراكية",
+  "course_name_en": "Remedial Computer Skills",
+  "english_title_provenance": "editorial_translation; original title is Arabic",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "remedial",
+  "collection": {
+    "category": "remedial",
+    "group_course_number": 1,
+    "group_total": 3,
+    "overall_completed_count": 32,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_arabic_course_plan",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0120001_مهارات الحاسوب االستدراكية.pdf",
+    "sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+    "source_study_plan": "2023/2024 (interpretation of printed RTL label)",
+    "printed_plan_year_literal": "2024/2023",
+    "source_study_plan_year_field": "2024/2023 literal on original p.1; displayed RTL",
+    "original_course_id": "0120001",
+    "original_course_name_ar": "مهارات الحاسوب الاستدراكية",
+    "original_source_program": "العلوم الأساسية (الإنسانية والعلمية)",
+    "original_source_department": "قسم العلوم الأساسية",
+    "original_faculty": "كلية الآداب / Faculty of Arts",
+    "original_source_category_literal": "متطلب جامعة اختياري (selected on p.1)",
+    "physical_pdf_page_count": 10,
+    "source_language": "Arabic with some English software names",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p2",
+        "claims": [
+          "0120001",
+          "مهارات الحاسوب الاستدراكية",
+          "remedial",
+          "3 credits",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1|tree_2023",
+        "claims": [
+          "no direct inbound prerequisites for 0120001",
+          "0125130 and 0420172 require 0120001"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "placement scores and exemption policy",
+          "remedial credits excluded from 133 degree hours",
+          "Core owns eligibility"
+        ]
+      },
+      {
+        "path": "0120001_مهارات الحاسوب االستدراكية.pdf",
+        "source_ref": "user_supplied_pdf_sha256:27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+        "claims": [
+          "source identity and category selection p.1",
+          "source description p.1",
+          "learning outcomes p.2",
+          "assessment p.2",
+          "weekly schedule pp.3-9",
+          "asynchronous activity list pp.9-10",
+          "references pp.1-2"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0120001_مهارات الحاسوب االستدراكية.pdf",
+    "sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+    "page_count": 10,
+    "year": "2024/2023 (printed RTL literal)",
+    "plan_year": "2024/2023",
+    "source_type": "user_supplied_university_branded_course_plan",
+    "source_locator": "original PDF pages 1-10",
+    "preservation_policy": "keep original unchanged in non-indexed archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0120001.pdf",
+    "active_pdf_path": "data/knowledge/raw/0120001.pdf",
+    "active_pdf_sha256": "adae6b1b406cbdde5594c50d6287158a070bd7ab4b63f371f107148e27386389",
+    "active_pdf_page_count": 4,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard 0120001 project adaptation; not a university-issued 2023/2024 syllabus",
+    "adaptation_status": "source_content_adapted_category_discrepancy_pending_human_review",
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_final_review",
+    "ingestion_approved": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": null,
+    "source_declared_text": "blank (underscores) on p.1",
+    "source_page": 1,
+    "status": "source_blank_and_no_canonical_direct_edges",
+    "comparison": "no_source_core_prerequisite_conflict",
+    "direct_prerequisite_coverage_complete": true,
+    "downstream_course_ids_requiring_this_course": [
+      "0125130",
+      "0420172"
+    ],
+    "rule_source": "data/plan/prerequisites.csv; 2023 project study plan",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "downstream_course_ids_requiring_this_course": [
+      "0125130",
+      "0420172"
+    ],
+    "computer_placement_exam_special_case": {
+      "exam": "computer",
+      "remedial_course_id": "0120001",
+      "following_course_id": "0125130",
+      "score_ranges": [
+        {
+          "min": 0,
+          "max": 49,
+          "rule": "must_take_and_pass_remedial_course"
+        },
+        {
+          "min": 50,
+          "max": 79,
+          "rule": "remedial_waived_following_course_can_be_taken"
+        },
+        {
+          "min": 80,
+          "max": 100,
+          "rule": "remedial_and_following_course_waived"
+        }
+      ],
+      "computer_exam_required_in_semester": 1,
+      "passed_remedial_unlocks_following_course": true,
+      "exempted_following_course_satisfies_later_prerequisites": true,
+      "score_80_plus_awards_following_course_degree_credits": 3,
+      "remedial_credits_excluded_from_133_degree_hours": true,
+      "source": "data/plan/academic_rules.json -> placement_exams",
+      "credit_accounting_caveat": "Do not equate awarded degree credit with passed-course credit for the separate 90-hour gate; Core must decide.",
+      "never_answer_registration_with_rag": true
+    },
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pages 1",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata-only; not indexed"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pages 1",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content; source-backed; subject to final review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical pages 2",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content; source-backed; subject to final review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source_page": 3,
+      "source_locator": "original PDF physical pages 3,4,5,6,7,8,9",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content; summarized topic progression"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical pages 2",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical grades excluded from RAG and not current grading policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_and_asynchronous_activities",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        9,
+        10
+      ],
+      "source_page": 9,
+      "source_locator": "original PDF physical pages 9,10",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "source-listed activities only; after final review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pages 1,2",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "historical learning resources only; do not imply current availability"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0120001",
+      "source_file": "0120001_مهارات الحاسوب االستدراكية.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pages 1",
+      "original_source_sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata and Core-only; excluded from RAG"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3,
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4,
+      5
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      5,
+      6
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6
+    ],
+    "9": [
+      6,
+      7
+    ],
+    "10": [
+      7
+    ],
+    "11": [
+      7,
+      8
+    ],
+    "12": [
+      8
+    ],
+    "13": [
+      8,
+      9
+    ],
+    "14": [
+      9
+    ],
+    "15": [
+      9
+    ],
+    "16": [
+      9
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      9
+    ],
+    "2": [
+      9
+    ],
+    "3": [
+      9
+    ],
+    "4": [
+      9
+    ],
+    "5": [
+      9
+    ],
+    "6": [
+      9
+    ],
+    "7": [
+      9
+    ],
+    "8": [
+      9
+    ],
+    "9": [
+      10
+    ],
+    "10": [
+      10
+    ],
+    "11": [
+      10
+    ],
+    "12": [
+      10
+    ],
+    "13": [
+      10
+    ],
+    "14": [
+      10
+    ],
+    "15": [
+      10
+    ]
+  },
+  "excluded_from_rag": [
+    "section 01 identity and source provenance",
+    "section 05 historical assessment/grading",
+    "section 08 Core alignment, prerequisites and eligibility",
+    "source p.1 prerequisite field as registration evidence",
+    "placement exam and remediation/exemption policy",
+    "canonical category discrepancy as course content",
+    "transient instructor, office hours, student enrollment counts and section timetables"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_original_study_plan_year": "2024/2023 printed RTL field (read conventionally as 2023/2024)",
+    "canonical_plan_year": "2023/2024",
+    "source_category_as_printed": "university elective (checkbox selected)",
+    "canonical_category": "remedial",
+    "category_comparison": "mismatch_requires_human_review; canonical catalog retained",
+    "source_prerequisite_claim": "blank field on original p.1",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_comparison": "no direct edges in canonical plan (coverage complete); blank source not proof of universal eligibility",
+    "downstream_edges": [
+      "0125130 -> 0120001",
+      "0420172 -> 0120001"
+    ],
+    "special_placement_rules_separate_from_prerequisites": true,
+    "source_original_program": "Basic Sciences (Humanities and Sciences), Faculty of Arts",
+    "canonical_project_program": "AI specialization",
+    "cross_program_course_content_equivalence": "provisional; verify before final RAG ingestion",
+    "source_delivery_style": "fully online, synchronous + asynchronous; as printed p.1",
+    "historical_assessment": {
+      "mode": "fully electronic learning",
+      "first_exam_percent": 0,
+      "midterm_percent": 30,
+      "participation_percent": 0,
+      "asynchronous_activities_percent": 20,
+      "final_exam_percent": 50,
+      "source_page": 2
+    },
+    "notes": [
+      "English title is an editorial translation; source course title is Arabic.",
+      "Source p.1 year reads 2024/2023 in RTL order and has not been silently replaced.",
+      "Unusual source category selected as university elective despite remedial project category; human confirmation required.",
+      "Topic and activity summaries preserve source week numbers; activity table ends at week 15.",
+      "No generic lectures, extra projects or new assessments were invented."
+    ]
+  },
+  "review_status": "source_content_transcribed_category_conflict_needs_human_review",
+  "pdf_sha256": "adae6b1b406cbdde5594c50d6287158a070bd7ab4b63f371f107148e27386389"
+}

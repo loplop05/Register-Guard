@@ -1,0 +1,792 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0142337",
+  "canonical_course_id": "0142337",
+  "course_name_ar": "أمن البيانات",
+  "course_name_en": "Data Security",
+  "english_title_provenance": "source title matches canonical Arabic name semantically, but source course number differs",
+  "credit_hours": 3,
+  "catalog_category": "major_elective",
+  "canonical_plan": "2023/2024",
+  "collection": {
+    "name": "major_electives",
+    "group_number": 8,
+    "course_position": 1,
+    "group_size": 9,
+    "overall_prepared": 53,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": "0142337_أمن البيانات.pdf",
+    "original_course_id": "0135304",
+    "original_course_title": "Data Security",
+    "original_source_pages": 7,
+    "sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+    "source_study_plan_as_printed": "2024/2025",
+    "source_semester_as_printed": "1st Semester",
+    "source_category_checked": null,
+    "source_prerequisite_field": "Basics of Data Science (0135102)",
+    "date_of_production_as_printed": "2021-2022",
+    "date_of_revision_as_printed": "17/4/2025",
+    "source_type": "user_supplied_university_branded_PDF",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": "0142337_أمن البيانات.pdf",
+    "sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+    "page_count": 7,
+    "year": "2024/2025",
+    "year_as_printed": "2024/2025",
+    "plan_year": "2024/2025",
+    "semester": "1st Semester",
+    "production_as_printed": "2021-2022",
+    "revision_as_printed": "17/4/2025",
+    "preservation_policy": "preserve original unchanged outside active RAG raw corpus",
+    "source_type": "user_supplied_university_branded_PDF"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142337.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142337.pdf",
+    "active_pdf_sha256": "c5b12623f04e040fc970bf8e7320b29d8119de0d4130023db5ed812b9bd19fc1",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "blocking_source_course_id_and_prerequisite_id_mismatches_needs_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_source_identity_and_prerequisite_not_confirmed",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0142230"
+    ],
+    "canonical_required_course_names_ar": [
+      "أساسيات علم البيانات"
+    ],
+    "source_declared_ids": [
+      "0135102"
+    ],
+    "source_declared_text": "Basics of Data Science (0135102)",
+    "source_page": 2,
+    "status": "blocking_source_course_id_and_prerequisite_id_mismatch",
+    "comparison": "different course codes; correspondence not authenticated",
+    "rule_source": "data/plan/prerequisites.csv and data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0142230"
+    ],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 2,
+      "source_pages": [
+        2,
+        3
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        4
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "04",
+      "section_name": "topic_progression",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 5,
+      "source_pages": [
+        5,
+        6
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 6,
+      "source_pages": [
+        6
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 5,
+      "source_pages": [
+        5,
+        6
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        6
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0142337",
+      "source_file": "0142337_أمن البيانات.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "original_source_sha256": "3714201c919c4fa39f687031e24c96804bde90dda7db4b667d77bbd889da272c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    }
+  ],
+  "course_educational_objectives": [
+    {
+      "code": "CEO1",
+      "summary_en": "Understand computer security, privacy, endpoints, IT threats and solutions.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "code": "CEO2",
+      "summary_en": "Apply endpoint security using operating-system settings.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "code": "CEO3",
+      "summary_en": "Identify security risk management concepts, password attacks and strong password practices.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "code": "CEO4",
+      "summary_en": "Collaboratively manage security tasks and use security concepts to build real-life software solutions.",
+      "source_pages": [
+        3
+      ]
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "ILO1-k",
+        "text_en": "To know the main concepts of computer, information, and data security and privacy.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "ILO2-k",
+        "text_en": "To know and compare the types of endpoints (Computers, Mobile, and specialized devices) and their relevant security challenges.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "ILO3-K",
+        "text_en": "To describe the IT threats and solutions such as Antiviruses, Backups, HIPS, HIDS, and Operating System configurations.",
+        "source_pages": [
+          3
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "ILO4-s",
+        "text_en": "To apply the common security concepts for protecting data and information.",
+        "source_pages": [
+          4
+        ]
+      },
+      {
+        "code": "ILO5-s",
+        "text_en": "To apply Endpoint (Computers, Mobile, and specialized devices) securing via operating system settings.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "ILO7-c",
+        "text_en": "To be able to manage the security risks and threats and to perform a full overview about the possible password attacks and identify the best practice for a strong password.",
+        "source_pages": [
+          4
+        ]
+      }
+    ],
+    "Transferable skills": [
+      {
+        "code": "ILO6-d",
+        "text_en": "To work collaboratively and constructively in order to manage tasks related to data and information security and employ its concepts to build a smart and secured software for solving real-life problems.",
+        "source_pages": [
+          4
+        ]
+      }
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topic_en": "Computer Security Concepts",
+      "source_pages": [
+        5
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 2,
+      "topic_en": "Introduction about data and information security",
+      "source_pages": [
+        5
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 3,
+      "topic_en": "Endpoint and application security",
+      "source_pages": [
+        5
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 4,
+      "topic_en": "Endpoint and application security",
+      "source_pages": [
+        5
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 5,
+      "topic_en": "Securing Endpoints (Computers)",
+      "source_pages": [
+        5
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 6,
+      "topic_en": "Securing Endpoints (Computers)",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 7,
+      "topic_en": "Mobile device Security",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 9,
+      "topic_en": "Mobile device Security",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 10,
+      "topic_en": "Embedded, and Specialized Device Security",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 11,
+      "topic_en": "Embedded, and Specialized Device Security",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 12,
+      "topic_en": "Risk Management",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 13,
+      "topic_en": "Data privacy",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 14,
+      "topic_en": "Data privacy",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 15,
+      "topic_en": "Revision and Discussions",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": false
+    },
+    {
+      "week": 16,
+      "topic_en": "Final Exam",
+      "source_pages": [
+        6
+      ],
+      "assessment_only": true
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      5
+    ],
+    "2": [
+      5
+    ],
+    "3": [
+      5
+    ],
+    "4": [
+      5
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "9": [
+      6
+    ],
+    "10": [
+      6
+    ],
+    "11": [
+      6
+    ],
+    "12": [
+      6
+    ],
+    "13": [
+      6
+    ],
+    "14": [
+      6
+    ],
+    "15": [
+      6
+    ],
+    "16": [
+      6
+    ]
+  },
+  "source_midterm_row": {
+    "description": "Midterm Exam (30%)",
+    "between_weeks": [
+      7,
+      9
+    ],
+    "source_printed_week_number": null,
+    "source_pages": [
+      6
+    ]
+  },
+  "missing_source_meeting_weeks": [
+    8
+  ],
+  "source_weekly_meeting_rows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "asynchronous_activities": [
+    {
+      "activity_number": 1,
+      "week": 1,
+      "task_en": "Reading material on Computer Security Concepts",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "activity_number": 2,
+      "week": 2,
+      "task_en": "Reading material on introduction about data and information security",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "activity_number": 3,
+      "week": 3,
+      "task_en": "Video on endpoint and application security",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "activity_number": 4,
+      "week": 4,
+      "task_en": "Assignment 1 on endpoints and application security",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "activity_number": 5,
+      "week": 5,
+      "task_en": "Video on securing endpoints (Computers)",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "activity_number": 6,
+      "week": 6,
+      "task_en": "Quiz 1",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 7,
+      "week": 7,
+      "task_en": "Video on mobile device security",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 8,
+      "week": 9,
+      "task_en": "Assignment 2 on mobile device security",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 9,
+      "week": 10,
+      "task_en": "Reading material on embedded and specialized device security",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 10,
+      "week": 11,
+      "task_en": "Quiz 2",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 11,
+      "week": 12,
+      "task_en": "Video on risk management",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 12,
+      "week": 13,
+      "task_en": "Video on data privacy",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 13,
+      "week": 14,
+      "task_en": "Assignment 3 on data privacy",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "activity_number": 14,
+      "week": 15,
+      "task_en": "Assignment 4",
+      "source_pages": [
+        6
+      ]
+    }
+  ],
+  "activity_to_source_pages": {
+    "1": [
+      5
+    ],
+    "2": [
+      5
+    ],
+    "3": [
+      5
+    ],
+    "4": [
+      5
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6
+    ],
+    "9": [
+      6
+    ],
+    "10": [
+      6
+    ],
+    "11": [
+      6
+    ],
+    "12": [
+      6
+    ],
+    "13": [
+      6
+    ],
+    "14": [
+      6
+    ]
+  },
+  "historical_assessment": {
+    "historical_only": true,
+    "source_pages": [
+      6
+    ],
+    "mode": "Blended learning / hybrid schedule",
+    "online_activities": "20%",
+    "midterm": "30%",
+    "final": "50%",
+    "total_percent": 100,
+    "other_policies_not_core_eligibility": true
+  },
+  "references_and_resources": [
+    {
+      "type": "textbook",
+      "citation": "Mark Ciampa, Security+ Guide to Network Security Fundamentals, Cengage Learning (2022).",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "reference",
+      "citation": "Richard Fox, Information Technology: An Introduction for Today’s Digital World, Second Edition (2021).",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "reference",
+      "citation": "Andy Gill, Into Information Security, Lean Pub (2021).",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "reference",
+      "citation": "Charles J. Brooks, Christopher Grow, Philip Craig, and Donald Short Sirapat, Cybersecurity Essentials, Sybex (2018).",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "type": "reference",
+      "citation": "Mark Ciampa, Security+ Guide to Network Security Fundamentals, Cengage Learning (2017).",
+      "source_pages": [
+        3
+      ]
+    }
+  ],
+  "excluded_from_rag": [
+    "section 01 identity/source provenance",
+    "section 05 historical assessment as current policy",
+    "section 08 Core registration/eligibility",
+    "all course content until human ingestion approval",
+    "source prerequisite 0135102 as RegisterGuard Core rule",
+    "source course ID 0135304 asserted as equivalent to 0142337",
+    "source attendance/grading rules as present-day university policy"
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": false,
+    "canonical_course_id": "0142337",
+    "source_printed_course_id": "0135304",
+    "source_course_id_in_verified_catalog": false,
+    "source_to_catalog_equivalence_established": false,
+    "course_name_semantically_matches_catalog": true,
+    "credits_match_catalog": true,
+    "category_match": null,
+    "canonical_category": "major_elective",
+    "source_category_as_checked": null,
+    "source_academic_year_as_printed": "2024/2025",
+    "source_year_independent_from_canonical_year": true,
+    "source_prerequisite_text": "Basics of Data Science (0135102)",
+    "canonical_required_course_ids": [
+      "0142230"
+    ],
+    "source_declared_prerequisite_ids": [
+      "0135102"
+    ],
+    "prerequisite_id_equivalence_established": false,
+    "source_pdf_page_count": 7,
+    "learning_outcome_count": 7,
+    "course_educational_objective_count": 4,
+    "weekly_meeting_rows_present": 15,
+    "numbered_topic_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "activity_count": 14,
+    "unnumbered_midterm_row_between_weeks_7_and_9": true,
+    "notes": [
+      "BLOCKING course ID mismatch: project Catalog 0142337 vs source-printed 0135304 (original p. 1 and p. 2); official equivalence is not established.",
+      "BLOCKING prerequisite ID mismatch: Core edge 0142337 -> 0142230 (أساسيات علم البيانات), while original p. 2 states Basics of Data Science (0135102). The similar course name does not prove official course-code equivalence.",
+      "Canonical category is major_elective in courses.csv; the source is a bachelor Data Science and Artificial Intelligence syllabus and does not identify the RegisterGuard AI 2023/2024 elective category.",
+      "Source study plan 2024/2025 (first semester), source production 2021-2022, revision 17/4/2025; keep these separate from canonical 2023/2024.",
+      "Source p. 6 contains an unnumbered midterm row between week 7 and 9; week 8 is not printed. Do not silently insert a numbered week-8 source topic.",
+      "Learning outcomes are printed in non-sequential order, with ILO7-c before ILO6-d (pp. 3-4); retain source coding. The weekly table also contains ILO6-s and other ILO mapping discrepancies relative to outcome labels (p. 6).",
+      "The weekly table lists activities 1-14 on weeks 1-7 and 9-15, with a final exam on week 16. No separate numbered week-8 instructional topic.",
+      "Historical grading on p. 6 lists online activities 20%, midterm 30%, final exam 50%; the midterm row itself also prints 30%. Historical, not current registration policy.",
+      "The source describes teaching practices and attendance policy; these are not transferred to Core academic eligibility.",
+      "All rag_sections.retrieval_allowed flags remain false and ingestion_approved remains false until human source-identity and prerequisite review."
+    ]
+  },
+  "review_status": "needs_human_review_blocking_course_id_and_prerequisite_id_mismatches",
+  "ingestion_approved": false,
+  "pdf_sha256": "c5b12623f04e040fc970bf8e7320b29d8119de0d4130023db5ed812b9bd19fc1",
+  "qa": {
+    "original_pdf_page_count_verified": 7,
+    "original_source_hash_verified": true,
+    "all_eight_sections_present": true,
+    "human_identity_review_required": true,
+    "risky_conflicts_preserved": true,
+    "source_page_citations_present": true,
+    "active_pdf_sha256_verified": true,
+    "markdown_hash_verified": true,
+    "pdf_visual_review_complete": true,
+    "source_ILO_labelling_discrepancy_documented": true,
+    "unnumbered_midterm_row_documented": true
+  }
+}

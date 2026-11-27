@@ -1,0 +1,396 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0101272",
+  "canonical_course_id": "0101272",
+  "course_name_ar": "تحليل عددي (1)",
+  "course_name_en": "Numerical Analysis (1)",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "supporting_required",
+  "collection": {
+    "category": "supporting_required",
+    "group_course_number": 2,
+    "group_total": 2,
+    "overall_completed_count": 36,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_docx_JNQF_syllabus",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0101272_تحليل عددي (1).docx",
+    "sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+    "source_study_plan": "2024/2025",
+    "source_semester": "2nd Semester",
+    "source_document_production": "2021-2022",
+    "source_revision_date": "10-3-2025",
+    "original_course_id": "0101272",
+    "original_course_title": "Numerical Analysis (1)",
+    "original_source_department": "Mathematics",
+    "original_faculty": "Faculty of Science and IT",
+    "original_source_program": "Bachelor Program / Program Code 101",
+    "original_course_level": "2",
+    "original_language_of_instruction": "English",
+    "original_prerequisite_field": "Linear Algebra (1)+ Calculus (1)",
+    "original_requirement_field_label": "Prerequisites/Co-requisites (shared field; type of each relationship not distinguished)",
+    "physical_docx_rendered_page_count": 8,
+    "source_language": "English with Arabic translation of description",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p2",
+        "claims": [
+          "canonical course 0101272",
+          "Arabic name",
+          "3 credits",
+          "supporting_required",
+          "verified prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p2|tree_2023",
+        "claims": [
+          "0101272 requires 0101140"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Only Core controls eligibility and prerequisite interpretation"
+        ]
+      },
+      {
+        "path": "0101272_تحليل عددي (1).docx",
+        "source_ref": "user_supplied_docx_sha256:fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+        "claims": [
+          "p2 source identity, date and two named prerequisites",
+          "pp2-4 description/outcomes",
+          "pp5-7 schedule",
+          "pp6-7 source grading and methods"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0101272_تحليل عددي (1).docx",
+    "sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+    "page_count": 8,
+    "page_count_definition": "physical pages produced by rendering the DOCX to PDF, not native DOCX page metadata",
+    "year": "2024/2025",
+    "plan_year": "2024/2025",
+    "production_year": "2021-2022",
+    "revision_date": "10-3-2025",
+    "source_type": "user_supplied_university_branded_DOCX",
+    "source_locator": "physical pp. 1-8 of source DOCX when rendered to PDF",
+    "preservation_policy": "keep original DOCX unchanged outside active indexed corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0101272.pdf",
+    "active_pdf_path": "data/knowledge/raw/0101272.pdf",
+    "active_pdf_sha256": "9a2eb215f528cc0557fedfe73561955e7fa9d3e1e91f94843cd8ceb22bd79727",
+    "active_pdf_page_count": 4,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned course profile; NOT university issued",
+    "adaptation_status": "source_content_adapted_explicit_prerequisite_conflict_needs_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_after_human_review_only",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [
+      "0101221",
+      "0101101"
+    ],
+    "source_declared_course_names": [
+      "Linear Algebra (1)",
+      "Calculus (1)"
+    ],
+    "source_declared_text": "Linear Algebra (1)+ Calculus (1)",
+    "source_requirement_type": "combined prerequisites/co-requisites; individual type unspecified",
+    "source_page": 2,
+    "canonical_required_course_ids": [
+      "0101140"
+    ],
+    "canonical_required_course_names_ar": [
+      "إحصاء واحتمالات"
+    ],
+    "status": "explicit_conflict_needs_human_review",
+    "comparison": "mismatch",
+    "source_named_requirements_not_in_core": [
+      "0101221",
+      "0101101"
+    ],
+    "core_only_direct_prerequisite_ids": [
+      "0101140"
+    ],
+    "important_note": "source requirements are not silently appended to Core; no inference of core prerequisites from the source or transitive chains",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0101140"
+    ],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original DOCX rendered physical pages 1, 2",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original DOCX rendered physical pages 2, 3",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational_content_only_after_final_human_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_page": 3,
+      "source_locator": "original DOCX rendered physical pages 3, 4",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational_content_only_after_final_human_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        5,
+        6,
+        7
+      ],
+      "source_page": 5,
+      "source_locator": "original DOCX rendered physical pages 5, 6, 7",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational_content_only_after_final_human_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        6,
+        7
+      ],
+      "source_page": 6,
+      "source_locator": "original DOCX rendered physical pages 6, 7",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical_grade_policy_not_RAG"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_page": 4,
+      "source_locator": "original DOCX rendered physical pages 4, 5, 6, 7",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational_content_only_after_final_human_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        3,
+        7
+      ],
+      "source_page": 3,
+      "source_locator": "original DOCX rendered physical pages 3, 7",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "historical_resources_after_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0101272",
+      "source_file": "0101272_تحليل عددي (1).docx",
+      "source_pages": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "source_page": 2,
+      "source_locator": "original DOCX rendered physical pages 2, 5, 6, 7",
+      "original_source_sha256": "fcba4bb4a981a5fd2cd75bd145c664a86a67c36101c7cfe66efeb874cdbbb07f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_and_core_only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      5
+    ],
+    "2": [
+      5
+    ],
+    "3": [
+      5,
+      6
+    ],
+    "4": [
+      6
+    ],
+    "5": [
+      6
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6
+    ],
+    "9": [
+      6
+    ],
+    "10": [
+      6
+    ],
+    "11": [
+      6
+    ],
+    "12": [
+      6
+    ],
+    "13": [
+      6
+    ],
+    "14": [
+      6,
+      7
+    ],
+    "15": [
+      7
+    ],
+    "16": [
+      7
+    ]
+  },
+  "excluded_from_rag": [
+    "section 01 identity, original plan and prerequisites",
+    "section 05 historical grading policy",
+    "section 08 direct prerequisite conflict, Core and registration eligibility",
+    "teacher/office/emails and semester scheduling details",
+    "historical attendance/disciplinary policies and signoff fields",
+    "Mathematics PLO mapping as if AI-programme PLOs"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_academic_year_matches_project": false,
+    "source_academic_year": "2024/2025",
+    "source_production_year": "2021-2022",
+    "source_revision_date": "10-3-2025",
+    "source_category_as_printed": "not separately classified as supporting_required in source",
+    "canonical_category": "supporting_required",
+    "source_original_program": "Mathematics, Bachelor, programme code 101",
+    "canonical_project_program": "AI specialization 2023/2024",
+    "cross_program_content_equivalence": "provisional_pending_human_review",
+    "source_prerequisites": [
+      "0101221",
+      "0101101"
+    ],
+    "core_prerequisites": [
+      "0101140"
+    ],
+    "prerequisite_comparison": "EXPLICIT_CONFLICT_DO_NOT_OVERWRITE_CORE",
+    "historical_assessment": {
+      "online_activities_percent": 20,
+      "midterm_percent": 30,
+      "final_exam_percent": 50,
+      "source_page": 7
+    },
+    "source_ILO_discrepancy": "blank transferable-skills placeholder ILO08-d, not completed",
+    "weekly_schedule_note": "source unnumbered midterm row between weeks 7 and 9; no artificial week 8 assigned",
+    "week_14_anomaly": "second-lecture presentation The second fundamental form appears in source; no explanation given, review before knowledge ingestion",
+    "description_weekly_mismatch": "Jacobi and Gauss-Seidel listed in description but not explicitly timetabled in weekly schedule",
+    "notes": [
+      "Source has 0101221 and 0101101 as direct prerequisites; Core has 0101140 only.",
+      "Project rules remain authoritative; preserve this difference as source evidence for future human review.",
+      "Revision 10-3-2025 and source academic year 2024/2025 differ from canonical AI 2023/2024.",
+      "No current grade or university policy claims; source p7 percentages marked historical.",
+      "Do not fabricate empty ILO08-d or assume source week 8 number.",
+      "Source originality does not independently verify university authentication.",
+      "Educational RAG after human review only."
+    ]
+  },
+  "review_status": "explicit_prerequisite_conflict_needs_human_review",
+  "pdf_sha256": "9a2eb215f528cc0557fedfe73561955e7fa9d3e1e91f94843cd8ceb22bd79727",
+  "qa": {
+    "source_docx_rendered_pages": 8,
+    "active_pdf_pages": 4,
+    "fixed_eight_sections_present": true,
+    "original_file_hash_checked": true,
+    "active_pdf_hash_checked": true,
+    "mixed_arabic_english_font_support": true,
+    "final_human_review_required": true
+  }
+}

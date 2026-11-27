@@ -1,0 +1,309 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "project_adapted_user_supplied_university_branded_syllabus",
+  "course_id": "0112220",
+  "canonical_course_id": "0112220",
+  "course_name_ar": "برمجة كينونية",
+  "course_name_en": "Object Oriented Programming",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 5,
+    "group_total": 8,
+    "overall_completed_count": 28,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_course_plan",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0112220_برمجة كينونية_OOP.pdf",
+    "sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+    "source_study_plan": "2021-2020",
+    "printed_plan_year_literal": "2021-2020",
+    "source_study_plan_order_unusual": true,
+    "original_course_id": "0112220",
+    "original_course_name": "Object Oriented Programming",
+    "original_source_program": "Computer science",
+    "original_department": "Computer Science Department",
+    "physical_pdf_page_count": 5,
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "0112220",
+          "Arabic name",
+          "3 credits",
+          "college_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1|tree_2023",
+        "claims": [
+          "0112220 requires 0112120",
+          "0112212 requires 0112220"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Core owns eligibility",
+          "0112220 not listed in 90-credit-and-department-approval gate"
+        ]
+      },
+      {
+        "path": "0112220_برمجة كينونية_OOP.pdf",
+        "source_ref": "user_supplied_pdf_sha256:9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+        "claims": [
+          "course identity, credits and printed year",
+          "Programming Principles prerequisite",
+          "OOP course description",
+          "K/S/C learning outcomes",
+          "weekly topics",
+          "historical assessment",
+          "resource references"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag"
+  },
+  "original_source": {
+    "filename": "0112220_برمجة كينونية_OOP.pdf",
+    "sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+    "page_count": 5,
+    "year": "2021-2020",
+    "plan_year": "2021-2020",
+    "source_type": "user_supplied_university_branded_course_plan",
+    "source_locator": "original PDF physical pp. 1-5",
+    "preservation_policy": "retain original unmodified outside active data/knowledge/raw corpus",
+    "year_note": "Printed literally as 2021-2020 (unusual ordering); not silently corrected"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0112220.pdf",
+    "active_pdf_path": "data/knowledge/raw/0112220.pdf",
+    "active_pdf_sha256": "11df345cfdacc3d28fc8975c28a239244fa88052b08f99579b58f15e6095986b",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Object Oriented Programming project adaptation; AI 2023/2024, original printed 2021-2020",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "rag_retrieval_scope": "sections_02_03_04_06_07_and_historical_05_with_qualifier",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0112120"
+    ],
+    "canonical_required_course_names_ar": [
+      "مبادئ البرمجة"
+    ],
+    "status": "matches_source_named_prerequisite_by_catalog_title",
+    "source_declared_ids": null,
+    "source_declared_text": "Programming Principles",
+    "source_page": 1,
+    "comparison": "matches",
+    "matched_catalog_course_id": "0112120",
+    "match_basis": "original source title aligns with canonical catalog name for 0112120 and prerequisite edge",
+    "rule_source": "data/plan/prerequisites.csv, courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false,
+    "dependent_courses_not_prerequisites": [
+      {
+        "course_id": "0112212",
+        "relation": "0112212 requires 0112220"
+      }
+    ]
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0112120"
+    ],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "rules_source": [
+      "data/plan/courses.csv",
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ],
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_source_provenance",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF p.1",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Metadata only; not academic topic retrieval"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF p.1",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Class and object-oriented Java topics from source p.1"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original physical PDF p.2",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "K1-K5, S1-S8, C1-C5 condensed; original codes preserved"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        3,
+        4,
+        5
+      ],
+      "source_page": 3,
+      "source_locator": "original physical PDF p.3, p.4, p.5",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Weeks 1-16 condensed with original week numbering"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original physical PDF p.2, p.3",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Historical-only Traditional Learning (Theory) column; not current grading"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_page": 2,
+      "source_locator": "original physical PDF p.2, p.3, p.4, p.5",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Source-listed Java practice, homework, revision and week 15 project only"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF p.1, p.2",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Historical books, URL and NetBeans 8.2 source notes"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "source_file": "0112220_برمجة كينونية_OOP.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF p.1",
+      "canonical_course_id": "0112220",
+      "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Only Core handles prerequisites/eligibility; original source years retained"
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity/source provenance",
+    "08 Core rules and eligibility",
+    "source prerequisite claim as independent eligibility authority",
+    "assessment stated as present-day policy without historical qualification",
+    "semester-specific logistics and unselected teaching style checkboxes",
+    "unpopulated asynchronous activity table on original p.5",
+    "unverified equivalence of Computer Science 2021-2020 syllabus to AI 2023/2024 plan"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_study_plan_year_as_printed": "2021-2020",
+    "canonical_plan_year": "2023/2024",
+    "source_category_as_printed": "course type boxes do not visibly select a category on original p.1",
+    "canonical_category": "college_required",
+    "category_comparison": "canonical category adopted; not independently established by source course-type checkboxes",
+    "source_prerequisite_claim": "Programming Principles (original p.1)",
+    "canonical_prerequisite_ids": [
+      "0112120"
+    ],
+    "prerequisite_comparison": "matches_by_catalog_course_title",
+    "source_original_program": "Computer science",
+    "canonical_project_program": "Artificial Intelligence",
+    "content_equivalence_across_years_and_programs": "not_independently_verified",
+    "historical_assessment": "Traditional Learning (Theory) first 20%, second/midterm 20%, participation 10%, final 50% (pp.2-3); original p.1 teaching mode checkbox not clearly selected",
+    "source_internal_discrepancy": "Description p.1 refers to recursion (chapter 20), while schedule p.4 refers to recursion section 18.1; unresolved, neither normalized",
+    "notes": [
+      "Source has printed academic year 2021-2020 exactly; order is unusual, no correction made.",
+      "Direct prerequisite Programming Principles maps to catalog 0112120.",
+      "The dependent course 0112212 edge must not be reversed.",
+      "Historical assessment columns are alternatives, not one universally verified present-day policy.",
+      "Original p.5 asynchronous schedule is blank; no missing activities invented.",
+      "Course content follows original Java OOP topics; does not assert cross-plan equivalence.",
+      "Original is university branded but was not independently authenticated; human approval required before RAG ingestion."
+    ]
+  },
+  "review_status": "source_content_transcribed_prerequisite_aligned_pending_final_human_review",
+  "pdf_sha256": "11df345cfdacc3d28fc8975c28a239244fa88052b08f99579b58f15e6095986b"
+}

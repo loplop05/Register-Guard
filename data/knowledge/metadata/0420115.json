@@ -1,0 +1,954 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420115",
+  "canonical_course_id": "0420115",
+  "course_name_ar": "الاتصال والتواصل باللغة العربية",
+  "course_name_en": "Communication Skills in Arabic",
+  "english_title_provenance": "project_descriptive_translation_not_printed_in_source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_required",
+  "collection": {
+    "category": "university_required",
+    "group_course_number": 6,
+    "group_total": 7,
+    "overall_completed_count": 42,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_docx_QF04_0408",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420115_االتصال والتواصل باللغة العربية.docx",
+    "sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+    "source_study_plan": "2026/2027",
+    "source_year_display_note": "visual source displays 2026 / 2027 in RTL; underlying DOCX cell reads 2027 / 2026 due bidi ordering",
+    "original_course_id": "0420115",
+    "original_course_name": "الاتّصال والتّواصل باللغة العربيّة",
+    "original_source_program": "متطلب جامعة إجباري",
+    "original_faculty": "كلية الآداب",
+    "original_source_department": "قسم العلوم الأساسية",
+    "printed_form_page_count": 4,
+    "local_libreoffice_render_page_count": 4,
+    "original_language": "Arabic",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "canonical ID 0420115, 3 credits, university_required, prerequisite complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "0420115 requires 0420001"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Arabic placement exam exemptions are Core-only"
+        ]
+      },
+      {
+        "path": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_ref": "user_supplied_DOCX_sha256:b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+        "claims": [
+          "identity and description p1",
+          "outcomes and historical assessment p2",
+          "weekly table pp2-3",
+          "activities pp3-4",
+          "references p1 and week-specific pp2-4"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420115_االتصال والتواصل باللغة العربية.docx",
+    "sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+    "page_count": 4,
+    "page_count_definition": "printed QF04/0408 DOCX pages 1/4 to 4/4 and 4-page local render",
+    "year": "2026/2027",
+    "plan_year": "2026/2027",
+    "source_type": "user_supplied_university_branded_DOCX",
+    "source_locator": "source QF04/0408 original printed pages 1–4",
+    "preservation_policy": "retain original DOCX unchanged outside indexed corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420115.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420115.pdf",
+    "active_pdf_sha256": "04621f96b8c8bd0d2d637d9decf285ce1a5e3b80dee23e43cd7380a6c83c24c6",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard project adaptation — NOT university issued",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_after_human_review_only",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0420001"
+    ],
+    "canonical_required_course_names_ar": [
+      "اللغة العربية الاستدراكية"
+    ],
+    "source_declared_ids": null,
+    "source_declared_text": "اللغة العربيّة الاستدراكيّة",
+    "source_page": 1,
+    "status": "source_course_name_matches_canonical_core_prerequisite",
+    "comparison": "name_based_match",
+    "rule_source": "data/plan/prerequisites.csv + data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0420001"
+    ],
+    "prerequisite_coverage_complete": true,
+    "placement_exam": "arabic",
+    "placement_exam_source": "data/plan/academic_rules.json",
+    "placement_score_rule_intervals": [
+      {
+        "min": 0,
+        "max": 49,
+        "action": "must_take_and_pass_remedial_course"
+      },
+      {
+        "min": 50,
+        "max": 79,
+        "action": "remedial_waived_following_course_can_be_taken"
+      },
+      {
+        "min": 80,
+        "max": 100,
+        "action": "remedial_and_following_course_waived"
+      }
+    ],
+    "following_course_degree_credit_award_for_80_plus": "not_specified_for_project",
+    "other_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_source_provenance",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original university QF04/0408 DOCX printed pages 1/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "excluded_metadata_or_historical_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original university QF04/0408 DOCX printed pages 1/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate_course_content_only_after_human_approval"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original university QF04/0408 DOCX printed pages 2/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate_course_content_only_after_human_approval"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topic_progression",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original university QF04/0408 DOCX printed pages 2,3/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate_course_content_only_after_human_approval"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment_snapshot",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original university QF04/0408 DOCX printed pages 2/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "excluded_metadata_or_historical_core_only"
+    },
+    {
+      "section_id": "06",
+      "section_name": "source-backed_tasks_and_activities",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_page": 3,
+      "source_locator": "original university QF04/0408 DOCX printed pages 3,4/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate_course_content_only_after_human_approval"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_page": 1,
+      "source_locator": "original university QF04/0408 DOCX printed pages 1,2,3,4/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "candidate_course_content_only_after_human_approval"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_page": 1,
+      "source_locator": "original university QF04/0408 DOCX printed pages 1,2,3,4/4",
+      "original_source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "excluded_metadata_or_historical_core_only"
+    }
+  ],
+  "course_description_ar": "يهدف هذا المساق إلى تعزيز قدرة الطّلبة على استعمال اللغة العربيّة، وتطوير مهاراتهم في الاتّصال الفعّال؛ من خلال تعلّم مهارات الاستماع، والاتّصال اللفظي وغير اللفظي، مع الاهتمام بمهارات: الفهم والاستيعاب، والمحادثة، والقراءة، والكتابة، وبناء العلاقات والشّبكات المهنيّة والشّخصيّة. كما يتدرّب الطّلبة على إجراء المقابلات الشّخصيّة، ومهارات الحوار، والإقناع، وكتابة السِّيرة الذاتيّة، وحلّ النّزاعات، والعروض التّقديميّة. ويتمّ تعلّم تلك المهارات بواسطة العمل الجماعي والطّرق التّفاعليّة.",
+  "learning_outcomes": {
+    "K": [
+      {
+        "code": "K1",
+        "text_ar": "معرفة مستويات اللغة العربيّة.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "K2",
+        "text_ar": "تعلّم حسن الإصغاء، والتّحاور مع الآخرين، والقدرة على الإقناع، والتّعبير بلغة سليمة وخالية من المغالطات.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "K3",
+        "text_ar": "تعلّم مفهوم التّرويج الذّاتيّ من خلال: البحث عن وظيفة، وكتابة سيرة ذاتيّة، ومقابلات شخصيّة.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "K4",
+        "text_ar": "الإلمام بمفهوم بناء العلاقات الشّخصيّة وتطويرها، وبناء شبكات الدّعم، والعمل الجماعي.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      }
+    ],
+    "S": [
+      {
+        "code": "S1",
+        "text_ar": "التّمييز بين مستويات اللغة العربيّة.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "S2",
+        "text_ar": "تصميم وإجراء عرض تقديمي يتلاءم مع طبيعة الزّمان والمكان، والجمهور المستهدف.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "S3",
+        "text_ar": "كتابة سيرة ذاتيّة بطريقة مهنيّة.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "S4",
+        "text_ar": "استخراج عدد من المغالطات من نصّ، أو مناقشة.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      }
+    ],
+    "C": [
+      {
+        "code": "C1",
+        "text_ar": "القدرة على التّواصل مع الآخرين.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "C2",
+        "text_ar": "القدرة على العمل ضمن القريق.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "C3",
+        "text_ar": "القدرة على إشاعة ثقافة الحوار.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "C4",
+        "text_ar": "القدرة على الإنصات الجيّد، والاستيعاب والانتباه للطّرف الآخر.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      },
+      {
+        "code": "C5",
+        "text_ar": "القدرة على عرض الأفكار والمعلومات والمعارف بالطرق المناسبة.",
+        "source_page": 2,
+        "canonical_course_id": "0420115",
+        "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+        "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+      }
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topic_ar": "مفاهيم عامّة- مستويات اللغة العربيّة",
+      "teaching_method_ar": "المعكوس",
+      "reference": "https://www.alukah.net/sharia/0/127829",
+      "source_pages": [
+        2
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 2,
+      "topic_ar": "الاتّصال: ماهيّتة، وأنواعه",
+      "teaching_method_ar": "المحاضرة",
+      "reference": "الكتاب المقرّر، ص 18- 25",
+      "source_pages": [
+        2
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 3,
+      "topic_ar": "مهارات الاستماع",
+      "teaching_method_ar": "المعكوس",
+      "reference": "الكتاب المقرّر، ص 54- 59",
+      "source_pages": [
+        2
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 4,
+      "topic_ar": "مهارات التّحدّث",
+      "teaching_method_ar": "المحاضرة",
+      "reference": "الكتاب المقرّر، ص62- 67",
+      "source_pages": [
+        2
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 5,
+      "topic_ar": "مهارات القراءة",
+      "teaching_method_ar": "الحوار والمناقشة",
+      "reference": "الكتاب المقرّر، ص138- 145",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 6,
+      "topic_ar": "مهارات الكتابة",
+      "teaching_method_ar": "المعكوس",
+      "reference": "مهارات الاتّصال الفعّال مع الآخرين، مدحت محمّد أبو النّصر، ص 173- 179",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 7,
+      "topic_ar": "بناء العلاقات والشّبكات المهنيّة والشّخصيّة.",
+      "teaching_method_ar": "الذّاتي",
+      "reference": "https://subol.sa/Dashboard/Articles/ArticleDetails/61",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 8,
+      "topic_ar": "العمل ضمن الفريق",
+      "teaching_method_ar": "المشاريع",
+      "reference": "الكتاب المقرّر، ص 130- 135 امتحان منتصف الفصل",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 9,
+      "topic_ar": "مهارات حلّ النّزاعات",
+      "teaching_method_ar": "التّشاركي",
+      "reference": "https://ila.io/789pi",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 10,
+      "topic_ar": "مهارات التّفاوض",
+      "teaching_method_ar": "التّشاركي",
+      "reference": "كتاب مهارات الاتّصال، الجامعة الإلكترونية السعودية، ص123- 130",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 11,
+      "topic_ar": "مهارات الحوار",
+      "teaching_method_ar": "لعب الأدوار",
+      "reference": "كتاب مهارات الحياة، خالد عطيّة السّعودي، ص 132-135",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 12,
+      "topic_ar": "مهارات الإقناع",
+      "teaching_method_ar": "الواقع الافتراضي",
+      "reference": "كتاب مهارات الاتّصال، الجامعة الإلكترونية السعودية، ص 136- 138",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 13,
+      "topic_ar": "مهارات كتابة السيّرة الذّاتيّة",
+      "teaching_method_ar": "المحاضرة",
+      "reference": "الكتاب المقرّر، ص 149 - 152",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 14,
+      "topic_ar": "مهارات المقابلة الشّخصيّة",
+      "teaching_method_ar": "الواقع الافتراضي",
+      "reference": "الكتاب المقرّر، ص 153 - 156",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 15,
+      "topic_ar": "مهارات العرض والتّقديم",
+      "teaching_method_ar": "الحوار والمناقشة",
+      "reference": "كتاب مهارات الاتّصال، الجامعة الإلكترونية السعودية، ص 139-144",
+      "source_pages": [
+        3
+      ],
+      "academic_content": true,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 16,
+      "topic_ar": "الامتحان النّهائي",
+      "teaching_method_ar": "التّعليم المتّصل",
+      "reference": "",
+      "source_pages": [
+        3
+      ],
+      "academic_content": false,
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    }
+  ],
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "task_ar": "بيّن المجال الذي يهتمّ به كلّ من: المستوى الصّوتي، والمستوى الصّرفي، والمستوى النّحوي.",
+      "reference": "https://www.youtube.com/watch?v=OwoVcTjTjFg",
+      "expected_outcome_ar": "التّفريق بين مستويات اللغة العربيّة.",
+      "source_pages": [
+        3
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 2,
+      "task_ar": "قارِن بين نوع الاتّصال الذي تُستعمل فيه اللغة، ونوع الاتّصال الذي لا يعتمد على اللغة.",
+      "reference": "https://www.youtube.com/watch?v=Yxi2zQlSqks",
+      "expected_outcome_ar": "التمييز بين أنواع الاتصال.",
+      "source_pages": [
+        3
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 3,
+      "task_ar": "اكتب ما تسمعه.",
+      "reference": "https://www.youtube.com/watch?v=5RVczWwLz_8",
+      "expected_outcome_ar": "الاستماع الفعّال، وتجنُّب معيقاته.",
+      "source_pages": [
+        3
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 4,
+      "task_ar": "استمع إلى الفيديو، ثمّ أجب عن الأسئلة الواردة فيه.",
+      "reference": "https://youtu.be/ZTXcPs-k7Z8",
+      "expected_outcome_ar": "استخدام الرّموز اللفظيّة ونبرة الصوت في التّواصل مع الآخرين.",
+      "source_pages": [
+        3
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 5,
+      "task_ar": "اخْتَر الطَّريقة المَرِنة في القراءة العميقة.",
+      "reference": "الكتاب المقرّر، ص 143",
+      "expected_outcome_ar": "اختيار الطّريقة الصّحيحة للقراءة.",
+      "source_pages": [
+        3,
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 6,
+      "task_ar": "حدِّد الكلمات التي وقع فيها خطأ إملائي.",
+      "reference": "https://docs.google.com/document/d/1Zs6Db3yPBvKpTI8ZIyQFA3Yh_j2bIhDD/edit?usp=sharing&ouid=109283406167796593451&rtpof=true&sd=true",
+      "expected_outcome_ar": "تَجنُّب الأخطاء الإملائيّة.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 7,
+      "task_ar": "أجب عن السّؤال الوارد في نهاية الفيديو.",
+      "reference": "https://www.youtube.com/watch?v=0DcYCOr23Gk",
+      "expected_outcome_ar": "تحديد طرق بناء العلاقات الشّخصيّة.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 8,
+      "task_ar": "بَيِّن العناصر التي تُعدُّ من متطلّبات العمل ضمن الفريق.",
+      "reference": "كتاب مهارات الحياة، خالد عطيّة السّعودي، ص156",
+      "expected_outcome_ar": "العمل ضمن الفريق.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 9,
+      "task_ar": "أعْطِ خمسة أمثلة على كيفيّة حلّ النّزاعات.",
+      "reference": "https://www.youtube.com/watch?v=I3YYcUhYEoo",
+      "expected_outcome_ar": "تطبيق استراتيجيّات حلّ النّزاعات.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 10,
+      "task_ar": "أجب عن السّؤال الوارد في نهاية الفيديو.",
+      "reference": "https://www.youtube.com/watch?v=QSzQYjtA13k",
+      "expected_outcome_ar": "تحديد العوامل التي تؤدّي إلى نجاح عملية التّفاوض.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 11,
+      "task_ar": "تابع الفيديو، ثمّ أجب عن الأسئلة التي تليه.",
+      "reference": "https://www.youtube.com/watch?v=WpLqduHLMVE",
+      "expected_outcome_ar": "تحديد صفات المحاور النّاجح.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 12,
+      "task_ar": "بيّن المغالطات المنطقيّة التي تَحول دون التّفكير الواضح؟",
+      "reference": "https://www.youtube.com/watch?v=C2NOTu_fxl8",
+      "expected_outcome_ar": "طرح موضوع خالٍ من المغالطات.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 13,
+      "task_ar": "لَخِّص العناصر الأساسيّة لكتابة السّيرة الذّاتيّة.",
+      "reference": "https://www.youtube.com/watch?v=ocfMWggRau0",
+      "expected_outcome_ar": "إعداد سيرة ذاتيّة.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 14,
+      "task_ar": "وضّح أنواع أسئلة المقابلة الشّخصيّة.",
+      "reference": "الكتاب المقرّر، ص 153 - 156",
+      "expected_outcome_ar": "تحديد العناصر الرّئيسة في نجاح المقابلات الشّخصيّة.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    },
+    {
+      "week": 15,
+      "task_ar": "بيّن العناصر التي تساعد على تقديم عرض ناجح.",
+      "reference": "https://www.youtube.com/watch?v=54vid9p0jRs",
+      "expected_outcome_ar": "إعداد عرض تقديميّ.",
+      "source_pages": [
+        4
+      ],
+      "canonical_course_id": "0420115",
+      "source_file": "0420115_االتصال والتواصل باللغة العربية.docx",
+      "source_sha256": "b96e6903cf81dd00ad5835da7811c2af146f4d254c58a8b6295a5ee91a262b66"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      2
+    ],
+    "2": [
+      2
+    ],
+    "3": [
+      2
+    ],
+    "4": [
+      2
+    ],
+    "5": [
+      3
+    ],
+    "6": [
+      3
+    ],
+    "7": [
+      3
+    ],
+    "8": [
+      3
+    ],
+    "9": [
+      3
+    ],
+    "10": [
+      3
+    ],
+    "11": [
+      3
+    ],
+    "12": [
+      3
+    ],
+    "13": [
+      3
+    ],
+    "14": [
+      3
+    ],
+    "15": [
+      3
+    ],
+    "16": [
+      3
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3,
+      4
+    ],
+    "6": [
+      4
+    ],
+    "7": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4
+    ],
+    "10": [
+      4
+    ],
+    "11": [
+      4
+    ],
+    "12": [
+      4
+    ],
+    "13": [
+      4
+    ],
+    "14": [
+      4
+    ],
+    "15": [
+      4
+    ]
+  },
+  "references_as_printed": [
+    "مهارات الاتصال والتعلّم، باسل محمد صوّان، دار الثّقافة للنّشر والتّوزيع، عمّان، الأردن، 2016م.",
+    "1. مهارات الاتّصال مع الآخرين، مدحت محمّد أبو النّصر، المجموعة العربيّة للتّدريب والنّشر، ط2، القاهرة ، 2009م.",
+    "2. مهارات الاتّصال، الجامعة الإلكترونية السعودية، 2012م.",
+    "3. مهارات الحياة، خالد عطيّة السّعودي، وزارة الثّقافة، عمّان، الأردن، 2014م.",
+    "mawdoo3.com",
+    "https://www.annajah.net"
+  ],
+  "historical_assessment": {
+    "full_online": {
+      "midterm": 30,
+      "participation": 0,
+      "asynchronous_activities": 30,
+      "final_exam": 40
+    },
+    "blended": {
+      "midterm": 30,
+      "participation": 0,
+      "asynchronous_activities": 30,
+      "final_exam": 40
+    },
+    "face_to_face_theory": {
+      "midterm": 40,
+      "participation": 10,
+      "asynchronous_activities": 0,
+      "final_exam": 50
+    },
+    "face_to_face_practical": {
+      "midterm": 30,
+      "participation": 30,
+      "asynchronous_activities": 0,
+      "final_exam": 40
+    },
+    "source_page": 2,
+    "current_policy_assertion": false,
+    "rag_retrieval_allowed": false,
+    "teaching_mode_note": "several checkmarks in the source template; do not infer current delivery mode from historical form"
+  },
+  "excluded_from_rag": [
+    "section 01 identity/source provenance",
+    "section 05 historical grading policy",
+    "section 08 Core/eligibility and placement exam rules",
+    "course prerequisite data as eligibility evidence",
+    "masters assessment boilerplate",
+    "staff names and transient teaching modalities",
+    "original DOCX as duplicate searchable source",
+    "exam-only final week 16"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_category_matches_catalog": true,
+    "source_plan_matches_canonical_plan": false,
+    "source_plan_year": "2026/2027",
+    "project_plan": "2023/2024",
+    "source_prerequisite_text": "اللغة العربية الاستدراكية",
+    "canonical_prerequisite_ids": [
+      "0420001"
+    ],
+    "prerequisite_comparison": "matched_by_course_name_to_Catalog_0420001",
+    "source_page_count": 4,
+    "source_typo_C2": "القدرة على العمل ضمن القريق.",
+    "source_typo_week_2": "الاتّصال: ماهيّتة، وأنواعه",
+    "midterm_note": "separate unnumbered midterm row between week 8 and week 9",
+    "activity_coverage": "15 activities, weeks 1 through 15",
+    "weekly_coverage": "16 numbered weeks, week 16 final exam",
+    "notes": [
+      "Source 2026/2027 is not the RegisterGuard 2023/2024 plan.",
+      "Source C2 has القريق, likely typo; keep source verbatim and flag for review.",
+      "The extracted DOCX text reverses display order for the source year 2026 / 2027 due bidi.",
+      "All educational topic and task rows reproduced from source tables without inventing additional weeks.",
+      "Historical grading and placement exemptions must never override Core registration decisions.",
+      "References may include links not independently verified for availability."
+    ]
+  },
+  "review_status": "needs_final_human_review",
+  "ingestion_approved": false,
+  "pdf_sha256": "04621f96b8c8bd0d2d637d9decf285ce1a5e3b80dee23e43cd7380a6c83c24c6"
+}

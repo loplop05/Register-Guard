@@ -1,0 +1,537 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0142339",
+  "canonical_course_id": "0142339",
+  "course_name_ar": "قواعد البيانات المتقدمة",
+  "course_name_en": "Advanced Databases",
+  "english_title_provenance": "project-generated descriptive English label",
+  "credit_hours": 3,
+  "catalog_category": "major_elective",
+  "canonical_plan": "2023/2024",
+  "collection": {
+    "name": "major_electives",
+    "group_number": 8,
+    "course_position": 4,
+    "group_size": 9,
+    "overall_prepared": 56,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": null,
+    "original_course_id": null,
+    "original_course_title": null,
+    "original_source_pages": null,
+    "source_line_count": null,
+    "sha256": null,
+    "source_study_plan_as_printed": null,
+    "source_semester_as_printed": null,
+    "source_category_checked": null,
+    "source_prerequisite_field": null,
+    "source_type": "project_generated_no_official_source",
+    "source_provenance_status": "no_original_syllabus_supplied",
+    "page_reference_method": "not_applicable_no_original_source",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": null,
+    "sha256": null,
+    "page_count": null,
+    "source_line_count": null,
+    "year": null,
+    "year_as_printed": null,
+    "plan_year": null,
+    "semester": null,
+    "source_type": "project_generated_no_official_source",
+    "preservation_policy": "no_original_source_available",
+    "page_reference_method": "not_applicable"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142339.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142339.pdf",
+    "active_pdf_sha256": "5653857fcde6ead1ac1973f7440cae50bdd9ec8beb3a4114d1a1517237ccce11",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — GENERATED draft; NOT a University-issued syllabus",
+    "adaptation_status": "generated_course_content_without_original_source_pending_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_pending_human_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0142251"
+    ],
+    "canonical_required_course_names_ar": [
+      "قواعد البيانات"
+    ],
+    "source_declared_ids": [],
+    "source_declared_text": null,
+    "source_line": null,
+    "source_page": null,
+    "source_assumed_prior_knowledge": [
+      "basic relational database concepts",
+      "foundational SQL",
+      "data modeling fundamentals"
+    ],
+    "status": "core_prerequisite_verified_no_syllabus_source",
+    "comparison": "core establishes 0142339 -> 0142251; no original syllabus exists for comparison",
+    "rule_source": "data/plan/prerequisites.csv; data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0142251"
+    ],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "RegisterGuard Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "04",
+      "section_name": "topic_progression",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment_not_provided_with_illustrative_proposal",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0142339",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": null,
+      "source_line_end": null,
+      "source_line_ranges": [],
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_project_generated_unsourced"
+    }
+  ],
+  "course_learning_objectives": [
+    "Explain advanced database architecture and the separation of logical and physical data design.",
+    "Build advanced SQL queries using subqueries, common table expressions, window functions and views.",
+    "Evaluate normalization and controlled denormalization choices for application workloads.",
+    "Inspect execution plans and select indexing and query tuning strategies.",
+    "Explain transaction properties, isolation levels, deadlocks and recovery mechanisms.",
+    "Compare relational, distributed and NoSQL database models for realistic requirements.",
+    "Apply access control, auditing, backup and database governance concepts.",
+    "Design, implement and document a database mini-project with performance analysis."
+  ],
+  "learning_outcomes": {
+    "General": [
+      {
+        "code": "LO1",
+        "text_en": "Explain advanced database architecture and the separation of logical and physical data design.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO2",
+        "text_en": "Build advanced SQL queries using subqueries, common table expressions, window functions and views.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO3",
+        "text_en": "Evaluate normalization and controlled denormalization choices for application workloads.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO4",
+        "text_en": "Inspect execution plans and select indexing and query tuning strategies.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO5",
+        "text_en": "Explain transaction properties, isolation levels, deadlocks and recovery mechanisms.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO6",
+        "text_en": "Compare relational, distributed and NoSQL database models for realistic requirements.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO7",
+        "text_en": "Apply access control, auditing, backup and database governance concepts.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      },
+      {
+        "code": "LO8",
+        "text_en": "Design, implement and document a database mini-project with performance analysis.",
+        "provenance": "project_generated_not_source_verified",
+        "source_pages": []
+      }
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topic_en": "Advanced database landscape and SQL review",
+      "suggested_practice_en": "Database environment check; baseline schema and queries",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 2,
+      "topic_en": "Logical design at scale; constraints; normalization",
+      "suggested_practice_en": "Refine schema and data integrity constraints",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 3,
+      "topic_en": "Advanced SQL I: CTEs, nested queries and sets",
+      "suggested_practice_en": "Construct complex SQL queries",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 4,
+      "topic_en": "Advanced SQL II: window functions, views and routines",
+      "suggested_practice_en": "Implement analytical queries and reusable views",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 5,
+      "topic_en": "Physical storage and indexing (B-tree, hash)",
+      "suggested_practice_en": "Create and compare indexes",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 6,
+      "topic_en": "Query planning, optimizer statistics and cost",
+      "suggested_practice_en": "Inspect execution plans and tune queries",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 7,
+      "topic_en": "ACID transactions, logging and recovery",
+      "suggested_practice_en": "Transaction scenarios and recovery walkthrough",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 8,
+      "topic_en": "Review and mid-course formative checkpoint",
+      "suggested_practice_en": "Draft mini-project design and receive feedback",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 9,
+      "topic_en": "Concurrency, locks, MVCC and isolation",
+      "suggested_practice_en": "Simulate isolation effects with concurrent sessions",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 10,
+      "topic_en": "Distributed databases; replication and consistency",
+      "suggested_practice_en": "Compare partitioning and replication choices",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 11,
+      "topic_en": "NoSQL models: documents, key-value and graphs",
+      "suggested_practice_en": "Model a small dataset in a document store",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 12,
+      "topic_en": "Data warehousing, OLTP vs OLAP and ETL",
+      "suggested_practice_en": "Build a small analytical schema and report",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 13,
+      "topic_en": "Database access control, backup and auditing",
+      "suggested_practice_en": "Design secure roles and recovery checklist",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week": 14,
+      "topic_en": "Project demonstration and integration review",
+      "suggested_practice_en": "Present mini-project and performance findings",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    }
+  ],
+  "week_to_source_lines": {},
+  "source_weekly_meeting_rows": [],
+  "source_weekly_meeting_topic_cells_empty": null,
+  "asynchronous_activities": [
+    {
+      "week_group": "Weeks 2–4",
+      "label_en": "Schema and query workshop",
+      "activity_en": "Propose tables, constraints, joins, CTEs and reporting views.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 5–6",
+      "label_en": "Index and query tuning lab",
+      "activity_en": "Profile representative queries and compare execution plans before and after indexing.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 7–9",
+      "label_en": "Transactions and concurrency",
+      "activity_en": "Observe rollback, isolation anomalies and simple recovery scenarios.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 10–11",
+      "label_en": "Data model comparison",
+      "activity_en": "Contrast relational and document representations for one use case.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Week 12",
+      "label_en": "Analytical data exercise",
+      "activity_en": "Build a small warehouse-style schema and produce summary queries.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "week_group": "Weeks 13–14",
+      "label_en": "Project and presentation",
+      "activity_en": "Document schema, security choices, tuning results and trade-offs.",
+      "provenance": "project_generated_not_source_verified",
+      "source_pages": []
+    }
+  ],
+  "historical_assessment": {
+    "not_provided_in_source": true,
+    "historical_only": false,
+    "source_pages": [],
+    "official_current_or_past_policy_verified": false
+  },
+  "references_and_resources": [
+    {
+      "type": "Suggested textbook",
+      "description": "Silberschatz, Korth & Sudarshan, Database System Concepts. Edition not specified or endorsed by the university.",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "type": "Suggested textbook",
+      "description": "Elmasri & Navathe, Fundamentals of Database Systems. Edition not specified or endorsed by the university.",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "type": "Suggested documentation",
+      "description": "PostgreSQL documentation on indexes, query plans and transaction isolation; use relevant current version.",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    },
+    {
+      "type": "Suggested documentation",
+      "description": "Official MySQL or SQL Server documentation for comparable advanced features, where relevant.",
+      "provenance": "project_suggested_not_source_verified",
+      "source_pages": []
+    }
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": true,
+    "canonical_course_id": "0142339",
+    "source_printed_course_id": null,
+    "source_to_catalog_equivalence_established": false,
+    "course_name_semantically_matches_catalog": true,
+    "course_name_exact_match": null,
+    "credits_match_catalog": true,
+    "category_match": true,
+    "canonical_category": "major_elective",
+    "source_category_as_checked": null,
+    "source_course_credits_as_printed": null,
+    "source_academic_year_as_printed": null,
+    "source_year_independent_from_canonical_year": null,
+    "source_prerequisite_text": null,
+    "canonical_required_course_ids": [
+      "0142251"
+    ],
+    "source_declared_prerequisite_ids": [],
+    "source_to_core_prerequisite_match": null,
+    "source_format": "generated_project_authored_draft",
+    "learning_objective_count": 8,
+    "weekly_course_weeks": 14,
+    "numbered_lab_count": 0,
+    "notes": [
+      "No original syllabus or official course description supplied.",
+      "The generated curriculum items are suggestions, not university-approved source content.",
+      "Verified Core prerequisite: 0142339 -> 0142251 (قواعد البيانات).",
+      "All retrieval flags disabled until human review."
+    ]
+  },
+  "excluded_from_rag": [
+    "all generated course-content sections pending human review",
+    "all original-source page citations: no original university syllabus exists",
+    "illustrative grading weights as university policy",
+    "source-less learning outcomes, practical tasks and references as official claims",
+    "section 01 identity and section 08 Core rules as RAG content"
+  ],
+  "review_status": "generated_no_university_source_pending_human_review",
+  "ingestion_approved": false,
+  "pdf_sha256": "5653857fcde6ead1ac1973f7440cae50bdd9ec8beb3a4114d1a1517237ccce11",
+  "qa": {
+    "original_source_present": false,
+    "generated_draft_flagged": true,
+    "all_eight_sections_present": true,
+    "retrieval_allowed_false_for_all_sections": true,
+    "active_pdf_sha256_verified": true,
+    "markdown_hash_verified": true,
+    "pdf_visual_review_complete": true,
+    "verified_core_prerequisite": "0142251"
+  },
+  "proposed_assessment": {
+    "provenance": "project_generated_illustrative_only",
+    "not_official": true,
+    "weights": [
+      {
+        "component": "Practical SQL assignments",
+        "percent": 20
+      },
+      {
+        "component": "Lab work and checkpoints",
+        "percent": 20
+      },
+      {
+        "component": "Mid-course assessment",
+        "percent": 20
+      },
+      {
+        "component": "Database design and optimization project",
+        "percent": 15
+      },
+      {
+        "component": "Final assessment",
+        "percent": 25
+      }
+    ],
+    "total_percent": 100
+  }
+}

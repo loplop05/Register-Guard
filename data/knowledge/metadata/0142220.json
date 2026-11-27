@@ -1,0 +1,84 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142220",
+  "course_name_ar": "برمجة علوم البيانات والذكاء الاصطناعي (1)",
+  "course_name_en": "Data Science and Artificial Intelligence Programming 1",
+  "credit_hours": 3,
+  "catalog_category": "major_family_required",
+  "source": {
+    "original_filename": "0142220_برمجة علوم البيانات والذكاء االصطناعي (1).pdf",
+    "sha256": "75ba156f6366d75f05e7c99b01f743188f00705700eac31dab84f5fd4ccad0a0",
+    "source_type": "university_syllabus",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_academic_year": "2023/2024",
+    "source_semester": "1st semester",
+    "source_document_production": "2021-2022",
+    "source_revision_date": "19-10-2023",
+    "original_course_id": "0142220",
+    "physical_pdf_page_count": 8,
+    "pages_with_substantive_content": 7,
+    "trailing_blank_pages": [
+      8
+    ],
+    "text_language": "English and Arabic",
+    "source_available": "Original university PDF retained separately from active RAG corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142220.pdf",
+    "active_pdf_sha256": "d91adaa948f663a3f0c17dbe88fa38f24c3ffd82b21c4644202f90fd611615ec",
+    "label": "RegisterGuard - 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic overview is an editorial summary; English content is condensed from source",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [
+      "0112120"
+    ],
+    "canonical_required_course_ids": [
+      "0112120"
+    ],
+    "canonical_required_course_names_ar": [
+      "مبادئ البرمجة"
+    ],
+    "status": "matched",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core"
+  },
+  "content_source_page_map": {
+    "identity": [
+      1,
+      2
+    ],
+    "course_description": [
+      3
+    ],
+    "educational_objectives": [
+      3
+    ],
+    "learning_outcomes": [
+      3,
+      4
+    ],
+    "weekly_topics": [
+      5,
+      6
+    ],
+    "assessment": [
+      7
+    ],
+    "learning_resources": [
+      3
+    ],
+    "academic_plan_and_prerequisite": [
+      2
+    ]
+  },
+  "review_status": "content_restructured_source_aligned",
+  "needs_additional_content_review": false,
+  "extraction_note": "Blank physical page 8 excluded; source page numbers refer to physical PDF pages 1-7."
+}
