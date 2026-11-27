@@ -212,7 +212,7 @@
       "source_locator": "original physical PDF p.2, p.3",
       "canonical_course_id": "0112220",
       "original_source_sha256": "9c21df49f7abec8cb3d9a3483b3db13cc67364c60c77bb14db9978bf7caa40aa",
-      "retrieval_allowed": true,
+      "retrieval_allowed": false,
       "review_required": true,
       "usage_notes": "Historical-only Traditional Learning (Theory) column; not current grading"
     },

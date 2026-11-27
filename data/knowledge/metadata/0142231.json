@@ -160,5 +160,6 @@
   ],
   "review_status": "source_identified_with_older_plan_name_only_prerequisite",
   "needs_additional_content_review": true,
-  "extraction_note": "All four physical pages contain text. Arabic letterhead is represented with presentation forms in source text layer; English course content is readable. Adapted content includes editorial Arabic summary labeled non-official."
+  "extraction_note": "All four physical pages contain text. Arabic letterhead is represented with presentation forms in source text layer; English course content is readable. Adapted content includes editorial Arabic summary labeled non-official.",
+  "canonical_course_id": "0142231"
 }

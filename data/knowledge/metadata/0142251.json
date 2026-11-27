@@ -176,5 +176,6 @@
   "review_status": "matched_canonical_id_and_prerequisite_name; extra_source_number_unverified",
   "needs_additional_content_review": false,
   "needs_official_extra_id_mapping_confirmation": true,
-  "extraction_note": "Source four PDF pages carry extractable text. The original filename and printed source identifiers remain in metadata. Exclude source staff contact details and mode-dependent grading from content retrieval."
+  "extraction_note": "Source four PDF pages carry extractable text. The original filename and printed source identifiers remain in metadata. Exclude source staff contact details and mode-dependent grading from content retrieval.",
+  "canonical_course_id": "0142251"
 }

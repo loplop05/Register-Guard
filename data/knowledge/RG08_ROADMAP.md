@@ -1,3 +1,5 @@
+> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
+
 # RG-08 — Current roadmap
 
 Owner: Khaled | 2026-11-26 | AI plan 2023/2024 | `feat/khaled-syllabus-rag`

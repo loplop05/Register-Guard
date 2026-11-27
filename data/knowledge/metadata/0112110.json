@@ -202,7 +202,7 @@
       "source_page": 1,
       "source_locator": "original PDF physical pp. 1,2",
       "original_source_sha256": "0dcdd8f5d4e95540e45154d34cd7630c686e26338eaf9df6cc7f6e6951fcdcf9",
-      "retrieval_allowed": true,
+      "retrieval_allowed": false,
       "review_required": true,
       "usage_notes": "Historically qualified traditional-theory assessment 30%/20%/50%; only with year context"
     },

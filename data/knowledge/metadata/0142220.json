@@ -80,5 +80,6 @@
   },
   "review_status": "content_restructured_source_aligned",
   "needs_additional_content_review": false,
-  "extraction_note": "Blank physical page 8 excluded; source page numbers refer to physical PDF pages 1-7."
+  "extraction_note": "Blank physical page 8 excluded; source page numbers refer to physical PDF pages 1-7.",
+  "canonical_course_id": "0142220"
 }

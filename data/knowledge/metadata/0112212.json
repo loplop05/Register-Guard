@@ -55,7 +55,7 @@
       "source_pages": [
         2
       ],
-      "retrieval_allowed": true,
+      "retrieval_allowed": false,
       "historical_context_required": true
     },
     {
@@ -89,5 +89,8 @@
     "prerequisite_conflict_detected": false,
     "source_preservation_required": true
   },
-  "review_note": "Project-normalized, source-page-grounded profile; no university endorsement implied."
+  "review_note": "Project-normalized, source-page-grounded profile; no university endorsement implied.",
+  "course_name_ar": "تراكيب البيانات",
+  "catalog_category": "major_family_required",
+  "credit_hours": 3
 }

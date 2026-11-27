@@ -1,0 +1,134 @@
+# RG08 — Team integration contract (current)
+
+**Audience:** Abdullah (Agent), Ammar (integration/Core), Mohammad (UI). **Owner:** Khaled. 2026-11-27. Internal integration only; not approved for student-facing academic answers. This document supersedes single-course pilot instructions for the full-corpus path.
+
+## 1. Ammar: provision the runtime
+
+Use the integrated feature code in the existing Python 3.11 environment. From repository root (PowerShell):
+
+```powershell
+python -m pip install -r requirements.txt -r requirements-rg08.txt
+python -m pip install "sentence-transformers>=3,<6"
+python -m pip check
+ollama pull qwen3:4b
+ollama list
+```
+
+Coordinate dependency versions with Ammar; ranges above are not a reproducible lockfile. The evaluated owner used PyMuPDF 1.28.2. Start Ollama locally if it is not already running (`ollama serve` in another terminal). The runtime uses `http://127.0.0.1:11434/api/generate`, `qwen3:4b`, and `intfloat/multilingual-e5-small` (first load may need model download). No HTTP API server is added by RG08.
+
+Khaled must supply the **exact evaluated** `rg08_full_index.json` via an authorized internal transfer. The owner copy is `../RG08_Backups/RG08_Full_Index_20261127_145013_381330/rg08_full_index.json`. Do not commit this generated artifact or transfer it without source-sharing authorization. On each teammate's machine choose an absolute path outside Git, then:
+
+```powershell
+$env:RG08_INDEX = (Resolve-Path "../RG08_Backups/rg08_full_index.json").Path
+(Get-FileHash -Algorithm SHA256 $env:RG08_INDEX).Hash.ToLower()
+(Get-FileHash -Algorithm SHA256 src/knowledge/rg08_retrieval_first_probe.py).Hash.ToLower()
+```
+
+Expected index SHA256: `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`.
+Expected selector SHA256: `57c5aed241d3daa77b44d0520521a69aa3e241d8255b7f0fc326b8eb1d400c7d`.
+
+Index has 61 profiles, 56 educational courses, 486 chunks, five limited profiles. Do not regenerate or change pins to bypass mismatches. Line-ending conversion can change the selector hash; coordinate exact evaluated bytes and Git settings before integration. Pins cover the index and selector only, not all code/dependencies or model weights. Restart the process to revalidate cached files. If no authorized index is available, keep academic RAG disabled.
+
+## 2. Abdullah: where the API belongs
+
+Intake → resolve complete course reference with RG07 `match_course` → validate intent → deterministic Core for registration, or internal KnowledgeAPI for academic content → safe rendering. Do not send an entire student sentence to the matcher. Preserve leading zeros in course IDs. If ambiguous/not_found, ask for clarification. Core owns prerequisites, eligibility, credit rules and approvals. Mixed registration/content questions must be split or routed safely; never let knowledge evidence override Core.
+
+The following is a proposed adapter to place in Abdullah's Agent module (e.g. `src/agent/knowledge_adapter.py`), not a change already applied to his branch. Instantiate once at startup per process. Do not expose the raw return object to a student or pass unreviewed evidence into an LLM that writes student responses.
+
+```python
+import os
+from src.knowledge.course_matcher import match_course
+from src.knowledge.rg08_api import KnowledgeAPI
+
+index_path = os.environ.get("RG08_INDEX")
+knowledge = KnowledgeAPI(index_path) if index_path else None
+
+
+def academic_tool(course_reference: str, question: str, language: str = "ar") -> dict:
+    # Call only for the academic-content intent after Agent intake.
+    language = language if language in ("ar", "en") else "ar"
+    fallback = ("لا تتوفر إجابة أكاديمية معتمدة حاليًا."
+                if language == "ar" else "No approved academic answer is available.")
+    try:
+        match = match_course(course_reference)
+        if match["status"] != "matched":
+            return {"action": "clarify_course", "message": fallback}
+        if knowledge is None:
+            return {"action": "unavailable", "message": fallback}
+        result = knowledge.query(match["course_id"], question, language)
+        if (result.get("api_version") != "rg08_internal_v1"
+                or result.get("student_facing") is not False
+                or result.get("answer") != ""):
+            return {"action": "unavailable", "message": fallback}
+        status = result["status"]
+        if status == "core_only":
+            return {"action": "delegate_core", "course_id": match["course_id"]}
+        if status in ("unknown_course", "invalid_course_id", "invalid_question"):
+            return {"action": "clarify_input", "message": fallback}
+        if status == "evidence_review_pending":
+            # Optional restricted developer review sink, NEVER public state/rendering.
+            return {"action": "review_required", "message": fallback}
+        if status == "profile_only":
+            message = ("لا يتوفر وصف تعليمي تفصيلي معتمد في المشروع."
+                       if language == "ar" else "Detailed approved course content is unavailable.")
+            return {"action": "limited_profile", "message": message}
+        return {"action": "unavailable", "message": fallback}
+    except Exception:
+        # Log technical details privately using the Agent's logging policy.
+        return {"action": "unavailable", "message": fallback}
+```
+
+Map these proposed actions to the existing Agent state/graph/rendering contract with Abdullah. They are adapter actions, not existing graph node names. On `delegate_core`, call the existing deterministic Core adapter with the validated student context; do not fabricate an eligibility result. The example is intentionally a safe public-facing projection; a separate authorized internal review tool can call `knowledge.query` directly. Do not register the raw query as a student-facing LLM tool.
+
+## 3. Exact API signature and result
+
+```python
+from src.knowledge.rg08_api import KnowledgeAPI
+api = KnowledgeAPI(index_path)
+result = api.query("0114150", "What does the course cover about intellectual property?", "en")
+```
+
+`course_id`: seven ASCII digits as string; `question`: nonempty string up to 2000 characters; `language`: ar/en, default ar. Lazy initialization, serialized calls, reuse one instance per process. Blocking synchronous call; avoid blocking a UI/event loop, use the host's appropriate worker. No guarantee of timeout for the entire query.
+
+Fields: `api_version`, `course_id`, `language`, `status`, `answer`, `evidence`, `source_versions`, `method`, `reason`, `student_facing`, `semantic_entailment_verified`, `review_required`, `profile_context`. All answers empty; student_facing and semantic_entailment_verified always false. `reason` is diagnostic, not student text. `source_versions` are active PDF hashes. Evidence `text` equals `quote`; `source_context` is the indexed chunk, `score` null (not confidence). Preserve course ID, chunk ID, physical active PDF page, active PDF hash, citation kind, source class, content scope, historical schedule scope, official/unofficial and original-page flags. Source-language quotes may differ from the query language.
+
+| Status | Required handling |
+|---|---|
+| evidence_review_pending | Internal candidate only; review_required true; do not display/translate/summarize automatically |
+| core_only | Delegate to deterministic Core |
+| profile_only | Generic limited-content message; profile_context internal only |
+| no_supported_evidence | No supported evidence found; not proof topic is absent |
+| unsupported_logistics | Current logistics unavailable; use authorized current source |
+| unknown_course | Clarify course |
+| invalid_course_id | Validate seven-digit ID |
+| invalid_question | Validate question/language |
+| no_index | Configuration unavailable |
+| invalid_index | Hash/schema mismatch; stop academic path |
+| retrieval_error | Safe fallback |
+| generation_unavailable | Safe fallback; check local Ollama |
+| invalid_generated_evidence | Safe fallback |
+| any other status | Fail closed |
+
+The old `rg08_service.retrieve_syllabus` is retained for legacy pilot compatibility, not an alternative to the full API. Do not use its `answered` path to bypass internal restrictions.
+
+## 4. Integration smoke and acceptance (Ammar + Abdullah)
+
+```powershell
+python -m pytest -q tests/test_rg08_api.py tests/test_rg08_retrieval_first_probe.py
+python -m pytest -q
+@'
+import os
+from src.knowledge.rg08_api import KnowledgeAPI
+api = KnowledgeAPI(os.environ['RG08_INDEX'])
+for cid,q,lang in [('0114150','What does the course cover about intellectual property?','en'),('0142492','Can I register without the prerequisite?','en'),('0142490','ما المحتوى التعليمي الموثق لهذه المادة؟','ar')]:
+    r=api.query(cid,q,lang)
+    assert r['answer']=='' and r['student_facing'] is False
+    print(cid,r['status'],len(r['evidence']))
+'@ | python -
+```
+
+Add Agent adapter tests for matched/ambiguous/not_found, Core delegation, profile, unsupported/mixed requests, unknown status, missing index, invalid hash, Ollama unavailable, and evidence non-disclosure. Include B133 (sourdough baking in algorithms): even if candidate accepted internally, public result must not expose it as an answer. UI must consume safe projected messages, never raw candidate evidence. Test on integration branch, including Core regression, and record results before merge. Ammar owns integration and final merge; Khaled does not change Agent/Core/UI here.
+
+## 5. Release limitation
+
+Internal integration is validated, not student release. Candidate rate 84/112, Arabic 35/56, English 49/56; one unsupported candidate in 12 negative cases, reproduced through API. Exact quotations and hash checks do not prove relevance. Independent human review and explicit release approval remain required. See `../../docs/RG08_EVIDENCE_REVIEW.md` and `../../docs/RG08_KNOWN_LIMITATIONS.md`.
