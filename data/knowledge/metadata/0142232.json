@@ -189,5 +189,6 @@
   "review_status": "provisional_title_matched_source_id_and_prerequisite_conflict",
   "needs_additional_content_review": true,
   "needs_official_course_id_mapping_confirmation": true,
-  "extraction_note": "The university document physically has 5 pages while its footer states 5/4 on last page; an extra practical session is not assigned a week number; Arabic headings use presentation-form glyphs in source text layer."
+  "extraction_note": "The university document physically has 5 pages while its footer states 5/4 on last page; an extra practical session is not assigned a week number; Arabic headings use presentation-form glyphs in source text layer.",
+  "canonical_course_id": "0142232"
 }

@@ -4,7 +4,7 @@
 **Module:** `src/knowledge/`
 **Study plan:** Al-Zaytoonah University of Jordan, Artificial Intelligence, 2023/2024
 **RG-07 status:** Implemented locally and validated; team integration pending.
-**RG-08 status:** Syllabus collection, ingestion, retrieval, and agent integration pending.
+**RG-08 status:** Full-corpus internal API validated locally; team integration and student release pending. See [current API handoff](../../data/knowledge/RG08_API_HANDOFF.md).
 
 ## Responsibilities and safety boundary
 
@@ -111,14 +111,6 @@ As of **2026-11-02**, the repository files copied to Khaled's local branch passe
 
 These results **do not** prove complete Agent integration, university certification of aliases, course eligibility, or the future RAG service. Re-run tests after changing `course_matcher.py`, `courses.csv`, or `course_aliases.csv`.
 
-## RG-08 — Planned syllabus retrieval
+## RG-08 — Current full-corpus internal API
 
-RG-08 will ingest reviewed syllabi, including **Arabic and English** documents, and return sourced course-content evidence. Source metadata should include canonical course ID, year/version, document reference, and page/section when available. Syllabus evidence may explain course subjects and objectives; it **must not override** the 2023/2024 academic plan or deterministic Core decisions. Integration with Abdullah's Evidence Agent remains pending.
-
-## Team handoff
-
-- **Khaled:** maintain catalog/alias provenance, RG-07 module and tests; develop RG-08 and publish stable interfaces.
-- **Abdullah:** integrate the matcher into Intake only after agreeing the API; handle missing/ambiguous references without guesses; defer final RAG wiring until the RG-08 interface is delivered.
-- **Ammar:** own shared contracts, academic-rule execution, and deterministic eligibility. RG-07 is not an eligibility checker.
-
-Record any completed integration tests and outstanding tasks in `data/plan/KHALED_REGISTERGUARD_HANDOFF.md` before submitting the RG-07/RG-08 PR. Avoid adding RG-07 work to the earlier academic-data PR #5; use the feature branch `feat/khaled-course-matcher-rag`.
+Use [API handoff](../../data/knowledge/RG08_API_HANDOFF.md) for Abdullah and Ammar. RG07 matcher remains unchanged. RG08 never decides eligibility. No automatic student-facing academic answers. The old pilot interface remains legacy compatibility only.

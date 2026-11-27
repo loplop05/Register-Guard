@@ -1,0 +1,9 @@
+> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
+
+# Full Corpus Development Index (Phase 04)
+
+Working source: `data/knowledge/` only. Rebuild using `python -m src.knowledge.rg08_full_index build --out <external-file>`; verify with the same command replacing `build` with `verify`. The index includes 61 profiles, 56 educational candidate courses and five limited profiles, separate from the pilot. The builder reads the pinned PDFs, metadata and section map through the existing scanner and preserves citation scope and source classification. No automatic release approval. The route function returns course-scoped candidate chunks or limited profile context, not a relevance-ranked answer. Phase 05 will connect retrieval and Phase 06 generation. Core remains sole authority for registration. Do not expose the generated index to students or commit it without release/redistribution review.
+
+Owner-device scan: 486 chunks, PyMuPDF 1.28.2, three repeat artifact digests identical. Reconstructed test environment: 487 chunks, PyMuPDF 1.26.7. Cross-version difference not explained; version recorded in index. Use the same dependency version and verify rebuild before team provisioning. The installer checks the owner's observed count; a changed count is a review gate, not permission to silently refresh pins.
+
+Local reconstructed tests: 23 passed (9 index tests, 14 parser tests). Full prior KB test collection unavailable locally because the reconstructed snapshot lacks the retriever module. The installer runs all three focused files on the owner repository. Semantic evaluation and final integration remain pending.

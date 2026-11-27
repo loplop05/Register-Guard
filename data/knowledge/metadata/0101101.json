@@ -204,7 +204,7 @@
       "source_page": 2,
       "source_locator": "source p. 2",
       "original_source_sha256": "46936caedf85e3710f0101c9fa181f1010f02c738d9050b4a45047a38f9fa451",
-      "retrieval_allowed": true,
+      "retrieval_allowed": false,
       "review_required": true,
       "usage_notes": "historical traditional theory 30/20/50; must label year"
     },

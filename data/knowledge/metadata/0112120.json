@@ -222,7 +222,7 @@
       "source_locator": "original physical PDF pp. 2,3",
       "canonical_course_id": "0112120",
       "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
-      "retrieval_allowed": true,
+      "retrieval_allowed": false,
       "review_required": true,
       "usage_notes": "HISTORICAL only; traditional theory table 20/20/10/50; teaching mode unselected"
     },

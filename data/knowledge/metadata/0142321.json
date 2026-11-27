@@ -184,5 +184,6 @@
   ],
   "review_status": "canonical_identity_and_prerequisite_match; source_year_differs",
   "needs_additional_content_review": false,
-  "extraction_note": "Original 8-page PDF is text-selectable. Derived three-page PDF intentionally summarizes content and preserves source-page references; excludes staff contacts and administrative details from retrieval."
+  "extraction_note": "Original 8-page PDF is text-selectable. Derived three-page PDF intentionally summarizes content and preserves source-page references; excludes staff contacts and administrative details from retrieval.",
+  "canonical_course_id": "0142321"
 }

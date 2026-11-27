@@ -99,5 +99,7 @@
     "ILO7-D is shown as slash / in source, so no outcome was supplied.",
     "The midterm row is unnumbered between weeks 6 and 7; no exact exam week was inferred.",
     "Document production year and displayed academic year are preserved separately."
-  ]
+  ],
+  "course_name_ar": "نظم الحوسبة لعلم البيانات والذكاء الاصطناعي",
+  "credit_hours": 3
 }

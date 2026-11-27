@@ -157,5 +157,6 @@
   ],
   "review_status": "source_identified_with_plan_and_category_discrepancies",
   "needs_additional_content_review": true,
-  "extraction_note": "PDF text layer is readable in English; some Arabic letter order in original form headers is imperfect. Citations use original physical pages."
+  "extraction_note": "PDF text layer is readable in English; some Arabic letter order in original form headers is imperfect. Citations use original physical pages.",
+  "canonical_course_id": "0142230"
 }

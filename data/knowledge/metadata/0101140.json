@@ -225,7 +225,7 @@
       "source_page": 5,
       "source_locator": "original PDF pp. 5, 6",
       "original_source_sha256": "f088fddc3fec47fdfe4facaff80d4999cecb496610fe35e123b72f45cc58640c",
-      "retrieval_allowed": true,
+      "retrieval_allowed": false,
       "review_required": true,
       "usage_notes": "Historical 30/30/40 source grading policy; year qualifier required"
     },

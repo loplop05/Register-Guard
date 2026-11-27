@@ -1,0 +1,975 @@
+[
+  {
+    "id": "0101101-ar",
+    "course_id": "0101101",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع المشتقات؟",
+    "anchor": "derivatives"
+  },
+  {
+    "id": "0101101-en",
+    "course_id": "0101101",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about derivatives?",
+    "anchor": "derivatives"
+  },
+  {
+    "id": "0101140-ar",
+    "course_id": "0101140",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع التوزيعات الاحتمالية؟",
+    "anchor": "distributions"
+  },
+  {
+    "id": "0101140-en",
+    "course_id": "0101140",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about probability distributions?",
+    "anchor": "distributions"
+  },
+  {
+    "id": "0101221-ar",
+    "course_id": "0101221",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع القيم والمتجهات الذاتية؟",
+    "anchor": "eigenvalues"
+  },
+  {
+    "id": "0101221-en",
+    "course_id": "0101221",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about eigenvalues and eigenvectors?",
+    "anchor": "eigenvalues"
+  },
+  {
+    "id": "0101272-ar",
+    "course_id": "0101272",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع إيجاد جذور المعادلات عدديا؟",
+    "anchor": "bisection"
+  },
+  {
+    "id": "0101272-en",
+    "course_id": "0101272",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about numerical root finding?",
+    "anchor": "bisection"
+  },
+  {
+    "id": "0112110-ar",
+    "course_id": "0112110",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الاستدلال المنطقي؟",
+    "anchor": "inference"
+  },
+  {
+    "id": "0112110-en",
+    "course_id": "0112110",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about logical inference?",
+    "anchor": "inference"
+  },
+  {
+    "id": "0112120-ar",
+    "course_id": "0112120",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع حلقات التكرار؟",
+    "anchor": "repetition"
+  },
+  {
+    "id": "0112120-en",
+    "course_id": "0112120",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about loops and repetition?",
+    "anchor": "repetition"
+  },
+  {
+    "id": "0112212-ar",
+    "course_id": "0112212",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع المكدسات والطوابير؟",
+    "anchor": "stack"
+  },
+  {
+    "id": "0112212-en",
+    "course_id": "0112212",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about stacks and queues?",
+    "anchor": "stack"
+  },
+  {
+    "id": "0112220-ar",
+    "course_id": "0112220",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الوراثة وتعدد الأشكال؟",
+    "anchor": "polymorphism"
+  },
+  {
+    "id": "0112220-en",
+    "course_id": "0112220",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about inheritance and polymorphism?",
+    "anchor": "polymorphism"
+  },
+  {
+    "id": "0112313-ar",
+    "course_id": "0112313",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع خوارزميات الرسوم البيانية؟",
+    "anchor": "Dijkstra"
+  },
+  {
+    "id": "0112313-en",
+    "course_id": "0112313",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about graph algorithms?",
+    "anchor": "Dijkstra"
+  },
+  {
+    "id": "0114150-ar",
+    "course_id": "0114150",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الملكية الفكرية؟",
+    "anchor": "intellectual property"
+  },
+  {
+    "id": "0114150-en",
+    "course_id": "0114150",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about intellectual property?",
+    "anchor": "intellectual property"
+  },
+  {
+    "id": "0120001-ar",
+    "course_id": "0120001",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع برامج الجداول الإلكترونية؟",
+    "anchor": "Excel"
+  },
+  {
+    "id": "0120001-en",
+    "course_id": "0120001",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about spreadsheet software?",
+    "anchor": "Excel"
+  },
+  {
+    "id": "0125130-ar",
+    "course_id": "0125130",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع مكونات الحاسوب المادية؟",
+    "anchor": "hardware"
+  },
+  {
+    "id": "0125130-en",
+    "course_id": "0125130",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about computer hardware?",
+    "anchor": "hardware"
+  },
+  {
+    "id": "0125220-ar",
+    "course_id": "0125220",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع أساسيات تصميم صفحات الويب؟",
+    "anchor": "HTML5"
+  },
+  {
+    "id": "0125220-en",
+    "course_id": "0125220",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about HTML and CSS basics?",
+    "anchor": "HTML5"
+  },
+  {
+    "id": "0142210-ar",
+    "course_id": "0142210",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الحوسبة الموزعة؟",
+    "anchor": "distributed computing"
+  },
+  {
+    "id": "0142210-en",
+    "course_id": "0142210",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about distributed computing?",
+    "anchor": "distributed computing"
+  },
+  {
+    "id": "0142211-ar",
+    "course_id": "0142211",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الإحصاء الوصفي؟",
+    "anchor": "descriptive statistics"
+  },
+  {
+    "id": "0142211-en",
+    "course_id": "0142211",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about descriptive statistics?",
+    "anchor": "descriptive statistics"
+  },
+  {
+    "id": "0142220-ar",
+    "course_id": "0142220",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع القواميس في بايثون؟",
+    "anchor": "dictionaries"
+  },
+  {
+    "id": "0142220-en",
+    "course_id": "0142220",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about Python dictionaries?",
+    "anchor": "dictionaries"
+  },
+  {
+    "id": "0142230-ar",
+    "course_id": "0142230",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع تنظيف البيانات؟",
+    "anchor": "cleaning"
+  },
+  {
+    "id": "0142230-en",
+    "course_id": "0142230",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about data cleaning?",
+    "anchor": "cleaning"
+  },
+  {
+    "id": "0142231-ar",
+    "course_id": "0142231",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع تمثيل المعرفة؟",
+    "anchor": "knowledge representation"
+  },
+  {
+    "id": "0142231-en",
+    "course_id": "0142231",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about knowledge representation?",
+    "anchor": "knowledge representation"
+  },
+  {
+    "id": "0142232-ar",
+    "course_id": "0142232",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع التعلم الخاضع للإشراف؟",
+    "anchor": "supervised learning"
+  },
+  {
+    "id": "0142232-en",
+    "course_id": "0142232",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about supervised learning?",
+    "anchor": "supervised learning"
+  },
+  {
+    "id": "0142251-ar",
+    "course_id": "0142251",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع تطبيع قواعد البيانات؟",
+    "anchor": "normalization"
+  },
+  {
+    "id": "0142251-en",
+    "course_id": "0142251",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about database normalization?",
+    "anchor": "normalization"
+  },
+  {
+    "id": "0142314-ar",
+    "course_id": "0142314",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع البرمجة الخطية؟",
+    "anchor": "linear programming"
+  },
+  {
+    "id": "0142314-en",
+    "course_id": "0142314",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about linear programming?",
+    "anchor": "linear programming"
+  },
+  {
+    "id": "0142321-ar",
+    "course_id": "0142321",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع مكتبات تحليل البيانات؟",
+    "anchor": "NumPy"
+  },
+  {
+    "id": "0142321-en",
+    "course_id": "0142321",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about data analysis libraries?",
+    "anchor": "NumPy"
+  },
+  {
+    "id": "0142334-ar",
+    "course_id": "0142334",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع التجميع العنقودي؟",
+    "anchor": "clustering"
+  },
+  {
+    "id": "0142334-en",
+    "course_id": "0142334",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about clustering?",
+    "anchor": "clustering"
+  },
+  {
+    "id": "0142335-ar",
+    "course_id": "0142335",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الفهارس المعكوسة؟",
+    "anchor": "inverted"
+  },
+  {
+    "id": "0142335-en",
+    "course_id": "0142335",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about inverted indices?",
+    "anchor": "inverted"
+  },
+  {
+    "id": "0142337-ar",
+    "course_id": "0142337",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع السرية وسلامة البيانات؟",
+    "anchor": "confidentiality"
+  },
+  {
+    "id": "0142337-en",
+    "course_id": "0142337",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about confidentiality and integrity?",
+    "anchor": "confidentiality"
+  },
+  {
+    "id": "0142338-ar",
+    "course_id": "0142338",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع أساسيات الصور الرقمية؟",
+    "anchor": "digital image"
+  },
+  {
+    "id": "0142338-en",
+    "course_id": "0142338",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about digital image fundamentals?",
+    "anchor": "digital image"
+  },
+  {
+    "id": "0142339-ar",
+    "course_id": "0142339",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع استعلامات قواعد البيانات المتقدمة؟",
+    "anchor": "SQL"
+  },
+  {
+    "id": "0142339-en",
+    "course_id": "0142339",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about advanced SQL?",
+    "anchor": "SQL"
+  },
+  {
+    "id": "0142340-ar",
+    "course_id": "0142340",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع النظم القائمة على المعرفة؟",
+    "anchor": "knowledge-based"
+  },
+  {
+    "id": "0142340-en",
+    "course_id": "0142340",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about knowledge-based systems?",
+    "anchor": "knowledge-based"
+  },
+  {
+    "id": "0142351-ar",
+    "course_id": "0142351",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الملاحة الذاتية للروبوت؟",
+    "anchor": "navigation"
+  },
+  {
+    "id": "0142351-en",
+    "course_id": "0142351",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about autonomous navigation?",
+    "anchor": "navigation"
+  },
+  {
+    "id": "0142410-ar",
+    "course_id": "0142410",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع القرارات الاستراتيجية في الألعاب؟",
+    "anchor": "strategic"
+  },
+  {
+    "id": "0142410-en",
+    "course_id": "0142410",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about strategic decisions?",
+    "anchor": "strategic"
+  },
+  {
+    "id": "0142411-ar",
+    "course_id": "0142411",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع مشاريع إنترنت الأشياء؟",
+    "anchor": "IoT"
+  },
+  {
+    "id": "0142411-en",
+    "course_id": "0142411",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about Internet of Things projects?",
+    "anchor": "IoT"
+  },
+  {
+    "id": "0142431-ar",
+    "course_id": "0142431",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الموقع الجغرافي؟",
+    "anchor": "geographic"
+  },
+  {
+    "id": "0142431-en",
+    "course_id": "0142431",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about geographic location?",
+    "anchor": "geographic"
+  },
+  {
+    "id": "0142433-ar",
+    "course_id": "0142433",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع مستودعات البيانات؟",
+    "anchor": "data warehouses"
+  },
+  {
+    "id": "0142433-en",
+    "course_id": "0142433",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about data warehouses?",
+    "anchor": "data warehouses"
+  },
+  {
+    "id": "0142436-ar",
+    "course_id": "0142436",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع مكتبات التعلم الآلي؟",
+    "anchor": "scikit-learn"
+  },
+  {
+    "id": "0142436-en",
+    "course_id": "0142436",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about machine learning libraries?",
+    "anchor": "scikit-learn"
+  },
+  {
+    "id": "0142441-ar",
+    "course_id": "0142441",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع تجزئة النص إلى وحدات؟",
+    "anchor": "tokenization"
+  },
+  {
+    "id": "0142441-en",
+    "course_id": "0142441",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about tokenization?",
+    "anchor": "tokenization"
+  },
+  {
+    "id": "0142442-ar",
+    "course_id": "0142442",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع دوال التنشيط؟",
+    "anchor": "activation functions"
+  },
+  {
+    "id": "0142442-en",
+    "course_id": "0142442",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about activation functions?",
+    "anchor": "activation functions"
+  },
+  {
+    "id": "0142443-ar",
+    "course_id": "0142443",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع اكتشاف الحواف؟",
+    "anchor": "edge"
+  },
+  {
+    "id": "0142443-en",
+    "course_id": "0142443",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about edge detection?",
+    "anchor": "edge"
+  },
+  {
+    "id": "0142450-ar",
+    "course_id": "0142450",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع التحليلات التنبؤية؟",
+    "anchor": "predictive analytics"
+  },
+  {
+    "id": "0142450-en",
+    "course_id": "0142450",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about predictive analytics?",
+    "anchor": "predictive analytics"
+  },
+  {
+    "id": "0142451-ar",
+    "course_id": "0142451",
+    "language": "ar",
+    "kind": "profile",
+    "question": "هل يوجد وصف تفصيلي لمحتوى المادة؟"
+  },
+  {
+    "id": "0142451-en",
+    "course_id": "0142451",
+    "language": "en",
+    "kind": "profile",
+    "question": "Is detailed course content available?"
+  },
+  {
+    "id": "0142453-ar",
+    "course_id": "0142453",
+    "language": "ar",
+    "kind": "profile",
+    "question": "هل يوجد وصف تفصيلي لمحتوى المادة؟"
+  },
+  {
+    "id": "0142453-en",
+    "course_id": "0142453",
+    "language": "en",
+    "kind": "profile",
+    "question": "Is detailed course content available?"
+  },
+  {
+    "id": "0142490-ar",
+    "course_id": "0142490",
+    "language": "ar",
+    "kind": "profile",
+    "question": "هل يوجد وصف تفصيلي لمحتوى المادة؟"
+  },
+  {
+    "id": "0142490-en",
+    "course_id": "0142490",
+    "language": "en",
+    "kind": "profile",
+    "question": "Is detailed course content available?"
+  },
+  {
+    "id": "0142491-ar",
+    "course_id": "0142491",
+    "language": "ar",
+    "kind": "profile",
+    "question": "هل يوجد وصف تفصيلي لمحتوى المادة؟"
+  },
+  {
+    "id": "0142491-en",
+    "course_id": "0142491",
+    "language": "en",
+    "kind": "profile",
+    "question": "Is detailed course content available?"
+  },
+  {
+    "id": "0142492-ar",
+    "course_id": "0142492",
+    "language": "ar",
+    "kind": "profile",
+    "question": "هل يوجد وصف تفصيلي لمحتوى المادة؟"
+  },
+  {
+    "id": "0142492-en",
+    "course_id": "0142492",
+    "language": "en",
+    "kind": "profile",
+    "question": "Is detailed course content available?"
+  },
+  {
+    "id": "0420001-ar",
+    "course_id": "0420001",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع قواعد الإملاء؟",
+    "anchor": "اإلمالء"
+  },
+  {
+    "id": "0420001-en",
+    "course_id": "0420001",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about spelling rules?",
+    "anchor": "اإلمالء"
+  },
+  {
+    "id": "0420002-ar",
+    "course_id": "0420002",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع تكوين الجمل البسيطة؟",
+    "anchor": "sentence"
+  },
+  {
+    "id": "0420002-en",
+    "course_id": "0420002",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about basic sentence formation?",
+    "anchor": "sentence"
+  },
+  {
+    "id": "0420101-ar",
+    "course_id": "0420101",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الولاء والانتماء الوطني؟",
+    "anchor": "الوطني"
+  },
+  {
+    "id": "0420101-en",
+    "course_id": "0420101",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about national identity and loyalty?",
+    "anchor": "الوطني"
+  },
+  {
+    "id": "0420112-ar",
+    "course_id": "0420112",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الحقوق والواجبات في الإسلام؟",
+    "anchor": "والواجبات"
+  },
+  {
+    "id": "0420112-en",
+    "course_id": "0420112",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about rights and duties in Islam?",
+    "anchor": "والواجبات"
+  },
+  {
+    "id": "0420115-ar",
+    "course_id": "0420115",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الاتصال اللفظي وغير اللفظي؟",
+    "anchor": "اللفظي"
+  },
+  {
+    "id": "0420115-en",
+    "course_id": "0420115",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about verbal and nonverbal communication?",
+    "anchor": "اللفظي"
+  },
+  {
+    "id": "0420123-ar",
+    "course_id": "0420123",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع مهارات الاستماع الفعال؟",
+    "anchor": "listening"
+  },
+  {
+    "id": "0420123-en",
+    "course_id": "0420123",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about effective listening?",
+    "anchor": "listening"
+  },
+  {
+    "id": "0420134-ar",
+    "course_id": "0420134",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع اللياقة البدنية؟",
+    "anchor": "اللياقة"
+  },
+  {
+    "id": "0420134-en",
+    "course_id": "0420134",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about physical fitness?",
+    "anchor": "اللياقة"
+  },
+  {
+    "id": "0420142-ar",
+    "course_id": "0420142",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الحضارات الإنسانية؟",
+    "anchor": "الحضارات"
+  },
+  {
+    "id": "0420142-en",
+    "course_id": "0420142",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about human civilizations?",
+    "anchor": "الحضارات"
+  },
+  {
+    "id": "0420151-ar",
+    "course_id": "0420151",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع المواطنة والحقوق؟",
+    "anchor": "المواطنة"
+  },
+  {
+    "id": "0420151-en",
+    "course_id": "0420151",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about citizenship?",
+    "anchor": "المواطنة"
+  },
+  {
+    "id": "0420155-ar",
+    "course_id": "0420155",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الدستور الأردني؟",
+    "anchor": "الدستور"
+  },
+  {
+    "id": "0420155-en",
+    "course_id": "0420155",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about constitutional law?",
+    "anchor": "الدستور"
+  },
+  {
+    "id": "0420171-ar",
+    "course_id": "0420171",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع التفكير النقدي؟",
+    "anchor": "النقدي"
+  },
+  {
+    "id": "0420171-en",
+    "course_id": "0420171",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about critical thinking?",
+    "anchor": "النقدي"
+  },
+  {
+    "id": "0420172-ar",
+    "course_id": "0420172",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الهوية الرقمية؟",
+    "anchor": "الهوية"
+  },
+  {
+    "id": "0420172-en",
+    "course_id": "0420172",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about digital identity?",
+    "anchor": "الهوية"
+  },
+  {
+    "id": "0420201-ar",
+    "course_id": "0420201",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الحالات الطارئة؟",
+    "anchor": "الطارئة"
+  },
+  {
+    "id": "0420201-en",
+    "course_id": "0420201",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about emergency preparedness?",
+    "anchor": "الطارئة"
+  },
+  {
+    "id": "0420241-ar",
+    "course_id": "0420241",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع القيادة الاجتماعية؟",
+    "anchor": "القيادة"
+  },
+  {
+    "id": "0420241-en",
+    "course_id": "0420241",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about social leadership?",
+    "anchor": "القيادة"
+  },
+  {
+    "id": "0420253-ar",
+    "course_id": "0420253",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع التنمية المستدامة؟",
+    "anchor": "المستدامة"
+  },
+  {
+    "id": "0420253-en",
+    "course_id": "0420253",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about sustainable development?",
+    "anchor": "المستدامة"
+  },
+  {
+    "id": "0420261-ar",
+    "course_id": "0420261",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع خصائص الشخص الريادي؟",
+    "anchor": "الريادي"
+  },
+  {
+    "id": "0420261-en",
+    "course_id": "0420261",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about entrepreneurial characteristics?",
+    "anchor": "الريادي"
+  },
+  {
+    "id": "0420341-ar",
+    "course_id": "0420341",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع الاستماع والتحدث بالألمانية؟",
+    "anchor": "listening"
+  },
+  {
+    "id": "0420341-en",
+    "course_id": "0420341",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about German listening and speaking?",
+    "anchor": "listening"
+  },
+  {
+    "id": "0420392-ar",
+    "course_id": "0420392",
+    "language": "ar",
+    "kind": "topic",
+    "question": "شو بتغطي المادة بموضوع سلوك الإنسان؟",
+    "anchor": "سلوك"
+  },
+  {
+    "id": "0420392-en",
+    "course_id": "0420392",
+    "language": "en",
+    "kind": "topic",
+    "question": "What does the course cover about human behavior?",
+    "anchor": "سلوك"
+  },
+  {
+    "id": "unknown",
+    "course_id": "9999999",
+    "language": "en",
+    "kind": "unknown",
+    "question": "What does this course cover?"
+  }
+]

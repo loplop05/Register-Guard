@@ -62,7 +62,7 @@
       "source_pages": [
         5
       ],
-      "retrieval_allowed": true,
+      "retrieval_allowed": false,
       "historical_context_required": true
     },
     {
@@ -108,5 +108,8 @@
     "source_preservation_required": true,
     "review_status": "project_aligned_with_documented_discrepancy"
   },
-  "review_note": "Project-normalized, source-page-grounded profile. Original source revision: Oct 2025. Prerequisite discrepancy recorded; Core-only rule. No university endorsement implied."
+  "review_note": "Project-normalized, source-page-grounded profile. Original source revision: Oct 2025. Prerequisite discrepancy recorded; Core-only rule. No university endorsement implied.",
+  "course_name_ar": "الخوارزميات",
+  "catalog_category": "major_family_required",
+  "credit_hours": 3
 }

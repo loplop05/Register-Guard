@@ -1,0 +1,15 @@
+> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
+
+# RG08 retrieval-first / extractive correction (internal development)
+
+Previous live retrieval-first: 9/19 status matches, 0/10 educational review accepts; reviewer calibration 10/12 (rolled back). Independent NLI probe: 19/22, three high-confidence translation errors. Neither reviewer is release-approved.
+
+Current experiment: retrieve top 10 course-scoped chunks, split at punctuation into exact spans, select up to three span IDs with Qwen3:4b, attach unchanged text and provenance programmatically, and use a simple reason-first relevance/coverage review. No free-form factual translation, no generated factual prose, no new model or dependencies. Source excerpts may be in a different language from the question; localized introduction explicitly says so. This trades fluent bilingual answers for fidelity. Sentence splitting may break abbreviations or lose qualifications; review receives full source chunk context and must check context and independent human evaluation remains required. No automatic student-facing answer. Model-selected excerpts can still be irrelevant or incomplete.
+
+Statuses: candidate_extractive_review_pending is an internal draft, relevance_review_rejected is abstention due to model review, no_supported_evidence is selector abstention. Exact status matches and expected behavior matches are recorded separately; negative/mixed cases may safely abstain at either stage. Neither metric is answer accuracy. Retrieval anchor and selected anchor-chunk matches are diagnostics, not proof of passage relevance. No gold target IDs are supplied to inference.
+
+Keep previous experiment history in external backups. Before handoff review imports, consolidate Markdown, archive obsolete probes and tests only with team approval. No Core, Agent, KB, index, pilot or staging changes.
+
+## IDs-only correction (2026-11-27)
+
+Extractive v1 live: 9/19 status and behavior matches, 0/10 candidates, 10/10 retrieval anchor hits. In the isolated four-case comparison, simplified strict schema produced valid IDs in both educational cases, abstained on the negative, but accepted incomplete mixed evidence; generic JSON echoed inputs and truncated in all four. Current correction removes redundant status/reason fields from selection, constrains IDs to the actual span inventory, orders all spans by lexical overlap and academic section preference without dropping any, checks explicit independent requests separately, and retains full-context coverage review. This is not calibrated semantic ranking, and the reviewer is fallible. Compound splitting is heuristic, not full question decomposition. Claims preserve source language and exact text; full context remains attached. All results remain internal until independent evaluation. No new repository files or dependencies. Existing baseline and failed experiments remain available; do not use them as student-facing services. Live results pending.

@@ -1,20 +1,7 @@
-# RG-08 — Known limitations and release blockers
+# RG08 — Current limitations and release gates
 
-2026-11-26 | Internal pilot only | Owner Khaled
+Internal integration only, 2026-11-27. B133 accepted unrelated evidence even after model review; API blocks automatic approved answers but does not repair semantics. 28/112 educational requests did not produce candidates; Arabic candidate rate 62.5% vs English 87.5%. Some accepted excerpts are excessive or irrelevant; reviewer may use surrounding chunk rather than chosen quote. Source-language excerpts are not translated; Arabic extraction has RTL/font artifacts. Heuristic question decomposition and same-model review are fallible. No score is calibrated confidence.
 
-| Issue | Current disposition |
-|---|---|
-| Arabic intellectual property | Relevant rank-1 evidence; unrelated quote selected; coverage correctly abstained. Deferred quality fix. |
-| Arabic cybersecurity | Supported meaning, English draft. Deferred language fix. |
-| Semantic coverage | Same-model judges and citation IDs do not prove support; prior partial-evidence counterexamples. Human/blind review pending. |
-| Corpus | 61 records but only 0114150 approved locally; 60 blocked. |
-| Provenance | Pilot original Software Engineering program, year unknown; adapted evidence not verbatim original. Exact indexed span review pending. |
-| Permissions | Internal pilot only; redistribution unverified. |
-| Integration | Branch-bound pilot build/verify, external index, no per-query pinned hash check; coordinate provisioning and adapter tests. |
-| Core | AM-19 invalid context crash and unreviewed prerequisite risk remain Ammar-owned. |
+61 active project PDFs are project-adapted/supplied sources, not independently verified official university documents. Preserve qualifications, particularly related-source shared overview for 0125220. Five limited profiles: 0142451, 0142453, 0142490, 0142491, 0142492. No current logistics, registration or eligibility from RAG. Source redistribution authorization unverified. Index and selector exact-byte pins require authorized provisioning; other dependencies/model weights not pinned. Cold startup and local Ollama availability may affect latency.
 
-## Hash and schema backlog
-51 matching active hashes; six recorded mismatches: 0112110, 0112120, 0112220, 0125130, 0125220, 0142492. Four missing/legacy active hashes: 0112212, 0112313, 0142210, 0142211. 19 legacy schema flags overall. Review original/active source versions and metadata semantics before correcting; do not blindly rehash. All ten hash exceptions remain blocked. Other identity, section flags, approval and missing-source issues remain in fresh audit/manifest/discrepancies.
-
-## Release gates
-No student-facing generation, no automatic ingestion expansion. Independent human exact-span review, blind bilingual benchmark including partial support, licensing/identity review, authorized trusted index handover, Agent adapter tests, post-merge regression, and explicit release decision required. Pilot handoff is not production readiness.
+Release gates: authorized source access, independent human review of relevance/coverage and factual accuracy, reliable unsupported/mixed handling, explicit approval, Agent/UI non-disclosure tests, post-merge regression. Until then no student-facing academic answer. Core remains authoritative. See current API handoff for implementation. Historical Core issues require Ammar's own verification; this work makes no claim they are resolved.
