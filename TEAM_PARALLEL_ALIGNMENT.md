@@ -1,8 +1,8 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-11-27 (exact RG08 index/runtime verified locally)
+**Last verified:** 2026-12-01 (PR #12 exact-head review and regression gate)
 **Working branch:** `integration/Ammar`
-**Integration HEAD:** `fe83818` (`origin/integration/Ammar`)
+**Integration HEAD:** `6fe042c` (`origin/integration/Ammar`)
 **Main base:** `origin/main` at `e715275`; release integration remains pending
 
 This is a compact resume reference, not proof that a feature works. Re-run the
@@ -12,7 +12,7 @@ baseline commands and inspect code before relying on any entry.
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
-| Ammar | `integration/Ammar` -> `fe83818` | Local and remote integration match; Ammar-owned verification/status documents remain uncommitted. |
+| Ammar | `integration/Ammar` -> `6fe042c` | Local and remote integration match; PR #11 is merged. Current review/status documentation is local and uncommitted. |
 | Ammar | `origin/main` -> `e715275` | Stable base; do not edit directly. |
 | Khaled | `origin/feat/khaled-data-rag` -> `bc497e3` | Historical data delivery; PR #5 merged. |
 | Khaled | `origin/feat/khaled-course-matcher-rag` -> `bf3c1a1` | RG-07 source branch; PR #6 is merged into integration. |
@@ -20,11 +20,14 @@ baseline commands and inspect code before relying on any entry.
 | Khaled | `origin/feat/khaled-syllabus-rag` -> `7a0a4bc` | PR #9 merged into integration as `7c34e7d`. |
 | Khaled | `origin/feat/khaled-rag-full-corpus` -> `53de8e1` | PR #10 merged into integration as `fe83818`; this branch includes PR #9. |
 | Abdullah | `origin/feat/abdullah-agent-integration` -> `46fe613` | PR #7 merged into integration at `3b0e372`; current Agent boundary is covered by synthetic tests. |
+| Abdullah | `origin/feat/abdullah-rg08-integration` -> `96cb2ca` | PR #12 targets integration and remains open/draft. Ammar submitted `REQUEST_CHANGES`; do not integrate this head. |
 | Abdullah | `origin/feat/abdullah-agent` -> `c3e111a` | Older WIP branch with unreviewed/divergent Agent and demo/data changes; do not integrate silently. |
 | Abdullah | `origin/feat/abdullah-agent-pr` -> `2cf3267` | Historical branch; no current integration action. |
 
-GitHub status: PRs #9 and #10 are closed and merged into `integration/Ammar`.
-No GitHub CI checks were reported on their reviewed heads.
+GitHub status: PRs #9, #10, and #11 are closed and merged into
+`integration/Ammar`. PR #12 is the only open PR; it is a draft with requested
+changes. No GitHub Actions run exists for its head; only Devin Review reports
+success.
 
 ## Verified interfaces and ownership
 
@@ -54,6 +57,11 @@ No GitHub CI checks were reported on their reviewed heads.
   shared tests, and integration documentation; no Ammar-owned Core or contract
   files were changed. Do not duplicate the Matcher, Agent, or future RAG in
   Ammar-owned modules.
+- PR #12 does not change Core, contracts, Knowledge, plan data, or dependencies.
+  Its adapter otherwise preserves Core authority and blocks raw RG08 evidence
+  from Agent state, but three exact-head probes fail: comparison wording can
+  omit a second course, a preceding second course can be ignored, and an older
+  checkpoint without `last_student_message_id` can replay on an empty turn.
 
 ## PR #9 and #10 integration evidence
 
@@ -82,29 +90,36 @@ No GitHub CI checks were reported on their reviewed heads.
 
 - Khaled: exact evaluated index is provisioned and its rebuild mismatch is
   explained. Source authorization and independent semantic review remain.
-- Abdullah: use `data/knowledge/RG08_API_HANDOFF.md` to implement an Agent
-  adapter with synthetic tests. Keep evidence candidates in internal review
-  state and delegate registration questions to Core.
+- Abdullah: fix PR #12 compound/comparison detection and legacy-checkpoint
+  replay, add Arabic/English and pre-existing-checkpoint regressions, and keep
+  the PR draft until Ammar re-reviews the new exact head.
 - RG-08 remains an internal engineering integration. Source permissions,
   independent human evidence review and a blind benchmark remain release gates.
 - UI technology and ownership are undecided; no UI implementation is authorized.
 - A final release audit and release PR to `main` are still pending.
 
-Next integration task: Abdullah's Agent adapter and synthetic Core-routing,
-failure, and evidence non-disclosure tests using the verified local index.
+Next integration task: re-review Abdullah's corrected PR #12. Do not merge the
+current `96cb2ca` head.
 
 ## Verification and workflow assets
 
 - Baseline checks: `git status --short --branch`, `git branch -vv`,
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
   `git diff --name-status origin/main...HEAD`.
-- Current full suite: `python -m pytest -q` -> 332 passed on `fe83818`.
-- Focused API/pipeline suite: 47 passed; live bilingual/routing smoke passed.
+- Current integration full suite: `rtk pytest -q` -> 332 passed on `6fe042c`.
+- PR #12 exact head: 215 focused and 404 full tests passed; compile, diff-check,
+  isolated dependency check, and merge-tree simulation passed. These suites do
+  not cover the three reproduced blockers.
+- Focused API/pipeline suite: 47 passed. The current PR #12 adapter first failed
+  closed on `generation_unavailable`; after local Ollama startup, the same real
+  evaluated-index case returned the fixed safe `review_required` projection
+  without exposing evidence. Live DeepSeek was not run.
 - Project-local skills used: `registerguard-alignment` and
   `registerguard-regression`; no skill files changed.
 - GitHub connector was used for PR metadata, reviews and merges. No new MCP
   configuration was made.
 
-**Integration status:** PRs #9 and #10 are MERGED into `integration/Ammar`.
-**DO NOT MERGE TO `main` YET**: Agent integration, Core issues, source review
-and release audit remain open.
+**Integration status:** PRs #9, #10, and #11 are MERGED into
+`integration/Ammar`; PR #12 is **NOT MERGED**.
+**DO NOT MERGE PR #12 OR MERGE TO `main` YET**: Agent routing blockers, Core
+issues, source review, UI decisions, and release audit remain open.

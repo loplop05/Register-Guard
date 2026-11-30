@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-11-27 (Asia/Amman)
+Updated: 2026-12-01 (Asia/Amman)
 
 ## KI-001 — Direct Core malformed academic context crash
 
@@ -36,9 +36,9 @@ Updated: 2026-11-27 (Asia/Amman)
 
 ## KI-004 — Release blockers remain open
 
-- RG-08 is integrated and the exact index works locally, but the Agent adapter,
-  independent semantic/source review, and student-facing non-disclosure review
-  remain open.
+- RG-08 is integrated and the exact index works locally, but Agent adapter PR
+  #12 is blocked by review findings. Independent semantic/source review and
+  student-facing non-disclosure review also remain open.
 - UI technology and ownership are undecided.
 - No final release audit or reviewed PR to `main` exists.
 - These are project state blockers, not defects in the deterministic Core.
@@ -53,3 +53,27 @@ Updated: 2026-11-27 (Asia/Amman)
 - Workaround: use the exact evaluated index. Do not change API pins or silently
   republish a local rebuild. If rebuild reproducibility is later required,
   coordinate line-ending attributes with Khaled first.
+
+## KI-006 — PR #12 can omit a second syllabus course
+
+- Status: Confirmed on PR #12 head `96cb2ca`; not integrated.
+- Reproduction: use a one-operation syllabus candidate for `أخلاقيات المهنة`
+  with either `مقارنة بمعالجة اللغات الطبيعية` after it or the second course
+  before the selected reference.
+- Result: KnowledgeAPI is called for `0114150` and the second requested course
+  is not clarified or represented in the outcome.
+- Risk: requested work is silently omitted even though the fixed response does
+  not leak evidence or alter Core status.
+- Owner: Abdullah Agent. Keep PR #12 draft, add deterministic compound-course
+  handling plus Arabic/English assembled-graph regressions, then re-review.
+
+## KI-007 — PR #12 can replay a legacy checkpoint on an empty turn
+
+- Status: Confirmed on PR #12 head `96cb2ca`; not integrated.
+- Reproduction: seed a checkpoint with a prior HumanMessage but without the new
+  private `last_student_message_id`, then invoke the graph with no new message.
+- Result: Request Understanding and KnowledgeAPI run again for the old message.
+- Risk: a pre-existing or reconstructed checkpoint can repeat work and incur a
+  duplicate internal query after upgrade.
+- Owner: Abdullah Agent. Handle or explicitly migrate/discard older checkpoint
+  state and add a regression before integration.

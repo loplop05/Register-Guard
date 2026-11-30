@@ -49,3 +49,25 @@
   merge, or release action was performed.
 - Ammar later explicitly approved publication to `integration/Ammar`; the
   verified documentation/status scope was committed and opened as PR #11.
+
+## 2026-12-01 — AM-21 — Review PR #12 RG08 Agent adapter
+
+- Refreshed Git and GitHub. Clean local/remote `integration/Ammar` matched at
+  `6fe042c`; PR #12 head `96cb2ca` targeted that exact base and remained draft.
+- Reviewed the seven-file Agent/test diff, ownership, public interfaces,
+  KnowledgeAPI envelope, Core authority, checkpoint behavior, and evidence
+  non-disclosure. No Core, contract, Knowledge, data, or dependency file changed.
+- Exact-head verification passed: 215 focused and 404 full tests, compilation,
+  diff check, isolated dependency check, and merge-tree conflict simulation.
+- Real evaluated-index smoke first failed closed on `generation_unavailable`.
+  After local Ollama startup, the same approved evaluation case returned the
+  fixed safe `review_required` projection; no evidence or internal reason
+  crossed the adapter. Live DeepSeek was not run.
+- Reproduced three missing cases: comparative wording can omit a second course,
+  a preceding second course can be ignored, and a checkpoint without the new
+  private message ID can replay on an empty invocation.
+- Submitted GitHub `REQUEST_CHANGES` review `6120670337` and follow-up comment
+  `7292152240`. PR #12 was not marked ready or merged; no teammate files,
+  commits, pushes, or branch history were changed.
+- Next: Abdullah fixes and tests the three cases; Ammar re-reviews the new head
+  before any integration.

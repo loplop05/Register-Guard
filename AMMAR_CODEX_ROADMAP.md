@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-11-27 (PRs #9 and #10 merged into integration; post-merge checks verified)
+**Status baseline:** 2026-12-01 (PR #11 merged; PR #12 reviewed and blocked before integration)
 
 ## 1. Mission
 
@@ -19,9 +19,9 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Post-merge integration baseline: **332 passed**; focused API/pipeline: **47 passed**; live bilingual smoke passed |
-| Agent                 | PR #7 merged and reviewed; full LangGraph smoke passes with controlled fake models  |
-| Evidence/RAG          | PRs #9 and #10 integrated; exact evaluated index and selector verified locally; internal live API smoke passed |
+| Tests                 | Current integration baseline: **332 passed**; PR #12 exact head: **215 focused / 404 full passed**, but a separate review probe reproduced blockers |
+| Agent                 | PR #7 merged; PR #12 RG08 adapter remains a draft with requested changes and is **not integrated** |
+| Evidence/RAG          | PRs #9, #10, and #11 integrated; exact evaluated index/selector verified; PR #12 live adapter returned safe `review_required` after local Ollama startup |
 | UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
 | Release               | Newer integration work is **not merged into `main`**                         |
 
@@ -76,6 +76,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-06 — Review Khaled's RG-08 work.** PRs #9 and #10 reviewed and merged into `integration/Ammar` on 2026-11-27. Structural provenance and course isolation tests pass for the internal API; exact evaluated index provisioning and independent semantic review remain later gates.
 - [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
 - [X] **AM-08 — End-to-end backend test.** Tested `student input -> matching -> Agent -> Core -> explanation/report` with valid, blocked, and `needs_review` cases using synthetic data and controlled fake models. Advisor claims cannot change Core status; live DeepSeek and RG-08 remain outside this test.
+- [ ] **AM-21 — Review and integrate Abdullah's RG08 Agent adapter.** **BLOCKED:** PR #12 at `96cb2ca` is mergeable but remains a draft. Exact-head tests pass, but review probes reproduced compound-course omission and legacy-checkpoint replay. A formal `REQUEST_CHANGES` review was submitted; do not integrate until Abdullah fixes and tests both cases and Ammar re-reviews the new head.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
@@ -86,7 +87,7 @@ If an item is already supported by fresh evidence, mark it DONE and cite the evi
 | Owner                     | Waiting for                                                                        | Ammar's action                                       |
 | ------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **Khaled**          | Exact evaluated index delivered; line-ending rebuild mismatch confirmed. Source authorization and independent evidence review remain | Keep the evaluated artifact internal and coordinate semantic/source review |
-| **Abdullah**        | Add a safe Agent adapter to the internal Knowledge API, with synthetic routing and non-disclosure tests | Use `data/knowledge/RG08_API_HANDOFF.md`; keep evidence internal |
+| **Abdullah**        | Correct PR #12 compound-course detection and legacy-checkpoint replay, then rerun exact-head gates | Keep the PR draft; add Arabic/English comparison and pre-existing-checkpoint regressions |
 | **UI owner / team** | UI technology and ownership decision                                               | Keep Core contracts ready; no UI implementation yet  |
 
 After any teammate PR, compare **branch + target + changed files + contracts + dependencies + tests + source safety**. Never infer "merged" from "pushed".
@@ -986,5 +987,18 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Blockers:** The separately named final handoff ZIP was not found; Agent adapter/tests, source authorization, independent evidence review, UI safety, and release audit remain open.
 - **Merge:** **DO NOT MERGE TO `main` YET**. This is local integration provisioning, not student-facing approval.
 - **Next:** Abdullah implements the adapter and synthetic non-disclosure/Core-routing tests; Ammar reviews before AM-10.
+
+### 2026-12-01 - AM-21 - Review Abdullah PR #12 RG08 Agent adapter
+
+- **Branch/PR:** Clean `integration/Ammar` at `6fe042c`, matching origin; PR #12 head `96cb2ca` targets that exact base and remains open/draft.
+- **Status:** REVIEWED and **BLOCKED BEFORE INTEGRATION**. GitHub review `6120670337` requested changes; follow-up comment `7292152240` records two additional exact-head reproductions. No merge, commit, push, or teammate-file edit was performed.
+- **Reviewed scope:** Five Abdullah-owned Agent files and two shared synthetic test files (1,132 additions / 34 deletions). No Core, contract, Knowledge, data, requirement, or root-configuration change; merge-tree simulation had no conflicts.
+- **Verified safety:** RAG cannot create or override a deterministic Core status. The adapter validates seven-digit ASCII IDs, bounded questions, the exact internal API envelope, and returns only fixed actions/messages; raw evidence, profile context, diagnostic reasons, and exceptions do not enter Agent state or output.
+- **Blockers reproduced:** Comparative wording (`مقارنة`) and a second course placed before the selected reference can call KnowledgeAPI for only one course instead of clarifying. A checkpoint without the new private `last_student_message_id` can replay its last HumanMessage on an empty invocation. These contradict the PR's stated multi-course/replay fixes.
+- **Tests:** Integration baseline `rtk pytest -q` - PASS (332). PR head focused gate - PASS (215); full suite - PASS (404); `compileall`, `git diff --check`, isolated `.venv` `pip check`, and merge-tree simulation - PASS. The real evaluated index first returned `generation_unavailable` while Ollama was unavailable and the adapter failed closed; after local Ollama startup, the same approved evaluation case returned the fixed safe `review_required` projection with no evidence leak. Live DeepSeek - NOT RUN.
+- **GitHub:** PR #12 had no Actions run or prior human review; only Devin Review reported success. The Ammar Python workflow is not present on the integration branch, so local exact-head evidence was required.
+- **Team impact:** Abdullah owns the required implementation fix. Khaled's KnowledgeAPI and Ammar's Core/contracts remain unchanged. PR #12 must be re-reviewed at its new exact head before any integration.
+- **Merge:** **DO NOT MERGE YET** into `integration/Ammar`; consequently **DO NOT MERGE TO `main`**.
+- **Next:** Abdullah fixes the three reproduced boundary cases and reruns the gates. Ammar then refreshes GitHub state, reviews the new diff, reruns exact-head and post-merge regressions, and only then decides on integration.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
