@@ -1,5 +1,6 @@
 """Full offline-testable LangGraph assembly for RegisterGuard."""
 
+from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
@@ -25,7 +26,9 @@ from src.agent.intake import (
     normalize_course_ids_tool,
     route_after_agent,
 )
+from src.agent.knowledge_adapter import query_course_content
 from src.agent.request_understanding import (
+    _reset_request_results,
     execute_catalog_operations,
     resolve_understood_request,
     route_after_request_resolution,
@@ -41,6 +44,48 @@ from src.agent.student_advisor import (
 
 
 MAX_ADVISOR_GRAPH_STEPS = 30
+
+
+class _AdvisorGraphState(AdvisorState, total=False):
+    last_student_message_id: str
+
+
+def _understand_current_turn(state: _AdvisorGraphState) -> dict[str, object]:
+    """Only start a new turn for an unprocessed student message."""
+    messages = state.get("messages") or []
+    latest = messages[-1] if messages else None
+    if (
+        isinstance(latest, HumanMessage)
+        and latest.id
+        and latest.id != state.get("last_student_message_id")
+        and isinstance(latest.content, str)
+        and latest.content.strip()
+    ):
+        return {
+            **understand_student_request(state),
+            "last_student_message_id": latest.id,
+        }
+
+    pending = (
+        state.get("clarification_question")
+        if state.get("intake_status") == "needs_clarification"
+        else None
+    )
+    update = {
+        **_reset_request_results(state),
+        "request_understanding_status": "needs_clarification",
+        "request_understanding_error": None,
+        "intake_status": "needs_clarification",
+        "needs_clarification": True,
+        "clarification_question": pending or "ابعث رسالة جديدة عشان أقدر أساعدك.",
+    }
+    if pending is None:
+        update.update({
+            "active_request_messages": [],
+            "requested_course_operations": [],
+            "request_understanding_candidate": None,
+        })
+    return update
 
 
 def route_after_intake_extraction(state: AdvisorState) -> str:
@@ -64,14 +109,61 @@ def route_after_core(state: AdvisorState) -> str:
     return "advisor_fallback"
 
 
-def build_advisor_graph(*, checkpointer=None):
+def _answer_knowledge_content(state: AdvisorState, knowledge) -> dict[str, object]:
+    """Finish a resolved syllabus request using only the safe adapter projection."""
+    operation = state["resolved_course_operations"][0]
+    query = operation["syllabus_query"]
+    result = query_course_content(
+        knowledge, operation["canonical_course_id"], query["question"], query["language"]
+    )
+    action = result["action"]
+    answer = result["message"]
+    if action == "delegate_core":
+        # Only the established Intake route may prepare student facts for Core.
+        answer = (
+            "Please send a separate registration question with your completed courses."
+            if query["language"] == "en"
+            else "ابعث سؤال التسجيل برسالة منفصلة واذكر المواد اللي أنهيتها."
+        )
+    if action in {"clarify_input", "delegate_core"}:
+        status = "needs_clarification"
+    elif action in {"review_required", "limited_profile"}:
+        status = "blocked"
+    else:
+        status = "error"
+    update = {
+        "answer": answer,
+        "course_operation_outcomes": [
+            {
+                **state["course_operation_outcomes"][0],
+                "status": status,
+                "reason_code": action,
+            }
+        ],
+    }
+    if status == "needs_clarification":
+        update.update({
+            "request_understanding_status": "needs_clarification",
+            "intake_status": "needs_clarification",
+            "needs_clarification": True,
+            "clarification_question": answer,
+        })
+    return update
+
+
+def build_advisor_graph(*, checkpointer=None, knowledge=None):
     """Compile the full Intake → Core → Advisor workflow."""
 
-    builder = StateGraph(AdvisorState)
+    builder = StateGraph(
+        _AdvisorGraphState, input_schema=AdvisorState, output_schema=AdvisorState
+    )
 
     builder.add_node("classify_intent", classify_advisor_intent)
-    builder.add_node("understand_request", understand_student_request)
+    builder.add_node("understand_request", _understand_current_turn)
     builder.add_node("resolve_request", resolve_understood_request)
+    builder.add_node(
+        "knowledge_content", lambda state: _answer_knowledge_content(state, knowledge)
+    )
     builder.add_node("catalog_operations", execute_catalog_operations)
     builder.add_node("intake_agent", call_intake_model)
     builder.add_node(
@@ -115,6 +207,7 @@ def build_advisor_graph(*, checkpointer=None):
         route_after_request_resolution,
         {
             "core": "core",
+            "knowledge_content": "knowledge_content",
             "catalog_operations": "catalog_operations",
             "advisor_fallback": "advisor_fallback",
         },
@@ -189,6 +282,7 @@ def build_advisor_graph(*, checkpointer=None):
         },
     )
     builder.add_edge("render_advisor", END)
+    builder.add_edge("knowledge_content", END)
     builder.add_edge("advisor_fallback", END)
 
     memory = checkpointer if checkpointer is not None else InMemorySaver()
