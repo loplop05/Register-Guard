@@ -10,6 +10,7 @@ from src.agent import workflow
 from src.agent.request_understanding import RequestUnderstanding
 from src.agent.state import AdvisorState
 from src.core.catalog import load_catalog
+from src.knowledge.course_matcher import match_course
 
 
 COURSE_ID = "0114150"
@@ -411,6 +412,7 @@ def test_omitted_course_in_comparison_or_list_requires_clarification(
     [
         ("مهارات الاتصال وأخلاقيات المهنة", "شو مواضيع مادة مهارات الاتصال وأخلاقيات المهنة؟", "ar"),
         (COURSE_REFERENCE, "محتوى المادة: أخلاقيات المهنة؟", "ar"),
+        (COURSE_ID, f"What topics does {COURSE_ID} cover about how to compare privacy frameworks?", "en"),
         ("Communication Skills and Professional Ethics",
          "What topics are taught in Communication Skills and Professional Ethics about NLP?", "en"),
         ("Communication Skills and Professional Ethics",
@@ -433,6 +435,93 @@ def test_single_course_syllabus_with_conjunction_topic_or_colon_is_allowed(
     graph.invoke(turn(question), THREAD)
 
     assert api.calls == [(COURSE_ID, question, language)]
+
+
+@pytest.mark.parametrize("reverse", [False, True], ids=["a-first", "b-first"])
+@pytest.mark.parametrize("omits_second", [False, True], ids=["both-ops", "one-op"])
+@pytest.mark.parametrize(
+    ("question_template", "references"),
+    [
+        pytest.param("شو الفرق بين {a} و{b}؟",
+                     (COURSE_REFERENCE, "معالجة اللغات الطبيعية"), id="ar-live-difference"),
+        pytest.param("ما الفرق بين {a} و{b}؟",
+                     (COURSE_ID, "0142441"), id="ar-difference-by-id"),
+        pytest.param("اعمل مقارنة بين {a} و{b}؟",
+                     (COURSE_REFERENCE, "معالجة اللغات الطبيعية"), id="ar-comparison"),
+        pytest.param("قارن مواضيع {a} مقابل {b}.",
+                     (COURSE_REFERENCE, "معالجة اللغات الطبيعية"), id="ar-versus"),
+        pytest.param("What is the difference between {a} and {b}?",
+                     ("Communication Skills and Professional Ethics", "Natural Language Processing"),
+                     id="en-difference"),
+        pytest.param("Compare {a} with {b}.",
+                     ("Communication Skills and Professional Ethics", "Natural Language Processing"),
+                     id="en-compare"),
+        pytest.param("{a} compared with {b}?", (COURSE_ID, "0142441"), id="en-compared-with"),
+        pytest.param("{a} compared to {b}?", (COURSE_ID, "0142441"), id="en-compared-to"),
+        pytest.param("{a} versus {b}?", (COURSE_ID, "0142441"), id="en-versus"),
+        pytest.param("{a} vs. {b}?", (COURSE_ID, "0142441"), id="en-vs"),
+    ],
+)
+def test_course_comparison_without_syllabus_stops_before_tools(
+    monkeypatch, reverse, omits_second, question_template, references
+):
+    # A spelling failure must not make a comparison regression pass.
+    for reference, expected_id in zip(references, (COURSE_ID, "0142441"), strict=True):
+        match = match_course(reference)
+        assert match["status"] == "matched"
+        assert match["course_id"] == expected_id
+    a, b = references[::-1] if reverse else references
+    proposal = candidate(*(
+        ("course_information", ref) for ref in ((a,) if omits_second else (a, b))
+    ))
+    assert proposal.syllabus_request is None
+    api = FakeKnowledgeAPI()
+    graph, _, advisor, core_calls = make_graph(
+        monkeypatch,
+        [proposal],
+        knowledge=api,
+        advisor_responses=[tool_call(
+            "lookup_course_details_tool", {"course_id": COURSE_ID}
+        )],
+    )
+
+    values = list(graph.stream(
+        turn(question_template.format(a=a, b=b)), THREAD,
+        stream_mode=["updates", "values"],
+    ))
+    visited = {node for mode, item in values if mode == "updates" for node in item}
+    result = values[-1][1]
+
+    assert visited == {"understand_request", "resolve_request", "advisor_fallback"}
+    assert api.calls == advisor.calls == core_calls == []
+    assert result["request_understanding_status"] == "needs_clarification"
+    assert result["intake_status"] == "needs_clarification"
+    assert result["needs_clarification"] is True
+    assert result["allowed_catalog_course_ids"] == []
+    assert result["resolved_course_operations"] == []
+    assert all(outcome["status"] == "needs_clarification"
+               for outcome in result["course_operation_outcomes"])
+
+
+def test_listing_two_courses_can_still_route_to_catalog(monkeypatch):
+    course_ids = [COURSE_ID, "0142441"]
+    api = FakeKnowledgeAPI()
+    graph, _, _, core_calls = make_graph(
+        monkeypatch,
+        [candidate(*(("course_information", course_id) for course_id in course_ids))],
+        knowledge=api,
+        advisor_responses=[tool_call("lookup_course_details_tool", {"course_id": COURSE_ID})],
+    )
+
+    chunks = list(graph.stream(
+        turn(f"List the Catalog details for {course_ids[0]} and {course_ids[1]}."),
+        THREAD, stream_mode=["updates", "values"],
+    ))
+    visited = {node for mode, item in chunks if mode == "updates" for node in item}
+
+    assert {"catalog_operations", "advisor_tools"} <= visited
+    assert chunks[-1][1]["allowed_catalog_course_ids"] == course_ids
+    assert api.calls == core_calls == []
 
 
 def test_empty_invocation_does_not_replay_checkpointed_human_message(monkeypatch):

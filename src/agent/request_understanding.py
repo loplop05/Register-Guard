@@ -527,6 +527,44 @@ def _latest_student_text(state: object) -> str:
     raise ValueError("No plain-text student message is available.")
 
 
+_COURSE_COMPARISON = re.compile(
+    r"\b(?:difference\s+between|compare|compared\s+(?:with|to)|versus|vs)\b|"
+    r"(?<!\w)و?(?:شو\s+الفرق|الفرق\s+بين|قارن|ب?(?:ال)?(?:مقارنة|مقابل))(?!\w)",
+    re.IGNORECASE,
+)
+
+
+def _compares_multiple_courses(text: str) -> bool:
+    if not _COURSE_COMPARISON.search(text):
+        return False
+
+    from src.agent.completed_course_grounding import _DIGITS, _reviewed_forms
+
+    # Keep full names intact, including conjunctions. Only count distinct
+    # course IDs confirmed by the Matcher, even if the student repeats an alias.
+    surfaces = {
+        " ".join(surface.split())
+        for forms in _reviewed_forms().values()
+        for surface in forms
+    }
+    alternatives = "|".join(
+        r"\s+".join(map(re.escape, surface.split()))
+        for surface in sorted(surfaces, key=lambda surface: (-len(surface), surface))
+    )
+    if not alternatives:
+        return False
+    # A lazy optional waw allows attached conjunctions and prefers the full name.
+    references = re.compile(rf"(?<!\w)و??({alternatives})(?!\w)", re.IGNORECASE)
+    course_ids = set()
+    for reference in references.finditer(text.translate(_DIGITS)):
+        match = match_course(reference.group(1))
+        if match["status"] == "matched":
+            course_ids.add(match["course_id"])
+            if len(course_ids) > 1:
+                return True
+    return False
+
+
 _SYLLABUS_CONTENT = re.compile(
     r"\b(?:syllabus|syllabi|(?:course|academic) content|topics?|learning outcomes|"
     r"what (?:does .+ cover|is taught))\b|"
@@ -573,7 +611,7 @@ def _has_course_reference_at_end(clause: str) -> bool:
     return any(_matches_course_reference(" ".join(words[start:])) for start in range(len(words)))
 
 
-def _syllabus_clarification(
+def _clarify_course_operations(
     operations: list[RequestedCourseOperation], question: str
 ) -> dict[str, object]:
     return {
@@ -727,7 +765,7 @@ def understand_student_request(state: object) -> dict[str, object]:
             ):
                 return {
                     **_reset_request_results(state_mapping),
-                    **_syllabus_clarification(
+                    **_clarify_course_operations(
                         operations, "أعد إرسال سؤال المحتوى واسم المادة بنفس الرسالة."
                     ),
                 }
@@ -824,13 +862,24 @@ def resolve_understood_request(state: object) -> dict[str, object]:
             RequestedCourseOperation.model_validate(item)
             for item in state_mapping.get("requested_course_operations") or []
         ]
+        messages = state_mapping.get("messages") or []
+        latest = messages[-1] if messages else None
+        if (
+            isinstance(latest, HumanMessage)
+            and isinstance(latest.content, str)
+            and _compares_multiple_courses(latest.content)
+        ):
+            return _clarify_course_operations(
+                operations, "اسأل عن كل مادة برسالة منفصلة عشان أقدر أساعدك."
+            )
+
         syllabus = candidate.syllabus_request
         if syllabus is not None:
             question = _syllabus_clarification_question(
                 syllabus, operations, state_mapping
             )
             if question is not None:
-                return _syllabus_clarification(operations, question)
+                return _clarify_course_operations(operations, question)
         if candidate.needs_clarification or unresolved_operations(operations):
             return {
                 "request_understanding_status": "needs_clarification",
