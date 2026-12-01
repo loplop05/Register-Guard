@@ -3,9 +3,12 @@ import threading
 
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
 
 from src.agent import workflow
 from src.agent.request_understanding import RequestUnderstanding
+from src.agent.state import AdvisorState
 from src.core.catalog import load_catalog
 
 
@@ -76,7 +79,7 @@ def syllabus(question=QUESTION, reference=COURSE_REFERENCE, *, scope="standalone
     }
 
 
-def make_graph(monkeypatch, candidates, *, knowledge=None, advisor_responses=()):
+def make_graph(monkeypatch, candidates, *, knowledge=None, advisor_responses=(), checkpointer=None):
     understanding = FakeModel(candidates)
     advisor = FakeModel(advisor_responses)
     core_calls = []
@@ -89,7 +92,8 @@ def make_graph(monkeypatch, candidates, *, knowledge=None, advisor_responses=())
     monkeypatch.setattr("src.agent.intake.get_llm", lambda: understanding)
     monkeypatch.setattr("src.agent.advisor_nodes.get_llm", lambda: advisor)
     monkeypatch.setattr(workflow, "run_core_for_ready_intake", record_core)
-    return workflow.build_advisor_graph(knowledge=knowledge), understanding, advisor, core_calls
+    graph = workflow.build_advisor_graph(knowledge=knowledge, checkpointer=checkpointer)
+    return graph, understanding, advisor, core_calls
 
 
 def turn(text):
@@ -357,15 +361,63 @@ def test_omitted_second_course_requires_clarification(monkeypatch, separator):
     assert result["course_operation_outcomes"][0]["status"] == "needs_clarification"
 
 
+@pytest.mark.parametrize("selected_first", [True, False])
+@pytest.mark.parametrize(
+    ("template", "separator", "selected", "omitted", "language"),
+    [
+        ("شو مواضيع مادة {first}{separator}{second}؟", " مقارنة مع ", COURSE_REFERENCE, "معالجة اللغات الطبيعية", "ar"),
+        ("شو مواضيع مادة {first}{separator}{second}؟", " مقارنة ب", COURSE_REFERENCE, "معالجة اللغات الطبيعية", "ar"),
+        ("شو مواضيع مادة {first}{separator}{second}؟", " مقابل ", COURSE_REFERENCE, "معالجة اللغات الطبيعية", "ar"),
+        ("شو مواضيع مادة {first}{separator}{second}؟", " و", COURSE_REFERENCE, "معالجة اللغات الطبيعية", "ar"),
+        ("شو مواضيع مادة {first}{separator}{second}؟", " ", COURSE_REFERENCE, "معالجة اللغات الطبيعية", "ar"),
+        ("{first}{separator}شو مواضيع {second}؟", ": ", COURSE_REFERENCE, "معالجة اللغات الطبيعية", "ar"),
+        *[
+            (
+                "What topics are taught in {first}{separator}{second}?",
+                f" {word} ",
+                "Communication Skills and Professional Ethics",
+                "Natural Language Processing",
+                "en",
+            )
+            for word in ("compared with", "compared to", "versus", "vs", "vs.")
+        ],
+    ],
+)
+def test_omitted_course_in_comparison_or_list_requires_clarification(
+    monkeypatch, selected_first, template, separator, selected, omitted, language
+):
+    first, second = (selected, omitted) if selected_first else (omitted, selected)
+    question = template.format(first=first, separator=separator, second=second)
+    api = FakeKnowledgeAPI("profile_only")
+    graph, _, advisor, core_calls = make_graph(
+        monkeypatch,
+        [candidate(
+            ("course_information", selected),
+            syllabus=syllabus(question=question, reference=selected, language=language),
+        )],
+        knowledge=api,
+    )
+
+    result = graph.invoke(turn(question), THREAD)
+
+    assert api.calls == advisor.calls == core_calls == []
+    assert result["request_understanding_status"] == "needs_clarification"
+    assert result["needs_clarification"] is True
+    assert result["course_operation_outcomes"][0]["status"] == "needs_clarification"
+
+
 @pytest.mark.parametrize(
     ("reference", "question", "language"),
     [
         ("مهارات الاتصال وأخلاقيات المهنة", "شو مواضيع مادة مهارات الاتصال وأخلاقيات المهنة؟", "ar"),
+        (COURSE_REFERENCE, "محتوى المادة: أخلاقيات المهنة؟", "ar"),
+        ("Communication Skills and Professional Ethics",
+         "What topics are taught in Communication Skills and Professional Ethics about NLP?", "en"),
         ("Communication Skills and Professional Ethics",
          "What topics are taught in Communication Skills and Professional Ethics?", "en"),
     ],
 )
-def test_conjunction_inside_single_matcher_course_name_is_allowed(
+def test_single_course_syllabus_with_conjunction_topic_or_colon_is_allowed(
     monkeypatch, reference, question, language
 ):
     api = FakeKnowledgeAPI("profile_only")
@@ -402,6 +454,67 @@ def test_empty_invocation_does_not_replay_checkpointed_human_message(monkeypatch
     repeated_text = graph.invoke(turn(QUESTION), THREAD)
     assert api.calls == [(COURSE_ID, QUESTION, "ar")] * 2
     assert repeated_text["course_operation_outcomes"][0]["reason_code"] == "unavailable"
+
+
+@pytest.mark.parametrize("route", ["knowledge_content", "core", "catalog_operations"])
+def test_legacy_checkpoint_cannot_replay_an_empty_turn(monkeypatch, route):
+    memory = InMemorySaver()
+    legacy = StateGraph(AdvisorState)
+    legacy.add_node("saved_turn", lambda state: {})
+    legacy.add_edge(START, "saved_turn")
+    legacy.add_edge("saved_turn", END)
+    legacy_graph = legacy.compile(checkpointer=memory)
+
+    question, proposed = {
+        "knowledge_content": (
+            QUESTION,
+            candidate(("course_information", COURSE_REFERENCE), syllabus=syllabus()),
+        ),
+        "core": (
+            "I have not completed any courses. Can I register for 0142231?",
+            candidate(("eligibility", "0142231"), completed_courses_explicitly_empty=True),
+        ),
+        "catalog_operations": (
+            f"How many credits is {COURSE_ID}?",
+            candidate(("course_information", COURSE_ID)),
+        ),
+    }[route]
+    legacy_graph.invoke({**turn(question), "intake_status": "ready"}, THREAD)
+    legacy_checkpoint = memory.get_tuple(THREAD).checkpoint
+    assert "last_student_message_id" not in legacy_checkpoint["channel_values"]
+    assert legacy_checkpoint["channel_values"]["messages"][-1].content == question
+    assert not legacy_graph.get_state(THREAD).next
+
+    api = FakeKnowledgeAPI("profile_only", "no_index")
+    newer_question = "What topics are taught in 0142231?"
+    newer_candidate = candidate(
+        ("course_information", "0142231"),
+        syllabus=syllabus(question=newer_question, reference="0142231", language="en"),
+    )
+    graph, understanding, advisor, core_calls = make_graph(
+        monkeypatch, [proposed, newer_candidate], knowledge=api, checkpointer=memory
+    )
+
+    for empty_input in (
+        {"messages": []},
+        {},
+        {"messages": [], "submitted_student_message_id": ""},
+    ):
+        steps = list(graph.stream(empty_input, THREAD))
+        visited = {node for step in steps for node in step}
+        assert visited.isdisjoint({"knowledge_content", "core", "catalog_operations", "advisor_tools"})
+        assert api.calls == advisor.calls == core_calls == understanding.calls == []
+        assert graph.get_state(THREAD).values["course_operation_outcomes"] == []
+
+    if route == "knowledge_content":
+        repeat = graph.invoke(turn(question), THREAD)
+        assert repeat["course_operation_outcomes"][0]["reason_code"] == "limited_profile"
+        assert api.calls == [(COURSE_ID, question, "ar")]
+
+        new = graph.invoke({"messages": [{"role": "user", "content": newer_question}]}, THREAD)
+        assert new["course_operation_outcomes"][0]["reason_code"] == "unavailable"
+        assert api.calls[-1] == ("0142231", newer_question, "en")
+        assert len(understanding.calls) == 2
 
 
 def test_unclear_turn_clears_resolved_results_but_retains_clarification_context(monkeypatch):

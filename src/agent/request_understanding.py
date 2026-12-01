@@ -536,8 +536,10 @@ _SYLLABUS_CONTENT = re.compile(
 _SYLLABUS_OTHER_WORK = re.compile(
     r"[,،;؛!?؟.\n]|(?<!\w)\d{7}(?!\w)|"
     r"\b(?:also|and|or|plus|as well as|credits?|prerequisites?|register|enroll|"
+    r"compared\s+(?:with|to)|versus|vs|"
     r"registration|eligibility|eligible|catalog|course name|course code)\b|"
     r"(?<!\w)(?:أو|او|و)(?!\w)|"
+    r"(?<!\w)و?ب?(?:ال)?(?:مقارنة|مقابل)(?!\w)|"
     r"(?:وكمان|كمان|وأيضًا|وأيضا|بالإضافة|وبدي|وهل|وبقدر|أسجل|اسجل|أنزل|انزل|"
     r"التسجيل|الساعات|المتطلبات|متطلبات|الأهلية|اسم المادة|رمز المادة)",
     re.IGNORECASE,
@@ -556,16 +558,19 @@ def _reset_request_results(state: dict, *, clear_warnings: bool = False) -> dict
     }
 
 
-def _may_reference_another_course(tail: str) -> bool:
-    if not tail:
+def _matches_course_reference(text: str) -> bool:
+    if not text:
         return False
-    # In Arabic a list conjunction can be attached directly to the next name.
-    if re.match(r"(?:و(?=\w)|مع\s+)", tail):
-        return True
     try:
-        return match_course(tail)["status"] != "not_found"
+        return match_course(text)["status"] != "not_found"
     except (TypeError, ValueError, OSError):
         return True
+
+
+def _has_course_reference_at_end(clause: str) -> bool:
+    # Bound Matcher reads while testing suffixes that could be complete names.
+    words = clause.rstrip(" \t.!?؟").rsplit(maxsplit=10)[-10:]
+    return any(_matches_course_reference(" ".join(words[start:])) for start in range(len(words)))
 
 
 def _syllabus_clarification(
@@ -617,13 +622,22 @@ def _syllabus_clarification_question(
     reference = re.compile(
         rf"(?<!\w){re.escape(syllabus.course_reference)}(?!\w)", re.IGNORECASE
     )
-    matches = list(reference.finditer(syllabus.question))
-    remainder = reference.sub(" ", syllabus.question)
-    if not matches or not _SYLLABUS_CONTENT.search(remainder):
+    sections = reference.split(latest.content.strip())
+    remainder = " ".join(sections)
+    if len(sections) == 1 or not _SYLLABUS_CONTENT.search(remainder):
         return "اذكر اسم المادة أو رمزها وسؤال المحتوى بنفس الرسالة."
-    if _SYLLABUS_OTHER_WORK.search(remainder.rstrip(" \t.!?؟")) or any(
-        _may_reference_another_course(syllabus.question[match.end():].strip(" \t.!?؟"))
-        for match in matches
+    tail, *later_clauses = re.split(r"[:：]", sections[-1])
+    other_clauses = [
+        clause for section in sections[:-1] for clause in re.split(r"[:：]", section)
+    ] + later_clauses
+    if (
+        _SYLLABUS_OTHER_WORK.search(remainder.rstrip(" \t.!?؟"))
+        # Arabic conjunctions may be attached to a name after the selected one.
+        or any(
+            re.match(r"(?:و(?=\w)|مع\s+)", section.lstrip()) for section in sections[1:]
+        )
+        or _matches_course_reference(tail.strip(" \t.!?؟"))
+        or any(_has_course_reference_at_end(clause) for clause in other_clauses)
     ):
         return "ابعث سؤال محتوى مادة واحدة برسالة منفصلة عن باقي الطلبات."
     return None

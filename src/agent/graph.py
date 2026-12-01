@@ -1,6 +1,9 @@
 """Full offline-testable LangGraph assembly for RegisterGuard."""
 
-from langchain_core.messages import HumanMessage
+from typing import Annotated
+
+from langchain_core.messages import HumanMessage, convert_to_messages
+from langgraph.channels import EphemeralValue
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
@@ -46,17 +49,36 @@ from src.agent.student_advisor import (
 MAX_ADVISOR_GRAPH_STEPS = 30
 
 
-class _AdvisorGraphState(AdvisorState, total=False):
+class _AdvisorGraphInput(AdvisorState, total=False):
+    submitted_student_message_id: Annotated[str | None, EphemeralValue]
+
+
+class _AdvisorGraphState(_AdvisorGraphInput, total=False):
     last_student_message_id: str
+
+
+def _with_submitted_student_message(payload: _AdvisorGraphInput) -> _AdvisorGraphInput:
+    """Mark the current input before messages are merged with checkpoint history."""
+    submitted_id = None
+    if messages := payload.get("messages"):
+        latest = messages[-1] if isinstance(messages, list) else messages
+        (message,) = convert_to_messages([latest])
+        if isinstance(message, HumanMessage):
+            # The reducer assigns an ID to a submitted message that lacks one.
+            submitted_id = message.id if message.id is not None else ""
+    return {**payload, "submitted_student_message_id": submitted_id}
 
 
 def _understand_current_turn(state: _AdvisorGraphState) -> dict[str, object]:
     """Only start a new turn for an unprocessed student message."""
     messages = state.get("messages") or []
     latest = messages[-1] if messages else None
+    submitted_id = state.get("submitted_student_message_id")
     if (
-        isinstance(latest, HumanMessage)
+        submitted_id is not None
+        and isinstance(latest, HumanMessage)
         and latest.id
+        and submitted_id in ("", latest.id)
         and latest.id != state.get("last_student_message_id")
         and isinstance(latest.content, str)
         and latest.content.strip()
@@ -155,7 +177,7 @@ def build_advisor_graph(*, checkpointer=None, knowledge=None):
     """Compile the full Intake → Core → Advisor workflow."""
 
     builder = StateGraph(
-        _AdvisorGraphState, input_schema=AdvisorState, output_schema=AdvisorState
+        _AdvisorGraphState, input_schema=_AdvisorGraphInput, output_schema=AdvisorState
     )
 
     builder.add_node("classify_intent", classify_advisor_intent)
@@ -287,4 +309,8 @@ def build_advisor_graph(*, checkpointer=None, knowledge=None):
 
     memory = checkpointer if checkpointer is not None else InMemorySaver()
     graph = builder.compile(checkpointer=memory)
+    # START's input mapper sees this invocation before add_messages restores
+    # history. Leave the compiled node's writers and routing intact.
+    start = graph.nodes[START].copy({"mapper": _with_submitted_student_message})
+    graph = graph.copy({"nodes": {**graph.nodes, START: start}})
     return graph.with_config({"recursion_limit": MAX_ADVISOR_GRAPH_STEPS})
