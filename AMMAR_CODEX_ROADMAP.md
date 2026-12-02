@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-03 (AM-24 PR #13 frontend handoff integrated locally; AM-23 Core input hardening verified; release to `main` remains pending)
+**Status baseline:** 2026-12-03 (AM-25 final Khaled RG08 handoff prepared on the synchronized integration baseline; release to `main` remains pending)
 
 ## 1. Mission
 
@@ -80,6 +80,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-22 — Close Ammar Core safety findings.** Added fail-closed validation for malformed direct `academic_context`, required verified completed prerequisite records, and added connected Core/adapter regressions. Focused suite: 108 passed; full suite: 485 passed.
 - [X] **AM-23 — Restore Core input fail-closed guards.** Reject malformed and unknown request IDs before eligibility or alternatives, handle unhashable academic-context values without crashing, and reject out-of-range placement scores for unrelated courses. Focused suite: 122 passed; full suite: 499 passed.
 - [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
+- [X] **AM-25 — Prepare Khaled's final RG08 synchronization handoff.** Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed the integration gate with finite acceptance criteria for source authorization, independent evidence review, blind/held-out evaluation, reproducibility, final tests, Agent runtime smoke, and frontend readiness. No Khaled-owned data/knowledge files were changed.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
@@ -89,7 +90,7 @@ If an item is already supported by fresh evidence, mark it DONE and cite the evi
 
 | Owner                     | Waiting for                                                                        | Ammar's action                                       |
 | ------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| **Khaled**          | Exact evaluated index delivered; line-ending rebuild mismatch confirmed. Source authorization and independent evidence review remain | Keep the evaluated artifact internal and coordinate semantic/source review |
+| **Khaled**          | Sync from the current `origin/integration/Ammar` baseline and complete K-1 through K-4 in [`docs/KHALED_FINAL_HANDOFF.md`](docs/KHALED_FINAL_HANDOFF.md) | Review source authorization, independent evidence, held-out benchmark, reproducibility, and final handoff without changing Core/Agent/UI |
 | **Abdullah**        | PR #12 is integrated and PR #13's handoff is locally integrated; update the feature branch from the current integration baseline and verify the real Agent-to-KnowledgeAPI smoke | Keep Agent changes isolated and coordinate any future contract changes |
 | **UI owner / team** | UI technology and ownership decision                                               | Keep Core contracts ready; no UI implementation yet  |
 
@@ -1046,5 +1047,14 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** Abdullah should update his feature branch from current `origin/integration/Ammar` before further Agent work and still needs the real Agent-to-KnowledgeAPI runtime smoke. UI technology, owner, transport, RG08 source authorization, independent evidence review, blind benchmark, and AM-10 release audit remain open.
 - **Merge:** **MERGE READY** for local integration into `integration/Ammar`; PR #13 itself remains an open/draft GitHub PR and was not merged remotely. **DO NOT MERGE TO `main` YET**.
 - **Next:** Decide the UI technology/owner/transport, coordinate Abdullah's runtime smoke, complete Khaled's evidence gates, then run AM-10 release audit.
+
+### 2026-12-03 - AM-25 - Prepare Khaled's final RG08 synchronization handoff
+
+- **Branch:** `integration/Ammar` at `5765916`, clean and matching `origin/integration/Ammar` before this documentation task.
+- **Status:** DONE for the Ammar-owned coordination package. Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed `docs/INTEGRATION_GATE_CHECKLIST.md` with finite K-1 through K-4 acceptance criteria and a precise definition of 100% backend readiness for starting frontend integration.
+- **Khaled scope:** source authorization, independent human evidence review, blind/held-out benchmark, exact index/environment reproducibility, final RG08 report updates, and verification of focused/full gates. Khaled-owned `data/**` and `src/knowledge/**` files were not changed.
+- **Team scope:** Abdullah's runtime smoke and the UI technology/owner/transport decision remain separate readiness checks. Frontend readiness is not student release approval and does not authorize a merge to `main`.
+- **Tests:** No runtime code changed. Baseline remains `python -m pytest -q` - PASS (499), `python -m compileall -q src tests` - PASS, and `git diff --check` - PASS from the current published baseline; the documentation changes require the final gate rerun after commit.
+- **Next:** Khaled syncs `origin/integration/Ammar`, completes K-1 through K-4, and returns exact evidence. Ammar then verifies the final gate before frontend integration starts.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

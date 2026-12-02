@@ -6,12 +6,14 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-02
-- Current branch: `integration/Ammar` at `02ed806`
+- Checked: 2026-12-03
+- Current branch: `integration/Ammar` at `5765916`
 - PRs #9-#12: reviewed and merged into `integration/Ammar`
+- PR #13: frontend-safe handoff integrated locally and published on the current baseline
 - RG-08 branch/API: integrated for internal, fail-closed use
-- Current local suite: 485 tests passed
-- AM-22 Core safety regressions: malformed context and unreviewed prerequisite
+- Current local suite: 499 tests passed
+- AM-23 Core safety regressions: malformed/unknown inputs, academic context,
+  and placement boundaries
   cases return structured `needs_review`
 
 ## Gate 1 - Basic review
@@ -58,6 +60,28 @@ Eligibility remains owned by the deterministic Core.
 - [ ] Retrieval errors produce safe warnings and no fabricated citations.
 - [ ] Indexes and source files are reviewed for size, permissions, and private data.
 
+## Gate 5 - Khaled finalization before frontend integration
+
+Use [`KHALED_FINAL_HANDOFF.md`](KHALED_FINAL_HANDOFF.md) as the owner checklist.
+
+- [ ] Source authorization and redistribution limits are recorded.
+- [ ] Independent human evidence review covers representative successes,
+  failures, B133, Arabic extraction, limited profiles, shared sources, and
+  unsupported/mixed requests.
+- [ ] A blind or held-out benchmark is complete and reports citation/locator
+  correctness, unsupported answers, Arabic/English results, and failures.
+- [ ] Exact evaluated index/selector hashes, environment, test counts,
+  limitations, and handoff are reproducible.
+- [ ] Focused RG08 tests, full synthetic regression, compilation, and diff
+  checks pass on the synchronized baseline.
+- [ ] Abdullah's real Agent-to-KnowledgeAPI smoke passes after final evidence
+  changes.
+- [ ] Ammar/team select frontend technology, owner, and transport.
+
+**Frontend readiness definition:** only after every Gate 5 item is verified may
+the team call the backend 100% ready to start frontend integration. This does
+not mean student-facing release approval or a release merge into `main`.
+
 ## Required verification commands
 
 Run the smallest relevant tests first, then the full gate:
@@ -80,6 +104,6 @@ Record the real result for every command. A zero-test run is not a pass.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
 Current decision: **DO NOT MERGE TO `main` YET**. The integration branch passes
-its local gates, but RG-08 source authorization and independent evidence review,
-real Agent-to-RG08 runtime smoke, UI transport/ownership decisions, stale
-documentation cleanup, and the final release audit remain incomplete.
+its local gates, but Khaled's final RG08 evidence gates, real Agent-to-RG08
+runtime smoke, UI transport/ownership decisions, and the final release audit
+remain incomplete.

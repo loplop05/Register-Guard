@@ -104,3 +104,17 @@
 - Remaining gates: UI technology/owner/transport, Abdullah's real
   Agent-to-KnowledgeAPI smoke, Khaled's source authorization and independent
   evidence review, blind benchmark, and AM-10 release audit.
+
+## 2026-12-03 — AM-25 — Prepare Khaled's final RG08 handoff
+
+- Refreshed Git/GitHub. `integration/Ammar` and its remote matched at
+  `5765916`; PRs #9-#12 are merged, PR #13 remains an open/draft documentation
+  PR, and no new Khaled PR is open.
+- Added `docs/KHALED_FINAL_HANDOFF.md` and updated the integration checklist
+  with finite K-1 through K-4 acceptance criteria: source authorization,
+  independent evidence review, blind/held-out benchmark, and reproducible
+  final delivery.
+- No `data/**`, `src/knowledge/**`, `src/contracts.py`, `src/core/**`, or
+  `src/agent/**` files were changed. Khaled must sync the published baseline
+  and return exact evidence before the team claims 100% readiness to start
+  frontend integration.

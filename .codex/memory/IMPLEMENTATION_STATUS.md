@@ -5,9 +5,7 @@ Updated: 2026-12-03 (Asia/Amman)
 ## Current Git state
 
 - Active branch: `integration/Ammar`.
-- Local HEAD: `1a874a1`; `origin/integration/Ammar`: `0410b3a`.
-- Local branch is one commit ahead with Abdullah PR #13 cherry-picked; the
-  branch is not pushed.
+- Local and remote `integration/Ammar` match at `5765916`.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -22,6 +20,8 @@ Updated: 2026-12-03 (Asia/Amman)
   checkpoint replay, and evidence non-disclosure regressions pass.
 - Abdullah PR #13 frontend-safe output handoff is integrated locally as
   `1a874a1`; it changes documentation only and does not implement a UI.
+- AM-25 final Khaled handoff is prepared in `docs/KHALED_FINAL_HANDOFF.md` and
+  `docs/INTEGRATION_GATE_CHECKLIST.md`; no Khaled-owned source/data changed.
 - Khaled RG08 exact evaluated index and selector hashes verified locally; the
   internal API returns safe empty-answer projections.
 
@@ -33,6 +33,7 @@ Updated: 2026-12-03 (Asia/Amman)
   benchmark, and release approval for RG08 remain open.
 - Abdullah: add/verify a real Agent-to-KnowledgeAPI runtime smoke and sync the
   feature branch before more Agent changes.
+- Khaled: complete K-1 through K-4 in `docs/KHALED_FINAL_HANDOFF.md`.
 - AM-10: final release audit to `main` is not ready.
 
 ## Latest verified checks
@@ -50,10 +51,10 @@ Updated: 2026-12-03 (Asia/Amman)
 
 ## Next recommended order
 
-1. Publish/sync the current integration branch, including PR #13's local
-   cherry-pick, when Ammar approves.
-2. Coordinate UI technology, owner, and Python/API transport.
-3. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary.
-4. Have Khaled complete source/evidence review and the blind benchmark.
-5. Implement AM-09, then run AM-10 only after the frontend and release gates
+1. Have Khaled sync the published integration baseline and complete K-1 through
+   K-4.
+2. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary after Khaled's
+   final evidence changes.
+3. Coordinate UI technology, owner, and Python/API transport.
+4. Implement AM-09, then run AM-10 only after the frontend and release gates
    pass.

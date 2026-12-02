@@ -1,8 +1,8 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-03 (PR #13 review/integration and AM-23 Core gate)
+**Last verified:** 2026-12-03 (AM-25 Khaled final handoff preparation)
 **Working branch:** `integration/Ammar`
-**Integration HEAD:** local `1a874a1`; `origin/integration/Ammar` at `0410b3a` (local branch ahead by one cherry-picked PR #13 commit)
+**Integration HEAD:** `5765916` (`origin/integration/Ammar`)
 **Main base:** `origin/main` at `e715275`; release integration remains pending
 
 This is a compact resume reference, not proof that a feature works. Re-run the
@@ -12,7 +12,7 @@ baseline commands and inspect code before relying on any entry.
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
-| Ammar | `integration/Ammar` -> local `1a874a1` / remote `0410b3a` | PR #11 and PR #12 are merged remotely; PR #13 is cherry-picked locally as `1a874a1`. AM-23 Core hardening and the PR #13 handoff are present locally; the branch is one commit ahead and not pushed. |
+| Ammar | `integration/Ammar` -> `5765916` | PRs #11 and #12 are merged; PR #13's handoff and AM-23 Core hardening are published on the synchronized integration branch. AM-25 adds only Ammar-owned coordination documentation. |
 | Ammar | `origin/main` -> `e715275` | Stable base; do not edit directly. |
 | Khaled | `origin/feat/khaled-data-rag` -> `bc497e3` | Historical data delivery; PR #5 merged. |
 | Khaled | `origin/feat/khaled-course-matcher-rag` -> `bf3c1a1` | RG-07 source branch; PR #6 is merged into integration. |
@@ -94,8 +94,10 @@ PR #13; local tests are the verified integration evidence for this snapshot.
 
 ## Current blockers and next action
 
-- Khaled: exact evaluated index is provisioned and its rebuild mismatch is
-  explained. Source authorization and independent semantic review remain.
+- Khaled: sync from `origin/integration/Ammar` and complete the K-1 through K-4
+  checklist in [`docs/KHALED_FINAL_HANDOFF.md`](docs/KHALED_FINAL_HANDOFF.md):
+  source authorization, independent semantic review, blind/held-out benchmark,
+  and reproducible final delivery.
 - Abdullah: PR #12 is integrated and PR #13's handoff is locally integrated.
   Sync the feature branch from the current integration baseline and add or
   verify the real Agent-to-KnowledgeAPI runtime smoke before further Agent
@@ -105,9 +107,9 @@ PR #13; local tests are the verified integration evidence for this snapshot.
 - UI technology and ownership are undecided; no UI implementation is authorized.
 - A final release audit and release PR to `main` are still pending.
 
-Next integration task: coordinate the UI transport/owner decision and complete
-the remaining RG08 evidence and release gates. Do not expose candidate evidence
-to students.
+Next integration task: Khaled completes the final RG08 handoff, then the team
+verifies Abdullah's runtime smoke and chooses the UI transport/owner decision.
+Do not expose candidate evidence to students.
 
 ## Verification and workflow assets
 
@@ -115,7 +117,7 @@ to students.
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
   `git diff --name-status origin/main...HEAD`.
 - Current integration full suite: `rtk python -m pytest -q` -> 499 passed on
-  local `1a874a1` after AM-23 and PR #13.
+  `5765916` after AM-23 and PR #13.
 - AM-23 focused Core/special/interface/Agent suite: 122 passed; malformed and
   unknown input, academic-context, and placement boundary regressions are
   included.
@@ -129,7 +131,7 @@ to students.
   configuration was made.
 
 **Integration status:** PRs #9, #10, #11, and #12 are MERGED into
-`integration/Ammar`; PR #13 is locally integrated but remains open/draft on
-GitHub. **DO NOT MERGE TO `main` YET**: source review, real Agent runtime
-smoke, UI transport/ownership, independent evidence review, and the release
-audit remain open.
+`integration/Ammar`; PR #13 remains open/draft on GitHub but its documentation
+is present in the published integration baseline. **DO NOT MERGE TO `main`
+YET**: Khaled's source/review/held-out evidence gates, Abdullah's real Agent
+runtime smoke, UI transport/ownership, and the release audit remain open.
