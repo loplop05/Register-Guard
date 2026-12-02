@@ -1050,7 +1050,7 @@ This is not a record of completed work yet. Each new entry should include date, 
 
 ### 2026-12-03 - AM-25 - Prepare Khaled's final RG08 synchronization handoff
 
-- **Branch:** `integration/Ammar` at `5765916`, clean and matching `origin/integration/Ammar` before this documentation task.
+- **Branch:** `integration/Ammar` at `9b870a2`, clean and matching `origin/integration/Ammar` after publication of this handoff.
 - **Status:** DONE for the Ammar-owned coordination package. Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed `docs/INTEGRATION_GATE_CHECKLIST.md` with finite K-1 through K-4 acceptance criteria and a precise definition of 100% backend readiness for starting frontend integration.
 - **Khaled scope:** source authorization, independent human evidence review, blind/held-out benchmark, exact index/environment reproducibility, final RG08 report updates, and verification of focused/full gates. Khaled-owned `data/**` and `src/knowledge/**` files were not changed.
 - **Team scope:** Abdullah's runtime smoke and the UI technology/owner/transport decision remain separate readiness checks. Frontend readiness is not student release approval and does not authorize a merge to `main`.

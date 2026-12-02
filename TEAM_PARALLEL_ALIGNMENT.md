@@ -2,7 +2,7 @@
 
 **Last verified:** 2026-12-03 (AM-25 Khaled final handoff preparation)
 **Working branch:** `integration/Ammar`
-**Integration HEAD:** `5765916` (`origin/integration/Ammar`)
+**Integration HEAD:** `9b870a2` (`origin/integration/Ammar`)
 **Main base:** `origin/main` at `e715275`; release integration remains pending
 
 This is a compact resume reference, not proof that a feature works. Re-run the
@@ -12,7 +12,7 @@ baseline commands and inspect code before relying on any entry.
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
-| Ammar | `integration/Ammar` -> `5765916` | PRs #11 and #12 are merged; PR #13's handoff and AM-23 Core hardening are published on the synchronized integration branch. AM-25 adds only Ammar-owned coordination documentation. |
+| Ammar | `integration/Ammar` -> `9b870a2` | PRs #11 and #12 are merged; PR #13's handoff and AM-23 Core hardening are published on the synchronized integration branch. AM-25 adds only Ammar-owned coordination documentation. |
 | Ammar | `origin/main` -> `e715275` | Stable base; do not edit directly. |
 | Khaled | `origin/feat/khaled-data-rag` -> `bc497e3` | Historical data delivery; PR #5 merged. |
 | Khaled | `origin/feat/khaled-course-matcher-rag` -> `bf3c1a1` | RG-07 source branch; PR #6 is merged into integration. |
@@ -117,7 +117,7 @@ Do not expose candidate evidence to students.
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
   `git diff --name-status origin/main...HEAD`.
 - Current integration full suite: `rtk python -m pytest -q` -> 499 passed on
-  `5765916` after AM-23 and PR #13.
+  `9b870a2` after AM-23 and PR #13.
 - AM-23 focused Core/special/interface/Agent suite: 122 passed; malformed and
   unknown input, academic-context, and placement boundary regressions are
   included.

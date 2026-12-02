@@ -7,7 +7,7 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - Checked: 2026-12-03
-- Current branch: `integration/Ammar` at `5765916`
+- Current branch: `integration/Ammar` at `9b870a2`
 - PRs #9-#12: reviewed and merged into `integration/Ammar`
 - PR #13: frontend-safe handoff integrated locally and published on the current baseline
 - RG-08 branch/API: integrated for internal, fail-closed use

@@ -5,7 +5,7 @@ Updated: 2026-12-03 (Asia/Amman)
 ## Current Git state
 
 - Active branch: `integration/Ammar`.
-- Local and remote `integration/Ammar` match at `5765916`.
+- Local and remote `integration/Ammar` match at `9b870a2`.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
