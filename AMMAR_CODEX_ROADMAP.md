@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-02 (PR #12 merged; AM-22 Core hardening verified locally; release to `main` remains pending)
+**Status baseline:** 2026-12-03 (AM-23 Core input hardening verified locally; release to `main` remains pending)
 
 ## 1. Mission
 
@@ -19,7 +19,7 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Current integration baseline: **485 passed** after AM-22 Core hardening |
+| Tests                 | Current integration baseline: **499 passed** after AM-23 Core input hardening |
 | Agent                 | PR #7 and PR #12 RG08 adapter are merged into `integration/Ammar` |
 | Evidence/RAG          | PRs #9, #10, and #11 integrated; exact evaluated index/selector verified; PR #12 live adapter returned safe `review_required` after local Ollama startup |
 | UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
@@ -78,6 +78,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-08 — End-to-end backend test.** Tested `student input -> matching -> Agent -> Core -> explanation/report` with valid, blocked, and `needs_review` cases using synthetic data and controlled fake models. Advisor claims cannot change Core status; live DeepSeek and RG-08 remain outside this test.
 - [X] **AM-21 — Review and integrate Abdullah's RG08 Agent adapter.** PR #12 was re-reviewed at `b55ce97` after the requested fixes and merged into `integration/Ammar` as `d2fa01e`.
 - [X] **AM-22 — Close Ammar Core safety findings.** Added fail-closed validation for malformed direct `academic_context`, required verified completed prerequisite records, and added connected Core/adapter regressions. Focused suite: 108 passed; full suite: 485 passed.
+- [X] **AM-23 — Restore Core input fail-closed guards.** Reject malformed and unknown request IDs before eligibility or alternatives, handle unhashable academic-context values without crashing, and reject out-of-range placement scores for unrelated courses. Focused suite: 122 passed; full suite: 499 passed.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
@@ -1022,5 +1023,17 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** The frontend can rely on the same `AuditRequest`/`AuditReport` boundary for these failure cases. Khaled's RG08 evidence review, Abdullah's real-runtime Agent smoke, and UI technology/ownership remain separate gates.
 - **Merge:** NOT AT A MERGE GATE; local changes need Ammar's normal commit/PR decision. This does not approve release to `main`.
 - **Next:** Agree the UI transport/owner for AM-09, then complete the remaining RG08 and release gates before AM-10.
+
+### 2026-12-03 - AM-23 - Restore Core input fail-closed guards
+
+- **Branch:** `integration/Ammar` at `6e92068`; remote fetch succeeded and the working tree was clean before this task.
+- **Status:** DONE locally; changes are uncommitted and no commit, push, merge, or teammate-file edit was performed.
+- **Change:** Restored validation for completed and desired course-ID containers, rejected unknown completed/request IDs before alternatives, guarded academic-context membership checks against unhashable values, and rejected out-of-range placement scores when no placement rule would otherwise inspect them. Existing placement-specific condition codes and unresolved external-prerequisite details were preserved.
+- **Files:** `src/core/checker.py`, `src/core/alternatives.py`, `tests/test_core_safety_review.py`, and this roadmap. No `src/agent/**`, `src/knowledge/**`, or `data/**` files changed.
+- **Input -> processing -> output:** malformed/unknown request or academic facts -> deterministic Core validation -> structured `needs_review` or an empty alternative list; valid placement-specific cases keep their existing rule-specific result.
+- **Tests:** `python -m pytest -q tests/test_core_safety_review.py tests/test_special_rules.py tests/test_interface_contract.py tests/test_agent_integration.py` - PASS (122); `python -m pytest -q` - PASS (499); `python -m compileall -q src tests` - PASS; Core-scope `git diff --check` - PASS. The full requested diff check still reports existing non-Core whitespace/PDF noise in added documentation and knowledge files.
+- **Team impact:** The Core interface remains compatible for Abdullah's Agent adapter; Khaled's Knowledge/data modules were untouched. Malformed direct Core inputs now fail closed without creating unsupported eligibility.
+- **Merge:** DO NOT MERGE YET into `main`; local changes are uncommitted, the full diff hygiene gate still has non-Core blockers, and the release audit AM-10 remains open.
+- **Next:** Keep AM-09 blocked pending UI ownership/technology, then complete AM-10 release audit after this local change is reviewed and published by Ammar.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

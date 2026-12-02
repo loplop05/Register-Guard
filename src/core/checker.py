@@ -37,7 +37,31 @@ def _valid_course_id(value: object) -> bool:
     return isinstance(value, str) and bool(_COURSE_ID_PATTERN.fullmatch(value))
 
 
-def _academic_context_error(value: object) -> str | None:
+def _valid_course_id_list(value: object) -> bool:
+    return isinstance(value, list) and all(_valid_course_id(item) for item in value)
+
+
+def _needs_review_checks(
+    course_ids: object,
+    reason: str,
+    code: ConditionCode = "invalid_course_id",
+) -> list[CourseCheck]:
+    ids = course_ids if isinstance(course_ids, list) else [course_ids]
+    return [
+        _check(
+            str(course_id),
+            "needs_review",
+            reason,
+            unmet_conditions=[_issue(code, "unknown", "", reason)],
+        )
+        for course_id in ids
+    ]
+
+
+def _academic_context_error(
+    value: object,
+    academic_rules: AcademicRules,
+) -> str | None:
     """Return a fail-closed error for malformed direct Core context."""
 
     if value is None:
@@ -58,11 +82,21 @@ def _academic_context_error(value: object) -> str | None:
         if not isinstance(approvals, Mapping):
             return "Department approvals must be a course-to-status mapping."
         for course_id, status in approvals.items():
-            if not _valid_course_id(course_id) or status not in _TRI_STATE_VALUES:
+            if (
+                not _valid_course_id(course_id)
+                or not isinstance(status, str)
+                or status not in _TRI_STATE_VALUES
+            ):
                 return "Department approvals must use seven-digit course IDs and yes/no/unknown values."
 
     final_semester = value.get("is_final_semester")
-    if final_semester is not None and final_semester not in _TRI_STATE_VALUES:
+    if (
+        final_semester is not None
+        and (
+            not isinstance(final_semester, str)
+            or final_semester not in _TRI_STATE_VALUES
+        )
+    ):
         return "Final-semester status must be yes, no, or unknown."
 
     scores = value.get("placement_exam_scores")
@@ -101,6 +135,53 @@ def _academic_context_error(value: object) -> str | None:
     ):
         return "Study level must be a non-empty string."
 
+    return None
+
+
+def _irrelevant_placement_score_issue(
+    course_id: str,
+    prerequisites: list[Prerequisite],
+    academic_context: AcademicContext | None,
+    academic_rules: AcademicRules,
+) -> ConditionIssue | None:
+    """Reject an out-of-range score when placement logic cannot catch it."""
+
+    if not isinstance(academic_context, Mapping):
+        return None
+    scores = academic_context.get("placement_exam_scores")
+    if not isinstance(scores, Mapping):
+        return None
+
+    for exam, score in scores.items():
+        if not isinstance(score, int) or isinstance(score, bool):
+            continue
+        if (
+            academic_rules.placement_score_min
+            <= score
+            <= academic_rules.placement_score_max
+        ):
+            continue
+        placement_rule = academic_rules.placement_exams.get(exam)
+        if placement_rule is None:
+            continue
+        placement_course_ids = {
+            placement_rule.remedial_course_id,
+            placement_rule.following_course_id,
+        }
+        if course_id in placement_course_ids:
+            continue
+        if any(
+            rule["course_id"] == course_id
+            and rule["required_course_id"] in placement_course_ids
+            for rule in prerequisites
+        ):
+            continue
+        reason = (
+            f"Placement score for {exam} must be an integer from "
+            f"{academic_rules.placement_score_min} to "
+            f"{academic_rules.placement_score_max}."
+        )
+        return _issue("academic_context", "unknown", "", reason)
     return None
 
 
@@ -287,20 +368,25 @@ def check_eligibility(
     request; an omitted coverage flag remains an unknown course-level fact.
     """
 
-    context_error = _academic_context_error(academic_context)
-    if context_error:
-        issue = _issue("academic_context", "unknown", "", context_error)
-        return [
-            _check(
-                str(course_id),
-                "needs_review",
-                context_error,
-                unmet_conditions=[issue],
-            )
-            for course_id in desired_course_ids
-        ]
-
     rules_data = academic_rules or load_academic_rules()
+    if not isinstance(desired_course_ids, list):
+        reason = "Desired course IDs must be a list of seven-digit strings."
+        return _needs_review_checks(desired_course_ids, reason)
+    if not _valid_course_id_list(desired_course_ids):
+        reason = "Desired course IDs must be a list of seven-digit strings."
+        return _needs_review_checks(desired_course_ids, reason)
+    if not _valid_course_id_list(completed_course_ids):
+        reason = "Completed course IDs must be a list of seven-digit strings."
+        return _needs_review_checks(desired_course_ids, reason)
+
+    context_error = _academic_context_error(academic_context, rules_data)
+    if context_error:
+        return _needs_review_checks(
+            desired_course_ids,
+            context_error,
+            "academic_context",
+        )
+
     # Direct callers can bypass the CSV loader. Validate the complete catalog
     # because even an unrequested course can affect the elective count.
     catalog_errors = [
@@ -316,17 +402,14 @@ def check_eligibility(
             )
             for course_id in desired_course_ids
         ]
-    reported_completed = {
-        course_id
-        for course_id in completed_course_ids
-        if _valid_course_id(course_id)
-    }
+    reported_completed = set(completed_course_ids)
     completed = {
         course_id
         for course_id in reported_completed
         if courses.get(course_id, {}).get("review_status") == "verified"
     }
-    unreviewed_completed = reported_completed - completed
+    unknown_completed = reported_completed - set(courses)
+    unreviewed_completed = reported_completed - completed - unknown_completed
     placement_exemptions = resolve_placement_exemptions(
         academic_context,
         rules_data,
@@ -396,6 +479,27 @@ def check_eligibility(
                             reason,
                         )
                     ],
+                )
+            )
+            continue
+
+        irrelevant_score_issue = _irrelevant_placement_score_issue(
+            course_id,
+            prerequisites,
+            academic_context,
+            rules_data,
+        )
+        if irrelevant_score_issue is not None:
+            checks.append(
+                _check(
+                    course_id,
+                    "needs_review",
+                    irrelevant_score_issue["reason"],
+                    source_refs=_unique_refs(
+                        course["source_ref"],
+                        irrelevant_score_issue["source_ref"],
+                    ),
+                    unmet_conditions=[irrelevant_score_issue],
                 )
             )
             continue
@@ -546,6 +650,27 @@ def check_eligibility(
                             rule_refs[0] if rule_refs else course["source_ref"],
                             reason,
                         )
+                    ],
+                )
+            )
+            continue
+
+        if unknown_completed and not any(
+            rule["required_course_id"] in unknown_completed for rule in rules
+        ):
+            reason = (
+                "Completed course IDs must exist in the reviewed pilot catalog: "
+                + ", ".join(sorted(unknown_completed))
+                + "."
+            )
+            checks.append(
+                _check(
+                    course_id,
+                    "needs_review",
+                    reason,
+                    source_refs=_unique_refs(course["source_ref"]),
+                    unmet_conditions=[
+                        _issue("unknown_course", "unknown", "", reason)
                     ],
                 )
             )

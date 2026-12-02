@@ -179,6 +179,49 @@ def test_external_completed_prerequisite_stays_unresolved(rules):
     assert check['missing_prerequisites'] == ['1000001']
 
 
+@pytest.mark.parametrize('completed_ids', [
+    '1000001', None, ['bad'], [123], {'course': '1000001'},
+])
+def test_malformed_completed_input_stays_needs_review(completed_ids, rules):
+    courses = {'1000001': make_course('1000001')}
+
+    check = check_eligibility(completed_ids, ['1000001'], courses, [],
+                              academic_rules=rules)[0]
+
+    assert check['status'] == 'needs_review'
+    assert check['unmet_conditions'][0]['code'] == 'invalid_course_id'
+    assert find_alternatives(completed_ids, [], courses, [],
+                             academic_rules=rules) == []
+
+
+def test_unknown_completed_course_stays_needs_review(rules):
+    courses = {'1000001': make_course('1000001')}
+
+    check = check_eligibility(['9999999'], ['1000001'], courses, [],
+                              academic_rules=rules)[0]
+
+    assert check['status'] == 'needs_review'
+    assert check['unmet_conditions'][0]['code'] == 'unknown_course'
+    assert find_alternatives(['9999999'], [], courses, [],
+                             academic_rules=rules) == []
+
+
+@pytest.mark.parametrize('desired_ids', [
+    '1000001', None, {'course': '1000001'}, ['bad'],
+])
+def test_malformed_desired_container_stays_needs_review(desired_ids, rules):
+    courses = {'1000001': make_course('1000001')}
+
+    checks = check_eligibility([], desired_ids, courses, [],
+                               academic_rules=rules)
+
+    assert len(checks) == 1
+    assert checks[0]['status'] == 'needs_review'
+    assert checks[0]['unmet_conditions'][0]['code'] == 'invalid_course_id'
+    assert find_alternatives([], desired_ids, courses, [],
+                             academic_rules=rules) == []
+
+
 @pytest.mark.parametrize('academic_context', [
     'bad',
     [],
@@ -198,6 +241,37 @@ def test_malformed_academic_context_fails_closed(rules, academic_context):
         {'1000001': make_course('1000001')},
         [],
         academic_context=academic_context,
+        academic_rules=rules,
+    )[0]
+    assert check['status'] == 'needs_review'
+    assert check['unmet_conditions'][0]['code'] == 'academic_context'
+
+
+@pytest.mark.parametrize('academic_context', [
+    {'department_approvals': {'1000001': []}},
+    {'is_final_semester': []},
+])
+def test_unhashable_academic_context_fails_closed(rules, academic_context):
+    check = check_eligibility(
+        [],
+        ['1000001'],
+        {'1000001': make_course('1000001')},
+        [],
+        academic_context=academic_context,
+        academic_rules=rules,
+    )[0]
+    assert check['status'] == 'needs_review'
+    assert check['unmet_conditions'][0]['code'] == 'academic_context'
+
+
+@pytest.mark.parametrize('score', [-1, 101])
+def test_out_of_range_placement_score_fails_closed_for_ordinary_course(rules, score):
+    check = check_eligibility(
+        [],
+        ['1000001'],
+        {'1000001': make_course('1000001')},
+        [],
+        academic_context={'placement_exam_scores': {'computer': score}},
         academic_rules=rules,
     )[0]
     assert check['status'] == 'needs_review'
