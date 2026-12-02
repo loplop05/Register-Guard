@@ -83,11 +83,12 @@ the combined completed and newly requested major electives to three.
 - `src/agent/**`: Abdullah; Intake, workflow, and explanations.
 - `tests/**`: shared synthetic regression tests.
 
-There is no web frontend or RG-08 evidence retrieval implementation yet.
-Abdullah's PR #7 Agent integration is merged and covered by synthetic boundary
-and full-graph tests. Khaled must still confirm complete prerequisite coverage
-before currently incomplete catalog rows can safely produce `eligible`, and
-RG-08 evidence retrieval is not integrated.
+There is no web frontend yet. The RG-08 evidence retrieval path is integrated
+as an internal, fail-closed path: it never decides eligibility and it never
+returns raw candidate evidence to students. Abdullah's Agent integration and
+the RG-08 adapter are covered by synthetic boundary and full-graph tests.
+Source authorization and independent evidence review are still required before
+any academic content becomes student-facing.
 
 ## Branch and PR workflow
 

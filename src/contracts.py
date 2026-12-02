@@ -17,6 +17,7 @@ DecisionStatus = Literal[
     "needs_review",
 ]
 ConditionCode = Literal[
+    "academic_context",
     "invalid_course_id",
     "unknown_course",
     "course_review",

@@ -6,13 +6,13 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-11-04
-- Current branch: `integration/Ammar`
-- GitHub PRs #1-#7: closed and merged
-- Open PRs: none
-- RG-08 branch/API: not delivered
-- Current local suite: 69 tests passed
-- PR #7 Agent review: completed; boundary and full-graph fake-model tests pass
+- Checked: 2026-12-02
+- Current branch: `integration/Ammar` at `02ed806`
+- PRs #9-#12: reviewed and merged into `integration/Ammar`
+- RG-08 branch/API: integrated for internal, fail-closed use
+- Current local suite: 485 tests passed
+- AM-22 Core safety regressions: malformed context and unreviewed prerequisite
+  cases return structured `needs_review`
 
 ## Gate 1 - Basic review
 
@@ -79,6 +79,7 @@ Record the real result for every command. A zero-test run is not a pass.
 - **MERGE READY:** every relevant gate passes, the target/base is current, no overlap remains, and Ammar explicitly approves the merge.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
-Current decision: **DO NOT MERGE YET**. RG-08 delivery, prerequisite-coverage
-confirmation, isolated-environment verification, UI decisions, and final
-release review remain incomplete.
+Current decision: **DO NOT MERGE TO `main` YET**. The integration branch passes
+its local gates, but RG-08 source authorization and independent evidence review,
+real Agent-to-RG08 runtime smoke, UI transport/ownership decisions, stale
+documentation cleanup, and the final release audit remain incomplete.

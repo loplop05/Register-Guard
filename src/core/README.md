@@ -51,6 +51,13 @@ The entire catalog is checked because unrequested records can affect elective
 counts. An unresolved external prerequisite still produces `needs_review`
 for the affected course.
 
+The optional `academic_context` is validated before rule evaluation. A
+malformed top-level or nested value returns `needs_review` with the stable
+`academic_context` condition code. A completed prerequisite can satisfy a
+dependent course only when its catalog record is present and `review_status` is
+`verified`; a known but unreviewed completed prerequisite remains
+`needs_review`.
+
 Placement ranges must map increasing scores to no exemption, remedial-only
 exemption, then both exemptions. Reordering complete JSON rows is allowed;
 swapping actions between score ranges is rejected by the rules loader.

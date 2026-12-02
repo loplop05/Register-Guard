@@ -1,83 +1,61 @@
 # Code quality and optimization backlog
 
-Updated: 2026-11-26 (Asia/Amman)
+Updated: 2026-12-02 (Asia/Amman)
 
-Audit scope: `src/contracts.py`, `src/core/**`, root Python configuration and
-workflow files, and their shared tests. The audit used current code, focused
-synthetic probes, the 100-test Core/interface suite, the 168-test full suite,
-compile checks, and the current Git state. No speculative issue is listed as a
-confirmed bug.
+Audit scope: `src/contracts.py`, `src/core/**`, root Python configuration,
+shared tests, and the Agent/Core boundary. The current synthetic gates pass;
+this file records only confirmed findings and remaining work.
 
-## High priority
+## Resolved high-priority findings
 
-### CQ-01 — Malformed direct academic context can crash the Core
+### CQ-01 — Malformed direct academic context — RESOLVED
 
-- Location: `src/core/context_rules.py:54`; called unconditionally from
-  `src/core/checker.py:259-263`.
-- Evidence: calling `check_eligibility(..., academic_context="bad")` raises
-  `AttributeError: 'str' object has no attribute 'get'`.
-- Risk: direct Core callers do not receive a safe decision for malformed input.
-- Recommended fix: validate the top-level context at the Core boundary and
-  return a fail-closed result with a stable condition code, or coordinate a
-  typed boundary error. Add direct-call tests for non-mapping and malformed
-  nested context values.
-- Ownership: Ammar Core; shared contract coordination may be needed for a new
-  condition code.
+- `src/core/checker.py` now validates top-level and nested context types before
+  rule evaluation.
+- Malformed values return `needs_review` with the stable `academic_context`
+  condition code instead of raising or producing an eligibility result.
+- Direct Core and `run_advisor` adapter regressions cover the boundary.
 
-### CQ-02 — An unreviewed completed prerequisite can satisfy an eligible request
+### CQ-02 — Unreviewed completed prerequisite — RESOLVED
 
-- Location: `src/core/checker.py:263` and `src/core/checker.py:495-518`.
-- Evidence: a synthetic prerequisite course record with
-  `review_status="needs_review"` was placed in `courses`, listed as completed,
-  and allowed a dependent verified course to return `eligible`.
-- Risk: an unreviewed catalog record is treated as a verified prerequisite
-  identity without an explicit policy decision.
-- Recommended fix: confirm whether a completed prerequisite needs a verified
-  course record or whether the grounded completion fact is sufficient. Encode
-  that decision in a focused regression before changing the Core.
-- Ownership: Ammar Core, with contract/policy coordination if the meaning of
-  completed-course evidence changes.
+- A completed prerequisite can satisfy a rule only when its catalog record is
+  present and `review_status="verified"`.
+- A known but unreviewed completed prerequisite returns `needs_review` with
+  the prerequisite and course source references.
+- The policy is recorded in `ENGINEERING_DECISIONS.md` and covered by a
+  focused synthetic regression.
 
 ## Medium priority
 
 ### CQ-03 — `check_eligibility` has several responsibilities
 
-- Location: `src/core/checker.py:206-582`.
-- Clean Code lens: G30/G34.
-- It validates request shape, validates the full catalog, evaluates special
-  conditions, evaluates prerequisites, and formats all result variants in one
-  function.
-- Recommended fix: after CQ-01/CQ-02 are covered, extract only small named
-  helpers under characterization tests. Do not perform a broad rewrite.
+- Location: `src/core/checker.py`.
+- It validates request shape, the full catalog, special conditions,
+  prerequisites, and result formatting in one function.
+- Keep the current simple implementation until a measured maintenance or
+  performance need justifies small helper extraction under characterization
+  tests.
 
 ### CQ-04 — Dependency and quality gates are not fully reproducible
 
-- Location: `requirements.txt` and `.github/workflows/python-checks.yml`.
-- Most dependencies are floating, and CI runs tests/compile checks but no type
-  or lint gate. The current shared environment's `pip check` also reports
-  unrelated global conflicts.
-- Recommended fix: verify an isolated Python 3.11 environment, then consider a
-  deliberately scoped lock/pinning and a lightweight static-check gate. Do not
-  change dependencies without approval.
+- Most dependencies are ranges, and CI does not run type or lint checks.
+- The isolated project `.venv` passes `pip check`; the global environment has
+  unrelated protobuf, pytest, and Pillow conflicts.
+- Consider deliberate dependency pinning and a scoped static-check gate before
+  release, without changing requirements casually.
 
 ## Low priority
 
-### CQ-05 — Alternatives repeat full Core validation for each candidate
+### CQ-05 — Alternatives repeat Core validation
 
-- Location: `src/core/alternatives.py:34-46`.
-- The pilot catalog is small, so this is not a measured bottleneck. If the
-  catalog grows, repeated catalog validation and rule evaluation may become
-  unnecessary work.
-- Recommended fix: measure first; if needed, validate once per request and
-  reuse immutable prepared data. Keep the current simple path until evidence
-  justifies change.
+- `find_alternatives` evaluates the Core for each candidate.
+- The pilot catalog is small; measure before optimizing.
 
-### CQ-06 — `find_alternatives` assumes a correctly typed `limit`
+### CQ-06 — Alternatives assumes an integer limit
 
-- Location: `src/core/alternatives.py:22-27`.
-- A non-numeric direct `limit` raises `TypeError` instead of returning a safe
-  empty result. This is an API hardening item, not currently a production
-  failure because callers use the default integer.
+- A non-numeric direct `limit` can raise `TypeError`.
+- Current production callers use the default integer. Harden only with a
+  focused contract decision and regression if the frontend exposes this input.
 
 ## Good practices observed
 
@@ -85,5 +63,4 @@ confirmed bug.
 - IDs, review state, source references, prerequisite coverage, cycles, and
   duplicate edges receive boundary validation.
 - Placement score boundaries and action ordering have focused tests.
-- The full synthetic suite currently passes without modifying teammate-owned
-  code.
+- The full synthetic suite passes without changing teammate-owned source.

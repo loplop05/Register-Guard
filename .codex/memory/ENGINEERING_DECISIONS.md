@@ -1,6 +1,6 @@
 # Engineering decisions
 
-Updated: 2026-11-26 (Asia/Amman)
+Updated: 2026-12-02 (Asia/Amman)
 
 ## ED-001 — Deterministic Core is the eligibility authority
 
@@ -59,3 +59,22 @@ regressions and coordinate any `ConditionCode` or prerequisite-policy change.
 
 Reason: a short audit should not silently change a shared contract or academic
 policy interpretation.
+
+## ED-009 — Validate Core context before rule evaluation
+
+The Core validates the optional `academic_context` boundary, including nested
+types that can affect decisions, before calling placement, approval, or
+semester rules. Malformed context returns structured `needs_review` with the
+`academic_context` condition code.
+
+Reason: direct Core callers must receive a safe report rather than an exception
+or an accidental eligibility result.
+
+## ED-010 — Completed prerequisites need verified catalog identity
+
+A student-reported completed course can satisfy a prerequisite only when its
+catalog record is present and `review_status` is `verified`. A known but
+unreviewed completed prerequisite keeps the dependent course at `needs_review`.
+
+Reason: an unreviewed course identity must not become evidence for an eligible
+decision.

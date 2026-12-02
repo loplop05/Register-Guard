@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 
 from src.agent.workflow import _error_report
+from src.agent.core_adapter import run_advisor
 from src.contracts import AcademicContext, AuditReport, AuditRequest
 from src.core.catalog import load_catalog
 from src.core.checker import check_eligibility
@@ -60,6 +61,20 @@ class InterfaceContractTests(unittest.TestCase):
         self.assertEqual(report["retrieved_evidence"], [])
         self.assertTrue(report["answer"])
         self.assertEqual(report["warnings"], ["synthetic Core failure"])
+
+    def test_malformed_context_stays_structured_through_core_adapter(self) -> None:
+        report = run_advisor({
+            "completed_course_ids": [],
+            "desired_course_ids": ["0142231"],
+            "message": "Synthetic malformed context.",
+            "academic_context": "bad",  # type: ignore[typeddict-item]
+        })
+
+        self.assertEqual(report["checks"][0]["status"], "needs_review")
+        self.assertEqual(
+            report["checks"][0]["unmet_conditions"][0]["code"],
+            "academic_context",
+        )
 
 
 if __name__ == "__main__":

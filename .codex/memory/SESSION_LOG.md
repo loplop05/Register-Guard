@@ -71,3 +71,18 @@
   commits, pushes, or branch history were changed.
 - Next: Abdullah fixes and tests the three cases; Ammar re-reviews the new head
   before any integration.
+
+## 2026-12-02 — AM-22 — Close Ammar Core safety findings
+
+- Refreshed `integration/Ammar` at `02ed806` and preserved the clean starting
+  tree.
+- Added fail-closed validation for malformed direct/nested `academic_context`
+  and a stable `academic_context` condition code.
+- Required verified catalog identity for completed prerequisites; unreviewed
+  completed prerequisites now return `needs_review`.
+- Added direct Core and adapter regressions. Focused suite passed 108 tests;
+  full suite passed 485 tests; compile and diff checks passed.
+- Updated the Ammar-owned README, roadmap, team alignment reference, memory,
+  and checklist status. No Khaled or Abdullah implementation files changed.
+- Remaining gates: UI technology/owner/transport, Khaled's independent RG08
+  evidence review, Abdullah's real Agent-to-RG08 smoke, and AM-10 release audit.

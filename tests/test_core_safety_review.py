@@ -179,6 +179,49 @@ def test_external_completed_prerequisite_stays_unresolved(rules):
     assert check['missing_prerequisites'] == ['1000001']
 
 
+@pytest.mark.parametrize('academic_context', [
+    'bad',
+    [],
+    {'completed_passed_credit_hours': '90'},
+    {'department_approvals': []},
+    {'department_approvals': {'1000001': 'maybe'}},
+    {'is_final_semester': 'maybe'},
+    {'placement_exam_scores': {'computer': 'bad'}},
+    {'exempted_course_ids': ['bad']},
+    {'target_credit_hours': -1},
+    {'study_level': ''},
+])
+def test_malformed_academic_context_fails_closed(rules, academic_context):
+    check = check_eligibility(
+        [],
+        ['1000001'],
+        {'1000001': make_course('1000001')},
+        [],
+        academic_context=academic_context,
+        academic_rules=rules,
+    )[0]
+    assert check['status'] == 'needs_review'
+    assert check['unmet_conditions'][0]['code'] == 'academic_context'
+
+
+def test_unreviewed_completed_prerequisite_stays_needs_review(rules):
+    courses = {
+        '1000001': make_course('1000001'),
+        '1000002': make_course('1000002'),
+    }
+    courses['1000001']['review_status'] = 'needs_review'
+    check = check_eligibility(
+        ['1000001'],
+        ['1000002'],
+        courses,
+        [make_prerequisite('1000002', '1000001')],
+        academic_rules=rules,
+    )[0]
+    assert check['status'] == 'needs_review'
+    assert check['missing_prerequisites'] == ['1000001']
+    assert check['unmet_conditions'][0]['code'] == 'course_review'
+
+
 @pytest.mark.parametrize('with_prerequisite', [False, True])
 def test_successful_restricted_course_explains_and_cites_passed_conditions(rules, with_prerequisite):
     courses = {cid: make_course(cid) for cid in ('0142490', '1000001')}

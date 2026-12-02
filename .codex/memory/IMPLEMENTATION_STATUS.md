@@ -1,70 +1,56 @@
 # Implementation status
 
-Updated: 2026-12-01 (Asia/Amman)
+Updated: 2026-12-02 (Asia/Amman)
 
 ## Current Git state
 
 - Active branch: `integration/Ammar`.
-- Local HEAD and `origin/integration/Ammar`: `6fe042c`.
-- Working tree contains only the current Ammar-owned review/status updates.
-- `origin/main` is at the older project baseline; the active branch is 53
-  commits ahead and 0 behind according to the local comparison.
-- AM-19 was committed as `899bbb6` on the feature branch and integrated here as
-  `1eeef21`. No push, rebase, reset, or force-push was performed.
+- Local HEAD and `origin/integration/Ammar`: `02ed806`.
+- Working tree contains the uncommitted Ammar-owned AM-22 Core, test,
+  documentation, and memory updates.
+- `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
 
-- Deterministic Core status flow and fail-closed catalog/rule validation.
-- Placement exemption boundaries and major-elective cap.
-- Shared request/report contract documentation.
-- Agent/Core synthetic integration coverage.
-- Ammar branch publication and Python PR workflow.
-- AM-19 persistent memory files and project-local engineering skill.
-- Khaled's RG08 PRs #9 and #10 are integrated. The exact evaluated index and
-  selector hashes are verified locally, and AM-20 provisioned the runtime
-  models. During the PR #12 review the adapter first failed closed on
-  `generation_unavailable`; after local Ollama startup, a real evaluated-index
-  case returned the fixed safe `review_required` projection with no evidence
-  leak. Live DeepSeek was not run.
-- Ammar's PR #11 verification/status work is integrated at `6fe042c`.
+- Deterministic Core status flow, fail-closed catalog/rule validation, placement
+  boundaries, and major-elective cap.
+- AM-22 Core hardening: malformed direct/nested `academic_context` now returns
+  structured `needs_review`, and an unreviewed completed prerequisite cannot
+  satisfy a dependent course.
+- Shared `AuditRequest`/`AuditReport` boundary and Agent/Core synthetic flow.
+- Abdullah PR #12 RG08 Agent adapter merged at `d2fa01e`; comparison wording,
+  checkpoint replay, and evidence non-disclosure regressions pass.
+- Khaled RG08 exact evaluated index and selector hashes verified locally; the
+  internal API returns safe empty-answer projections.
 
 ## In progress or pending
 
-- Abdullah's RG08 Agent adapter PR #12 was reviewed at `96cb2ca` and remains
-  draft/unmerged with requested changes. Compound-course omission and
-  legacy-checkpoint replay are reproducible blockers.
-- AM-09: future UI integration is blocked by technology and ownership choice.
+- AM-09: choose UI technology, owner, and transport boundary. No frontend is
+  present yet.
+- Khaled: source authorization, independent human evidence review, blind
+  benchmark, and release approval for RG08 remain open.
+- Abdullah: add/verify a real Agent-to-KnowledgeAPI runtime smoke and sync the
+  feature branch before more Agent changes.
 - AM-10: final release audit to `main` is not ready.
-- AM-19 follow-up: resolve the two High Core findings in
-  `.codex/memory/CODE_QUALITY.md` with focused tests and owner coordination.
 
 ## Latest verified checks
 
-- On the feature branch before integration, `rtk pytest -q`: PASS — 168 tests.
-- On `integration/Ammar` after the isolated AM-19 integration, `rtk pytest -q`:
-  PASS — 159 tests.
-- Focused Core/interface suite on the feature branch: PASS — 100 tests.
-- Current integration full suite: PASS — 332 tests.
-- PR #12 exact head focused gate: PASS — 215 tests; full suite: PASS — 404
-  tests; compile, diff check, and merge-tree simulation: PASS. Separate probes
-  reproduce three blockers not covered by those suites.
-- Focused RG08 API/pipeline suite: PASS — 47 tests.
-- Isolated `.venv` full suite: PASS — 332 tests; `pip check`: PASS.
+- Focused Core/special/interface/Agent suite: PASS — 108 tests.
+- Full `rtk python -m pytest -q`: PASS — 485 tests.
 - `rtk python -m compileall -q src tests`: PASS.
-- `rtk git diff --check`: PASS before and after AM-19 edits.
-- `rtk python -m pip check`: FAIL in the shared environment because unrelated
-  global packages require conflicting protobuf, pytest, and Pillow ranges.
-  This is a global-environment issue; the configured project `.venv` passes.
+- `rtk git diff --check`: PASS.
+- Isolated `.venv` `pip check`: PASS.
+- Global `rtk python -m pip check`: FAIL only because unrelated installed
+  packages conflict on protobuf, pytest, and Pillow.
+- Live RG08 status-only smoke: PASS — pinned hashes matched; `0114150` was
+  `evidence_review_pending`, `0142490` was `profile_only`, and `0142492` was
+  `core_only`; all answers stayed empty and non-student-facing.
 
 ## Next recommended order
 
-1. Abdullah fixes PR #12 compound/comparison routing and old-checkpoint replay;
-   Ammar re-reviews the new exact head before integration.
-2. Agree the policy for completed prerequisites whose catalog record is
-   `needs_review`, then add a regression and the smallest Core fix.
-3. Add a typed/fail-closed boundary for malformed `academic_context` and test
-   direct Core calls.
-4. Publish an automatic Python PR gate on the integration branch; PR #12 had
-   no GitHub Actions run.
-5. Re-run the full synthetic gate and isolated dependency check.
-6. Only after team, source-review, UI, and runtime blockers clear, run AM-10.
+1. Commit/review the AM-22 Ammar-owned changes.
+2. Coordinate UI technology, owner, and Python/API transport.
+3. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary.
+4. Have Khaled complete source/evidence review and the blind benchmark.
+5. Implement AM-09, then run AM-10 only after the frontend and release gates
+   pass.
