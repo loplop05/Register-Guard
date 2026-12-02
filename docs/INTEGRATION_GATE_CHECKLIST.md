@@ -74,8 +74,11 @@ Use [`KHALED_FINAL_HANDOFF.md`](KHALED_FINAL_HANDOFF.md) as the owner checklist.
   limitations, and handoff are reproducible.
 - [ ] Focused RG08 tests, full synthetic regression, compilation, and diff
   checks pass on the synchronized baseline.
-- [ ] Abdullah's real Agent-to-KnowledgeAPI smoke passes after final evidence
-  changes.
+- [X] Direct live KnowledgeAPI and Agent-adapter smoke passes for reviewed,
+  Core-delegated, and limited-profile cases with empty public answers and no
+  raw evidence exposure.
+- [ ] Full natural-language DeepSeek graph smoke passes after final evidence
+  changes; it is currently NOT RUN because `DEEPSEEK_API_KEY` is absent.
 - [ ] Ammar/team select frontend technology, owner, and transport.
 
 **Frontend readiness definition:** only after every Gate 5 item is verified may

@@ -118,3 +118,17 @@
   `src/agent/**` files were changed. Khaled must sync the published baseline
   and return exact evidence before the team claims 100% readiness to start
   frontend integration.
+
+## 2026-12-03 — AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke
+
+- Used the configured exact `RG08_INDEX` and local Ollama `qwen3:4b` on clean
+  `integration/Ammar` at `4bdd6a4`.
+- Live API cases passed: `0114150` returned `evidence_review_pending` with 3
+  internal evidence items, `0142492` returned `core_only`, and `0142490`
+  returned `profile_only`. All answers were empty and non-student-facing.
+- The live Agent adapter projected those responses to `review_required`,
+  `delegate_core`, and `limited_profile`, exposing only fixed action/message
+  fields. No KnowledgeAPI or data files changed.
+- Focused API/Agent suite passed 193 tests; full suite passed 499; compile and
+  diff checks passed. Full DeepSeek graph smoke is NOT RUN because the local
+  environment has no `DEEPSEEK_API_KEY`.

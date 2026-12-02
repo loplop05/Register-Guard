@@ -81,6 +81,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-23 — Restore Core input fail-closed guards.** Reject malformed and unknown request IDs before eligibility or alternatives, handle unhashable academic-context values without crashing, and reject out-of-range placement scores for unrelated courses. Focused suite: 122 passed; full suite: 499 passed.
 - [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
 - [X] **AM-25 — Prepare Khaled's final RG08 synchronization handoff.** Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed the integration gate with finite acceptance criteria for source authorization, independent evidence review, blind/held-out evaluation, reproducibility, final tests, Agent runtime smoke, and frontend readiness. No Khaled-owned data/knowledge files were changed.
+- [X] **AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke.** With the exact configured RG08 index and local Ollama `qwen3:4b`, live cases `0114150`, `0142492`, and `0142490` returned `evidence_review_pending`, `core_only`, and `profile_only` with empty public answers and `student_facing: false`. The Agent adapter projected them safely to `review_required`, `delegate_core`, and `limited_profile`. Full DeepSeek graph smoke is **NOT RUN** because no `DEEPSEEK_API_KEY` is configured.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
@@ -91,7 +92,7 @@ If an item is already supported by fresh evidence, mark it DONE and cite the evi
 | Owner                     | Waiting for                                                                        | Ammar's action                                       |
 | ------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **Khaled**          | Sync from the current `origin/integration/Ammar` baseline and complete K-1 through K-4 in [`docs/KHALED_FINAL_HANDOFF.md`](docs/KHALED_FINAL_HANDOFF.md) | Review source authorization, independent evidence, held-out benchmark, reproducibility, and final handoff without changing Core/Agent/UI |
-| **Abdullah**        | PR #12 is integrated and PR #13's handoff is locally integrated; update the feature branch from the current integration baseline and verify the real Agent-to-KnowledgeAPI smoke | Keep Agent changes isolated and coordinate any future contract changes |
+| **Abdullah**        | PR #12 and PR #13 are integrated; direct live KnowledgeAPI/adapter smoke passes, but full DeepSeek graph smoke is still NOT RUN because the local key is absent | Keep Agent changes isolated and coordinate any future contract changes |
 | **UI owner / team** | UI technology and ownership decision                                               | Keep Core contracts ready; no UI implementation yet  |
 
 After any teammate PR, compare **branch + target + changed files + contracts + dependencies + tests + source safety**. Never infer "merged" from "pushed".
@@ -1056,5 +1057,13 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team scope:** Abdullah's runtime smoke and the UI technology/owner/transport decision remain separate readiness checks. Frontend readiness is not student release approval and does not authorize a merge to `main`.
 - **Tests:** No runtime code changed. Baseline remains `python -m pytest -q` - PASS (499), `python -m compileall -q src tests` - PASS, and `git diff --check` - PASS from the current published baseline; the documentation changes require the final gate rerun after commit.
 - **Next:** Khaled syncs `origin/integration/Ammar`, completes K-1 through K-4, and returns exact evidence. Ammar then verifies the final gate before frontend integration starts.
+
+### 2026-12-03 - AM-26 - Complete live KnowledgeAPI and Agent-adapter smoke
+
+- **Branch:** `integration/Ammar` at `4bdd6a4`, clean and matching `origin/integration/Ammar` before this verification task.
+- **Status:** DONE for the direct live RG08 boundary. The exact configured index and local Ollama `qwen3:4b` were used; Khaled-owned KnowledgeAPI/data files were not changed.
+- **Live results:** `0114150` -> `evidence_review_pending` with 3 internal evidence items; `0142492` -> `core_only` with no evidence; `0142490` -> `profile_only` with no evidence. All public answers were empty and `student_facing` was false. The Agent adapter returned only `review_required`, `delegate_core`, or `limited_profile` with fixed `action`/`message` fields.
+- **Tests:** focused Agent/API suite - PASS (193); full synthetic suite - PASS (499); compile and diff checks - PASS. Full natural-language DeepSeek graph smoke - NOT RUN because `DEEPSEEK_API_KEY` is absent.
+- **Next:** Khaled continues K-1 through K-4. If the team requires full production-like graph routing evidence, provide a controlled DeepSeek credential and rerun without printing or committing secrets.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

@@ -85,6 +85,24 @@ integration**. This is an engineering-readiness statement only. It is not
 official university approval, student-facing RG08 approval, or permission to
 merge the release into `main`.
 
+## Live smoke evidence
+
+On 2026-12-03, the exact configured `RG08_INDEX` and local Ollama `qwen3:4b`
+were available. The live KnowledgeAPI cases passed:
+
+| Course | Language | Result | Public answer | Evidence exposed |
+| --- | --- | --- | --- | --- |
+| `0114150` | English | `evidence_review_pending` | empty | no |
+| `0142492` | English | `core_only` | empty | no |
+| `0142490` | Arabic | `profile_only` | empty | no |
+
+The live Agent adapter projected those results to `review_required`,
+`delegate_core`, and `limited_profile`, respectively. Only the fixed `action`
+and `message` fields crossed the Agent boundary. The full natural-language
+DeepSeek graph smoke remains **NOT RUN** because `DEEPSEEK_API_KEY` is not
+configured in this environment; the synthetic graph/adapter tests remain the
+controlled coverage for that path.
+
 ## Do not change
 
 Khaled should not change `src/contracts.py`, `src/core/**`, `src/agent/**`, the

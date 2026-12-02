@@ -2,7 +2,7 @@
 
 **Last verified:** 2026-12-03 (AM-25 Khaled final handoff preparation)
 **Working branch:** `integration/Ammar`
-**Integration HEAD:** `9b870a2` (`origin/integration/Ammar`)
+**Runtime verification baseline:** `4bdd6a4` (`origin/integration/Ammar` before AM-26 evidence documentation)
 **Main base:** `origin/main` at `e715275`; release integration remains pending
 
 This is a compact resume reference, not proof that a feature works. Re-run the
@@ -68,6 +68,10 @@ PR #13; local tests are the verified integration evidence for this snapshot.
   fresh-Core requirements and safe RG08 projection, and adds no runtime
   behavior or dependency. Exact PR diff check passed; local full regression
   after cherry-pick is 499 passed.
+- Live RG08 boundary smoke on the exact configured index passed for `0114150`,
+  `0142492`, and `0142490`; the Agent adapter returned only fixed safe actions
+  and did not expose evidence. Full DeepSeek graph routing is NOT RUN because
+  `DEEPSEEK_API_KEY` is absent.
 
 ## PR #9 and #10 integration evidence
 
@@ -98,10 +102,9 @@ PR #13; local tests are the verified integration evidence for this snapshot.
   checklist in [`docs/KHALED_FINAL_HANDOFF.md`](docs/KHALED_FINAL_HANDOFF.md):
   source authorization, independent semantic review, blind/held-out benchmark,
   and reproducible final delivery.
-- Abdullah: PR #12 is integrated and PR #13's handoff is locally integrated.
-  Sync the feature branch from the current integration baseline and add or
-  verify the real Agent-to-KnowledgeAPI runtime smoke before further Agent
-  changes.
+- Abdullah: PR #12 and PR #13 are integrated. The direct live KnowledgeAPI and
+  adapter smoke passes; sync the feature branch and run the full DeepSeek graph
+  smoke only when a controlled credential is available.
 - RG-08 remains an internal engineering integration. Source permissions,
   independent human evidence review and a blind benchmark remain release gates.
 - UI technology and ownership are undecided; no UI implementation is authorized.
@@ -117,7 +120,9 @@ Do not expose candidate evidence to students.
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
   `git diff --name-status origin/main...HEAD`.
 - Current integration full suite: `rtk python -m pytest -q` -> 499 passed on
-  `9b870a2` after AM-23 and PR #13.
+  `4bdd6a4` after AM-23 and PR #13.
+- Direct live KnowledgeAPI/Agent-adapter smoke: PASS for 3 synthetic cases;
+  full DeepSeek graph smoke: NOT RUN (`DEEPSEEK_API_KEY` absent).
 - AM-23 focused Core/special/interface/Agent suite: 122 passed; malformed and
   unknown input, academic-context, and placement boundary regressions are
   included.

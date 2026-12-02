@@ -22,6 +22,9 @@ Updated: 2026-12-03 (Asia/Amman)
   `1a874a1`; it changes documentation only and does not implement a UI.
 - AM-25 final Khaled handoff is prepared in `docs/KHALED_FINAL_HANDOFF.md` and
   `docs/INTEGRATION_GATE_CHECKLIST.md`; no Khaled-owned source/data changed.
+- Direct live KnowledgeAPI and Agent-adapter smoke passes for reviewed,
+  Core-delegated, and limited-profile cases. Full DeepSeek graph smoke is not
+  run because no local `DEEPSEEK_API_KEY` is configured.
 - Khaled RG08 exact evaluated index and selector hashes verified locally; the
   internal API returns safe empty-answer projections.
 
