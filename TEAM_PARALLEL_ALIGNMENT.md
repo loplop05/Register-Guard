@@ -1,8 +1,8 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-02 (PR #12 merge and AM-22 Core safety gate)
+**Last verified:** 2026-12-03 (PR #13 review/integration and AM-23 Core gate)
 **Working branch:** `integration/Ammar`
-**Integration HEAD:** `02ed806` (`origin/integration/Ammar`)
+**Integration HEAD:** local `1a874a1`; `origin/integration/Ammar` at `0410b3a` (local branch ahead by one cherry-picked PR #13 commit)
 **Main base:** `origin/main` at `e715275`; release integration remains pending
 
 This is a compact resume reference, not proof that a feature works. Re-run the
@@ -12,7 +12,7 @@ baseline commands and inspect code before relying on any entry.
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
-| Ammar | `integration/Ammar` -> `02ed806` | Local and remote integration match; PR #11 and PR #12 are merged. AM-22 Core hardening is local and uncommitted. |
+| Ammar | `integration/Ammar` -> local `1a874a1` / remote `0410b3a` | PR #11 and PR #12 are merged remotely; PR #13 is cherry-picked locally as `1a874a1`. AM-23 Core hardening and the PR #13 handoff are present locally; the branch is one commit ahead and not pushed. |
 | Ammar | `origin/main` -> `e715275` | Stable base; do not edit directly. |
 | Khaled | `origin/feat/khaled-data-rag` -> `bc497e3` | Historical data delivery; PR #5 merged. |
 | Khaled | `origin/feat/khaled-course-matcher-rag` -> `bf3c1a1` | RG-07 source branch; PR #6 is merged into integration. |
@@ -21,12 +21,14 @@ baseline commands and inspect code before relying on any entry.
 | Khaled | `origin/feat/khaled-rag-full-corpus` -> `53de8e1` | PR #10 merged into integration as `fe83818`; this branch includes PR #9. |
 | Abdullah | `origin/feat/abdullah-agent-integration` -> `46fe613` | PR #7 merged into integration at `3b0e372`; current Agent boundary is covered by synthetic tests. |
 | Abdullah | `origin/feat/abdullah-rg08-integration` -> `b55ce97` | PR #12 was reviewed and merged into integration as `d2fa01e`; Abdullah should sync before further Agent work. |
+| Abdullah | `origin/feat/abdullah-rg08-runtime-validation` -> `12ff15a` | PR #13 is open/draft, targets `integration/Ammar`, and changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`; the commit is locally cherry-picked as `1a874a1`. |
 | Abdullah | `origin/feat/abdullah-agent` -> `c3e111a` | Older WIP branch with unreviewed/divergent Agent and demo/data changes; do not integrate silently. |
 | Abdullah | `origin/feat/abdullah-agent-pr` -> `2cf3267` | Historical branch; no current integration action. |
 
 GitHub status: PR #12 is closed and merged into `integration/Ammar` as
-`d2fa01e`. No current GitHub Actions result was used as the release gate; local
-tests and the isolated environment are the verified evidence for this snapshot.
+`d2fa01e`; PR #13 is open/draft and its head has only the Devin Review success
+status, with no GitHub Actions workflow run. No remote merge was performed for
+PR #13; local tests are the verified integration evidence for this snapshot.
 
 ## Verified interfaces and ownership
 
@@ -61,6 +63,11 @@ tests and the isolated environment are the verified evidence for this snapshot.
   from Agent state. The comparison and checkpoint regressions pass at the
   merged head. AM-22 now adds a stable `academic_context` condition code and
   prevents unreviewed completed prerequisite records from satisfying a rule.
+- PR #13 changes only Abdullah-owned documentation. Its handoff matches the
+  current `AuditRequest`/`AuditReport` and `AdvisorState` boundaries, documents
+  fresh-Core requirements and safe RG08 projection, and adds no runtime
+  behavior or dependency. Exact PR diff check passed; local full regression
+  after cherry-pick is 499 passed.
 
 ## PR #9 and #10 integration evidence
 
@@ -89,8 +96,10 @@ tests and the isolated environment are the verified evidence for this snapshot.
 
 - Khaled: exact evaluated index is provisioned and its rebuild mismatch is
   explained. Source authorization and independent semantic review remain.
-- Abdullah: PR #12 is integrated. Add or verify a real Agent-to-KnowledgeAPI
-  smoke and sync the feature branch before further Agent changes.
+- Abdullah: PR #12 is integrated and PR #13's handoff is locally integrated.
+  Sync the feature branch from the current integration baseline and add or
+  verify the real Agent-to-KnowledgeAPI runtime smoke before further Agent
+  changes.
 - RG-08 remains an internal engineering integration. Source permissions,
   independent human evidence review and a blind benchmark remain release gates.
 - UI technology and ownership are undecided; no UI implementation is authorized.
@@ -105,10 +114,11 @@ to students.
 - Baseline checks: `git status --short --branch`, `git branch -vv`,
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
   `git diff --name-status origin/main...HEAD`.
-- Current integration full suite: `rtk python -m pytest -q` -> 485 passed on
-  `02ed806` plus local AM-22 changes.
-- AM-22 focused Core/special/interface/Agent suite: 108 passed; malformed
-  context and unreviewed prerequisite regressions are included.
+- Current integration full suite: `rtk python -m pytest -q` -> 499 passed on
+  local `1a874a1` after AM-23 and PR #13.
+- AM-23 focused Core/special/interface/Agent suite: 122 passed; malformed and
+  unknown input, academic-context, and placement boundary regressions are
+  included.
 - Focused API/pipeline suite: 47 passed. The current PR #12 adapter first failed
   closed on `generation_unavailable`; after local Ollama startup, the same real
   evaluated-index case returned the fixed safe `review_required` projection
@@ -119,6 +129,7 @@ to students.
   configuration was made.
 
 **Integration status:** PRs #9, #10, #11, and #12 are MERGED into
-`integration/Ammar`; AM-22 Core hardening is locally verified but uncommitted.
-**DO NOT MERGE TO `main` YET**: source review, real Agent runtime smoke, UI
-transport/ownership, documentation cleanup, and the release audit remain open.
+`integration/Ammar`; PR #13 is locally integrated but remains open/draft on
+GitHub. **DO NOT MERGE TO `main` YET**: source review, real Agent runtime
+smoke, UI transport/ownership, independent evidence review, and the release
+audit remain open.

@@ -86,3 +86,21 @@
   and checklist status. No Khaled or Abdullah implementation files changed.
 - Remaining gates: UI technology/owner/transport, Khaled's independent RG08
   evidence review, Abdullah's real Agent-to-RG08 smoke, and AM-10 release audit.
+
+## 2026-12-03 — AM-24 — Review and integrate Abdullah PR #13
+
+- Refreshed Git and GitHub. Local `integration/Ammar` was `0410b3a`, remote
+  matched it, and PR #13 head `12ff15a` targeted `integration/Ammar` as an
+  open/draft one-file documentation PR.
+- Reviewed the exact 41-line handoff against current contracts, Agent state,
+  freshness rules, KnowledgeAPI safety envelope, ownership, and relative links.
+  No runtime, contract, dependency, Core, Knowledge, data, or test changes
+  were present.
+- Cherry-picked the PR commit locally as `1a874a1`. The source PR remains open
+  and draft on GitHub; no remote merge or push was performed.
+- Verification: full suite 499 passed; `compileall` passed; `git diff --check`
+  passed for the working tree and `origin/main...HEAD`. GitHub has only Devin
+  Review success and no Actions workflow run for the PR head.
+- Remaining gates: UI technology/owner/transport, Abdullah's real
+  Agent-to-KnowledgeAPI smoke, Khaled's source authorization and independent
+  evidence review, blind benchmark, and AM-10 release audit.

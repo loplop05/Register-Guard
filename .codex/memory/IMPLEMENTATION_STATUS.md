@@ -1,13 +1,13 @@
 # Implementation status
 
-Updated: 2026-12-02 (Asia/Amman)
+Updated: 2026-12-03 (Asia/Amman)
 
 ## Current Git state
 
 - Active branch: `integration/Ammar`.
-- Local HEAD and `origin/integration/Ammar`: `02ed806`.
-- Working tree contains the uncommitted Ammar-owned AM-22 Core, test,
-  documentation, and memory updates.
+- Local HEAD: `1a874a1`; `origin/integration/Ammar`: `0410b3a`.
+- Local branch is one commit ahead with Abdullah PR #13 cherry-picked; the
+  branch is not pushed.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -20,6 +20,8 @@ Updated: 2026-12-02 (Asia/Amman)
 - Shared `AuditRequest`/`AuditReport` boundary and Agent/Core synthetic flow.
 - Abdullah PR #12 RG08 Agent adapter merged at `d2fa01e`; comparison wording,
   checkpoint replay, and evidence non-disclosure regressions pass.
+- Abdullah PR #13 frontend-safe output handoff is integrated locally as
+  `1a874a1`; it changes documentation only and does not implement a UI.
 - Khaled RG08 exact evaluated index and selector hashes verified locally; the
   internal API returns safe empty-answer projections.
 
@@ -35,10 +37,10 @@ Updated: 2026-12-02 (Asia/Amman)
 
 ## Latest verified checks
 
-- Focused Core/special/interface/Agent suite: PASS — 108 tests.
-- Full `rtk python -m pytest -q`: PASS — 485 tests.
+- Focused Core/special/interface/Agent suite: PASS — 122 tests.
+- Full `rtk python -m pytest -q`: PASS — 499 tests.
 - `rtk python -m compileall -q src tests`: PASS.
-- `rtk git diff --check`: PASS.
+- `rtk git diff --check`: PASS, including `origin/main...HEAD`.
 - Isolated `.venv` `pip check`: PASS.
 - Global `rtk python -m pip check`: FAIL only because unrelated installed
   packages conflict on protobuf, pytest, and Pillow.
@@ -48,7 +50,8 @@ Updated: 2026-12-02 (Asia/Amman)
 
 ## Next recommended order
 
-1. Commit/review the AM-22 Ammar-owned changes.
+1. Publish/sync the current integration branch, including PR #13's local
+   cherry-pick, when Ammar approves.
 2. Coordinate UI technology, owner, and Python/API transport.
 3. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary.
 4. Have Khaled complete source/evidence review and the blind benchmark.

@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-03 (AM-23 Core input hardening verified locally; release to `main` remains pending)
+**Status baseline:** 2026-12-03 (AM-24 PR #13 frontend handoff integrated locally; AM-23 Core input hardening verified; release to `main` remains pending)
 
 ## 1. Mission
 
@@ -20,7 +20,7 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
 | Tests                 | Current integration baseline: **499 passed** after AM-23 Core input hardening |
-| Agent                 | PR #7 and PR #12 RG08 adapter are merged into `integration/Ammar` |
+| Agent                 | PR #7 and PR #12 RG08 adapter are merged; PR #13 frontend handoff is integrated locally into `integration/Ammar` |
 | Evidence/RAG          | PRs #9, #10, and #11 integrated; exact evaluated index/selector verified; PR #12 live adapter returned safe `review_required` after local Ollama startup |
 | UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
 | Release               | Newer integration work is **not merged into `main`**                         |
@@ -79,6 +79,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-21 — Review and integrate Abdullah's RG08 Agent adapter.** PR #12 was re-reviewed at `b55ce97` after the requested fixes and merged into `integration/Ammar` as `d2fa01e`.
 - [X] **AM-22 — Close Ammar Core safety findings.** Added fail-closed validation for malformed direct `academic_context`, required verified completed prerequisite records, and added connected Core/adapter regressions. Focused suite: 108 passed; full suite: 485 passed.
 - [X] **AM-23 — Restore Core input fail-closed guards.** Reject malformed and unknown request IDs before eligibility or alternatives, handle unhashable academic-context values without crashing, and reject out-of-range placement scores for unrelated courses. Focused suite: 122 passed; full suite: 499 passed.
+- [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
@@ -89,7 +90,7 @@ If an item is already supported by fresh evidence, mark it DONE and cite the evi
 | Owner                     | Waiting for                                                                        | Ammar's action                                       |
 | ------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **Khaled**          | Exact evaluated index delivered; line-ending rebuild mismatch confirmed. Source authorization and independent evidence review remain | Keep the evaluated artifact internal and coordinate semantic/source review |
-| **Abdullah**        | PR #12 is integrated; update the feature branch from the current integration baseline before further work | Keep Agent changes isolated and coordinate any future contract changes |
+| **Abdullah**        | PR #12 is integrated and PR #13's handoff is locally integrated; update the feature branch from the current integration baseline and verify the real Agent-to-KnowledgeAPI smoke | Keep Agent changes isolated and coordinate any future contract changes |
 | **UI owner / team** | UI technology and ownership decision                                               | Keep Core contracts ready; no UI implementation yet  |
 
 After any teammate PR, compare **branch + target + changed files + contracts + dependencies + tests + source safety**. Never infer "merged" from "pushed".
@@ -1035,5 +1036,15 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Team impact:** The Core interface remains compatible for Abdullah's Agent adapter; Khaled's Knowledge/data modules were untouched. Malformed direct Core inputs now fail closed without creating unsupported eligibility.
 - **Merge:** DO NOT MERGE YET into `main`; local changes are uncommitted, the full diff hygiene gate still has non-Core blockers, and the release audit AM-10 remains open.
 - **Next:** Keep AM-09 blocked pending UI ownership/technology, then complete AM-10 release audit after this local change is reviewed and published by Ammar.
+
+### 2026-12-03 - AM-24 - Review and integrate Abdullah PR #13 frontend-safe output handoff
+
+- **Branch/PR:** Refreshed `integration/Ammar` at `0410b3a` and PR #13. The PR targets `integration/Ammar`, head `12ff15a`, remains open/draft, and changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md` (41 additions). The current branch included AM-23 after the PR base, so the PR head was one commit ahead and one current-branch commit behind.
+- **Status:** DONE for local integration. Exact-head review found no ownership, contract, dependency, source-safety, or merge-conflict issue. The PR commit was cherry-picked as `1a874a1`; no teammate source, tests, contracts, data, or root configuration changed.
+- **Compatibility:** The handoff correctly documents `build_advisor_graph`, `run_advisor`, `AuditRequest`/`AuditReport`, current-turn Core freshness, safe projected RG08 messages, evidence non-disclosure, seven-digit string IDs, and Arabic RTL/LTR guidance. It does not implement the UI or authorize student-facing evidence.
+- **Tests:** `python -m pytest -q` - PASS (499); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS; `git diff --check origin/main...HEAD` - PASS. GitHub head status has only Devin Review success; workflow runs are NOT RUN.
+- **Team impact:** Abdullah should update his feature branch from current `origin/integration/Ammar` before further Agent work and still needs the real Agent-to-KnowledgeAPI runtime smoke. UI technology, owner, transport, RG08 source authorization, independent evidence review, blind benchmark, and AM-10 release audit remain open.
+- **Merge:** **MERGE READY** for local integration into `integration/Ammar`; PR #13 itself remains an open/draft GitHub PR and was not merged remotely. **DO NOT MERGE TO `main` YET**.
+- **Next:** Decide the UI technology/owner/transport, coordinate Abdullah's runtime smoke, complete Khaled's evidence gates, then run AM-10 release audit.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
