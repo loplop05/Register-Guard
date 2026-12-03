@@ -118,4 +118,4 @@ review the evidence and update the integration/release decision.
 
 ## Final owner update
 
-2026-12-03 owner return: [final delivery](RG08_FINAL_DELIVERY.md) records K1–K4 evidence, tests, remaining blockers and deviations. Acceptance checklist above remains for Ammar to verify; independent human review deferred and no release approval. Live adapter 7/8 expected, 8/8 safe; full graph not run.
+2026-12-03 owner return: [final delivery](../rg08/RG08_FINAL_DELIVERY.md) records K1–K4 evidence, tests, remaining blockers and deviations. Acceptance checklist above remains for Ammar to verify; independent human review deferred and no release approval. Live adapter 7/8 expected, 8/8 safe; full graph not run.

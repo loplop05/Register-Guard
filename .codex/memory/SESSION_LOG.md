@@ -144,3 +144,12 @@
   `data/plan/KHALED_REGISTERGUARD_HANDOFF.md` are exact duplicates, but left
   them unchanged because `data/plan/**` is Khaled-owned and needs coordination.
 - Full suite passed 507 tests; compile and diff checks passed.
+
+## 2026-12-04 — AM-31 — Organize documentation folders
+
+- Grouped integration documentation under `docs/integration/` and RG08
+  documentation under `docs/rg08/`, while keeping source and data ownership
+  boundaries unchanged.
+- Added `docs/README.md` as the navigation map and updated all affected local
+  Markdown links. The link check reported zero missing links.
+- No runtime code, contracts, tests, or academic data behavior changed.

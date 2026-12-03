@@ -131,7 +131,7 @@ Add Agent adapter tests for matched/ambiguous/not_found, Core delegation, profil
 
 ## 5. Release limitation
 
-Internal integration is validated, not student release. Candidate rate 84/112, Arabic 35/56, English 49/56; one unsupported candidate in 12 negative cases, reproduced through API. Exact quotations and hash checks do not prove relevance. Independent human review and explicit release approval remain required. See `../../docs/RG08_EVIDENCE_REVIEW.md` and `../../docs/RG08_KNOWN_LIMITATIONS.md`.
+Internal integration is validated, not student release. Candidate rate 84/112, Arabic 35/56, English 49/56; one unsupported candidate in 12 negative cases, reproduced through API. Exact quotations and hash checks do not prove relevance. Independent human review and explicit release approval remain required. See `../../docs/rg08/RG08_EVIDENCE_REVIEW.md` and `../../docs/rg08/RG08_KNOWN_LIMITATIONS.md`.
 
 ### Final RG08 candidate update
 
@@ -139,4 +139,4 @@ The selector pin above identifies the exact targeted candidate tested on 51 deve
 
 ## Final owner update
 
-2026-12-03 final evaluation: [final delivery](../../docs/RG08_FINAL_DELIVERY.md). Exact index reproduced; 507 tests passed; live adapter 7/8 expected and 8/8 safe; fresh educational availability 13/24. Internal only; independent human review deferred.
+2026-12-03 final evaluation: [final delivery](../../docs/rg08/RG08_FINAL_DELIVERY.md). Exact index reproduced; 507 tests passed; live adapter 7/8 expected and 8/8 safe; fresh educational availability 13/24. Internal only; independent human review deferred.

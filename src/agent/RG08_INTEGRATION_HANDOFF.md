@@ -100,7 +100,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
 ## Known limitations
 
-- The Agent integration has not been tested against the real evaluated RG08 index, Ollama or DeepSeek. The recorded tests verify the integration contract through controlled fakes. The upstream [index verification report](../../RG08_INDEX_VERIFICATION_REPORT.md) records separate Knowledge-layer evidence.
+- The Agent integration has not been tested against the real evaluated RG08 index, Ollama or DeepSeek. The recorded tests verify the integration contract through controlled fakes. The upstream [index verification report](../../docs/rg08/RG08_INDEX_VERIFICATION_REPORT.md) records separate Knowledge-layer evidence.
 - Natural-language routing accuracy with a real model remains unverified. The conservative checks may ask for clarification on valid but complex questions. The route supports one standalone syllabus question about one course.
 - RG08 integration is internal-only. Student-facing responses on this branch are fixed clarification or availability messages. Evidence display and generated academic answers remain subject to the [RG08 release restrictions](../../data/knowledge/RG08_API_HANDOFF.md#5-release-limitation).
 

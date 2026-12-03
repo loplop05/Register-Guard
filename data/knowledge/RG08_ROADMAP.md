@@ -1,10 +1,10 @@
-> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
+> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/rg08/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
 
 # RG-08 — Current roadmap
 
 Owner: Khaled | 2026-11-26 | AI plan 2023/2024 | `feat/khaled-syllabus-rag`
 
-Supersedes the November 12 design proposal. Internal single-course pilot, not a student-facing release. See [handoff](../../docs/HANDOFF.md), [implementation guide](../../docs/RG08_IMPLEMENTATION_GUIDE.md) and [limitations](../../docs/RG08_KNOWN_LIMITATIONS.md).
+Supersedes the November 12 design proposal. Internal single-course pilot, not a student-facing release. See [handoff](../../docs/rg08/HANDOFF.md), [implementation guide](../../docs/rg08/RG08_IMPLEMENTATION_GUIDE.md) and [limitations](../../docs/rg08/RG08_KNOWN_LIMITATIONS.md).
 
 | Phase | Status | Evidence / next gate |
 |---|---|---|

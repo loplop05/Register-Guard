@@ -1,4 +1,4 @@
-> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
+> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/rg08/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
 
 # RG08 Phase 06-A — Full corpus generation probe
 
