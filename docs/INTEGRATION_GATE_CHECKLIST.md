@@ -7,10 +7,12 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - Checked: 2026-12-04
-- Current remote integration branch: `origin/integration/Ammar` at `8a80d1b`
+- Current remote integration branch: `origin/integration/Ammar` at `cab75e0`
+- Current remote main branch: `origin/main` at `f3ca81e5`
 - PRs #9-#12: reviewed and merged into `integration/Ammar`
 - PR #13: frontend-safe handoff integrated locally and published on the current baseline
 - PR #14: reviewed and merged into `integration/Ammar` as `8a80d1b`
+- PR #15: reviewed and merged backend integration into `main` as `f3ca81e5`
 - RG-08 branch/API: integrated for internal, fail-closed use
 - Exact merged-tree suite: 507 tests passed
 - AM-23 Core safety regressions: malformed/unknown inputs, academic context,
@@ -107,11 +109,10 @@ Record the real result for every command. A zero-test run is not a pass.
 - **MERGE READY:** every relevant gate passes, the target/base is current, no overlap remains, and Ammar explicitly approves the merge.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
-Current decision: **INTERNAL INTEGRATION READY; DO NOT MERGE TO `main` YET**.
-The exact merged integration tree passes the synthetic and live boundary gates,
-but independent human evidence review was skipped, the fresh benchmark is not
-independently authored, source redistribution rights are not independently
-verified, full DeepSeek graph smoke is not run, frontend transport/ownership is
-unset, and the full `origin/main...origin/integration/Ammar` diff check reports
-pre-existing metadata whitespace and binary-PDF noise. These are release-gate
-blockers, not evidence of a runtime test failure.
+Current decision: **BACKEND MERGED TO `main` FOR INTERNAL ENGINEERING**.
+The exact main tree passes the synthetic and compilation gates and contains no
+content difference from the verified integration tree. Independent human
+evidence review was skipped, the fresh benchmark is not independently authored,
+source redistribution rights are not independently verified, and full DeepSeek
+graph smoke is not run. These remain evidence/release limitations; they do not
+authorize student-facing evidence or official registration claims.
