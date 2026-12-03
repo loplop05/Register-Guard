@@ -8,7 +8,7 @@ from .rg08_retriever import Retriever
 from .rg08_full_generation_probe import EMBEDDING, EXTRA_CORE, LOGISTICS, is_core_question
 
 INDEX_SHA256 = '5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf'
-PIPELINE_SHA256 = '57c5aed241d3daa77b44d0520521a69aa3e241d8255b7f0fc326b8eb1d400c7d'
+PIPELINE_SHA256 = 'f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6'
 
 class KnowledgeAPI:
     """Instantiate once per Agent process; lazy model load, serialized queries."""

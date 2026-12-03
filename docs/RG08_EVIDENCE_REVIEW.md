@@ -10,3 +10,7 @@
 - Cleanup: 10 experimental modules and 10 test files archived externally; 16 protected modules unchanged; 332 remaining tests passed in 16.68 s. Reduced count reflects archived tests, not new failures.
 
 Historical reports and archived code remain with Khaled outside Git. No original-source independent verification or student-facing approval. Final integration tests on Ammar's branch remain pending.
+
+## Final owner update
+
+2026-12-03 update: historical results above retained. See [final delivery](RG08_FINAL_DELIVERY.md) for AI triage, initial 160, post-tuning 160, fresh 44, failures and limitations. No independent human or complete semantic review.

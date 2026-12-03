@@ -25,7 +25,7 @@ $env:RG08_INDEX = (Resolve-Path "../RG08_Backups/rg08_full_index.json").Path
 ```
 
 Expected index SHA256: `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`.
-Expected selector SHA256: `57c5aed241d3daa77b44d0520521a69aa3e241d8255b7f0fc326b8eb1d400c7d`.
+Expected selector SHA256: `f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6`.
 
 Index has 61 profiles, 56 educational courses, 486 chunks, five limited profiles. Do not regenerate or change pins to bypass mismatches. Line-ending conversion can change the selector hash; coordinate exact evaluated bytes and Git settings before integration. Pins cover the index and selector only, not all code/dependencies or model weights. Restart the process to revalidate cached files. If no authorized index is available, keep academic RAG disabled.
 
@@ -132,3 +132,11 @@ Add Agent adapter tests for matched/ambiguous/not_found, Core delegation, profil
 ## 5. Release limitation
 
 Internal integration is validated, not student release. Candidate rate 84/112, Arabic 35/56, English 49/56; one unsupported candidate in 12 negative cases, reproduced through API. Exact quotations and hash checks do not prove relevance. Independent human review and explicit release approval remain required. See `../../docs/RG08_EVIDENCE_REVIEW.md` and `../../docs/RG08_KNOWN_LIMITATIONS.md`.
+
+### Final RG08 candidate update
+
+The selector pin above identifies the exact targeted candidate tested on 51 development cases (34/51 expected statuses versus 23/51 baseline). This is not a release approval. Independent human review was skipped at the owner request; student-facing evidence remains disabled. Full post-install regression and API/adapter validation must be recorded separately. The index is unchanged.
+
+## Final owner update
+
+2026-12-03 final evaluation: [final delivery](../../docs/RG08_FINAL_DELIVERY.md). Exact index reproduced; 507 tests passed; live adapter 7/8 expected and 8/8 safe; fresh educational availability 13/24. Internal only; independent human review deferred.
