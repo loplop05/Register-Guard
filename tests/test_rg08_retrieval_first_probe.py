@@ -82,8 +82,8 @@ def test_explicit_mixed_abstains_if_second_part_empty():
     assert 'how to repair aircraft engines?' in g.call_args_list[1].args[0]
 
 def test_supported_compound_review():
-    x,g,_=run([DRAFT,{'ids':['S1.2']},REVIEW],question='What is intellectual property and what about privacy?')
-    assert x['status']=='candidate_extractive_review_pending' and len(x['claims'])==2 and g.call_count==3
+    x,g,_=run([DRAFT,{'ids':['S1.2']},REVIEW,REVIEW,REVIEW],question='What is intellectual property and what about privacy?')
+    assert x['status']=='candidate_extractive_review_pending' and len(x['claims'])==2 and g.call_count==5
 
 def test_ordering_preserves_all_units():
     units=p.evidence_units([C]); rows=p.ranked_passages(units,'privacy')
@@ -94,3 +94,23 @@ def test_arabic_explicit_compound():
 
 def test_simple_question_not_split():
     assert len(p.question_parts('What does the course cover about research and development?'))==1
+
+
+def test_arabic_topic_intro_preserves_context():
+    q='أنا مهتم بموضوع الأنظمة الخبيرة، هل هو من المحاور المذكورة؟'
+    assert p.question_parts(q)==[q]
+    x,g,_=run([DRAFT,REVIEW],question=q,lang='ar')
+    assert x['status']=='candidate_extractive_review_pending' and g.call_count==2
+
+@pytest.mark.parametrize('label',['Original p. 4','[p. 4]','[L41]','K1','S2, C3'])
+def test_bare_locator_not_evidence(label):
+    assert not p.evidence_units([{**C,'text':label}])
+
+def test_each_mixed_part_must_pass_review():
+    x,g,_=run([DRAFT,DRAFT,REVIEW,{'reason':'unrelated','accept':False}],question='Does the course cover intellectual property and how to repair aircraft engines?')
+    assert x['status']=='relevance_review_rejected' and not x['claims'] and not x['answer'] and g.call_count==4
+    assert 'source_context' not in g.call_args_list[3].args[0]
+
+def test_review_only_selected_text_supplies_positive_support():
+    x,g,_=run([DRAFT,REVIEW])
+    assert 'must never supply missing positive support' in g.call_args_list[1].args[0]

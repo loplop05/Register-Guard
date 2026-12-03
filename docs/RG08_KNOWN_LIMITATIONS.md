@@ -5,3 +5,7 @@ Internal integration only, 2026-11-27. B133 accepted unrelated evidence even aft
 61 active project PDFs are project-adapted/supplied sources, not independently verified official university documents. Preserve qualifications, particularly related-source shared overview for 0125220. Five limited profiles: 0142451, 0142453, 0142490, 0142491, 0142492. No current logistics, registration or eligibility from RAG. Source redistribution authorization unverified. Index and selector exact-byte pins require authorized provisioning; other dependencies/model weights not pinned. Cold startup and local Ollama availability may affect latency.
 
 Release gates: authorized source access, independent human review of relevance/coverage and factual accuracy, reliable unsupported/mixed handling, explicit approval, Agent/UI non-disclosure tests, post-merge regression. Until then no student-facing academic answer. Core remains authoritative. See current API handoff for implementation. Historical Core issues require Ammar's own verification; this work makes no claim they are resolved.
+
+## Final owner update
+
+2026-12-03 update: B133 rejected in targeted and live tests; H088 rejected post-tuning. Fresh Arabic candidate availability 3/12; 11/24 educational abstentions. Exact index rebuild achieved on owner environment only. Release gates remain open. See [final delivery](RG08_FINAL_DELIVERY.md).
