@@ -6,12 +6,13 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-03
-- Current branch: `integration/Ammar` at `9b870a2`
+- Checked: 2026-12-04
+- Current remote integration branch: `origin/integration/Ammar` at `8a80d1b`
 - PRs #9-#12: reviewed and merged into `integration/Ammar`
 - PR #13: frontend-safe handoff integrated locally and published on the current baseline
+- PR #14: reviewed and merged into `integration/Ammar` as `8a80d1b`
 - RG-08 branch/API: integrated for internal, fail-closed use
-- Current local suite: 499 tests passed
+- Exact merged-tree suite: 507 tests passed
 - AM-23 Core safety regressions: malformed/unknown inputs, academic context,
   and placement boundaries
   cases return structured `needs_review`
@@ -72,7 +73,7 @@ Use [`KHALED_FINAL_HANDOFF.md`](KHALED_FINAL_HANDOFF.md) as the owner checklist.
   correctness, unsupported answers, Arabic/English results, and failures.
 - [ ] Exact evaluated index/selector hashes, environment, test counts,
   limitations, and handoff are reproducible.
-- [ ] Focused RG08 tests, full synthetic regression, compilation, and diff
+- [X] Focused RG08 tests, full synthetic regression, compilation, and diff
   checks pass on the synchronized baseline.
 - [X] Direct live KnowledgeAPI and Agent-adapter smoke passes for reviewed,
   Core-delegated, and limited-profile cases with empty public answers and no
@@ -106,7 +107,11 @@ Record the real result for every command. A zero-test run is not a pass.
 - **MERGE READY:** every relevant gate passes, the target/base is current, no overlap remains, and Ammar explicitly approves the merge.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
-Current decision: **DO NOT MERGE TO `main` YET**. The integration branch passes
-its local gates, but Khaled's final RG08 evidence gates, real Agent-to-RG08
-runtime smoke, UI transport/ownership decisions, and the final release audit
-remain incomplete.
+Current decision: **INTERNAL INTEGRATION READY; DO NOT MERGE TO `main` YET**.
+The exact merged integration tree passes the synthetic and live boundary gates,
+but independent human evidence review was skipped, the fresh benchmark is not
+independently authored, source redistribution rights are not independently
+verified, full DeepSeek graph smoke is not run, frontend transport/ownership is
+unset, and the full `origin/main...origin/integration/Ammar` diff check reports
+pre-existing metadata whitespace and binary-PDF noise. These are release-gate
+blockers, not evidence of a runtime test failure.

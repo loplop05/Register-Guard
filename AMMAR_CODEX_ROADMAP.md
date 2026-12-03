@@ -73,6 +73,9 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 
 ### LATER: Only when teammate dependencies are available
 
+- [X] **AM-27 - Review Khaled PR #14 RG08 final delivery.** Exact PR head `009ac0e` targets `integration/Ammar`; changed files are limited to Khaled-owned Knowledge/docs plus focused tests. Independent human review was skipped as requested and remains a release/frontend gate. Exact-head focused tests: 55 passed; full suite: 507 passed; compile, selector hash, and diff checks passed. PR remains unmerged pending Ammar's explicit merge approval.
+- [ ] **AM-28 - Complete post-merge backend and release gate.** PR #14 is merged into `origin/integration/Ammar` at `8a80d1b`. Post-merge tests and the live KnowledgeAPI-to-Agent smoke pass, but `main` release remains blocked by the skipped independent human evidence review, missing full DeepSeek graph smoke, unresolved source/redistribution verification, incomplete frontend technology/owner/transport decision, and existing full integration diff-check noise.
+
 - [X] **AM-06 — Review Khaled's RG-08 work.** PRs #9 and #10 reviewed and merged into `integration/Ammar` on 2026-11-27. Structural provenance and course isolation tests pass for the internal API; exact evaluated index provisioning and independent semantic review remain later gates.
 - [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
 - [X] **AM-08 — End-to-end backend test.** Tested `student input -> matching -> Agent -> Core -> explanation/report` with valid, blocked, and `needs_review` cases using synthetic data and controlled fake models. Advisor claims cannot change Core status; live DeepSeek and RG-08 remain outside this test.
@@ -1065,5 +1068,24 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Live results:** `0114150` -> `evidence_review_pending` with 3 internal evidence items; `0142492` -> `core_only` with no evidence; `0142490` -> `profile_only` with no evidence. All public answers were empty and `student_facing` was false. The Agent adapter returned only `review_required`, `delegate_core`, or `limited_profile` with fixed `action`/`message` fields.
 - **Tests:** focused Agent/API suite - PASS (193); full synthetic suite - PASS (499); compile and diff checks - PASS. Full natural-language DeepSeek graph smoke - NOT RUN because `DEEPSEEK_API_KEY` is absent.
 - **Next:** Khaled continues K-1 through K-4. If the team requires full production-like graph routing evidence, provide a controlled DeepSeek credential and rerun without printing or committing secrets.
+
+### 2026-12-04 - AM-27 - Review Khaled PR #14 RG08 final delivery
+
+- **Branch/PR:** Remote state refreshed successfully. `integration/Ammar` is clean at `c4422a2`, matching `origin/integration/Ammar`. PR #14 is open, non-draft, mergeable, and targets `integration/Ammar`; head `009ac0e` is `origin/feat/khaled-final-rg08`.
+- **Reviewed scope:** Nine files, 113 additions and 7 deletions. Changes are limited to Khaled's `src/knowledge/**` and `data/knowledge/**`, coordinated `docs/**`, and the focused RG08 test. No Core, Agent, UI, contract, dependency, or root configuration changes; no diff-check errors.
+- **Verification:** Exact PR-head worktree passed `python -m pytest -q tests/test_rg08_retrieval_first_probe.py tests/test_rg08_api.py` (55), `python -m pytest -q` (507), `python -m compileall -q src tests`, and `git diff --check`. The new selector hash computed from the changed file matches the pinned value `f299e258...512e6`.
+- **Review disposition:** Independent human evidence review was skipped at Ammar's request and remains unsatisfied. Student-facing evidence remains disabled. The PR documents fresh Arabic coverage limitations, incomplete DeepSeek graph smoke, and no release approval.
+- **GitHub status:** No GitHub Actions workflow run exists for the head; Devin Review is successful; Copilot review could not run because of quota. The PR has not been merged.
+- **Merge:** **REVIEW READY for internal integration; MERGE PENDING Ammar's explicit approval. DO NOT MERGE TO `main`.** Skipping human review does not authorize student-facing evidence or release.
+- **Next:** If Ammar explicitly approves, merge PR #14 into `integration/Ammar`, refresh the post-merge head, rerun the full regression, and record the merge SHA. Otherwise keep PR #14 open while the release gates remain pending.
+
+### 2026-12-04 - AM-28 - Post-merge backend validation and main release gate
+
+- **Integration:** PR #14 was explicitly approved and merged by Ammar into `origin/integration/Ammar` as `8a80d1b`. The local checkout remains at `c4422a2` with the pre-existing uncommitted roadmap update preserved.
+- **Tests on the exact merged remote tree:** interface 3, special rules 32, matcher 30, Agent integration 5, RG08 focused 55, and full synthetic suite 507 all passed. `compileall` passed. The PR-specific diff check passed.
+- **Live safety smoke:** With the exact index hash `5112242e...8628bf` and local Ollama `qwen3:4b`, `0114150` returned `evidence_review_pending` and projected to `review_required`; `0142492` returned `core_only` and projected to `delegate_core`; `0142490` returned `profile_only` and projected to `limited_profile`. All public answers were empty and `student_facing` was false.
+- **Release blockers:** Independent human evidence review remains skipped; the fresh benchmark is not independently authored; source redistribution rights are not independently verified; full DeepSeek graph smoke is not run because no key is configured; frontend technology/owner/transport are not selected; and `git diff --check origin/main...origin/integration/Ammar` still reports pre-existing trailing whitespace in four metadata Markdown files plus binary PDF noise.
+- **Decision:** **INTERNAL INTEGRATION READY. DO NOT MERGE TO `main` YET.** The backend cannot be called 100% frontend/release ready while the listed gates remain open.
+- **Next:** Resolve or explicitly record each release-gate exception, then create and review a release PR from `integration/Ammar` to `main`; rerun the final audit before merging.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
