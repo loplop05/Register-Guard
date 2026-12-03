@@ -1,0 +1,401 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420241",
+  "canonical_course_id": "0420241",
+  "course_name_ar": "القيادة والمسؤولية المجتمعية",
+  "course_name_en": "Leadership and Social Responsibility",
+  "english_title_provenance": "project_translation_not_present_as_course_title_in_source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_required",
+  "collection": {
+    "category": "university_required",
+    "group_course_number": 2,
+    "group_total": 7,
+    "overall_completed_count": 38,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_legacy_doc",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420241_القيادة والمسؤولية المجتمعية.doc",
+    "sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+    "source_study_plan": "2021/2022",
+    "printed_plan_year_literal": "2021/2022",
+    "original_course_id": "0420241",
+    "original_course_name": "القيادة والمسؤولية المجتمعية",
+    "original_source_program": "متطلب جامعة إجباري",
+    "original_source_department": "قسم العلوم الأساسية الإنسانية والعلمية",
+    "original_faculty": "كلية الآداب",
+    "printed_form_page_count": 7,
+    "local_libreoffice_render_page_count": 6,
+    "pagination_note": "Citations refer to printed QF04/0408 page n/7 labels in original DOC; LibreOffice reflow renders 6 pages in this environment; not interchangeable.",
+    "source_language": "Arabic with bilingual university header",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "canonical ID/title/credits/category",
+          "verified prerequisite coverage"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "claims": [
+          "no direct prerequisite edge for 0420241"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "claims": [
+          "Core-only eligibility and RAG policy"
+        ]
+      },
+      {
+        "path": "0420241_القيادة والمسؤولية المجتمعية.doc",
+        "source_ref": "user_supplied_doc_sha256:fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+        "claims": [
+          "source identity p1",
+          "description & textbook p1",
+          "outcomes & historical assessment p2",
+          "weekly plan pp2-5",
+          "asynchronous activities pp6-7"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420241_القيادة والمسؤولية المجتمعية.doc",
+    "sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+    "page_count": 7,
+    "page_count_definition": "original DOC printed QF04/0408 page labels 1/7–7/7 (conversion layout may differ)",
+    "year": "2021/2022",
+    "plan_year": "2021/2022",
+    "source_type": "user_supplied_university_branded_legacy_DOC",
+    "source_locator": "original Word form printed pages 1–7",
+    "preservation_policy": "retain original unmodified in separate non-indexed archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420241.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420241.pdf",
+    "active_pdf_sha256": "d7c711627fbf5ae5cb76cf35dfbfbd487876bd523552c4595a9e847a8d33f6bd",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned course profile, NOT university issued",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_human_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": null,
+    "source_declared_text": "------ (blank)",
+    "source_page": 1,
+    "status": "blank_in_source_no_direct_edges_in_core",
+    "comparison": "no_explicit_prerequisite_claim_to_contradict",
+    "direct_prerequisite_coverage_complete": true,
+    "rule_source": "data/plan/prerequisites.csv + data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false,
+    "do_not_infer_eligibility_from_no_direct_prerequisite": true
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC printed form page(s) 1",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC printed form page(s) 1",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational explanation after human review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original DOC printed form page(s) 2",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational explanation after human review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_page": 2,
+      "source_locator": "original DOC printed form page(s) 2,3,4,5",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "source-stated topics only; duplicate week 7 disclosed"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original DOC printed form page(s) 2",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical assessment not current grading policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        6,
+        7
+      ],
+      "source_page": 6,
+      "source_locator": "original DOC printed form page(s) 6,7",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "source-stated activities only; blank prompts flagged"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_learning_resources",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC printed form page(s) 1,2,3,4,5",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "historical resources with edition discrepancy"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420241",
+      "source_file": "0420241_القيادة والمسؤولية المجتمعية.doc",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC printed form page(s) 1,2,3,4,5,6,7",
+      "original_source_sha256": "fe74a370fa9a92a84d4429de5b6ad1be5cc236e5cfc09ee7b1e3907b709f79a5",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata and Core only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      2,
+      3
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3
+    ],
+    "6": [
+      3,
+      4
+    ],
+    "7": [
+      4
+    ],
+    "7_second_row": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4
+    ],
+    "10": [
+      4
+    ],
+    "11": [
+      4,
+      5
+    ],
+    "12": [
+      5
+    ],
+    "13": [
+      5
+    ],
+    "14": [
+      5
+    ],
+    "15": [
+      5
+    ],
+    "16": [
+      5
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      6
+    ],
+    "2": [
+      6
+    ],
+    "3": [
+      6
+    ],
+    "4": [
+      6
+    ],
+    "5": [
+      6
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6,
+      7
+    ],
+    "9": [
+      7
+    ],
+    "10": [
+      7
+    ],
+    "11": [
+      7
+    ],
+    "12": [
+      7
+    ],
+    "13": [
+      7
+    ],
+    "14": [
+      7
+    ]
+  },
+  "excluded_from_rag": [
+    "section 01 identity and provenance",
+    "section 05 historical grading snapshot / university policy",
+    "section 08 Core-only eligibility and prerequisite interpretation",
+    "masters-degree grading note",
+    "unverified lecturer and class logistics / time-specific student services",
+    "duplicate original university document as second indexed source"
+  ],
+  "source_alignment": {
+    "identity_status": "course_id_title_credits_category_match",
+    "prerequisite_status": "source_blank_project_no_direct_edges_with_coverage_complete",
+    "source_year_vs_plan": "source_2021_2022_vs_project_2023_2024",
+    "source_version_conflicts": [
+      "p1 lists textbook 1st edition 2023 while weekly references on pp2-5 often list 1st edition 2024; source plan printed 2021/2022 predates both",
+      "week 7 repeated in weekly-topic table on p4",
+      "asynchronous activity week 3 has no substantive question text (p6)",
+      "asynchronous activity week 15 row blank (p7)"
+    ],
+    "source_content_matches_canonical_year_independently_verified": false,
+    "human_review_required": true,
+    "notes": [
+      "Project canonical categories and rules remain unchanged.",
+      "Source printed page labels are cited rather than local LO conversion pagination.",
+      "Original Arabic title is source supplied; English translation is project authored.",
+      "No GitHub files, plan rules, Core or Agent code modified."
+    ]
+  },
+  "review_status": "identity_aligned_source_version_anomalies_pending_human_review",
+  "pdf_sha256": "d7c711627fbf5ae5cb76cf35dfbfbd487876bd523552c4595a9e847a8d33f6bd",
+  "qa": {
+    "active_pdf_page_count": 3,
+    "original_doc_printed_page_count": 7,
+    "source_hash_verified": true,
+    "active_pdf_hash_verified": true,
+    "eight_sections_present": true,
+    "weekly_topic_rows": 17,
+    "unique_week_numbers": 16,
+    "source_backed_activities_count": 14,
+    "source_activity_week_15_blank": true,
+    "duplicated_week_7_preserved": true,
+    "excluded_core_and_policy_from_rag": true,
+    "source_plan_preserved": true,
+    "human_review_pending": true,
+    "git_mutation_performed": false
+  }
+}

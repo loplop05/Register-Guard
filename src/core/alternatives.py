@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from src.contracts import Alternative, Course, Prerequisite
-from src.core.checker import check_eligibility
+from src.contracts import AcademicContext, Alternative, Course, Prerequisite
+from src.core.academic_rules import AcademicRules, load_academic_rules
+from src.core.checker import _valid_course_id_list, check_eligibility
 
 
 def find_alternatives(
@@ -12,25 +13,40 @@ def find_alternatives(
     courses: dict[str, Course],
     prerequisites: list[Prerequisite],
     limit: int = 3,
+    *,
+    academic_context: AcademicContext | None = None,
+    academic_rules: AcademicRules | None = None,
 ) -> list[Alternative]:
     """Return stable, currently eligible alternatives from the partial catalog."""
 
-    if limit <= 0:
+    if (
+        limit <= 0
+        or not _valid_course_id_list(completed_course_ids)
+        or not _valid_course_id_list(desired_course_ids)
+        or any(course_id not in courses for course_id in completed_course_ids)
+        or any(course_id not in courses for course_id in desired_course_ids)
+    ):
         return []
 
     completed = set(completed_course_ids)
     desired = set(desired_course_ids)
+    rules_data = academic_rules or load_academic_rules()
     alternatives: list[Alternative] = []
 
     for course_id in sorted(courses):
         if course_id in completed or course_id in desired:
             continue
-        check = check_eligibility(
+        # Include existing requests so a candidate cannot silently become a
+        # fourth major elective when the current plan already fills the cap.
+        checks = check_eligibility(
             completed_course_ids,
-            [course_id],
+            [*desired_course_ids, course_id],
             courses,
             prerequisites,
-        )[0]
+            academic_context=academic_context,
+            academic_rules=rules_data,
+        )
+        check = checks[-1]
         if check["status"] != "eligible":
             continue
 

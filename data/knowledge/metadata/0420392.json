@@ -1,0 +1,820 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0420392",
+  "canonical_course_id": "0420392",
+  "course_name_ar": "أساسيات علم النفس",
+  "course_name_en": "Basics of Psychology",
+  "english_title_provenance": "project translation; not printed as course title in source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "collection": {
+    "name": "university_electives",
+    "group_number": 7,
+    "course_position": 5,
+    "group_size": 9,
+    "overall_prepared": 48,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": "0420392_أساسيات علم النفس.pdf",
+    "original_course_id": "0420392",
+    "original_course_title": "أساسيات علم النفس",
+    "original_source_pages": 7,
+    "sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+    "source_study_plan_as_printed": "2025/2024",
+    "source_category_checked": "university_required",
+    "source_prerequisite_field": "لا يوجد",
+    "reference_form": "QF04/0408-4.0",
+    "source_type": "user_supplied_university_branded_PDF",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": "0420392_أساسيات علم النفس.pdf",
+    "sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+    "page_count": 7,
+    "page_count_definition": "7 physical PDF pages; substantive source content pp. 1–5, pp. 6–7 form header/footer only",
+    "year": "2025/2024 (literal printed sequence)",
+    "year_as_printed": "2025/2024",
+    "plan_year": "2025/2024 (orientation unverified)",
+    "year_order_status": "unverified_RTL_or_chronological_display",
+    "source_type": "user_supplied_university_branded_PDF",
+    "preservation_policy": "retain uploaded original unchanged in separate non-indexed archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420392.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420392.pdf",
+    "active_pdf_sha256": "d027019d7b4d0c82b2977f811a003faba9765a027bef5441a92d7f3ee0cdf68d",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "source_content_adapted_pending_formal_category_conflict_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_until_human_category_and_source_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "لا يوجد",
+    "source_page": 1,
+    "status": "direct_prerequisite_alignment_matches",
+    "comparison": "source_says_none_core_no_direct_edges",
+    "rule_source": "data/plan/prerequisites.csv and courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "physical PDF page(s) 1 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "core_or_provenance_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_locator": "physical PDF page(s) 1, 2 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_source_category_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3
+      ],
+      "source_locator": "physical PDF page(s) 3 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_source_category_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 4,
+      "source_pages": [
+        4,
+        5
+      ],
+      "source_locator": "physical PDF page(s) 4, 5 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_source_category_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_locator": "physical PDF page(s) 3, 4 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical_assessment_only"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 5,
+      "source_pages": [
+        5
+      ],
+      "source_locator": "physical PDF page(s) 5 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_source_category_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 2,
+      "source_pages": [
+        2,
+        4
+      ],
+      "source_locator": "physical PDF page(s) 2, 4 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "pending_source_category_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420392",
+      "source_file": "0420392_أساسيات علم النفس.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "source_locator": "physical PDF page(s) 1, 3, 4, 5 of 7; QF04/0408",
+      "original_source_sha256": "f7ae6358e833710f9b09325139c5c8b811cf5f4a640d2efd95fd3b7b4007d357",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "core_or_provenance_only"
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_ar": "رفع مستوى ثقافة الفرد في جانب الصحة النفسية ودورها في جودة ونوعية الحياة في ظل تحديات العصر.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "K2",
+        "text_ar": "التعرف إلى مفهوم التعلم وشروطه والعوامل المؤثرة فيه، ودوره في تشكيل السلوك والرفاهية النفسية.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "K3",
+        "text_ar": "التعرف إلى الدافعية وطبيعتها والعوامل المؤثرة فيها ونظرياتها وأثرها في بناء الشخصية.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "K4",
+        "text_ar": "التعرف إلى الانتباه والإدراك والعوامل المؤثرة فيهما ودورهما في النمو المعرفي والنفسي.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "K5",
+        "text_ar": "التعرف إلى الانفعالات وأنماطها والتغيرات المصاحبة لها وتأثيرها في سلوك الأفراد.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "K6",
+        "text_ar": "التعرف إلى بعض الاضطرابات النفسية والعقلية وطرق الوقاية منها، كما ورد في المصدر.",
+        "source_pages": [
+          3
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_ar": "التمييز بين الاضطراب النفسي والمرض النفسي والحالة النفسية.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S2",
+        "text_ar": "فهم العلاقة بين التعلم وشروطه والعوامل المؤثرة فيه وبين الدافعية للتعلم.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S3",
+        "text_ar": "تطبيق بعض الأساليب والتمارين المذكورة في المصدر في حالات عدم الاستقرار النفسي بهدف التكيف النفسي.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S4",
+        "text_ar": "تحليل الانفعالات ونموها وعلاقتها بالأمراض النفسجسمية.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "S5",
+        "text_ar": "إتقان مجموعة من التدريبات والأساليب لتحسين الذاكرة.",
+        "source_pages": [
+          3
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_ar": "استيعاب دور علم النفس في تخطي الأزمات النفسية وتحقيق التوافق النفسي المتزن.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "C2",
+        "text_ar": "التأمل في السلوك البشري وتفسيره وعوامله الوراثية والبيئية، والتعامل مع المشاعر وطرق التفكير.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "C3",
+        "text_ar": "القيام بأنشطة تطبيقية على موضوعات محتوى مادة علم النفس.",
+        "source_pages": [
+          3
+        ]
+      }
+    ]
+  },
+  "week_to_source_pages": {
+    "1": [
+      4
+    ],
+    "2": [
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      4
+    ],
+    "6": [
+      4
+    ],
+    "7": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4
+    ],
+    "10": [
+      4
+    ],
+    "11": [
+      4
+    ],
+    "12": [
+      4
+    ],
+    "13": [
+      4
+    ],
+    "14": [
+      4
+    ],
+    "15": [
+      4
+    ],
+    "16": [
+      5
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      5
+    ],
+    "2": [
+      5
+    ],
+    "3": [
+      5
+    ],
+    "4": [
+      5
+    ],
+    "5": [
+      5
+    ],
+    "6": [
+      5
+    ],
+    "7": [
+      5
+    ],
+    "8": [
+      5
+    ],
+    "9": [
+      5
+    ],
+    "10": [
+      5
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topics": "الفصل الأول: مفهوم علم النفس وأهدافه ونشأته وتطوره.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 2,
+      "topics": "الفصل الأول: مجالات علم النفس.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 3,
+      "topics": "الفصل الثالث: مفهوم النمو ومبادئه والعوامل المؤثرة فيه.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 4,
+      "topics": "الفصل الثالث: مراحل النمو ومطالبه ونظريات النمو.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 5,
+      "topics": "الفصل الخامس: الدافعية، مفهومها وتصنيفاتها ونظرياتها.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 6,
+      "topics": "الفصل السادس: الانتباه والإدراك؛ المفهوم والأنواع والعوامل المؤثرة.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 7,
+      "topics": "الفصل السادس: الانتباه والإدراك؛ نفس الموضوع المكرر في الأسبوع 6 بالمصدر.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": true
+    },
+    {
+      "week": 8,
+      "topics": "لم يذكر المصدر موضوعًا لهذا الأسبوع (صفّ من شرطات فقط).",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": true,
+      "source_duplicate": false
+    },
+    {
+      "week": 9,
+      "topics": "الفصل السابع: الذاكرة وأنماطها والتذكر والنسيان.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 10,
+      "topics": "الفصل العاشر: الانفعالات وشروط حدوثها والتغيرات المصاحبة لها ونموها وتأثيرها على الجسد.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 11,
+      "topics": "الفصل الحادي عشر: أنماط الشخصية (المفهوم والمحددات).",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 12,
+      "topics": "الفصل الحادي عشر: أنماط الشخصية وسمات الشخصية السوية.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 13,
+      "topics": "الاضطرابات (عنوان مختصر كما ورد في الجدول).",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 14,
+      "topics": "مراجعة عامة.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 15,
+      "topics": "اختبار قصير ومناقشة تقارير الطلبة.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": true,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    },
+    {
+      "week": 16,
+      "topics": "الامتحان النهائي.",
+      "source_pages": [
+        5
+      ],
+      "is_assessment_only": true,
+      "source_topic_missing": false,
+      "source_duplicate": false
+    }
+  ],
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "activity": "واجب تلخيص مفهوم الصحة النفسية وأهميتها في حياتنا.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 2,
+      "activity": "سؤال/واجب عن الاضطرابات النفسجسمية.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 3,
+      "activity": "واجب عن مراحل النمو وعلاقتها بالتعلم، مع أمثلة واقعية.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 4,
+      "activity": "مناقشة علاقة التعلم بالصحة النفسية من منظور معرفي سلوكي.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 5,
+      "activity": "واجب عن الانفعالات وتأثيراتها في الحياة والسلوك.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 6,
+      "activity": "واجب عن الانتباه والإدراك وأهميتهما في سلوك الإنسان.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 7,
+      "activity": "واجب يقارن الذاكرة وأنواعها والتذكر والنسيان.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 8,
+      "activity": "سؤال: ما الفرق بين الاضطراب النفسي والمرض النفسي؟",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": true
+    },
+    {
+      "week": 9,
+      "activity": "واجب التمييز بين الاضطرابات العصابية والذهنية، وفق صياغة المصدر.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": false
+    },
+    {
+      "week": 10,
+      "activity": "عرض حالات مرضية كمهمة صفية، مع تكليف ببحث أعراضها وأسبابها وعلاجها؛ ليس تعليمات تشخيص أو علاج.",
+      "source_pages": [
+        5
+      ],
+      "source_was_optional": false
+    }
+  ],
+  "historical_assessment": {
+    "historical_only": true,
+    "source_pages": [
+      3,
+      4
+    ],
+    "delivery_modes": [
+      {
+        "mode": "التعلم الإلكتروني",
+        "midterm": "30%",
+        "participation_or_practical": "10%",
+        "asynchronous": "20%",
+        "final": "40%"
+      },
+      {
+        "mode": "التعلم المدمج",
+        "midterm": "30%",
+        "participation_or_practical": "0%",
+        "asynchronous": "30%",
+        "final": "40%"
+      },
+      {
+        "mode": "الوجاهي — مواد نظرية",
+        "midterm": "40%",
+        "participation_or_practical": "10%",
+        "asynchronous": "0%",
+        "final": "50%"
+      },
+      {
+        "mode": "الوجاهي — مواد عملية",
+        "midterm": "30%",
+        "participation_or_practical": "30%",
+        "asynchronous": "0%",
+        "final": "40%"
+      }
+    ]
+  },
+  "references_and_resources": [
+    {
+      "type": "assigned_textbook",
+      "text": "المشيخ، غالب (2020). أساسيات علم النفس. عمّان، دار المسرة.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "مبادئ علم النفس — أحمد أبو أسعد",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "مبادئ علم النفس — ويليام جيمس",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "مبادئ علم النفس العام — مراد يوسف، دار المعارف",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "supporting_reference",
+      "text": "مبادئ علم النفس — بول كليمان",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "supporting_website",
+      "text": "www.aljazeera.net",
+      "source_pages": [
+        2
+      ]
+    }
+  ],
+  "excluded_from_rag": [
+    "section 01 identity and provenance",
+    "section 05 historical assessment as current institutional policy",
+    "section 08 core eligibility and prerequisite decisions",
+    "all educational content pending conflicting university-required checkbox review",
+    "clinical diagnosis or treatment instructions not supported by the course outline",
+    "transient university support contact details"
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": true,
+    "course_name_matches_catalog": true,
+    "credits_match_catalog": true,
+    "source_category_as_checked": "university_required",
+    "source_body_also_describes_optional": "optional for Faculty of Arts students",
+    "canonical_category": "university_elective",
+    "category_match": false,
+    "source_academic_year_as_printed": "2025/2024",
+    "source_year_independent_from_canonical_year": true,
+    "source_prerequisite_field": "لا يوجد",
+    "canonical_required_course_ids": [],
+    "prerequisite_comparison": "matches_none",
+    "source_pages_with_substance": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "source_blank_or_template_only_pages": [
+      6,
+      7
+    ],
+    "topic_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "topic_blank_weeks": [
+      8
+    ],
+    "repeated_topic_weeks": [
+      6,
+      7
+    ],
+    "activity_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "circular_description_reference": "course introduction says it builds on Basics of Psychology itself; not accepted as a prerequisite",
+    "notes": [
+      "The formal course-type checkbox on original PDF p. 1 is University Required, whereas the canonical catalog says university_elective.",
+      "The original p. 1 introductory prose describes the course as an elective in the Faculty of Arts, contradicting its own University Required checkbox; do not infer any change to the canonical category.",
+      "Source printed plan/year is 2025/2024; chronology or RTL ordering is unverified. Keep literal printed form separate from project plan 2023/2024.",
+      "Source p. 1 says no prerequisite, consistent with zero registered direct edges and prerequisite_coverage_complete=true in Core. Do not confuse introductory self-reference to Basics of Psychology with a prerequisite.",
+      "The source intro oddly states that its topics are based on a foundation built in the same Basics of Psychology course; this circular wording is preserved as a source quality note, not a prerequisite claim.",
+      "Weekly schedule p. 4 has a week 8 dash-only topic row; week 8 has an activity on p. 5. No weekly topic inferred.",
+      "Week 6 and week 7 repeat the same attention/perception topic. Repetition is source-authored, not normalized away.",
+      "The source has 7 physical PDF pages but pages 6 and 7 carry only form headers/footers; substantive content is on pp. 1–5.",
+      "Historical e-learning grading from pp. 3–4 is not a current grading policy; medical/psychological examples in coursework are not clinical diagnosis or treatment guidance.",
+      "RAG ingestion pending human source/category review. All retrieval_allowed=false until approved."
+    ]
+  },
+  "review_status": "needs_human_review_university_elective_vs_required_checkbox_and_source_internal_mismatch",
+  "ingestion_approved": false,
+  "pdf_sha256": "d027019d7b4d0c82b2977f811a003faba9765a027bef5441a92d7f3ee0cdf68d",
+  "qa": {
+    "all_eight_sections_present": true,
+    "source_pdf_page_count": 7,
+    "source_hash_recorded": true,
+    "active_pdf_hash_matches": true,
+    "active_pdf_page_count": 3,
+    "learning_outcome_count": 14,
+    "weekly_row_count": 16,
+    "activities_row_count": 10,
+    "all_rag_retrieval_disabled_pending_review": true,
+    "core_rules_unchanged": true
+  }
+}

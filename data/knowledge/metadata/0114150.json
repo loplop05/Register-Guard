@@ -1,0 +1,316 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0114150",
+  "canonical_course_id": "0114150",
+  "course_name_ar": "مهارات الاتصال وأخلاقيات المهنة",
+  "course_name_en": "Communication Skills and Professional Ethics",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 6,
+    "group_total": 8,
+    "overall_completed_count": 29,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_course_plan",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+    "sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+    "source_study_plan": null,
+    "printed_plan_year_literal": null,
+    "source_study_plan_year_field": "blank_on_original_p1",
+    "original_course_id": "0114150",
+    "original_course_name": "Communication Skills and Professional Ethics",
+    "original_source_program": "Software Engineering",
+    "original_faculty": "Faculty of Science and IT",
+    "physical_pdf_page_count": 5,
+    "source_language": "English with bilingual university header",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "course id 0114150",
+          "Arabic title",
+          "3 credits",
+          "college_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1|tree_2023",
+        "claims": [
+          "0114150 requires 0125130"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Core owns eligibility",
+          "0114150 not in 90-credit and approval gate"
+        ]
+      },
+      {
+        "path": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+        "source_ref": "user_supplied_pdf_sha256:2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+        "claims": [
+          "source identity",
+          "named prerequisite",
+          "course description",
+          "K/S/C outcomes",
+          "face-to-face and asynchronous schedules",
+          "historical assessment",
+          "learning resources"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag"
+  },
+  "original_source": {
+    "filename": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+    "sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+    "page_count": 5,
+    "year": null,
+    "plan_year": null,
+    "source_type": "user_supplied_university_branded_course_plan",
+    "source_locator": "original PDF physical pp.1-5; study-plan field empty on p.1",
+    "preservation_policy": "retain original unchanged outside active data/knowledge/raw corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0114150.pdf",
+    "active_pdf_path": "data/knowledge/raw/0114150.pdf",
+    "active_pdf_sha256": "fdc8b0d3b97e74fc8a7df18b8ca57d6b1ed57311539a8a0871bb09f449f3ccb9",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard 0114150 project adaptation; AI plan 2023/2024; source plan year not stated",
+    "adaptation_status": "local_content_pilot_approved_with_program_year_caveats",
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_review",
+    "ingestion_approved": true,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0125130"
+    ],
+    "canonical_required_course_names_ar": [
+      "مقدمة في تكنولوجيا المعلومات"
+    ],
+    "status": "matches_source_named_prerequisite_by_catalog_title",
+    "source_declared_ids": null,
+    "source_declared_text": "Introduction to Information Technology",
+    "source_page": 1,
+    "comparison": "matches",
+    "matched_catalog_course_id": "0125130",
+    "match_basis": "original source prerequisite name + canonical catalog title + reviewed edge",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0125130"
+    ],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "rules_source": [
+      "data/plan/courses.csv",
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ],
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "canonical_course_id": "0114150",
+      "source_file": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1",
+      "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not for RAG indexing"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0114150",
+      "source_file": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1",
+      "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "only educational content; pending final human approval"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0114150",
+      "source_file": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical pp. 2",
+      "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "only educational content; pending final human approval"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0114150",
+      "source_file": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+      "source_pages": [
+        3,
+        4,
+        5
+      ],
+      "source_page": null,
+      "source_locator": "original PDF physical pp. 3,4,5",
+      "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "only educational content; pending final human approval"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "canonical_course_id": "0114150",
+      "source_file": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": null,
+      "source_locator": "original PDF physical pp. 2,3",
+      "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical grading not current policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "canonical_course_id": "0114150",
+      "source_file": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+      "source_pages": [
+        2,
+        3,
+        4
+      ],
+      "source_page": null,
+      "source_locator": "original PDF physical pp. 2,3,4",
+      "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "only educational content; pending final human approval"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "canonical_course_id": "0114150",
+      "source_file": "0114150_مهارات االتصال وأخلاقيات المهنة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pp. 1",
+      "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "only educational content; pending final human approval"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "canonical_course_id": "0114150",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "project canonical Core CSV/JSON only",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not for RAG indexing"
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity and source provenance",
+    "08 prerequisites and eligibility",
+    "05 historical assessment percentages until current-policy review",
+    "prerequisite claims as eligibility facts",
+    "unprinted original study-plan year",
+    "unverified equivalence of Software Engineering syllabus to AI 2023/2024 plan",
+    "semester-specific/teacher logistics and empty fields"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_original_study_plan_year": null,
+    "canonical_plan_year": "2023/2024",
+    "source_category_as_printed": "faculty mandatory requirement (selected)",
+    "canonical_category": "college_required",
+    "category_comparison": "consistent broad faculty/college mandatory semantics; project catalog remains canonical",
+    "source_prerequisite_claim": "Introduction to Information Technology (original p.1)",
+    "canonical_prerequisite_ids": [
+      "0125130"
+    ],
+    "prerequisite_comparison": "matches_by_catalog_course_title",
+    "source_original_program": "Software Engineering",
+    "canonical_project_program": "Artificial Intelligence",
+    "cross_program_course_content_equivalence": "not_independently_verified",
+    "source_training_style": "blended learning selected on original p.1",
+    "historical_assessment": "blended midterm 30%, asynchronous activities 30%, final 40% (original pp.2-3); excluded from indexing",
+    "source_content_emphasis": "IT professional ethics dominates; no separate dedicated communication-theory topic sequence in weekly plan",
+    "source_schedule_note": "face-to-face weeks 1-16 and separate asynchronous tasks (final project tasks 1-3 in weeks 12-14, project presentation in week 15)",
+    "notes": [
+      "Blank original study-plan field: no year inferred.",
+      "Syllabus program Software Engineering differs from canonical AI program; match by exact ID/name and review content provisionally.",
+      "No content about a standalone communication course invented to match title.",
+      "Blended grades historical only; traditional-theory alternative not merged.",
+      "The project plan year is metadata only, not an asserted source year.",
+      "RAG never decides prerequisites or registration eligibility."
+    ]
+  },
+  "review_status": "local_content_pilot_approved_with_program_year_caveats",
+  "pdf_sha256": "fdc8b0d3b97e74fc8a7df18b8ca57d6b1ed57311539a8a0871bb09f449f3ccb9",
+  "review_approval": {
+    "approved": true,
+    "reviewer": "Khaled (RG-08 owner)",
+    "approved_at": "2026-11-26T14:37:26+00:00",
+    "note": "Explicit human-reviewed local course-content pilot; Software Engineering source year unprinted; no AI 2023/2024 official status; no Core eligibility or historical grading guidance.",
+    "scope": "0114150_local_only_source_grounded_educational_sections_02_03_04_06_07",
+    "license_review": "internal_pilot_only_redistribution_permission_unverified",
+    "source_original_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+    "active_pdf_sha256": "fdc8b0d3b97e74fc8a7df18b8ca57d6b1ed57311539a8a0871bb09f449f3ccb9",
+    "approval_record": "data/knowledge/metadata/alignment_reviews/0114150_pilot_approval.md",
+    "source_program": "Software Engineering",
+    "source_year": null,
+    "previous_review_status": "source_content_transcribed_prerequisite_aligned_pending_final_human_review",
+    "not_university_certification": true
+  },
+  "ingestion_approved": true
+}

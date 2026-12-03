@@ -1,0 +1,1101 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0142411",
+  "canonical_course_id": "0142411",
+  "course_name_ar": "تطبيقات إنترنت الأشياء",
+  "course_name_en": "Internet of Things Applications",
+  "english_title_provenance": "project descriptive English label; source literal title retained separately",
+  "credit_hours": 3,
+  "catalog_category": "major_elective",
+  "canonical_plan": "2023/2024",
+  "collection": {
+    "name": "major_electives",
+    "group_number": 8,
+    "course_position": 3,
+    "group_size": 9,
+    "overall_prepared": 55,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+    "original_course_id": null,
+    "original_course_title": "Internet of Things: From Sensors to Intelligent Systems",
+    "original_source_pages": null,
+    "source_line_count": 302,
+    "sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+    "source_study_plan_as_printed": null,
+    "source_semester_as_printed": "Fall 2025 (14 Weeks)",
+    "source_category_checked": null,
+    "source_prerequisite_field": null,
+    "source_type": "user_supplied_TXT_course_outline",
+    "source_provenance_status": "instructor_attributed_outline_not_independently_authenticated",
+    "page_reference_method": "source TXT line numbers (1-based); no original PDF pages exist",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+    "sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+    "page_count": null,
+    "source_line_count": 302,
+    "year": 2025,
+    "year_as_printed": "Fall 2025",
+    "plan_year": null,
+    "semester": "Fall 2025",
+    "source_type": "user_supplied_TXT_course_outline",
+    "preservation_policy": "preserve original TXT unchanged outside active RAG raw corpus",
+    "page_reference_method": "source TXT line numbers (1-based); no page numbers supplied"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142411.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142411.pdf",
+    "active_pdf_sha256": "b8add486e83adfa61e35d96da3b03ec6afb3302bff0d0084796cf655443d9311",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "pending_human_source_identity_and_provenance_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_pending_source_identity_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0142340"
+    ],
+    "canonical_required_course_names_ar": [
+      "علم الإدراك والمعرفة"
+    ],
+    "source_declared_ids": [],
+    "source_declared_text": null,
+    "source_line": 7,
+    "source_page": null,
+    "source_assumed_prior_knowledge": [
+      "Python",
+      "machine learning",
+      "data analysis"
+    ],
+    "status": "core_prerequisite_not_declared_in_provided_course_outline",
+    "comparison": "prior skills assumed in target audience are not formal prerequisites; Core edge is authoritative",
+    "rule_source": "data/plan/prerequisites.csv and data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0142340"
+    ],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 1,
+      "source_line_end": 9,
+      "source_line_ranges": [
+        [
+          1,
+          9
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 13,
+      "source_line_end": 32,
+      "source_line_ranges": [
+        [
+          13,
+          32
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 33,
+      "source_line_end": 47,
+      "source_line_ranges": [
+        [
+          33,
+          47
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "04",
+      "section_name": "topic_progression",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 61,
+      "source_line_end": 249,
+      "source_line_ranges": [
+        [
+          61,
+          249
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 48,
+      "source_line_end": 58,
+      "source_line_ranges": [
+        [
+          48,
+          58
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 23,
+      "source_line_end": 249,
+      "source_line_ranges": [
+        [
+          23,
+          32
+        ],
+        [
+          61,
+          249
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 250,
+      "source_line_end": 302,
+      "source_line_ranges": [
+        [
+          250,
+          265
+        ],
+        [
+          285,
+          302
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0142411",
+      "source_file": "0142411_تطبيقات إنترنت األشياء IOT.txt",
+      "source_page": null,
+      "source_pages": [],
+      "source_line_start": 1,
+      "source_line_end": 302,
+      "source_line_ranges": [
+        [
+          1,
+          12
+        ],
+        [
+          61,
+          302
+        ]
+      ],
+      "original_source_sha256": "a5f90441253cb5d6a8f74476c5a2fbd6959847132e812b2fc3a1819bb7cd2622",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only_or_core_only"
+    }
+  ],
+  "course_learning_objectives": [
+    {
+      "code": "LO1",
+      "text_en": "Design end-to-end IoT system architectures, detailing the function of the perception, network, processing, and application layers.",
+      "source_lines": [
+        37
+      ]
+    },
+    {
+      "code": "LO2",
+      "text_en": "Program common embedded microcontrollers (ESP32, Arduino) using both C/C++ and MicroPython to acquire data from sensors and control actuators.",
+      "source_lines": [
+        38
+      ]
+    },
+    {
+      "code": "LO3",
+      "text_en": "Implement a variety of communication protocols (MQTT, HTTP, WebSockets) to establish robust device-to-cloud connectivity.",
+      "source_lines": [
+        39
+      ]
+    },
+    {
+      "code": "LO4",
+      "text_en": "Collect and Preprocess sensor data, applying techniques to handle noise, perform calibration, and manage time-series information.",
+      "source_lines": [
+        40
+      ]
+    },
+    {
+      "code": "LO5",
+      "text_en": "Deploy optimized machine learning models onto resource-constrained edge devices using frameworks like TensorFlow Lite.",
+      "source_lines": [
+        41
+      ]
+    },
+    {
+      "code": "LO6",
+      "text_en": "Build and manage cloud-based IoT backends using platforms such as ThingSpeak, with an understanding of enterprise-level alternatives like AWS IoT and Azure IoT.",
+      "source_lines": [
+        42
+      ]
+    },
+    {
+      "code": "LO7",
+      "text_en": "Create real-time, interactive dashboards for data visualization and remote system monitoring.",
+      "source_lines": [
+        43
+      ]
+    },
+    {
+      "code": "LO8",
+      "text_en": "Apply security best practices for IoT systems, including data encryption, device authentication, and secure firmware updates.",
+      "source_lines": [
+        44
+      ]
+    },
+    {
+      "code": "LO9",
+      "text_en": "Analyze IoT-generated data using time-series analysis, anomaly detection, and predictive modeling techniques.",
+      "source_lines": [
+        45
+      ]
+    },
+    {
+      "code": "LO10",
+      "text_en": "Integrate IoT systems with AI to enable intelligent decision-making and create autonomous control loops.",
+      "source_lines": [
+        46
+      ]
+    }
+  ],
+  "learning_outcomes": {
+    "General": [
+      {
+        "code": "LO1",
+        "text_en": "Design end-to-end IoT system architectures, detailing the function of the perception, network, processing, and application layers.",
+        "source_lines": [
+          37
+        ]
+      },
+      {
+        "code": "LO2",
+        "text_en": "Program common embedded microcontrollers (ESP32, Arduino) using both C/C++ and MicroPython to acquire data from sensors and control actuators.",
+        "source_lines": [
+          38
+        ]
+      },
+      {
+        "code": "LO3",
+        "text_en": "Implement a variety of communication protocols (MQTT, HTTP, WebSockets) to establish robust device-to-cloud connectivity.",
+        "source_lines": [
+          39
+        ]
+      },
+      {
+        "code": "LO4",
+        "text_en": "Collect and Preprocess sensor data, applying techniques to handle noise, perform calibration, and manage time-series information.",
+        "source_lines": [
+          40
+        ]
+      },
+      {
+        "code": "LO5",
+        "text_en": "Deploy optimized machine learning models onto resource-constrained edge devices using frameworks like TensorFlow Lite.",
+        "source_lines": [
+          41
+        ]
+      },
+      {
+        "code": "LO6",
+        "text_en": "Build and manage cloud-based IoT backends using platforms such as ThingSpeak, with an understanding of enterprise-level alternatives like AWS IoT and Azure IoT.",
+        "source_lines": [
+          42
+        ]
+      },
+      {
+        "code": "LO7",
+        "text_en": "Create real-time, interactive dashboards for data visualization and remote system monitoring.",
+        "source_lines": [
+          43
+        ]
+      },
+      {
+        "code": "LO8",
+        "text_en": "Apply security best practices for IoT systems, including data encryption, device authentication, and secure firmware updates.",
+        "source_lines": [
+          44
+        ]
+      },
+      {
+        "code": "LO9",
+        "text_en": "Analyze IoT-generated data using time-series analysis, anomaly detection, and predictive modeling techniques.",
+        "source_lines": [
+          45
+        ]
+      },
+      {
+        "code": "LO10",
+        "text_en": "Integrate IoT systems with AI to enable intelligent decision-making and create autonomous control loops.",
+        "source_lines": [
+          46
+        ]
+      }
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "title_en": "Introduction to the Internet of Things & Project Overview",
+      "weekly_focus_en": "This week introduces the fundamental concepts of IoT and lays the groundwork for the semester-long project. Students will understand the layered architecture of IoT systems and get their first hands-on experience in a simulated environment.",
+      "learning_objectives_en": [
+        "Define the Internet of Things and describe its core architectural layers.",
+        "Differentiate between IoT and traditional embedded systems.",
+        "Navigate and utilize an online IoT simulator (Wokwi) for basic circuit design.",
+        "Articulate the goals and scope of the Smart Campus Monitoring System project."
+      ],
+      "lecture_topics_en": "What is IoT?; The Four Layers of IoT Architecture (Perception, Network, Processing, Application); Real-world IoT Applications (Smart Homes, Industry 4.0, Healthcare); Introduction to the Smart Campus Project; Overview of Simulation Tools (Wokwi).",
+      "activities": [
+        {
+          "label": "Lab 1: Exploring the IoT Simulator",
+          "details_en": "Students will familiarize themselves with the Wokwi online simulator by building and running a basic circuit (blinking an LED on a simulated ESP32). They will also write a short project proposal outlining their initial vision for the smart campus system.",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "IoT is framed as the primary source of the massive datasets that fuel modern AI. The Smart Campus project is presented as a data collection challenge.",
+      "source_lines": [
+        65,
+        79
+      ],
+      "notes": null
+    },
+    {
+      "week": 2,
+      "title_en": "Sensors and Data Acquisition",
+      "weekly_focus_en": "This week delves into the \"Perception Layer\" of IoT, focusing on how physical phenomena are converted into digital data. Students will learn about different types of sensors and the fundamentals of data acquisition.",
+      "learning_objectives_en": [
+        "Explain the working principles of common sensors (temperature, humidity, motion, light).",
+        "Differentiate between analog and digital signals and the role of an Analog-to-Digital Converter (ADC).",
+        "Describe the concepts of data sampling, noise, and calibration.",
+        "Simulate the process of collecting and reading sensor data in an embedded system."
+      ],
+      "lecture_topics_en": "How Sensors Work; Sensor Datasheets; Analog vs. Digital Signals; The ADC; Sampling Rate and Nyquist Theorem; Sources of Noise; Calibration Techniques.",
+      "activities": [
+        {
+          "label": "Lab 2: Simulating Sensor Data Collection",
+          "details_en": "Students will extend their simulation by adding a DHT22 (temperature and humidity) sensor to their virtual ESP32. They will write code to read data from the sensor and print it to the serial monitor, applying a simple calibration offset.",
+          "source_lines": [
+            88
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "Sensor data is the raw input for any IoT-based ML model. This week emphasizes the importance of data quality and preprocessing, which are foundational concepts in any data science workflow.",
+      "source_lines": [
+        80,
+        92
+      ],
+      "notes": null
+    },
+    {
+      "week": 3,
+      "title_en": "Microcontrollers and Embedded Programming",
+      "weekly_focus_en": "This week introduces the \"brain\" of an IoT device: the microcontroller. Students will learn the basics of embedded C/C++ programming and the architecture of the ESP32.",
+      "learning_objectives_en": [
+        "Describe the basic architecture of an ESP32 microcontroller.",
+        "Define and use General Purpose Input/Output (GPIO) pins for digital input and output.",
+        "Explain the purpose of Pulse Width Modulation (PWM) for analog-style control.",
+        "Write basic embedded C/C++ programs for the Arduino framework (setup(), loop())."
+      ],
+      "lecture_topics_en": "Microcontroller Architecture (CPU, RAM, Flash); The ESP32 Platform; The Arduino Framework; Embedded C/C++ Fundamentals (Data Types, Functions, Libraries); GPIO, PWM, and Interrupts.",
+      "activities": [
+        {
+          "label": "Lab 3: Programming a Virtual Device",
+          "details_en": "In the simulator, students will program their virtual ESP32 to read data from a motion sensor (PIR) and use that data to control an LED, introducing the concept of an event-driven system.",
+          "source_lines": [
+            101
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "This is the first step in programming the devices that will execute the data collection and, eventually, the edge AI models. The logic learned here is foundational for later deploying ML inferences.",
+      "source_lines": [
+        93,
+        107
+      ],
+      "notes": null
+    },
+    {
+      "week": 4,
+      "title_en": "Wireless Communication and First Hardware",
+      "weekly_focus_en": "Students leave the world of simulation and get their hands on real hardware for the first time. The focus is on establishing basic wireless connectivity with the ESP32.",
+      "learning_objectives_en": [
+        "Compare and contrast common wireless protocols (Wi-Fi, Bluetooth, LoRa).",
+        "Explain the basics of the TCP/IP networking model.",
+        "Successfully connect an ESP32 to a Wi-Fi network.",
+        "Read sensor data on a physical device and print it to the serial monitor."
+      ],
+      "lecture_topics_en": "Wireless Communication Fundamentals; Wi-Fi Standards; Introduction to TCP/IP; Setting up the Arduino IDE / VS Code with PlatformIO for physical hardware.",
+      "activities": [
+        {
+          "label": "Lab 4: The First Physical IoT Device",
+          "details_en": "Each student (or pair) will receive a hardware kit (ESP32, DHT22 sensor, breadboard). They will assemble the circuit and program the ESP32 to connect to the university Wi-Fi and print temperature and humidity readings.",
+          "source_lines": [
+            116
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "The ability to connect devices to a network is what transforms a simple embedded system into a distributed data source for large-scale analysis.",
+      "source_lines": [
+        108,
+        120
+      ],
+      "notes": null
+    },
+    {
+      "week": 5,
+      "title_en": "IoT Communication Protocols",
+      "weekly_focus_en": "This week focuses on the protocols that enable communication between IoT devices and servers. The primary focus is on MQTT, the de facto standard for IoT messaging.",
+      "learning_objectives_en": [
+        "Explain the publish/subscribe architecture of MQTT.",
+        "Define MQTT topics, brokers, publishers, and subscribers.",
+        "Use an MQTT client library on the ESP32 to publish sensor data to a public broker.",
+        "Compare MQTT with other protocols like HTTP/REST and WebSockets."
+      ],
+      "lecture_topics_en": "The MQTT Protocol; Publish/Subscribe vs. Request/Response; MQTT Brokers (Mosquitto, HiveMQ); MQTT Quality of Service (QoS); Introduction to REST APIs and WebSockets.",
+      "activities": [
+        {
+          "label": "Lab 5: Publishing Sensor Data with MQTT",
+          "details_en": "Students will modify their Week 4 code to send their sensor readings to a public MQTT broker. They will use an online client to subscribe to their topic and verify that the data is being transmitted correctly.",
+          "source_lines": [
+            129
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "MQTT is the pipeline that feeds real-time data from the edge to the cloud, where it can be stored, processed, and used to train and run machine learning models.",
+      "source_lines": [
+        121,
+        133
+      ],
+      "notes": null
+    },
+    {
+      "week": 6,
+      "title_en": "Cloud IoT Platforms",
+      "weekly_focus_en": "Students learn how to connect their devices to a managed cloud IoT platform. We will use ThingSpeak as an accessible, free entry point to cloud services.",
+      "learning_objectives_en": [
+        "Describe the role of a cloud IoT platform in a complete system.",
+        "Create a channel on ThingSpeak to receive and store sensor data.",
+        "Provision a device and manage its security credentials.",
+        "Modify the ESP32 code to publish data securely to a ThingSpeak channel."
+      ],
+      "lecture_topics_en": "Introduction to Cloud IoT Platforms (ThingSpeak, AWS IoT, Azure IoT); Device Provisioning and Management; Data Ingestion and Storage; Basic Data Visualization in the Cloud.",
+      "activities": [
+        {
+          "label": "Lab 6: Connecting to the Cloud",
+          "details_en": "Students will set up a ThingSpeak account and channel. They will then update their ESP32 firmware to send data from their DHT22 sensor directly to their new channel, visualizing the data using ThingSpeak's built-in graphing tools.",
+          "source_lines": [
+            142
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "Cloud platforms are the central hub for data aggregation and are where large-scale data analysis and model training typically occur. This week provides the infrastructure for future data science tasks.",
+      "source_lines": [
+        134,
+        148
+      ],
+      "notes": null
+    },
+    {
+      "week": 7,
+      "title_en": "Time-Series Data Analysis",
+      "weekly_focus_en": "With data flowing to the cloud, this week shifts focus to analysis. Students will apply their data science skills to the streaming sensor data, focusing on time-series techniques.",
+      "learning_objectives_en": [
+        "Describe the characteristics of time-series data.",
+        "Apply techniques for handling streaming data, such as moving averages and filtering.",
+        "Implement a basic anomaly detection algorithm to identify unusual patterns.",
+        "Download data from the cloud platform for local analysis in a Python environment."
+      ],
+      "lecture_topics_en": "The Nature of Time-Series Data; Handling Streaming Data; Moving Averages, Filtering, and Resampling; Introduction to Anomaly Detection (Statistical Methods).",
+      "activities": [
+        {
+          "label": "Lab 7: Analyzing Sensor Data Streams",
+          "details_en": "Students will add a light sensor (LDR) to their hardware setup. They will then download their multi-sensor data from ThingSpeak and use a Jupyter Notebook to perform time-series analysis, plotting the data and implementing a simple threshold-based anomaly detection system (e.g., detecting when lights are on at an unusual time).",
+          "source_lines": [
+            157
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "This week is a direct application of data science skills to IoT data, reinforcing the core value proposition of the course for this specific audience.",
+      "source_lines": [
+        149,
+        161
+      ],
+      "notes": null
+    },
+    {
+      "week": 8,
+      "title_en": "Midterm Project Checkpoint",
+      "weekly_focus_en": "This week is dedicated to the midterm project. Students will integrate all the concepts from the first seven weeks into a functional system and present their progress.",
+      "learning_objectives_en": [
+        "Demonstrate a working system with multiple sensors collecting data.",
+        "Show successful data transmission to a cloud platform via MQTT.",
+        "Present a basic dashboard visualizing the real-time data.",
+        "Troubleshoot and debug a complete IoT system."
+      ],
+      "lecture_topics_en": "No new lecture content. The sessions will be used for in-class work, instructor feedback, and midterm presentations.",
+      "activities": [
+        {
+          "label": "Midterm Project",
+          "details_en": "Students must demonstrate a system with at least two sensors (e.g., temperature and motion) that is successfully sending data to ThingSpeak. They must show the real-time data plotted on their ThingSpeak channel dashboard. A short presentation and code review will be conducted.",
+          "source_lines": [
+            170
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "The midterm project represents the completion of the data collection pipeline, a prerequisite for any subsequent machine learning application.",
+      "source_lines": [
+        162,
+        174
+      ],
+      "notes": "No new lecture content stated in source."
+    },
+    {
+      "week": 9,
+      "title_en": "Edge AI and TinyML",
+      "weekly_focus_en": "This week introduces one of the most exciting frontiers in IoT: running machine learning models directly on microcontrollers (Edge AI / TinyML).",
+      "learning_objectives_en": [
+        "Explain the benefits of running ML models on edge devices (latency, privacy, efficiency).",
+        "Describe the process of converting a TensorFlow model to a format suitable for microcontrollers (TensorFlow Lite).",
+        "Understand the concept of model quantization and its importance for resource-constrained devices.",
+        "Deploy a simple pre-trained ML model to an ESP32."
+      ],
+      "lecture_topics_en": "Why Edge AI?; Introduction to TinyML; The TensorFlow Lite for Microcontrollers Workflow; Model Quantization and Optimization; Introduction to MicroPython for ML applications.",
+      "activities": [
+        {
+          "label": "Lab 8: Deploying a Model to the Edge",
+          "details_en": "Students will be provided with a simple, pre-trained TensorFlow model (e.g., a sine wave predictor). They will use tools to convert this model into a C++ header file and deploy it to their ESP32. The device will then run inferences locally and publish the predictions to the MQTT broker.",
+          "source_lines": [
+            183
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "This week is the pinnacle of AI/DS integration, showing students how to take their ML skills and apply them in a completely new, resource-constrained environment.",
+      "source_lines": [
+        175,
+        189
+      ],
+      "notes": null
+    },
+    {
+      "week": 10,
+      "title_en": "Data Visualization and Dashboards",
+      "weekly_focus_en": "With data and insights being generated, the focus turns to creating effective user interfaces. Students will learn to build more advanced, real-time dashboards.",
+      "learning_objectives_en": [
+        "Compare different dashboarding tools (Grafana, Node-RED, custom web apps).",
+        "Use WebSockets to receive and display live data updates in a web browser.",
+        "Design and build an interactive dashboard for the Smart Campus project."
+      ],
+      "lecture_topics_en": "Principles of Effective Data Visualization; Introduction to Grafana; Using Node-RED for Rapid Prototyping; Building a Simple Dashboard with HTML, CSS, and JavaScript (using WebSockets).",
+      "activities": [
+        {
+          "label": "Lab 9: Building an Interactive Dashboard",
+          "details_en": "Students will use a simple Python Flask web server and a WebSocket library to create a custom dashboard. This dashboard will subscribe to their MQTT broker and display real-time sensor readings and ML model predictions from their ESP32.",
+          "source_lines": [
+            197
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "Visualization is a critical skill for communicating data insights. This lab allows students to build a user-facing application for their data-driven system.",
+      "source_lines": [
+        190,
+        201
+      ],
+      "notes": null
+    },
+    {
+      "week": 11,
+      "title_en": "Actuation and Control",
+      "weekly_focus_en": "This week closes the loop, moving from sensing and analysis to taking action. Students will learn how to control actuators based on sensor data.",
+      "learning_objectives_en": [
+        "Explain the function of common actuators (LEDs, relays, servo motors).",
+        "Implement a closed-loop control system.",
+        "Program the ESP32 to control an actuator based on sensor readings or cloud commands."
+      ],
+      "lecture_topics_en": "Introduction to Actuators; Driving Motors and Relays; Open-Loop vs. Closed-Loop Control; Implementing Control Logic.",
+      "activities": [
+        {
+          "label": "Lab 10: Automated Control",
+          "details_en": "Students will add an actuator (e.g., a relay controlling a small desk lamp or fan) to their project. They will write code to automatically trigger this actuator based on data (e.g., turn on the lamp if the light level from the LDR is too low and the PIR sensor detects motion).",
+          "source_lines": [
+            209
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "This is where the \"intelligent\" part of an intelligent system becomes manifest. The ML model's output can now be used to directly influence the physical world, creating an autonomous agent.",
+      "source_lines": [
+        202,
+        213
+      ],
+      "notes": null
+    },
+    {
+      "week": 12,
+      "title_en": "IoT Security",
+      "weekly_focus_en": "With a nearly complete system, this week addresses the critical topic of security. Students will learn about common threats and how to mitigate them.",
+      "learning_objectives_en": [
+        "Describe common IoT threat models (eavesdropping, tampering, denial of service).",
+        "Implement secure MQTT communication using TLS/SSL encryption.",
+        "Understand the role of authentication using tokens and certificates.",
+        "Discuss best practices for secure firmware updates (OTA)."
+      ],
+      "lecture_topics_en": "The IoT Threat Landscape; Encryption (TLS/SSL); Authentication and Authorization; Secure Boot and Firmware Updates; Network Security for IoT.",
+      "activities": [
+        {
+          "label": "Lab 11: Implementing Secure Communication",
+          "details_en": "Students will update their ESP32 and dashboard code to use a secure MQTT connection (MQTTS). They will configure their devices with the necessary certificates to encrypt all communication between the device and the cloud broker.",
+          "source_lines": [
+            222
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "Securing the data pipeline is paramount. Data scientists must be confident that the data they are analyzing has not been tampered with and that their models are not vulnerable to attack.",
+      "source_lines": [
+        214,
+        228
+      ],
+      "notes": null
+    },
+    {
+      "week": 13,
+      "title_en": "Final Project Development",
+      "weekly_focus_en": "This week is dedicated to final project development. Students will work in teams to integrate all components, troubleshoot issues, and add unique features.",
+      "learning_objectives_en": [
+        "Integrate all hardware and software components into a single, cohesive system.",
+        "Collaborate effectively in a team to manage a complex engineering project.",
+        "Perform end-to-end system testing and optimization."
+      ],
+      "lecture_topics_en": "No new content. The class time is reserved for project work, with the instructor providing one-on-one guidance and support to the teams.",
+      "activities": [
+        {
+          "label": "Final Project Work",
+          "details_en": "Teams of 2-3 will finalize their Smart Campus Monitoring System. They are encouraged to add at least one unique feature beyond the core requirements, such as a new sensor, a more advanced ML model, or a mobile notification system.",
+          "source_lines": [
+            236
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "",
+      "source_lines": [
+        229,
+        239
+      ],
+      "notes": "No new lecture content stated in source."
+    },
+    {
+      "week": 14,
+      "title_en": "Final Project Presentations and Demonstrations",
+      "weekly_focus_en": "The culmination of the semester's work. Teams will present their final projects to the class, providing a live demonstration and submitting their final documentation.",
+      "learning_objectives_en": [
+        "Present a technical project clearly and professionally.",
+        "Demonstrate a fully functional end-to-end IoT system.",
+        "Produce comprehensive project documentation, including code, circuit diagrams, and a user manual."
+      ],
+      "lecture_topics_en": "",
+      "activities": [
+        {
+          "label": "Final Project Presentations",
+          "details_en": "Each team will have 10-15 minutes to present their project, explaining their architecture, demonstrating its functionality live, and discussing the challenges they overcame. The final project report, code repository, and peer evaluations are due.",
+          "source_lines": [
+            246
+          ]
+        }
+      ],
+      "ai_data_science_connection_en": "",
+      "source_lines": [
+        240,
+        249
+      ],
+      "notes": null
+    }
+  ],
+  "week_to_source_lines": {
+    "1": [
+      65,
+      79
+    ],
+    "2": [
+      80,
+      92
+    ],
+    "3": [
+      93,
+      107
+    ],
+    "4": [
+      108,
+      120
+    ],
+    "5": [
+      121,
+      133
+    ],
+    "6": [
+      134,
+      148
+    ],
+    "7": [
+      149,
+      161
+    ],
+    "8": [
+      162,
+      174
+    ],
+    "9": [
+      175,
+      189
+    ],
+    "10": [
+      190,
+      201
+    ],
+    "11": [
+      202,
+      213
+    ],
+    "12": [
+      214,
+      228
+    ],
+    "13": [
+      229,
+      239
+    ],
+    "14": [
+      240,
+      249
+    ]
+  },
+  "source_weekly_meeting_rows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "source_weekly_meeting_topic_cells_empty": false,
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "activity_label": "Lab 1: Exploring the IoT Simulator",
+      "activity_en": "Students will familiarize themselves with the Wokwi online simulator by building and running a basic circuit (blinking an LED on a simulated ESP32). They will also write a short project proposal outlining their initial vision for the smart campus system.",
+      "source_lines": [
+        73
+      ]
+    },
+    {
+      "week": 2,
+      "activity_label": "Lab 2: Simulating Sensor Data Collection",
+      "activity_en": "Students will extend their simulation by adding a DHT22 (temperature and humidity) sensor to their virtual ESP32. They will write code to read data from the sensor and print it to the serial monitor, applying a simple calibration offset.",
+      "source_lines": [
+        88
+      ]
+    },
+    {
+      "week": 3,
+      "activity_label": "Lab 3: Programming a Virtual Device",
+      "activity_en": "In the simulator, students will program their virtual ESP32 to read data from a motion sensor (PIR) and use that data to control an LED, introducing the concept of an event-driven system.",
+      "source_lines": [
+        101
+      ]
+    },
+    {
+      "week": 4,
+      "activity_label": "Lab 4: The First Physical IoT Device",
+      "activity_en": "Each student (or pair) will receive a hardware kit (ESP32, DHT22 sensor, breadboard). They will assemble the circuit and program the ESP32 to connect to the university Wi-Fi and print temperature and humidity readings.",
+      "source_lines": [
+        116
+      ]
+    },
+    {
+      "week": 5,
+      "activity_label": "Lab 5: Publishing Sensor Data with MQTT",
+      "activity_en": "Students will modify their Week 4 code to send their sensor readings to a public MQTT broker. They will use an online client to subscribe to their topic and verify that the data is being transmitted correctly.",
+      "source_lines": [
+        129
+      ]
+    },
+    {
+      "week": 6,
+      "activity_label": "Lab 6: Connecting to the Cloud",
+      "activity_en": "Students will set up a ThingSpeak account and channel. They will then update their ESP32 firmware to send data from their DHT22 sensor directly to their new channel, visualizing the data using ThingSpeak's built-in graphing tools.",
+      "source_lines": [
+        142
+      ]
+    },
+    {
+      "week": 7,
+      "activity_label": "Lab 7: Analyzing Sensor Data Streams",
+      "activity_en": "Students will add a light sensor (LDR) to their hardware setup. They will then download their multi-sensor data from ThingSpeak and use a Jupyter Notebook to perform time-series analysis, plotting the data and implementing a simple threshold-based anomaly detection system (e.g., detecting when lights are on at an unusual time).",
+      "source_lines": [
+        157
+      ]
+    },
+    {
+      "week": 8,
+      "activity_label": "Midterm Project",
+      "activity_en": "Students must demonstrate a system with at least two sensors (e.g., temperature and motion) that is successfully sending data to ThingSpeak. They must show the real-time data plotted on their ThingSpeak channel dashboard. A short presentation and code review will be conducted.",
+      "source_lines": [
+        170
+      ]
+    },
+    {
+      "week": 9,
+      "activity_label": "Lab 8: Deploying a Model to the Edge",
+      "activity_en": "Students will be provided with a simple, pre-trained TensorFlow model (e.g., a sine wave predictor). They will use tools to convert this model into a C++ header file and deploy it to their ESP32. The device will then run inferences locally and publish the predictions to the MQTT broker.",
+      "source_lines": [
+        183
+      ]
+    },
+    {
+      "week": 10,
+      "activity_label": "Lab 9: Building an Interactive Dashboard",
+      "activity_en": "Students will use a simple Python Flask web server and a WebSocket library to create a custom dashboard. This dashboard will subscribe to their MQTT broker and display real-time sensor readings and ML model predictions from their ESP32.",
+      "source_lines": [
+        197
+      ]
+    },
+    {
+      "week": 11,
+      "activity_label": "Lab 10: Automated Control",
+      "activity_en": "Students will add an actuator (e.g., a relay controlling a small desk lamp or fan) to their project. They will write code to automatically trigger this actuator based on data (e.g., turn on the lamp if the light level from the LDR is too low and the PIR sensor detects motion).",
+      "source_lines": [
+        209
+      ]
+    },
+    {
+      "week": 12,
+      "activity_label": "Lab 11: Implementing Secure Communication",
+      "activity_en": "Students will update their ESP32 and dashboard code to use a secure MQTT connection (MQTTS). They will configure their devices with the necessary certificates to encrypt all communication between the device and the cloud broker.",
+      "source_lines": [
+        222
+      ]
+    },
+    {
+      "week": 13,
+      "activity_label": "Final Project Work",
+      "activity_en": "Teams of 2-3 will finalize their Smart Campus Monitoring System. They are encouraged to add at least one unique feature beyond the core requirements, such as a new sensor, a more advanced ML model, or a mobile notification system.",
+      "source_lines": [
+        236
+      ]
+    },
+    {
+      "week": 14,
+      "activity_label": "Final Project Presentations",
+      "activity_en": "Each team will have 10-15 minutes to present their project, explaining their architecture, demonstrating its functionality live, and discussing the challenges they overcame. The final project report, code repository, and peer evaluations are due.",
+      "source_lines": [
+        246
+      ]
+    }
+  ],
+  "historical_assessment": {
+    "source_specific_only": true,
+    "historical_only": true,
+    "source_lines": [
+      48,
+      58
+    ],
+    "weekly_labs": "40%",
+    "midterm_project": "20%",
+    "final_project": "30%",
+    "participation_and_quizzes": "10%",
+    "total_percent": 100,
+    "no_traditional_exams_claimed_by_source": true,
+    "current_university_policy_verified": false,
+    "eligibility_rule": false
+  },
+  "references_and_resources": [
+    {
+      "type": "hardware_list",
+      "items": [
+        "ESP32 DevKitC V4",
+        "DHT22",
+        "PIR sensor",
+        "LDR",
+        "MQ-135",
+        "5V relay module",
+        "breadboard",
+        "jumper wires",
+        "USB cable"
+      ],
+      "source_lines": [
+        252,
+        258
+      ]
+    },
+    {
+      "type": "software_platforms",
+      "items": [
+        "Windows 10/11",
+        "Python / Anaconda",
+        "Visual Studio Code / PlatformIO",
+        "ThingSpeak",
+        "MQTT broker (HiveMQ or Mosquitto)",
+        "Wokwi simulator",
+        "TensorFlow Lite",
+        "Grafana",
+        "Node-RED"
+      ],
+      "source_lines": [
+        19,
+        21,
+        259,
+        265
+      ]
+    },
+    {
+      "type": "bibliographic_textbook",
+      "items": [],
+      "source_status": "not_provided_in_source"
+    }
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": null,
+    "canonical_course_id": "0142411",
+    "source_printed_course_id": null,
+    "source_to_catalog_equivalence_established": false,
+    "course_name_semantically_matches_catalog": true,
+    "course_name_exact_match": false,
+    "credits_match_catalog": null,
+    "category_match": null,
+    "canonical_category": "major_elective",
+    "source_category_as_checked": null,
+    "source_course_credits_as_printed": null,
+    "source_academic_year_as_printed": "Fall 2025",
+    "source_year_independent_from_canonical_year": true,
+    "source_prerequisite_text": null,
+    "canonical_required_course_ids": [
+      "0142340"
+    ],
+    "source_declared_prerequisite_ids": [],
+    "source_to_core_prerequisite_match": null,
+    "source_format": "unverified_text_course_outline_not_formal_university_syllabus",
+    "learning_objective_count": 10,
+    "weekly_course_weeks": 14,
+    "numbered_lab_count": 11,
+    "notes": [
+      "Source is an unverified user-supplied Comprehensive Course Outline (TXT), not a university-issued syllabus; no official issuance or university authentication is established.",
+      "Source does not print a course code; filename 0142411 and title topical match do not independently verify official association with Catalog 0142411.",
+      "Source semester is Fall 2025 (14 weeks), not the canonical RegisterGuard study plan 2023/2024. Do not describe it as a 2023/2024 university syllabus.",
+      "Source assumes prior student proficiency in Python, machine learning and data analysis (line 7), but specifies no formal course prerequisite or co-requisite. Core alone requires 0142340 (علم الإدراك والمعرفة).",
+      "Source claims no traditional exams and gives project/lab assessment weights. These are unverified, Fall 2025 source-specific proposal details, not current university grading rules.",
+      "Source names the instructor, planned hardware distribution, platforms, cost estimates, guest speakers and certifications, but their institutional/current implementation is not independently confirmed.",
+      "Week 8 is a midterm project checkpoint; weeks 13-14 are final project preparation/presentations, not ordinary instructional lectures.",
+      "The course explicitly lists eleven laboratories across weeks 1-7 and 9-12; do not infer twelve or fourteen labs from the fourteen-week calendar.",
+      "Source names hardware/software platforms and industry examples but provides no textbook bibliography or independently verified external URLs; do not invent them.",
+      "Ingestion and all eight section-level retrieval permissions remain disabled pending human review of source identity and adaptation."
+    ]
+  },
+  "excluded_from_rag": [
+    "section 01 identity/source provenance",
+    "section 05 source assessment as current institutional policy",
+    "section 08 Core eligibility and prerequisites",
+    "all course content pending human source verification",
+    "prior Python/ML/data skills as official course prerequisites",
+    "unverified institutional approval, current lab equipment distributions and platform availability",
+    "unsupported course textbooks or links"
+  ],
+  "review_status": "needs_human_review_source_course_code_missing_and_outline_not_authenticated",
+  "ingestion_approved": false,
+  "pdf_sha256": "b8add486e83adfa61e35d96da3b03ec6afb3302bff0d0084796cf655443d9311",
+  "qa": {
+    "original_txt_line_count_verified": 302,
+    "original_source_hash_verified": true,
+    "all_eight_sections_present": true,
+    "source_line_citations_present": true,
+    "actual_source_course_code_not_provided": true,
+    "active_pdf_sha256_verified": true,
+    "markdown_hash_verified": true,
+    "pdf_visual_review_complete": true
+  }
+}

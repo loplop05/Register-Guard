@@ -1,9 +1,163 @@
-# RegisterGuard â€” Ammar's Codex Roadmap and Team Integration Guide
+# RegisterGuard — Ammar's Simple Codex Roadmap
 
-**Owner:** Ammar  
-**Repository:** `https://github.com/loplop05/Register-Guard`  
-**Purpose:** A living checklist that Codex reads before every task and updates after every completed task.  
-**Last repository snapshot checked:** 2026-10-30. All branch data below is a **snapshot**, not a live status. Run fresh checks before acting.
+**Owner:** Ammar
+**Project:** `loplop05/gister-Guard`
+**Working integration branch:** `integration/Ammar`
+**Status baseline:** 2026-12-03 (AM-25 final Khaled RG08 handoff prepared on the synchronized integration baseline; release to `main` remains pending)
+
+## 1. Mission
+
+Build a **safe academic course eligibility advisor** for Al-Zaytoonah University of Jordan's AI study plan. The Python Core is the **only source of eligibility decisions**. Matcher, Agent, RAG, and future UI must never override it. Results are advisory, not official registration decisions; no seat or timetable availability is checked. Use only synthetic student records in tests.
+
+**Work one small task at a time. Explain the plan and ask Ammar to approve before editing. Do not commit, push, open/merge a PR, or alter another owner's files without explicit approval.**
+
+## 2. Current baseline — verify, do not assume
+
+| Area                  | Baseline status (2026-11-27)                                                         |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| Academic catalog      | 61 courses with project-approved complete coverage; 37 prerequisite relations integrated |
+| Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
+| Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
+| Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
+| Tests                 | Current integration baseline: **499 passed** after AM-23 Core input hardening |
+| Agent                 | PR #7 and PR #12 RG08 adapter are merged; PR #13 frontend handoff is integrated locally into `integration/Ammar` |
+| Evidence/RAG          | PRs #9, #10, and #11 integrated; exact evaluated index/selector verified; PR #12 live adapter returned safe `review_required` after local Ollama startup |
+| UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
+| Release               | Newer integration work is **not merged into `main`**                         |
+
+Never call a component "done" based only on a commit, file, or this table. Check current code, PRs, and test output first.
+
+## 3. Ownership — strict
+
+- **Ammar:** `src/contracts.py`, `src/core/**`, root configuration, `AGENTS.md`, this roadmap, integration reviews; future web UI **only after ownership and technology are approved**.
+- **Khaled:** `data/plan/**`, `data/knowledge/**`, `src/knowledge/**`.
+- **Abdullah:** `src/agent/**`.
+- **Shared tests:** `tests/**`, `data/demo/**` (coordinate before overlapping edits).
+- **Docs:** `docs/**` requires coordination.
+
+Do not rewrite teammate files. Request changes through the owner. Do not add dependencies or change shared contracts without coordinating consumers.
+
+## 4. Run these checks at the start of EVERY session
+
+```powershell
+git status --short --branch
+git remote -v
+git fetch origin --prune
+git branch -vv
+git log --oneline --decorate --graph --all -15
+git diff --name-status origin/main...HEAD
+python -m pytest -q
+```
+
+Check relevant open PRs, their target branches, and changed files. If fetch or tests fail, report **UNVERIFIED** or **FAIL** with the real reason. Never pretend checks ran. Preserve a dirty working tree; do not reset, force-push, or switch branches destructively.
+
+## 5. Next tasks — Ammar ONLY (in order)
+
+### NOW: Safe independent work, while Khaled and Abdullah finish
+
+- [X] **AM-01 — Refresh state.** Checked branch, working tree, remote refs/PRs, exact test result, and the integration-to-`main` diff. **Done:** status, test count, and blockers are recorded below.
+- [X] **AM-02 — Audit the Core.** Inspect checker, catalog, alternatives, context rules, contracts, and academic-rule loader. Look for gaps; do not rewrite passing code for style. **Done when:** concrete risks are listed with file/function and recommended fix.
+- [X] **AM-03 — Close safety gaps.** Add or correct only Ammar-owned Core code and coordinated shared tests, if AM-02 proves a defect. Test unknown/incomplete data, same-term prerequisites, missing external IDs, 89/90-hour boundary, approval yes/no/unknown, placement scores 49/50/79/80, exemption handling, 3-elective limit across completed + requested, and alternatives. **Done when:** the appropriate regression tests pass and no unsupported `eligible` is produced.
+- [X] **AM-04 — Stabilize interfaces.** Document required `AuditRequest.academic_context` inputs, `CourseCheck` statuses/conditions, source refs, and fallback errors for teammate integration. Review compatibility; **do not edit `src/agent/**` or `src/knowledge/**`.** **Done when:** a small synthetic request and expected report shape are documented/tested.
+- [X] **AM-05 — Prepare integration gate.** Build a short review checklist for pending Agent, Matcher, source data, and RAG PRs; record what tests must pass. **Done when:** review criteria are ready without prematurely merging.
+- [X] **AM-11 — Optimize Codex workflow.** Create only the project-local alignment, Core-safety, and regression skills needed for recurring RegisterGuard work; add a concise team reference and a read-only Git snapshot helper. **Done:** all skill validators, helper checks, and the existing test gates pass; no application or teammate-owned source changed.
+- [X] **AM-14 — Validate Core request ID lists.** Reject malformed completed-course input and malformed desired-course containers before eligibility or alternatives can be produced. **Verified:** 66 focused Core safety tests and 168 full tests passed; published on Ammar's feature branch.
+- [X] **AM-15 — Refresh current-state documentation.** Correct the README, integration checklist, and team alignment reference using PR #8, 61/61 project-approved coverage, current refs, and exact test output. **Published:** 168 tests passed; no teammate-owned files changed.
+- [X] **AM-13 — Prepare a document-based UI specification.** Define the student flow, screen content, states, contract mapping, RTL rules, and later visual gates using only the supplied UI Director references and current contracts. **Published:** `docs/UI_SCREEN_SPEC.md`; no UI code or Figma screen was reviewed.
+- [X] **AM-17 — Prepare automated Python PR checks.** Add an Ammar-owned GitHub Actions workflow for Python 3.11 dependency, test, and syntax checks on team PRs and integration/main pushes. **Published:** YAML parsed and 168 local tests passed; GitHub Actions run NOT RUN until a matching PR, target-branch push, or manual dispatch.
+- [X] **AM-18 — Publish the Ammar feature branch.** Commit the verified AM-14, AM-15, AM-13, and AM-17 changes on `feat/ammar-core-input-validation` and push that branch to `origin`. No merge or PR is included.
+- [X] **AM-19 — Establish persistent project memory and initial Ammar audit.** Added `.codex/memory/**` and `.codex/skills/registerguard-engineering/SKILL.md`; audited Ammar-owned contracts/Core/configuration without changing application behavior. Verified 168 full tests and 100 focused Core/interface tests; recorded two High follow-up findings and a prioritized optimization backlog.
+- [X] **AM-20 — Verify and provision Khaled's exact RG08 index.** Preserved the authorized package outside Git, matched the pinned index and selector hashes, confirmed the rebuild mismatch is caused only by LF/CRLF-dependent embedded provenance hashes, provisioned local models, passed 47 focused and 332 full tests, and recorded the internal-only handoff in `RG08_INDEX_VERIFICATION_REPORT.md`.
+
+- [X] **AM-03B — Core review items 1–4.** DONE locally on `integration/Ammar` by Ammar's explicit request. Validate placement action order and direct-call catalog records; explain/cite successful conditions using the existing contract. New safety suite: 57 passed; full suite: 159 passed. Uncommitted and not pushed.
+
+### LATER: Only when teammate dependencies are available
+
+- [X] **AM-27 - Review Khaled PR #14 RG08 final delivery.** Exact PR head `009ac0e` targets `integration/Ammar`; changed files are limited to Khaled-owned Knowledge/docs plus focused tests. Independent human review was skipped as requested and remains a release/frontend gate. Exact-head focused tests: 55 passed; full suite: 507 passed; compile, selector hash, and diff checks passed. PR remains unmerged pending Ammar's explicit merge approval.
+- [ ] **AM-28 - Complete post-merge backend and release gate.** PR #14 is merged into `origin/integration/Ammar` at `8a80d1b`. Post-merge tests and the live KnowledgeAPI-to-Agent smoke pass, but `main` release remains blocked by the skipped independent human evidence review, missing full DeepSeek graph smoke, unresolved source/redistribution verification, incomplete frontend technology/owner/transport decision, and existing full integration diff-check noise.
+
+- [X] **AM-06 — Review Khaled's RG-08 work.** PRs #9 and #10 reviewed and merged into `integration/Ammar` on 2026-11-27. Structural provenance and course isolation tests pass for the internal API; exact evaluated index provisioning and independent semantic review remain later gates.
+- [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
+- [X] **AM-08 — End-to-end backend test.** Tested `student input -> matching -> Agent -> Core -> explanation/report` with valid, blocked, and `needs_review` cases using synthetic data and controlled fake models. Advisor claims cannot change Core status; live DeepSeek and RG-08 remain outside this test.
+- [X] **AM-21 — Review and integrate Abdullah's RG08 Agent adapter.** PR #12 was re-reviewed at `b55ce97` after the requested fixes and merged into `integration/Ammar` as `d2fa01e`.
+- [X] **AM-22 — Close Ammar Core safety findings.** Added fail-closed validation for malformed direct `academic_context`, required verified completed prerequisite records, and added connected Core/adapter regressions. Focused suite: 108 passed; full suite: 485 passed.
+- [X] **AM-23 — Restore Core input fail-closed guards.** Reject malformed and unknown request IDs before eligibility or alternatives, handle unhashable academic-context values without crashing, and reject out-of-range placement scores for unrelated courses. Focused suite: 122 passed; full suite: 499 passed.
+- [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
+- [X] **AM-25 — Prepare Khaled's final RG08 synchronization handoff.** Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed the integration gate with finite acceptance criteria for source authorization, independent evidence review, blind/held-out evaluation, reproducibility, final tests, Agent runtime smoke, and frontend readiness. No Khaled-owned data/knowledge files were changed.
+- [X] **AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke.** With the exact configured RG08 index and local Ollama `qwen3:4b`, live cases `0114150`, `0142492`, and `0142490` returned `evidence_review_pending`, `core_only`, and `profile_only` with empty public answers and `student_facing: false`. The Agent adapter projected them safely to `review_required`, `delegate_core`, and `limited_profile`. Full DeepSeek graph smoke is **NOT RUN** because no `DEEPSEEK_API_KEY` is configured.
+- [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
+- [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
+
+If an item is already supported by fresh evidence, mark it DONE and cite the evidence; don't repeat completed work. If blocked, skip to the next *independent* safe task and state why.
+
+## 6. Team dependencies to track — DO NOT take over
+
+| Owner                     | Waiting for                                                                        | Ammar's action                                       |
+| ------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **Khaled**          | Sync from the current `origin/integration/Ammar` baseline and complete K-1 through K-4 in [`docs/KHALED_FINAL_HANDOFF.md`](docs/KHALED_FINAL_HANDOFF.md) | Review source authorization, independent evidence, held-out benchmark, reproducibility, and final handoff without changing Core/Agent/UI |
+| **Abdullah**        | PR #12 and PR #13 are integrated; direct live KnowledgeAPI/adapter smoke passes, but full DeepSeek graph smoke is still NOT RUN because the local key is absent | Keep Agent changes isolated and coordinate any future contract changes |
+| **UI owner / team** | UI technology and ownership decision                                               | Keep Core contracts ready; no UI implementation yet  |
+
+After any teammate PR, compare **branch + target + changed files + contracts + dependencies + tests + source safety**. Never infer "merged" from "pushed".
+
+## 7. Non-negotiable compatibility and safety rules
+
+1. **One authority:** Only deterministic Core decides `eligible`, `ineligible`, `already_completed`, or `needs_review`.
+2. **Fail closed:** Unknown course, incomplete prerequisite coverage, missing required student facts, ambiguous name, or unreviewed rule must **not** become `eligible`.
+3. **Strict IDs:** Course IDs are seven-character strings, including leading zeros. Reject malformed inputs; do not invent IDs.
+4. **State separation:** `completed`, `currently_enrolled`, and `exempted` are different. Exemptions can satisfy verified prerequisites but must not automatically count toward 90 **passed** hours.
+5. **No accidental elective overflow:** Consider completed courses and all newly requested major electives together; never recommend an invalid fourth option.
+6. **Traceability:** Every decision preserves reason, missing conditions/prerequisites, and valid source refs. No made-up policy citations.
+7. **Schemas first:** Validate input types, CSV/JSON contents, references, duplicate IDs, cycles, and contract compatibility before decisions.
+8. **Tests are the gate:** Include boundary, negative, unknown, and integration cases. Record actual PASS/FAIL/NOT RUN and counts. Aim for very low error risk; do not claim a mathematically zero error rate.
+9. **No official claims:** No official registration/approval, live course availability, real student data, or university portal access.
+10. **Safe merges:** Team PRs target `integration/Ammar`. Only a fully reviewed release PR may target `main`; no automatic merges.
+
+## 8. Codex workflow and report format
+
+For each task:
+
+1. **READ:** `AGENTS.md`, this roadmap, relevant code/tests, current branch and PRs.
+2. **PLAN:** Identify ONE task, its owned files, expected input/output, risks, tests, and dependencies. Ask Ammar for approval.
+3. **CHANGE:** After approval, make the smallest safe edit in authorized files only.
+4. **VERIFY:** Run focused tests, `python -m pytest -q`, `python -m compileall -q src tests`, and `git diff --check` when relevant. Record exact output; a 0-tests run is **not** a passing suite.
+5. **REPORT:** Show result and next step. Update checkboxes/status **only with evidence**. Show the roadmap diff. Do not commit/push/merge unless separately approved.
+
+Always end with:
+
+```text
+TASK: AM-xx — ...
+STATUS: DONE / IN PROGRESS / BLOCKED
+BRANCH: ...
+CHANGED: ... (or none)
+TESTS: command -> PASS / FAIL / NOT RUN (real count/result)
+RISKS / BLOCKERS: ...
+TEAM IMPACT: Khaled ... | Abdullah ... | Ammar ...
+MERGE: NOT READY / REVIEW READY / MERGE READY (never auto-merge)
+NEXT: AM-xx — ...
+```
+
+## 9. Paste this into Codex at the start of a VS Code session
+
+> Read `AGENTS.md` and `AMMAR_CODEX_ROADMAP_SIMPLE.md`. Refresh Git and PR status, inspect the current code, and run the existing test suite. Compare the actual state with the roadmap; never assume historical checkboxes are current. Focus on **Ammar's next uncompleted and unblocked task only**. Do not edit Khaled's or Abdullah's files, do not begin UI work, and do not commit, push, or merge. First show the task, file scope, risks, and test plan, then ask me to approve. After approved changes, run tests and update this roadmap only using evidence.
+
+# RegisterGuard - Ammar's Codex Roadmap and Team Integration Guide
+
+**Owner:** Ammar
+**Repository:** `https://github.com/loplop05/Register-Guard`
+**Purpose:** A short task guide and change log for the RegisterGuard team.
+**Last snapshot checked:** 2026-11-03. Branch details must be refreshed before work.
+
+## How to use this roadmap
+
+1. Choose one task and write its input, processing, and output.
+2. Check the owner, files, current branch, and related PRs before editing.
+3. Make the smallest change that completes the task.
+4. Run the smallest useful test, then run `python -m pytest -q` when available.
+5. Record the exact result. `PASS`, `FAIL`, and `NOT RUN` must never be guessed.
+6. Ask Ammar before any merge. Merging into `main` is a separate decision from merging into `integration/Ammar`.
+
+Testing is shared by Khaled, Ammar, and Abdullah. Any of the three may add or review synthetic tests. The project does not depend on a separate testing owner.
 
 > **Start here:** Read the repository-root `AGENTS.md`, then this file. **Do not start coding everything at once.** Check the current files, ask which task Ammar wants to do, and implement only that approved task. Keep the guide updated with real test evidence.
 
@@ -11,20 +165,21 @@
 
 RegisterGuard helps a student understand whether selected courses meet **reviewed prerequisite rules**. It gives `eligible`, `ineligible`, `already_completed`, or `needs_review`, reasons, missing prerequisites, verified evidence, and safe alternative courses when relevant. It **does not** register courses or verify sections/seats. The initial pilot is Al-Zaytoonah University of Jordan, AI specialization, using independently reviewed source information, and **synthetic student histories only**.
 
-Use a **simple Streamlit application**, **deterministic Python rules**, a small source-backed retrieval module (RAG), and a basic Agent Workflow. No unnecessary technical tools. The LLM must never decide eligibility by itself.
+Use a **future web client**, **deterministic Python rules**, a small source-backed retrieval module (RAG), and a basic Agent Workflow. The web technology is intentionally deferred. No unnecessary technical tools. The LLM must never decide eligibility by itself.
 
-## 2. Current repository snapshot â€” CHECK AGAIN BEFORE EVERY TASK
+## 2. Current repository snapshot - CHECK AGAIN BEFORE EVERY TASK
 
-Snapshot from live GitHub on 2026-10-30:
+Snapshot last refreshed on 2026-11-03. This table is a reference only; always run the refresh commands before work.
 
-| Branch | Snapshot | Action |
-|---|---|---|
-| `main` | Initial core scaffold and app; PR #1 already merged | Keep stable; use PRs for future changes |
-| `integration/Ammar` | One commit behind `main`, no unique commits | Update or retire; start a clean feature branch from current `main` |
-| `feat/khaled-data-rag` | One commit ahead; mainly folder READMEs | Inspect new commits/PRs before integration |
-| `feat/abdullah-agent` | Diverged: one commit ahead, two behind; has root dependency changes | Sync carefully and coordinate `requirements.txt` |
+| Branch                             | Last checked ref                                           | Use                                                                                                          |
+| ---------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `main`                           | `origin/main` at `e715275`                             | Stable base. Do not edit directly.                                                                           |
+| `integration/Ammar`              | Current integration HEAD includes A17B through `f3b3245` | Shared integration branch. PRs #5 and #6 plus Ammar's complete deterministic Core rules are integrated here. |
+| `feat/khaled-data-rag`           | `origin/feat/khaled-data-rag` at `bc497e3`             | Khaled's data branch and the source branch for PR #5.                                                        |
+| `feat/khaled-course-matcher-rag` | `origin/feat/khaled-course-matcher-rag` at `bf3c1a1`   | PR #6 source branch; merged into `integration/Ammar` at `333379e`.                                       |
+| `feat/abdullah-agent-pr`         | `origin/feat/abdullah-agent-pr` at `2cf3267`           | Agent PR already merged into the integration branch.                                                         |
 
-`main` currently has `src/contracts.py`, `src/core/catalog.py`, `src/core/checker.py`, `src/core/alternatives.py`, `app.py`, `requirements.txt`, and an empty `tests/test_workflow.py`. The agent workflow files on `main` are empty. There is no finished data catalog or UI module on `main` at this snapshot. **Do not assume file presence means a working product.**
+Do not infer readiness from a branch name or file presence. Check the actual diff, tests, contracts, and PR status before deciding that work is complete.
 
 ### Refresh commands (read-only except remote refs updated by fetch)
 
@@ -50,16 +205,16 @@ git diff --name-status origin/main...origin/feat/abdullah-agent
 
 Also list current GitHub PRs and their changed files using GitHub access if available. For a branch that does not exist on remote, say so; don't invent it. If `git fetch` fails because of network/auth restrictions, report **remote not verified** and do not use an old snapshot as merge evidence. These commands do not run by themselves when Codex is closed.
 
-## 3. File ownership â€” NO CROSS-EDITING
+## 3. File ownership - NO CROSS-EDITING
 
-| Person | Owned files |
-|---|---|
-| **Ammar** | `app.py`, `src/contracts.py`, `src/core/**`, root `README.md`, `requirements.txt`, `.gitignore`, `CONTRIBUTING.md`, `.github/**`, `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md` |
-| **Ammar â€” UI (pending agreement)** | `src/ui/**` after Mohammad agrees to hand over UI ownership |
-| **Khaled** | `data/plan/**`, `data/knowledge/**`, `src/knowledge/**` |
-| **Abdullah** | `src/agent/**` |
-| **Rakan** | `data/demo/**`, `tests/**` |
-| **Mohammad** | `docs/**` and demo/user documentation, after confirming that Ammar handles UI |
+| Person                                          | Owned files                                                                                                                                                                                            |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Ammar**                                 | future web entrypoint, `src/contracts.py`, `src/core/**`, root `README.md`, `requirements.txt`, `.gitignore`, `CONTRIBUTING.md`, `.github/**`, `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md` |
+| **Ammar - future UI (pending agreement)** | selected web-interface files after Mohammad agrees to hand over UI ownership                                                                                                                           |
+| **Khaled**                                | `data/plan/**`, `data/knowledge/**`, `src/knowledge/**`                                                                                                                                          |
+| **Abdullah**                              | `src/agent/**`                                                                                                                                                                                       |
+| **Shared testing**                        | `data/demo/**`, `tests/**`; Khaled, Ammar, or Abdullah may create and review tests                                                                                                                 |
+| **Documentation**                         | `docs/**` and user documentation; coordinate with Ammar before changing product behavior                                                                                                             |
 
 **Before coding, confirm:** (1) Mohammad agrees to Ammar owning UI; (2) Abdullah stops independently changing root `requirements.txt` and requests dependencies through Ammar; (3) everyone agrees that shared contracts can change only after team coordination. If not confirmed, mark related tasks **BLOCKED**, not done.
 
@@ -71,7 +226,7 @@ Never make another contributor's branch your workspace; review it from your bran
 Student enters completed and requested courses
        |
        v
-Ammar: Streamlit input (app.py / src/ui)
+Ammar: future web client input
        |
        v
 Abdullah: run_advisor(AuditRequest) -> AuditReport
@@ -86,9 +241,9 @@ Abdullah: run_advisor(AuditRequest) -> AuditReport
 Abdullah: explanation (optional local LLM / safe template fallback)
        |
        v
-Ammar: Streamlit report UI displays AuditReport
+Ammar: future web client displays AuditReport
 
-Rakan: synthetic test cases and tests across all parts
+Shared testing: Khaled, Ammar, and Abdullah create synthetic test cases and tests across all parts
 ```
 
 The modules exchange the types in `src/contracts.py`. Keep these interfaces stable unless everyone agrees on a change:
@@ -96,93 +251,96 @@ The modules exchange the types in `src/contracts.py`. Keep these interfaces stab
 ```python
 load_catalog() -> tuple[dict[str, Course], list[Prerequisite]]
 validate_catalog(courses, rules) -> list[str]
-check_eligibility(completed_course_ids, desired_course_ids, courses, prerequisites) -> list[CourseCheck]
-find_alternatives(completed_course_ids, desired_course_ids, courses, prerequisites, limit=3) -> list[Alternative]
-match_course(query, candidates) -> list[str]          # Khaled
+check_eligibility(completed_course_ids, desired_course_ids, courses, prerequisites, *, academic_context=None, academic_rules=None) -> list[CourseCheck]
+find_alternatives(completed_course_ids, desired_course_ids, courses, prerequisites, limit=3, *, academic_context=None, academic_rules=None) -> list[Alternative]
+match_course(reference, *, catalog_path=None, aliases_path=None) -> MatchResult  # Khaled
 retrieve_evidence(query, top_k=3) -> list[SearchHit]   # Khaled
 run_advisor(request: AuditRequest) -> AuditReport      # Abdullah
-render_report(report: AuditReport) -> None            # Ammar UI (after confirmation)
+future web renderer(report: AuditReport) -> None      # Ammar UI (technology TBD)
 ```
 
 Call order matters. No teammate should replace these functions with invented APIs without agreement.
 
 ## 5. Key code risks to correct before integration
 
-- **Blank prerequisite rows:** Current checker may call a verified course with no listed rules `eligible`. Missing data is not proof of no prerequisites. Add an explicit verified way to indicate **no applicable prerequisites**, otherwise `needs_review`.
+- **Blank prerequisite rows:** The Core now requires explicit `prerequisite_coverage_complete=True`; missing or false coverage returns `needs_review`. Khaled still needs to confirm the source data before incomplete rows may become eligible.
 - **Outside-catalog prerequisite IDs:** Current validator rejects dependencies not listed as pilot courses. A valid prerequisite may be outside the pilot. Differentiate an unresolved external dependency from malformed data; never silently declare eligibility.
 - **Credits:** The current contract requires integer credits; course-level credits are not yet verified in the source excerpts. Agree on nullable/unknown handling before catalog data is merged. Never invent credit hours.
 - **Course codes:** Validate seven-digit string IDs; preserve the leading zero.
-- **Agent safety:** In `app.py`, an optional agent report should not silently override deterministic eligibility results. Ensure outputs cannot modify checks or invent course IDs/sources.
+- **Agent safety:** A future web client must not silently override deterministic eligibility results. Ensure outputs cannot modify checks or invent course IDs/sources.
 - **Alternatives:** Offer verified alternatives only, and only as appropriate; do not imply semester availability.
-- **Tests:** `tests/test_workflow.py` is empty at snapshot. Request real tests from Rakan; for Ammar's core tasks, create local test cases or coordinate tests with Rakan before declaring work ready.
+- **Tests:** `tests/test_workflow.py` is empty at the snapshot. Testing is shared: Khaled, Ammar, and Abdullah may create and review synthetic regression tests. Do not wait for a separate testing owner.
 - **Requirements conflict:** Abdullah's branch changes root dependencies. Do not replace the working root requirements by accident; add only agreed packages and check Python installation.
 
 The Al-Zaytoonah plan screenshots and transcribed course data are **unverified** until checked; source year remains unconfirmed. No unrelated university codes or real student records.
 
-## 6. Work one role at a time â€” progress checklist
+## 6. Work one role at a time - progress checklist
 
 **Task status legend:** `[ ]` = not completed, `[x]` = completed with evidence. Use `BLOCKED` / `IN PROGRESS` / `READY FOR PR` / `MERGED` in the Task State table below. A checked task means implementation and local verification are complete; it does **not** mean merged.
 
-### Stage 1 â€” GitHub and collaboration rules (RG-00 follow-up)
+### Stage 1 - GitHub and collaboration rules (RG-00 follow-up)
 
-- [x] **A01** Check local branch, dirty files, recent remote branches, and open PRs; report risks without changing code.
-- [x] **A02** Confirm ownership of `src/ui/**` with Mohammad and dependency/contract process with Abdullah and Khaled.
-- [x] **A03** Create or update `feat/ammar-core` from the latest `main` (only with Ammar's approval). Avoid coding on the stale `integration/Ammar` branch.
-- [x] **A04** Put `AGENTS.md` and this roadmap in the repo root on an Ammar-owned branch; check that Codex reads them.
-- [x] **A05** Review root `.gitignore`, `README.md`, `CONTRIBUTING.md`, PR template, and current dependencies. Change only what is needed.
+- [X] **A01** Check local branch, dirty files, recent remote branches, and open PRs; report risks without changing code.
+- [X] **A02** Confirm ownership of `src/ui/**` with Mohammad and dependency/contract process with Abdullah and Khaled.
+- [X] **A03** Create or update `feat/ammar-core` from the latest `main` (only with Ammar's approval). Avoid coding on the stale `integration/Ammar` branch.
+- [X] **A04** Put `AGENTS.md` and this roadmap in the repo root on an Ammar-owned branch; check that Codex reads them.
+- [X] **A05** Review root `.gitignore`, `README.md`, `CONTRIBUTING.md`, PR template, and current dependencies. Change only what is needed.
 
 **Merge gate M1:** Clear ownership, reviewed instructions, no change that breaks current code, relevant tests run, PR reviewed. **Then merge the foundation PR to `main`**; tell all contributors to sync with `origin/main`.
 
-### Stage 2 â€” Contracts and source rules (RG-00 / RG-04 preparation)
+### Stage 2 - Contracts and source rules (RG-00 / RG-04 preparation)
 
-- [x] **A06** Read every TypedDict field in `src/contracts.py`; explain its purpose with a small example request/report.
-- [x] **A07** Agree with Khaled and Rakan on unknown credits, blank prerequisites, unknown external IDs, verification status, and catalog source metadata.
-- [x] **A08** Apply the smallest agreed contract/schema updates; avoid breaking existing names or function signatures where possible.
-- [x] **A09** Check that Abdullah's state and UI can use the contract; coordinate changes before other branches depend on it.
+- [X] **A06** Read every TypedDict field in `src/contracts.py`; explain its purpose with a small example request/report.
+- [X] **A07** Agree as a team on unknown credits, blank prerequisites, unknown external IDs, verification status, and catalog source metadata.
+- [X] **A08** Apply the smallest agreed contract/schema updates; avoid breaking existing names or function signatures where possible.
+- [X] **A09** Check that Abdullah's state and UI can use the contract; coordinate changes before other branches depend on it.
 
 **Merge gate M2:** Agreement recorded, compatibility reviewed, sample `AuditReport` works, tests pass. **Merge contract PR early**, then ask teammates to sync before finishing their modules.
 
-### Stage 3 â€” Catalog reader (RG-04)
+### Stage 3 - Catalog reader (RG-04)
 
-- [ ] **A10** Review `src/core/catalog.py`: input files, row checks, error messages, and expected output.
-- [ ] **A11** Validate 7-character IDs, duplicates, source references, review status, and cycles.
-- [ ] **A12** Keep valid external prerequisite IDs unresolved; reject invalid structures. Handle unverified/no-prerequisite claims safely.
-- [ ] **A13** Test with small synthetic CSV examples: valid, duplicate, invalid ID, missing external ID, and unreviewed record. Do not change Khaled's catalog files.
+- [X] **A10** Review `src/core/catalog.py`: input files, row checks, error messages, and expected output.
+- [X] **A11** Validate 7-character IDs, duplicates, source references, review status, and cycles.
+- [X] **A12** Keep valid external prerequisite IDs unresolved; reject invalid structures. Handle unverified/no-prerequisite claims safely.
+- [X] **A13** Test with small synthetic CSV examples: valid, duplicate, invalid ID, missing external ID, and unreviewed record. Do not change Khaled's catalog files.
 
-### Stage 4 â€” Core eligibility and alternatives (RG-05 / RG-06)
+### Stage 4 - Core eligibility and alternatives (RG-05 / RG-06)
 
-- [ ] **A14** Fix `checker.py` so unknown, blank, and incomplete rules return `needs_review` rather than `eligible`.
-- [ ] **A15** Test `eligible`, `ineligible`, `already_completed`, `needs_review`, and same-term prerequisite requests.
-- [ ] **A16** Confirm `alternatives.py` only returns verified eligible, not completed/requested, with up to 3 options; no unsupported seat claim.
-- [ ] **A17** Coordinate with Rakan for regression tests. Check example course IDs `0142230`, `0142231`, `0142490` using verified rules only; until verification, they remain `needs_review` as appropriate.
+- [X] **A14** Fix `checker.py` so unknown, blank, and incomplete rules return `needs_review` rather than `eligible`.
+- [X] **A15** Test `eligible`, `ineligible`, `already_completed`, `needs_review`, and same-term prerequisite requests.
+- [X] **A16** Confirm `alternatives.py` only returns verified eligible, not completed/requested, with up to 3 options; no unsupported seat claim.
+- [X] **A17** Extend the shared request/check contracts, implement the 90-hour, department-approval, and final-semester Core rules, and run regression tests for `0142230`, `0142231`, and `0142490`. Keep incomplete coverage as `needs_review`.
+- [X] **A17B** Implement and test placement-exam exemptions and major-elective limits without treating exempted degree credits as completed/passed hours.
 
 **Merge gate M3:** Core unit tests and review pass; no unverified course marked eligible; no files from another teammate modified. **Merge core PR**, then ask teammates to sync so Abdullah can integrate stable functions.
 
-### Stage 5 â€” Streamlit UI (new Ammar ownership; RG-09)
+### Stage 5 - Future web interface; technology deferred (new Ammar ownership; RG-09)
 
-- [ ] **A18** Confirm UI ownership and design input/output boundaries; do not edit `src/ui` before agreement.
-- [ ] **A19** Create a simple input for completed courses, requested courses, and optional question.
+- [X] **A18** Confirm UI ownership and design input/output boundaries; do not edit `src/ui` before agreement.
+- [ ] **A19** Create a simple input for completed courses, requested courses, and optional question after the web technology is selected.
 - [ ] **A20** Create a readable `render_report(AuditReport)` view with status, missing IDs, citations, warnings, and alternatives.
 - [ ] **A21** Show Arabic course names and handle RTL layout; include explicit disclaimer about source coverage and seat availability.
 - [ ] **A22** Render a synthetic/sample `AuditReport` without waiting for an LLM or all team modules.
 
 **Merge gate M4:** UI works with the agreed contract and a sample report, has no decision logic, and has been reviewed. **Merge UI PR**; teammates sync.
 
-### Stage 6 â€” Team module review and integration (RG-12)
+**Direction update:** Streamlit code has been removed. Do not build a replacement web interface until Ammar selects the technology.
 
-- [ ] **A23** Review Khaled's source-data PR for source URLs, coverage, review status, valid course IDs, and prerequisite rules. Do not mark screenshots verified on your own.
-- [ ] **A24** Review Khaled's name matcher/retriever PR for matching behavior, valid `source_ref`, and no eligibility decisions.
-- [ ] **A25** Review Abdullah's workflow PR: `run_advisor` contract, fallback, deterministic calls, and no LLM changes to statuses.
-- [ ] **A26** Review Rakan's test PR: synthetic data only, edge cases, meaningful checks, and test results.
-- [ ] **A27** Integrate approved modules into `app.py` using the existing interfaces, with clear fallback errors and basic comments.
-- [ ] **A28** Run three app/demo scenarios, including an unreviewed rule, and test without an LLM.
+### Stage 6 - Team module review and integration (RG-12)
+
+- [X] **A23** Review Khaled's source-data PR for source URLs, coverage, review status, valid course IDs, and prerequisite rules. Do not mark screenshots verified on your own.
+- [X] **A24** Review Khaled's name matcher PR for matching behavior, valid `source_ref`, and no eligibility decisions; PR #6 merged into `integration/Ammar` at `333379e`.
+- [X] **A25** Review Abdullah's workflow PR: `run_advisor` contract, fallback, deterministic calls, and no LLM changes to statuses.
+- [ ] **A26** Review the team's test changes: synthetic data only, important edge cases, meaningful assertions, and exact test results.
+- [ ] **A27** Integrate approved modules into the selected future web interface using the existing interfaces, with clear fallback errors and basic comments.
+- [X] **A28** Run three Core/Agent scenarios, including an unreviewed rule, without a web frontend or LLM.
 
 **Merge gate M5:** For **each teammate PR**, recheck `origin/main`, files changed, conflicts, contract compatibility, requirements, tests, and review. Merge PRs in dependency order. Once all required modules are integrated and tested, **merge Ammar's integration PR** and tell the team to sync.
 
-### Stage 7 â€” Release review (RG-16)
+### Stage 7 - Release review (RG-16)
 
-- [ ] **A29** Run `python -m pytest -q` and capture the real outcome.
-- [ ] **A30** Start `python -m streamlit run app.py` and manually check the demo with synthetic input.
+- [X] **A29** Run `python -m pytest -q` and capture the real outcome (45 passed on 2026-11-03).
+- [ ] **A30** Start and manually check the selected future web interface with synthetic input.
 - [ ] **A31** Audit warnings, Arabic output, and source refs; ensure no claim of official eligibility or seat availability.
 - [ ] **A32** Remove unused complexity/dependencies; keep clean code and basic English README instructions.
 - [ ] **A33** Review final changes and PRs with teammates; merge only after evidence passes.
@@ -193,34 +351,45 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 
 Update this table after every approved task. Do not claim a task is done based on intention alone.
 
-| Field | Current value |
-|---|---|
-| Current task | A10 â€” review the catalog reader |
-| State | TODO |
-| Active working branch | `feat/ammar-core` |
-| Last passing test command | NONE RECORDED |
-| Last PR checked | Open PR status unverified; GitHub connector could not access the repository |
-| Next merge gate | M1 |
-| Current blockers | External catalog data verification; agent/UI implementation is still empty; GitHub PR access |
+| Field                     | Current value                                                                                                                           |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Current task              | A17B placement-exam exemptions and major-elective limit                                                                                 |
+| State                     | MERGED AND PUSHED TO INTEGRATION; complete suite passes 59 tests                                                                        |
+| Active working branch     | `integration/Ammar`                                                                                                                   |
+| Last passing test command | `python -m pytest -q` - PASS (59 combined Matcher/Core tests)                                                                         |
+| Last PR checked           | GitHub reports no open PRs; PR #6 is merged at `333379e`; Ammar's feature work is integrated through `0feb031`                      |
+| Next merge gate           | M5 - integrate remaining reviewed team modules before a release PR to `main`                                                          |
+| Current blockers          | No Ammar Core blocker; remaining end-to-end Agent, evidence, data-verification, and future UI work is outside this completed A17B merge |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
-## 8. Pull request / merge checklist â€” required EACH TIME
+## 8. Merge checklist - use this every time
 
-Mark each item with real evidence, not guesses:
+### Before merge
 
-- [ ] The latest `origin/main` and the PR branch were fetched; remote state is fresh.
-- [ ] The local working tree is understood, with no unrelated uncommitted edits.
-- [ ] Only agreed owner files changed; cross-team changes were explicitly approved.
-- [ ] The PR has one clear purpose and readable changes.
-- [ ] No unapproved change to `src/contracts.py` or root `requirements.txt`.
-- [ ] Sources, statuses, warnings, and sample data are safe for the reviewed pilot.
-- [ ] Relevant unit tests passed; exact command and output were recorded.
-- [ ] Streamlit was checked when a user-visible flow changed.
-- [ ] At least one teammate reviewed; conflicts were reviewed carefully.
-- [ ] Ammar approved the merge and the PR shows no unresolved blockers.
+- [ ] **Fresh remote:** Fetch `origin`; confirm the target branch and PR head are current.
+- [ ] **Clean scope:** Confirm the working tree and list the PR files. Do not overwrite unrelated work.
+- [ ] **Correct owners:** Only agreed files changed. Ask before crossing ownership boundaries.
+- [ ] **Clear purpose:** The PR has one understandable goal and no unrelated changes.
+- [ ] **Contracts and dependencies:** Check `src/contracts.py`, `requirements.txt`, and imports for compatibility.
+- [ ] **Safety:** Unknown or incomplete academic data stays `needs_review`; no agent or RAG code decides eligibility.
+- [ ] **Tests:** Run the smallest useful checks and `python -m pytest -q` when available. Record the exact result.
+- [ ] **Review:** Check conflicts, review comments, and required teammate approval. Ammar gives the final approval.
 
-If any item fails: say **DO NOT MERGE YET** and explain the blocker. After successful merge: record PR number + merge commit SHA (if available), then notify contributors to update their branches.
+### Merge action
+
+- Merge only the approved PR into the named target branch.
+- Do not merge a dependent PR early.
+- Do not merge into `main` when the task targets `integration/Ammar`.
+
+### After merge
+
+- Verify the PR is actually merged and record its merge commit SHA.
+- Fetch again and confirm the local target branch matches the remote target branch.
+- Run the relevant smoke checks again.
+- Update this roadmap and tell the affected teammates to sync.
+
+If any required item fails, write **DO NOT MERGE YET** and name the blocker. After all items pass, write **MERGE READY** before performing the merge.
 
 ### Typical workflow for Ammar (PowerShell)
 
@@ -255,12 +424,12 @@ git merge origin/main
 
 Ask them to notify you about contract requirements, new dependencies, or cross-file changes **before** opening a conflicting PR.
 
-## 9. After-task report â€” Codex MUST display this every time
+## 9. After-task report - Codex must display this every time
 
 Use this exact structure with simple explanations:
 
 ```text
-TASK: Axx â€” short name
+TASK: Axx - short name
 STATUS: DONE / IN PROGRESS / BLOCKED
 BRANCH: ...
 
@@ -269,13 +438,13 @@ WHAT CHANGED:
 WHY:
 - ...
 FILES CHANGED:
-- path â€” purpose
+- path - purpose
 HOW IT WORKS:
 - Input -> what Python does -> output
 TESTS:
-- command â€” PASS / FAIL / NOT RUN, with real output summary
+- command - PASS / FAIL / NOT RUN, with real output summary
 TEAM IMPACT:
-- Khaled: ... / Abdullah: ... / Rakan: ... / Mohammad: ...
+- Khaled: ... / Ammar: ... / Abdullah: ...
 GIT REVIEW:
 - Current changes vs main: ...
 - New branch/PR changes detected: ...
@@ -284,50 +453,53 @@ MERGE DECISION:
 - MERGE READY / DO NOT MERGE YET / NOT AT A MERGE GATE
 - Reason: ...
 NEXT TASK:
-- Axx â€” ...
+- Axx - ...
 LESSON FOR AMMAR:
 - What to understand and one practical way to verify it
 ```
 
 After the report, update the task checkbox, state table, and change log **only if the status is supported by evidence**. Show the roadmap diff to Ammar. If roadmap updates would conflict with changes on another branch, explain and coordinate rather than overwriting.
 
-## 10. Change log â€” append after each approved task
+## 10. Change log - append after each approved task
 
 This is not a record of completed work yet. Each new entry should include date, task ID, branch, commit/PR link if available, files, tests, and merge status. Example template:
 
 ```markdown
-### YYYY-MM-DD â€” Axx â€” Task name
+### YYYY-MM-DD - Axx - Task name
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally / READY FOR PR / MERGED / BLOCKED
 - **Change:** One simple sentence.
 - **Files:** `file1.py`, `file2.py`
-- **Tests:** `python -m pytest -q` â€” PASS (actual count) / FAIL / NOT RUN
+- **Tests:** `python -m pytest -q` - PASS (actual count) / FAIL / NOT RUN
 - **Other branches reviewed:** Khaled ..., Abdullah ...; remote checked at ...
 - **Merge:** Not ready / PR #... pending / merged into `main` at SHA ...
 - **What Ammar learned:** One or two basic sentences.
 ```
 
-### 2026-10-30 â€” A01 â€” Repository status refresh
+### 2026-10-30 - A01 - Repository status refresh
+
 - **Branch:** `integration/Ammar`
 - **Status:** DONE locally; no code changes
 - **Change:** Checked the local branch, working tree, remote refs, teammate branches, and attempted the GitHub PR lookup.
-- **Files:** `AMMAR_CODEX_ROADMAP.md` â€” status and evidence only
-- **Tests:** NOT RUN â€” this was a read-only repository review
+- **Files:** `AMMAR_CODEX_ROADMAP.md` - status and evidence only
+- **Tests:** NOT RUN - this was a read-only repository review
 - **Other branches reviewed:** `origin/feat/khaled-data-rag` and `origin/feat/abdullah-agent`; `git fetch origin --prune` succeeded on 2026-10-30.
 - **Merge:** Not ready; no code PR was created, and open PR status is unverified because the connected GitHub account cannot access the repository.
 - **What Ammar learned:** A successful Git fetch verifies branch refs, but it does not prove that the GitHub connector can read pull requests.
 
-### 2026-10-30 â€” A02 â€” Ownership and dependency process
+### 2026-10-30 - A02 - Ownership and dependency process
+
 - **Branch:** `integration/Ammar`
 - **Status:** DONE locally; confirmed by Ammar
 - **Change:** Ammar confirmed that everyone agrees on UI ownership, dependency coordination, and contract-change coordination; no code was changed.
 - **Files:** None in the repository; roadmap status only
-- **Tests:** NOT RUN â€” this task requires team confirmation, not code execution
+- **Tests:** NOT RUN - this task requires team confirmation, not code execution
 - **Other branches reviewed:** `origin/feat/khaled-data-rag` and `origin/feat/abdullah-agent`; remote fetch succeeded.
 - **Merge:** Not ready; this was a coordination task with no branch or PR change.
 - **What Ammar learned:** Ownership and dependency rules are now agreed before editing shared or cross-team files.
 
 ### 2026-10-30 - A03 - Ammar feature branch
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally; not pushed
 - **Change:** Created the branch from the latest `origin/main` after Ammar approved starting Stage 1.
@@ -338,6 +510,7 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **What Ammar learned:** A feature branch protects `main` while core work is developed.
 
 ### 2026-10-30 - A04 - Repository instructions
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally; not committed
 - **Change:** Added `AGENTS.md` and `AMMAR_CODEX_ROADMAP.md` to the repository root.
@@ -348,6 +521,7 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **What Ammar learned:** Keeping the working rules inside the repository makes future sessions consistent.
 
 ### 2026-10-30 - A05 - Root configuration review
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally; no configuration changes needed
 - **Change:** Reviewed `.gitignore`, `README.md`, `CONTRIBUTING.md`, the PR template, and `requirements.txt`.
@@ -358,6 +532,7 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **What Ammar learned:** The current root setup is small, but dependency changes must be reviewed before merging.
 
 ### 2026-10-30 - Documentation commit and push
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE; pushed to origin
 - **Change:** Committed and pushed the repository instructions and roadmap.
@@ -368,6 +543,7 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **What Ammar learned:** The branch now has the project rules and roadmap on GitHub, while `main` is unchanged.
 
 ### 2026-10-30 - A06 - Shared contract explanation
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally; no code changed
 - **Change:** Explained every field in `src/contracts.py` and checked the request/report shape against the documented agent flow.
@@ -378,16 +554,18 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **What Ammar learned:** Contracts are the shared input/output boundary; changing a field can affect the core, agent, RAG, UI, and tests.
 
 ### 2026-10-30 - A07 - Ammar data-rule decisions
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally; leader decision recorded
 - **Change:** Set safe rules: unknown credits use `None`; blank prerequisite coverage is `needs_review`; external prerequisite IDs stay unresolved and cannot approve a course; only verified rules can produce `eligible`; source references must resolve through the source-reference catalog.
 - **Files:** `src/contracts.py` and this roadmap
 - **Tests:** NOT RUN - decision and contract-design task
-- **Team impact:** Khaled must include explicit prerequisite coverage and valid source references; Rakan must test unknown and unresolved cases.
+- **Team impact:** Khaled must include explicit prerequisite coverage and valid source references; the shared team must test unknown and unresolved cases.
 - **Merge:** Not ready; Stage 2 changes are uncommitted.
 - **What Ammar learned:** A leader decision must be written as a clear rule so every branch can implement the same behavior.
 
 ### 2026-10-30 - A08 - Small contract update
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally; uncommitted
 - **Change:** Changed course credits to `int | None` and added `prerequisite_review_status` to distinguish reviewed no-prerequisite coverage from missing data.
@@ -398,6 +576,7 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **What Ammar learned:** A small explicit field is safer than guessing from a missing prerequisite row.
 
 ### 2026-10-30 - A09 - Contract compatibility check
+
 - **Branch:** `feat/ammar-core`
 - **Status:** DONE locally; design review
 - **Change:** Confirmed the documented `AdvisorState` and `AuditReport` fields can use the shared contract types; no agent or UI files were changed.
@@ -407,25 +586,506 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Merge:** Not ready; agent/UI implementations are still pending.
 - **What Ammar learned:** Compatibility can be checked at the boundary before the other modules are implemented.
 
-## 11. Ready-to-use Codex prompts
+### 2026-10-31 - Integration - PR #3 into `integration/Ammar`
 
-**Beginning of a new session:**
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED into integration branch; not merged into `main`
+- **Change:** Merged Khaled's academic plan data and rules PR so the integration branch now contains the catalog handoff and knowledge structure.
+- **Files:** `data/knowledge/README.md`, `data/plan/`, `src/knowledge/`
+- **Tests:** `python -m compileall -q app.py src` - PASS; JSON parse check - PASS; `python -m pytest -q` - BLOCKED by installed `schemathesis` requiring missing `_pytest.subtests`; `python -m pytest -q -p no:schemathesis` - no tests ran.
+- **Other branches reviewed:** `origin/feat/khaled-data-rag` and `origin/feat/abdullah-agent`; `git fetch origin --prune` succeeded on 2026-10-31.
+- **Merge:** PR [#3](https://github.com/loplop05/Register-Guard/pull/3) merged into `integration/Ammar` at `7511634949c466e5c974b19651f01e57f7db9cb2`; PRs #1 and #2 were already merged; Abdullah has no open PR.
+- **What Ammar learned:** The integration branch is a safe staging area, but merging data does not mean the rules are verified or implemented in the deterministic core.
 
-> Read `AGENTS.md` and `AMMAR_CODEX_ROADMAP.md`. Refresh GitHub branch and PR information. Check my local working tree. Do not change files yet. Show me the next uncompleted, unblocked task, what you plan to edit, why, and the merge risks. Teach me in simple English.
+### 2026-10-31 - Core compatibility pass - A10-A17
 
-**After approving a task:**
+- **Branch:** `integration/Ammar`
+- **Status:** IN PROGRESS; committed locally, not pushed
+- **Change:** Added fail-closed catalog and checker behavior for seven-digit IDs, unknown credits, unresolved external prerequisites, missing prerequisite coverage, and optional agent explanations.
+- **Files:** `src/core/catalog.py`, `src/core/checker.py`, `app.py`, `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** `python -m compileall -q app.py src` - PASS; catalog smoke check - PASS (`61` courses, `37` rules); inline safety cases - PASS; `python -m pytest -q` - BLOCKED by installed `schemathesis` requiring `_pytest.subtests`; `python -m pytest -q -p no:schemathesis` - no tests ran.
+- **Other branches reviewed:** Khaled's PR #3 is merged; Abdullah's branch has duplicate catalog files, an incomplete workflow, and dependency conflicts, so it was not merged.
+- **Merge:** Local compatibility commit is not ready for `main`; source-reference mapping and teammate modules remain incomplete.
+- **What Ammar learned:** Compatibility means every module must share the same contract, but safety still requires the core to return `needs_review` when the data is incomplete.
 
-> Work only on task Axx using the current contract and owner rules. Keep code simple and comments in basic English. Run relevant tests. Then give the full after-task report, update the roadmap accurately, and tell me if we are ready for the next PR gate. Do not commit, push, or merge without permission.
+### 2026-11-02 - A10-A28 - Integration branch completion pass
 
-**Before reviewing a teammate PR:**
+- **Branch:** `integration/Ammar`
+- **Status:** IN PROGRESS; local changes are uncommitted
+- **Change:** Hardened catalog validation and malformed-ID handling, made deterministic Agent calls independent of optional LangChain imports, added the Streamlit report renderer, and verified the merged PR #4 workflow.
+- **Files:** `src/core/catalog.py`, `src/core/checker.py`, `src/agent/workflow.py`, `app.py`, `src/ui/__init__.py`, `src/ui/components.py`, `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** `python -m compileall -q app.py src` - PASS; focused catalog/Core/Agent/UI smoke checks - PASS; `python -m streamlit run app.py --server.headless true --server.port 8502` - PASS startup; `python -m pytest -q` - BLOCKED by installed Schemathesis requiring `_pytest.subtests`; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q` - no tests collected.
+- **Other branches reviewed:** PR #4 from `feat/abdullah-agent-pr` is merged into this branch at `29f7c58`; Khaled's source-reference catalog, matcher, and RAG remain placeholders; shared regression tests are still incomplete.
+- **Merge:** DO NOT MERGE YET; local verification is good, but regression tests and Khaled-owned source/RAG work are still missing.
+- **What Ammar learned:** Optional Agent dependencies should not prevent the deterministic Core or the UI fallback from running. Missing prerequisite coverage must remain `needs_review` until the data owner provides explicit reviewed coverage.
 
-> Read the latest roadmap and fetch remote changes. Compare this PR with `origin/main` and check file ownership, contracts, dependency updates, tests, and conflicts. Show me a small summary and an explicit MERGE READY or DO NOT MERGE YET decision. Do not merge it.
+### 2026-11-02 - UI direction - Streamlit deferred
 
-**After a PR is merged:**
+- **Branch:** `integration/Ammar`
+- **Status:** DEFERRED; no code changes to the prototype
+- **Change:** Recorded that Streamlit is temporary and the final web platform will be selected later.
+- **Files:** `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** NOT RUN - planning-only update
+- **Other branches reviewed:** None; no teammate branch was changed.
+- **Merge:** Not applicable; no PR or merge was created.
+- **What Ammar learned:** The Core and Agent contracts can stay stable while the final web interface is chosen later.
 
-> Verify the PR really merged into `main`, show which files changed, record the merged SHA and test evidence, update the roadmap log, and write the exact short message I should send teammates to sync their own branches.
+### 2026-11-02 - Remove Streamlit prototype
 
----
+- **Branch:** `integration/Ammar`
+- **Status:** DONE locally; uncommitted
+- **Change:** Removed the Streamlit entrypoint, UI renderer, dependency, and setup command; kept the Core and Agent contracts available for a future web client.
+- **Files:** `app.py` deleted, `src/ui/**` deleted, `requirements.txt`, `README.md`, `AMMAR_CODEX_ROADMAP.md`
+- **Tests:** `python -m compileall -q src` - PASS; Core/Agent smoke checks - PASS; pytest with plugin autoload disabled - no tests collected.
+- **Other branches reviewed:** No teammate branch was changed; Khaled knowledge and shared testing placeholders remain.
+- **Merge:** Not ready; future web technology is not selected and tests are not collected.
+- **What Ammar learned:** Removing the temporary frontend does not change the shared deterministic Core or Agent workflow.
+
+### 2026-11-02 - A23 - Review Khaled PR #5
+
+- **Branch:** `integration/Ammar`
+- **Status:** DONE locally; merge blocked by the project checklist
+- **Change:** Reviewed PR #5's six Khaled-owned data/documentation files and verified that it preserves explicit prerequisite coverage and project-confirmed special-rule metadata.
+- **Files:** `AMMAR_CODEX_ROADMAP.md` - recorded review evidence; no Khaled-owned file was edited.
+- **Tests:** `rtk python -m compileall -q src` - PASS; `rtk python -m unittest discover -v` - PASS with 0 tests; `rtk python -m pytest -q -p no:schemathesis` - no tests ran; merged-result catalog/JSON smoke check - PASS (`61` courses, `37` rules, `37` verified coverage, `24` needs_review coverage).
+- **Other branches reviewed:** `origin/feat/khaled-data-rag` at `bc497e3`; PR #6 targets that branch and remains stacked. `git fetch origin --prune` succeeded on 2026-11-02.
+- **Merge:** PR #5 remains open and unmerged because no teammate review or CI status is recorded. PR #6 was not merged or edited.
+- **What Ammar learned:** A clean merge simulation can prove the data fits the current Core, but the team merge gate still needs independent review evidence before remote merge.
+
+### 2026-11-02 - A23 - Merge Khaled PR #5
+
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED into integration branch; not merged into `main`
+- **Change:** Merged PR #5's six Khaled-owned academic data and documentation files into `integration/Ammar`.
+- **Files:** `data/knowledge/README.md`, `data/plan/KHALED_REGISTERGUARD_HANDOFF.md`, `data/plan/README.md`, `data/plan/academic_rules.json`, `data/plan/courses.csv`, `data/plan/plan_metadata.json`.
+- **Tests:** `rtk python -m compileall -q src` - PASS; catalog/JSON smoke check - PASS (`61` courses, `37` rules, `37` verified coverage, `24` needs_review coverage); `rtk python -m unittest discover -v` - PASS with 0 tests; `rtk python -m pytest -q` - BLOCKED by installed Schemathesis/_pytest.subtests mismatch; `rtk python -m pytest -q -p no:schemathesis` - no tests ran; `rtk git diff --check` - PASS.
+- **Other branches reviewed:** `origin/feat/khaled-data-rag` remains at `bc497e3`; PR #6 remains open against that branch and was not merged or edited. Remote fetch succeeded on 2026-11-02.
+- **Merge:** PR #5 merged remotely and locally at `c5269a953344a9cfe5ae784b26888d382a1bf243`; `integration/Ammar` is synchronized with `origin/integration/Ammar`.
+- **What Ammar learned:** Merging PR #5 makes Khaled's reviewed data available to the integration Core, but it does not implement the special academic rules or merge the dependent matcher PR.
+
+### 2026-11-02 - Process update - shared testing and clear roadmap
+
+- **Branch:** `integration/Ammar`
+- **Status:** DONE locally; documentation/process update only
+- **Change:** Made testing a shared responsibility for Khaled, Ammar, and Abdullah; removed the separate testing-owner dependency; simplified the roadmap instructions and merge checklist; replaced garbled dash characters with plain hyphens.
+- **Files:** `AMMAR_CODEX_ROADMAP.md`, `AGENTS.md`
+- **Tests:** Documentation checks - PASS; no Python code changed.
+- **Other branches reviewed:** No teammate branch was changed; `git fetch origin --prune` succeeded on 2026-11-02.
+- **Merge:** Not applicable; no product-code PR was created.
+- **What Ammar learned:** A clear owner and test checklist lets any of the three developers finish and verify a task without waiting for one specific tester.
+
+### 2026-11-03 - A17 - Special academic rules and safe coverage
+
+- **Branch:** `feat/ammar-special-rules`
+- **Status:** DONE and included in pushed branch commit `29b9473`
+- **Change:** Added a backward-compatible academic context, structured unmet conditions, validated special-rule loading, deterministic 90-hour/approval/final-semester checks, and an explicit full-coverage safety flag.
+- **Files:** `src/contracts.py`, `src/core/academic_rules.py`, `src/core/catalog.py`, `src/core/checker.py`, `src/core/alternatives.py`, `src/core/__init__.py`, `src/core/README.md`, `tests/__init__.py`, `tests/test_special_rules.py`, `AMMAR_CODEX_ROADMAP.md`.
+- **Tests:** Initial A17 suite - PASS (13 tests); after PR #6 integration, combined `unittest` and pytest runs - PASS (44 Matcher/Core tests); default pytest - FAIL before collection because the installed Schemathesis plugin requires missing `_pytest.subtests`.
+- **Other branches reviewed:** PR #6 at `bf3c1a1`, Abdullah's merged PR #4 branch, and Abdullah's separate WIP branch; remote fetch succeeded on 2026-11-03.
+- **Merge:** Ready for Core/Contract PR review. Khaled's coverage confirmation and Abdullah's Agent integration remain separate owner tasks and are not silently included.
+- **What Ammar learned:** Passing a known special condition is not enough for `eligible`; complete prerequisite coverage must also be confirmed by the data owner.
+
+### 2026-11-03 - A24 - Merge RG-07 Course Matcher PR #6
+
+- **Branch:** `feat/ammar-special-rules`, updated to `origin/integration/Ammar` at `333379e`
+- **Status:** PR #6 MERGED into Integration; A17 work was later committed and pushed at `29b9473`
+- **Change:** Re-reviewed and merged Khaled's six-file RG-07 matcher PR, then fast-forwarded the Ammar special-rules branch to the merge commit without overwriting local Core/Contract work.
+- **Files:** PR #6 added `data/plan/RG07_ALIAS_REVIEW.md`, `data/plan/course_aliases.csv`, `src/knowledge/RG07_HANDOFF.md`, `src/knowledge/course_matcher.py`, `src/knowledge/test_course_matcher.py`, and updated `src/knowledge/README.md`; one shared matcher-to-Core regression test was added in `tests/test_special_rules.py`.
+- **Tests:** Pre-merge matcher simulation - PASS (30 tests); combined local `unittest` - PASS (44 tests); `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 rtk python -m pytest -q` - PASS (44 tests); `rtk git diff --check` - PASS with line-ending warnings only.
+- **Other branches reviewed:** PR #6 head `bf3c1a1`; target `origin/integration/Ammar`; no overlapping Contract/Core files; remote fetch succeeded before and after merge.
+- **Merge:** PR #6 merged into `integration/Ammar` at `333379e46a8ce221f42999a172ea0f9866541bef`. Not merged into `main`.
+- **What Ammar learned:** The Matcher converts a reviewed name or alias to a canonical course ID; the Core then applies academic rules and remains the only source of eligibility status.
+
+### 2026-11-03 - A17/A29 - Compatibility pass and branch delivery
+
+- **Branch:** `feat/ammar-special-rules`
+- **Status:** PUSHED at `29b9473`; READY FOR PR REVIEW
+- **Change:** Made the new coverage flag backward-compatible while still fail-closed; aligned the root README, contribution workflow, and PR checklist with the merged Matcher and special-rule contracts; added repository-local pytest isolation for the broken global Schemathesis plugin.
+- **Files:** Ammar-owned/shared Contract, Core, root configuration/documentation, roadmap, PR template, and regression tests only. No Abdullah- or Khaled-owned working files were edited.
+- **Tests:** `python -m pytest -q` - PASS (45 tests); focused `unittest` - PASS (45 tests); `python -m compileall -q src tests` - PASS; `git -c core.safecrlf=false diff --check` - PASS.
+- **Other branches reviewed:** PR #6 is merged at `333379e`; the current branch is based on that integration commit. Remote state was refreshed on 2026-11-03.
+- **Merge:** Feature branch pushed and ready to open for review; not authorized or merged into `integration/Ammar` or `main`.
+- **What Ammar learned:** Input is a matched course ID plus optional student facts; the Core validates rules and returns a fixed status; the Agent must pass these facts through without changing the status.
+
+### 2026-11-03 - Integration - A17/A29 into `integration/Ammar`
+
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED AND PUSHED; not merged into `main`
+- **Change:** Fast-forwarded the complete reviewed `feat/ammar-special-rules` branch onto the integration branch, preserving merged PR #6 and adding the stable Contract/Core special-rule flow, shared tests, and aligned project documentation.
+- **Files:** 15 Ammar-owned/shared files from commits `29b9473` and `0feb031`; no conflict resolution and no teammate-owned working files changed.
+- **Tests:** Pre-merge and post-merge `python -m pytest -q` - PASS (45 tests); `python -m compileall -q src tests` - PASS; diff checks - PASS.
+- **Other branches reviewed:** GitHub reports no open PRs. `origin/feat/abdullah-agent` is a divergent WIP branch with unreviewed data/dependency changes and must sync before a focused Agent PR. No RG-08 branch exists on the remote.
+- **Merge:** Integration is current and safe as a team base. **DO NOT MERGE TO `main` YET** because Agent context/Matcher wiring, workflow tests, RG-08, and remaining data verification are incomplete.
+- **What Ammar learned:** Integration now contains the reviewed Matcher, shared Contracts, and deterministic Core; the next dependency is teammate wiring and evidence, not more eligibility logic in the Agent.
+
+### 2026-11-03 - A17B - Placement exemptions and elective limits
+
+- **Branch:** `feat/ammar-placement-electives`
+- **Status:** COMMITTED at `f3b3245`; MERGED AND PUSHED to `integration/Ammar`
+- **Change:** Validated placement/elective rule data; implemented `0-49`, `50-79`, and `80-100` placement outcomes; kept exemptions separate from passed hours; enforced the three-course major-elective cap in direct checks and alternatives; added structured condition codes.
+- **Files:** `src/contracts.py`, `src/core/academic_rules.py`, `src/core/context_rules.py`, `src/core/checker.py`, `src/core/alternatives.py`, `src/core/__init__.py`, `src/core/README.md`, `README.md`, `tests/test_special_rules.py`, `AMMAR_CODEX_ROADMAP.md`.
+- **Tests:** Focused Core suite - PASS (29 tests); `python -m pytest -q` - PASS (59 tests); `python -m compileall -q src tests` - PASS; diff check - PASS.
+- **Other branches reviewed:** No teammate branch was modified; work started from synchronized `integration/Ammar` at `0034466` after a successful remote fetch.
+- **Merge:** Fast-forwarded into `integration/Ammar` after Ammar's explicit approval; not merged into `main`.
+- **What Ammar learned:** Placement exemptions can satisfy course prerequisites, but only the explicit completed/passed-hour input may satisfy the 90-hour gate.
+
+### 2026-11-03 - Integration - A17B into `integration/Ammar`
+
+- **Branch:** `integration/Ammar`
+- **Status:** MERGED AND PUSHED; not merged into `main`
+- **Change:** Fast-forwarded the reviewed placement-exam and major-elective implementation from `feat/ammar-placement-electives` without conflicts or cross-owner edits.
+- **Files:** Ten Ammar-owned/shared Contract, Core, documentation, roadmap, and test files from `f3b3245`.
+- **Tests:** Pre-merge and post-merge `python -m pytest -q` - PASS (59 tests); `python -m compileall -q src tests` - PASS; diff checks - PASS.
+- **Other branches reviewed:** The feature branch was exactly one commit ahead of `origin/integration/Ammar`; remote refresh confirmed no target movement before merge.
+- **Merge:** Integration contains the complete A17B implementation. **DO NOT MERGE TO `main` YET** until the end-to-end phase is reviewed.
+- **What Ammar learned:** A fast-forward merge preserves the reviewed feature commit exactly and makes the updated Core contract available from the shared integration branch.
+
+### 2026-11-03 - Parallel alignment scan
+
+- **Branch:** `integration/Ammar` at `f01b283`; remote refs refreshed successfully.
+- **Status:** DONE for read-only alignment; no application code, teammate branch, commit, push, or merge was changed.
+- **Change:** Updated the external `TEAM_PARALLEL_ALIGNMENT.md` reference with current Khaled and Abdullah branch SHAs, Markdown handoffs, verified code compatibility, teammate dependencies, and Ammar-only priorities.
+- **Tests:** `python -m pytest -q` - PASS (59 tests); matcher unittest - PASS (30 tests); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Finding:** `AuditRequest.academic_context` exists in the Contract/Core, but the Agent adapter currently does not forward it to `check_eligibility()` or `find_alternatives()`. This belongs to Abdullah's `src/agent/**` ownership and requires coordination, not an Ammar-side takeover.
+- **Merge:** **DO NOT MERGE YET**; no release PR is open and Agent context/matcher wiring, workflow tests, and RG-08 remain incomplete.
+- **Next:** AM-02 - Audit the Core, then coordinate the Agent context-forwarding contract.
+
+### 2026-11-03 - AM-02 - Core safety audit
+
+- **Branch:** `integration/Ammar` at `f01b283`; no application code changed.
+- **Status:** DONE - audit findings recorded; fixes deferred to AM-03 pending approval.
+- **Findings:** `src/core/catalog.py:_read_rows` does not reject duplicate CSV headers and can load a later `verified` value over an earlier `needs_review`; `src/core/checker.py:check_eligibility` reports an unknown completed/requested seven-digit ID as `already_completed`; `src/core/academic_rules.py:load_academic_rules` ignores unknown course-specific rule conditions instead of rejecting them.
+- **Tests:** `python -m unittest tests.test_special_rules -q` - PASS (29); `python -m pytest -q` - PASS (59); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. Direct probes reproduced all three findings.
+- **Team impact:** These are Ammar-owned Core/loader fixes. Abdullah still must forward `academic_context` in `src/agent/**`; no teammate files were changed.
+- **Merge:** **DO NOT MERGE YET**; AM-03 regression fixes and Agent integration remain incomplete.
+- **Next:** AM-03 - add focused regression tests and close only the confirmed safety gaps.
+
+### 2026-11-03 - AM-03 - Close Core safety gaps
+
+- **Branch:** `integration/Ammar` at `f01b283`; no teammate files changed.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Change:** Rejected duplicate catalog headers, returned `needs_review` for unknown completed/requested course IDs, rejected unsupported course-specific academic-rule conditions, and added three synthetic regression tests.
+- **Files:** `src/core/catalog.py`, `src/core/checker.py`, `src/core/academic_rules.py`, `tests/test_special_rules.py`, `AMMAR_CODEX_ROADMAP.md`.
+- **Tests:** `python -m unittest tests.test_special_rules -v` - PASS (32 tests); `python -m pytest -q` - PASS (62 tests); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Team impact:** Core remains the only eligibility authority. Abdullah still needs to forward `academic_context` in `src/agent/**`; no Agent or Knowledge code was changed.
+- **Merge:** **DO NOT MERGE YET**; Agent context/matcher wiring, workflow tests, RG-08, and release review remain incomplete.
+- **Next:** AM-04 - stabilize and document the shared interfaces with a synthetic request/report test.
+
+### 2026-11-03 - AM-04 - Stabilize shared interfaces
+
+- **Branch:** `integration/Ammar` at `f01b283`; no Agent or Knowledge files changed.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Change:** Documented `AuditRequest.academic_context`, `CourseCheck` statuses/conditions/source refs, `AuditReport` keys, fail-closed fallback behavior, and the Agent forwarding requirement in `src/core/README.md`. Added a synthetic request/report and fallback contract test.
+- **Files:** `src/core/README.md`, `tests/test_interface_contract.py`.
+- **Tests:** `python -m unittest tests.test_interface_contract -v` - PASS (2 tests); `python -m unittest tests.test_special_rules -q` - PASS (32 tests); `python -m pytest -q` - PASS (64 tests); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Team impact:** Abdullah must forward `academic_context` to both Core calls and later integrate the reviewed Matcher; Khaled's modules were unchanged.
+- **Merge:** **DO NOT MERGE YET**; Agent integration, workflow tests, RG-08, and release review remain incomplete.
+- **Next:** AM-05 - prepare the integration gate checklist.
+
+### 2026-11-04 - AM-05 - Prepare integration gate
+
+- **Branch:** `integration/Ammar` at `24f2183`; remote refs and GitHub PR status refreshed.
+- **Status:** DONE locally; documentation only, uncommitted and not pushed.
+- **Change:** Added `docs/INTEGRATION_GATE_CHECKLIST.md` covering ownership, contracts, Agent, Matcher, source data, RAG, required tests, and the distinction between REVIEW READY and MERGE READY.
+- **Current gate:** GitHub PRs #1-#6 are closed and merged; no open PR or RG-08 branch is available. Agent context forwarding, workflow integration tests, RG-08 delivery, and release review remain incomplete.
+- **Tests:** interface unittest - PASS (2); Core unittest - PASS (32); Matcher unittest - PASS (30); `python -m pytest -q` - PASS (64); compileall - PASS; diff check - PASS.
+- **Team impact:** No teammate files or application code were changed. The checklist gives Abdullah and Khaled the acceptance criteria for their next work.
+- **Merge:** **DO NOT MERGE YET**; current blockers remain open.
+- **Next:** AM-06 - review Khaled's remaining RG-08 work when a real branch/PR exists.
+
+### 2026-11-04 - AM-07 - Review Abdullah PR #7
+
+- **Branch:** `integration/Ammar` at `3b0e372`; remote refresh succeeded.
+- **Status:** DONE for the merged-PR review; no `src/agent/**` files changed.
+- **Review:** PR #7 resolves course references through the reviewed Matcher, forwards `academic_context` to both Core checks, keeps clarification and unknown references fail-closed, validates Advisor claims against Core results, and uses deterministic fallback rendering. The compatibility facade remains available through `src/agent/workflow.py`.
+- **Findings:** `tests/test_workflow.py` is empty; PR #7 did not add permanent Agent integration tests. The current catalog has 61 courses but zero explicit `prerequisite_coverage_complete=true` values, so the Core safely returns `needs_review` for otherwise plausible eligibility cases until Khaled confirms coverage.
+- **Tests:** Before review `python -m pytest -q` - PASS (64); after AM-08 boundary tests `python -m pytest -q` - PASS (68); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Merge:** PR #7 is already merged into `integration/Ammar`; **DO NOT MERGE TO `main` YET** because full graph tests, RG-08, and prerequisite-coverage confirmation remain incomplete.
+- **Next:** AM-08 - complete the full LangGraph smoke test with controlled fake LLMs.
+
+### 2026-11-04 - AM-08 - Agent/Core boundary integration tests
+
+- **Branch:** `integration/Ammar` at `3b0e372`; local test file is uncommitted and not pushed.
+- **Status:** DONE locally; no live provider call was made.
+- **Change:** Added five synthetic tests covering reviewed alias/name matching to Core, a full LangGraph invocation with fake request-understanding and Advisor tool-call models, a valid `already_completed` result, a special-rule `needs_review` result, unknown-course clarification/fallback, and rejection of an Advisor claim that changes the Core status.
+- **Files:** `tests/test_agent_integration.py` only; no teammate-owned source files changed.
+- **Tests:** Focused `python -m pytest -q tests/test_agent_integration.py` - PASS (5 tests); full `python -m pytest -q` - PASS (69 tests); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Team impact:** Abdullah's Agent boundary is exercised without calling DeepSeek. Khaled must provide explicit prerequisite-coverage confirmation before positive eligibility cases can be expected from the integrated catalog.
+- **Merge:** **DO NOT MERGE YET**; the new test change is local and uncommitted, RG-08 is missing, and the catalog still lacks prerequisite-coverage confirmation.
+- **Next:** AM-06 - review Khaled's RG-08 work when a real branch/PR exists.
+
+### 2026-11-04 - AM-01 - Refresh state and release pre-audit
+
+- **Branch:** `integration/Ammar` at `6535094`, synchronized with `origin/integration/Ammar`; `origin/main` remains at `e715275` and is six commits behind the integration line. Working tree was clean at refresh time.
+- **Remote/PR status:** `git fetch origin --prune` succeeded. GitHub PR #7 is closed and merged at `3b0e372`; GitHub reports no open pull requests. The complete integration-to-`main` diff was reviewed at 52 changed files.
+- **Tests:** `python -m pytest -q` - PASS (69); focused interface unittest - PASS (2); Core unittest - PASS (32); Matcher unittest - PASS (30); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS; public import/Matcher/Catalog/Graph smoke - PASS.
+- **Dependency audit:** `python -m pip install --dry-run -r requirements.txt` resolved the project requirements. `python -m pip check` - FAIL because unrelated globally installed packages conflict (`schemathesis` wants pytest 9 while the project pins pytest 8; other global packages conflict on protobuf/Pillow). This environment result is not a repository test failure, but a clean release environment still needs verification.
+- **Release pre-audit:** Core-only eligibility authority, fail-closed statuses, synthetic-data boundary, no-secret source scan, and no official-registration claims passed static review. `README.md` still says Abdullah's Agent update is pending, and `docs/INTEGRATION_GATE_CHECKLIST.md` still reports 64 tests and pre-PR7 blockers; documentation drift must be corrected before release review.
+- **Blockers:** RG-08 is not delivered; all 61 catalog rows currently lack explicit complete prerequisite-coverage confirmation; UI technology/ownership is undecided; live DeepSeek evaluation was not run; the project has no release PR to `main`.
+- **Decision:** **DO NOT MERGE YET**. AM-01 is complete; this is a release pre-audit, not the final AM-10 release audit.
+- **Next:** Correct documentation drift, verify a clean isolated environment, then wait for Khaled's RG-08/coverage delivery before AM-06 and the final release audit.
+
+### 2026-11-04 - Release preparation - documentation and isolated environment
+
+- **Status:** DONE locally; no product code or teammate-owned files changed.
+- **Documentation:** Updated `README.md` to record PR #7 Agent integration and updated `docs/INTEGRATION_GATE_CHECKLIST.md` to record 69 tests, completed Agent gates, and the current RG-08/coverage blockers.
+- **Isolated verification:** Created a temporary Python 3.11 virtual environment, installed only `requirements.txt`, then ran `python -m pip check` - PASS (no broken requirements), `python -m pytest -q` - PASS (69 tests), and `python -m compileall -q src tests` - PASS. The temporary environment was removed after verification.
+- **Interpretation:** The earlier global `pip check` conflicts are outside the repository dependency set. The project requirements resolve cleanly in isolation.
+- **Merge:** **DO NOT MERGE YET**; RG-08, prerequisite-coverage confirmation, UI decisions, and final release review remain incomplete.
+- **Next:** AM-06 when Khaled provides a real RG-08 branch/API; otherwise continue only with independent release documentation or synthetic Core tests.
+
+### 2026-11-04 - AM-11 - Optimize Codex workflow
+
+- **Branch:** `integration/Ammar` at `394acc3`, synchronized with `origin/integration/Ammar`; GitHub read-only review found PRs #1–#7 closed and merged and no open PRs.
+- **Status:** DONE locally; new workflow files are uncommitted and not pushed.
+- **Change:** Added three project-local skills under `.agents/skills/`: `registerguard-alignment` for branch/contract/PR refreshes, `registerguard-core-safety` for deterministic fail-closed Core audits, and `registerguard-regression` for focused/full synthetic verification. Added a read-only `collect_git_snapshot.py` helper and the concise `TEAM_PARALLEL_ALIGNMENT.md` resume reference.
+- **Research decision:** Consulted official OpenAI skill guidance and inspected public skill examples for Python, Git safety, and skill quality. No external skill was installed and no new MCP server was configured; the existing GitHub connector was used read-only for PR state.
+- **Files:** `.agents/skills/**`, `TEAM_PARALLEL_ALIGNMENT.md`, `AMMAR_CODEX_ROADMAP.md`. No `src/**`, `data/**`, teammate-owned files, commits, pushes, merges, or branch history changed.
+- **Validation:** `quick_validate.py` - PASS for all three skills; snapshot helper - PASS; helper `py_compile` - PASS; `python -m unittest tests.test_interface_contract -q` - PASS (2); `python -m unittest tests.test_special_rules -q` - PASS (32); `python -m unittest src.knowledge.test_course_matcher -q` - PASS (30); `python -m pytest -q` - PASS (69); `python -m compileall -q src tests .agents/skills` - PASS; `git diff --check` - PASS.
+- **Team impact:** Future sessions can refresh state, audit Core safety, and run regression gates without rereading the entire repository. Khaled's RG-08/coverage blockers and Abdullah's ownership boundaries remain unchanged.
+- **Merge:** **DO NOT MERGE YET**. The workflow change is local/uncommitted, and RG-08, complete prerequisite-coverage confirmation, UI decisions, and final release review remain open.
+- **Next:** AM-06 when Khaled provides a real RG-08 branch/API; otherwise use the new skills for independent documentation or synthetic regression work.
+
+### 2026-11-04 - Parallel sync - no new teammate changes
+
+- **Branch:** `integration/Ammar` at `394acc3`; `git fetch origin --prune` succeeded.
+- **Scope:** Compared only the recorded Khaled and Abdullah refs against their current remote refs. All five ranges had no new commits and no changed files; GitHub read-only search reported no open PRs.
+- **Result:** No new compatibility problems and no evidence-based Ammar-only Core/Contracts improvement. No application code or teammate-owned files were modified.
+- **Tests:** `python -m pytest -q` - PASS (69 tests).
+- **Merge:** **DO NOT MERGE YET**; existing RG-08, prerequisite-coverage, UI, and release-review blockers remain unchanged.
+- **Next:** AM-06 when Khaled provides a real RG-08 branch/API.
+
+### 2026-11-04 - Workspace cleanup
+
+- **Change:** Removed only ignored/generated cleanup targets: `.pytest_cache/`, `.uv-cache/`, all repository `__pycache__/` directories, all `.pyc` files, and the empty `output/` tree.
+- **Result:** 59 items removed (10 directories and 49 bytecode files). `rtk/history.db`, source, data, tests, docs, and project skills were preserved.
+- **Verification:** No cleanup targets remain; `git diff --check` - PASS. Tests were not rerun because only ignored caches and empty output directories were removed.
+- **Next:** Continue normal development; caches will be recreated automatically when tools run.
+
+### 2026-11-06 - AM-06 - Review and integrate Khaled PR #8 pre-RAG work
+
+- **Branch:** `integration/Ammar` at `c648db7`; synchronized with `origin/integration/Ammar` after merge.
+- **Status:** IN PROGRESS for AM-06; PR #8 pre-RAG review and integration complete, but RG-08 syllabus evidence retrieval is still outstanding.
+- **Change:** Reviewed and merged PR #8 into `integration/Ammar`, adding project-approved prerequisite coverage for all 61 courses, completed-course grounding safeguards, placement-score grounding, academic-rule freshness coverage, Arabic/Persian digit handling, and regression documentation/tests.
+- **Files:** `data/plan/courses.csv`, `docs/PRE_RAG_INTEGRATION_VALIDATION.md`, `src/agent/completed_course_grounding.py`, `src/agent/freshness.py`, `src/agent/intake.py`, `src/agent/request_understanding.py`, `src/knowledge/RG07_HANDOFF.md`, and five regression-test updates/additions.
+- **Tests:** PR-head `python -m pytest -q` - PASS (102); focused PR8 tests - PASS (65); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS; Matcher unittest - PASS (30); interface unittest - PASS (2).
+- **Other branches reviewed:** PR #8 `fix/khaled-pre-rag-integration` at `a954339`; target `integration/Ammar` at `a05769d` before merge; PR had no submitted reviews or comments; remote refreshed successfully.
+- **Merge:** PR #8 merged into `integration/Ammar` as `c648db7`; no README file was changed by the PR. Not merged into `main`.
+- **What Ammar learned:** The Core can now use the project-approved complete prerequisite-coverage flags, while the Agent rejects unsupported completed-course claims and stale academic context. RG-08 syllabus retrieval and independent university certification are still separate work.
+- **Next:** AM-06 continuation - review Khaled's RG-08 evidence retrieval/source references when that PR is available, then run the release audit only after the remaining blockers are resolved.
+
+### 2026-11-06 - AM-03B - Core safety review items 1–4
+
+- **Branch:** `integration/Ammar` at `da50c31`, synchronized with origin before editing; 31 commits ahead of `origin/main`. Ammar explicitly requested these edits directly on the integration branch.
+- **Status:** DONE locally; uncommitted and not pushed. Existing roadmap and team-alignment edits were preserved.
+- **Findings reproduced:** The initial new regression run had 41 failures and 11 passes against the existing implementation. Swapped placement actions were accepted, direct checker calls bypassed structural validation, and successful special-condition checks omitted explanations/citations.
+- **Change:** Enforced score-to-action ordering while allowing JSON row reordering; validated catalog containers, field types, sources, duplicate edges, and cycles at the direct checker boundary; kept absent coverage fail-closed for older callers. Successful results now explain and cite applicable passed conditions in existing `reason` and `source_refs` fields; `unmet_conditions` remains empty on success.
+- **Files:** `src/core/academic_rules.py`, `src/core/catalog.py`, `src/core/checker.py`, `src/core/README.md`, `tests/test_core_safety_review.py`, `AMMAR_CODEX_ROADMAP.md`.
+- **Tests:** Baseline full suite: 102 passed. Final new regression suite: 57 passed. Final `python -m pytest -q`: 159 passed, including Agent integration, shared interfaces, and Matcher tests. `python -m compileall -q src tests`: PASS. `git diff --check`: PASS.
+- **Branch/PR comparison:** Fetch succeeded; GitHub reported no open PRs. Khaled's PR8 source `a954339` and Abdullah's integrated Agent source `46fe613` contain no commits beyond this integration history. No teammate source/data, contracts, or dependency files were edited.
+- **Team impact:** Abdullah receives richer explanations with unchanged result keys. Khaled's valid catalog continues to load. Malformed catalogs cause every requested course to return `needs_review`, because even unrequested records can affect elective counting. Source validation checks presence/type, not independent policy certification.
+- **Input -> processing -> output:** Synthetic request plus catalog/rules -> validate records and evaluate deterministic conditions -> safe status, explanation, and citations.
+- **Merge:** REVIEW READY locally; no commit, push, or merge performed. Release to `main` still requires the remaining integration/release work.
+- **Next:** Review item 5 (GitHub Actions checks). Items 5–10 were not implemented as part of the approved items 1–4 scope; RG-08 remains a separate team dependency.
+
+### 2026-11-07 - AM-14 - Fail-closed request ID lists
+
+- **Branch:** `feat/ammar-core-input-validation`, created from `origin/integration/Ammar` at `d1342a4`; fetch succeeded and GitHub reported no open PRs. Khaled's PR8 source and Abdullah's integrated Agent branch have no commits beyond integration.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Finding:** A scalar `completed_course_ids="0420151"` made an already completed course return `eligible`. New synthetic regressions reproduced nine failures before the fix.
+- **Change:** Validate completed-course ID lists and desired-course containers at the deterministic Core boundary. Invalid input returns `needs_review`; alternatives return an empty list. Valid four-argument callers and existing result keys remain supported.
+- **Files:** `src/core/checker.py`, `src/core/alternatives.py`, `tests/test_core_safety_review.py`, and this roadmap. No Khaled or Abdullah source files changed.
+- **Tests:** New focused regression before fix - FAIL (9); final `python -m pytest -q tests/test_core_safety_review.py` - PASS (66); `python -m pytest -q tests/test_agent_integration.py` - PASS (5); full `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS.
+- **Team impact:** Abdullah's direct Agent adapter now receives fail-closed Core checks for malformed request shapes. Khaled's catalog and source data are unchanged.
+- **Input -> processing -> output:** Synthetic course-ID lists -> validate shape and ID format before checking rules -> safe `needs_review` or the normal deterministic result.
+- **Merge:** DO NOT MERGE YET; this is local work and no PR review or release audit has been completed.
+- **Next:** AM-15 - refresh Ammar-owned current-state documentation while Khaled's RG-08 remains pending.
+
+### 2026-11-07 - AM-15 - Refresh current-state documentation
+
+- **Branch:** `feat/ammar-core-input-validation` from `origin/integration/Ammar` at `d1342a4`; remote refresh succeeded, GitHub reported no open PRs, and no new commits appeared on Khaled's PR8 or Abdullah's integrated Agent source branches.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Change:** Updated the root README, team alignment reference, and integration checklist to reflect PR #8's project-approved prerequisite coverage for all 61 courses, current branch refs, and measured tests. Historical roadmap entries were preserved. UI technology and current ownership remain unresolved in the active instructions.
+- **Files:** `README.md`, `TEAM_PARALLEL_ALIGNMENT.md`, `docs/INTEGRATION_GATE_CHECKLIST.md`, and this roadmap. Earlier AM-14 Core/test edits remain in the same working tree; no Khaled or Abdullah implementation files changed.
+- **Tests:** `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. Current catalog count: 61 courses, 37 prerequisite relations, and 61 complete-coverage flags.
+- **Team impact:** Khaled's RG-08 remains pending; Abdullah's Agent contract is unchanged. The checklist now distinguishes project-approved coverage from independent university certification.
+- **Input -> processing -> output:** Fresh Git/PR/test/catalog evidence -> update current documentation -> accurate team reference and merge gate.
+- **Merge:** DO NOT MERGE YET; changes are local, the UI-skill branch also edits the roadmap, and no PR review or release audit has occurred.
+- **Next:** AM-13 - prepare a document-based UI specification using the supplied files; keep UI implementation deferred.
+
+### 2026-11-07 - AM-13 - Document-based UI screen specification
+
+- **Branch:** `feat/ammar-core-input-validation` from `origin/integration/Ammar` at `d1342a4`; remote fetch succeeded and GitHub reported no open PRs. The published UI Director branch changes only its skill files and the roadmap relative to integration.
+- **Status:** DONE locally; uncommitted and not pushed.
+- **Change:** Added a four-view student journey with required selection, result, source/alternative, error, loading, and retry states. Mapped the existing `AuditRequest` and `AuditReport` fields, including optional academic facts, Core-only statuses, source limits, Arabic RTL, and LTR course IDs. This is a planning artifact; no frontend or Figma visual review was performed.
+- **Files:** `docs/UI_SCREEN_SPEC.md` and this roadmap. Earlier AM-14 and AM-15 local edits remain in the same working tree; no teammate implementation or data files changed.
+- **Verification:** Compared the specification with `src/contracts.py`, the published UI Director references, and a synthetic `run_advisor` report; `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. Browser screenshots and Figma review - NOT RUN because no frontend or Figma file is present.
+- **Team impact:** Khaled's RG-08 can add real evidence later without changing Core status. Abdullah's Agent continues to supply the report; the future UI must render it without inventing decisions.
+- **Input -> processing -> output:** Supplied design references plus current contracts -> define screens and states -> implementation-ready planning document.
+- **Merge:** DO NOT MERGE YET; work is local and no PR, UI ownership decision, or visual QA exists.
+- **Next:** Review an Ammar-owned automated test gate for team PRs while RG-08 remains pending.
+
+### 2026-11-07 - AM-17 - Prepare automated Python PR checks
+
+- **Branch:** `feat/ammar-core-input-validation` from `origin/integration/Ammar` at `d1342a4`; remote fetch succeeded and GitHub reported no open PRs. No newer Khaled or Abdullah commits appeared beyond integration.
+- **Status:** DONE locally; workflow not committed or pushed, so no GitHub Actions run exists yet.
+- **Change:** Added `.github/workflows/python-checks.yml` for PRs to `integration/Ammar` or `main`, pushes to those branches, and manual dispatch. It uses Python 3.11, existing requirements, `pip check`, the synthetic full suite, and compile checks. Permissions are read-only; no new project dependency was added.
+- **Files:** `.github/workflows/python-checks.yml` and this roadmap. Earlier AM-14, AM-15, and AM-13 edits remain local; no teammate source or academic data changed.
+- **Tests:** Local YAML parse - PASS (three events, six steps); `python -m pytest -q` - PASS (168); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. GitHub Actions execution - NOT RUN.
+- **Team impact:** Once published and integrated, the same Python gate can check Khaled and Abdullah PRs automatically. The workflow does not grant merge permission or certify academic sources.
+- **Input -> processing -> output:** A PR or target-branch push -> install current requirements and run checks -> visible pass/fail status on GitHub.
+- **Merge:** DO NOT MERGE YET; no workflow run or PR review exists, and Ammar must approve integration separately.
+- **Next:** Review the combined Ammar-only local diff and prepare a clean publication plan; keep RG-08 and teammate-owned modules untouched.
+
+### 2026-11-07 - AM-18 - Publish Ammar's feature branch
+
+- **Branch:** `feat/ammar-core-input-validation`, based on `origin/integration/Ammar` at `d1342a4`; remote fetch succeeded and GitHub showed no open PRs before publication.
+- **Status:** Published to `origin` by Ammar's explicit commit-and-push request; no PR or merge was made.
+- **Change:** Committed the previously verified AM-14 Core input guard, AM-15 documentation refresh, AM-13 UI screen specification, and AM-17 Python workflow as one Ammar-owned feature branch.
+- **Files:** `src/core/checker.py`, `src/core/alternatives.py`, `tests/test_core_safety_review.py`, `README.md`, `TEAM_PARALLEL_ALIGNMENT.md`, `docs/INTEGRATION_GATE_CHECKLIST.md`, `docs/UI_SCREEN_SPEC.md`, `.github/workflows/python-checks.yml`, and this roadmap.
+- **Verification:** `python -m pytest -q` - PASS (168); Core safety - PASS (66); Agent integration - PASS (5); compile check, YAML parse, and `git diff --check` - PASS. GitHub Actions run - NOT RUN at publication.
+- **Team impact:** No Khaled or Abdullah source/data files or contracts changed. The branch is ready for a separate PR review against `integration/Ammar`; the UI-skill branch also edits this roadmap and will need an overlap review.
+- **Input -> processing -> output:** Reviewed Ammar-owned diff -> commit and push the feature branch -> a remote branch that teammates can inspect.
+- **Merge:** DO NOT MERGE YET; there is no reviewed PR or GitHub Actions run, and `main` remains separate.
+- **Next:** Review a PR from this branch to `integration/Ammar` when requested; wait for Khaled's RG-08 delivery before its integration review.
+
+### 2026-11-26 - AM-19 - Persistent project memory and initial Ammar audit
+
+- **Branch:** `integration/Ammar` at local commit `1eeef21`; fetch succeeded. The isolated AM-19 source commit was `899bbb6` on `feat/ammar-core-input-validation`.
+- **Status:** DONE for memory initialization, initial audit, and local integration; application behavior unchanged. The remote integration branch was not pushed.
+- **Change:** Created `.codex/memory/PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `ENGINEERING_DECISIONS.md`, `IMPLEMENTATION_STATUS.md`, `CODE_QUALITY.md`, `KNOWN_ISSUES.md`, and `SESSION_LOG.md`, plus `.codex/skills/registerguard-engineering/SKILL.md`.
+- **Audit scope:** `src/contracts.py`, `src/core/**`, root configuration/workflow files, and shared Core/interface tests. Confirmed that the Core remains the only eligibility authority and that current synthetic behavior is fail-closed for tested cases.
+- **Findings:** A malformed direct `academic_context` can raise `AttributeError`; an unreviewed completed prerequisite record can satisfy a dependent course and return `eligible`. Both are recorded for focused regression and policy/contract coordination before implementation. Medium/low maintainability and reproducibility items are also recorded.
+- **Tests:** Feature-branch audit before integration: `rtk pytest -q` — PASS (168) and focused Core/interface suite — PASS (100). Post-integration on `integration/Ammar`: `rtk pytest -q` — PASS (159); `rtk python -m compileall -q src tests` — PASS; `rtk git diff --check` — PASS. `rtk python -m pip check` — FAIL because unrelated globally installed packages conflict with protobuf, pytest, and Pillow requirements; use an isolated environment for dependency verification.
+- **Team impact:** No teammate-owned source or data changed. Khaled's RG-08 work remains a separate review dependency; Abdullah's Agent contract is unchanged; UI ownership remains undecided.
+- **Integration:** Local AM-19 commit `1eeef21` is applied to `integration/Ammar`; no teammate-owned files were changed.
+- **Release:** DO NOT MERGE YET into `main`. The two High Core findings remain unresolved, no remote integration push was made, and no release audit was performed.
+- **Next:** Push only after Ammar's confirmation; then agree the completed-prerequisite policy, add focused tests, harden malformed Core context handling, and rerun the full gate before AM-06/AM-10.
+
+### 2026-11-27 - AM-06 - Review Khaled PR #9 RG-08 pilot
+
+- **Branch/PR:** `integration/Ammar` at `53cc8b5`; PR #9 head `origin/feat/khaled-syllabus-rag` at `7a0a4bc`, targeting `integration/Ammar`. Remote fetch succeeded. A separate `origin/feat/khaled-rag-full-corpus` ref at `53de8e1` was not mixed into this review.
+- **Status:** IN PROGRESS; reviewed but not merged. GitHub has no CI checks for the PR. A formal `REQUEST_CHANGES` review was submitted because the required diff gate fails.
+- **Scope/ownership:** 239 changed files, including RG-08 code, metadata, adapted PDFs, tests, and documentation. No `src/core/**`, `src/contracts.py`, `src/agent/**`, `data/plan/**`, or root dependency changes were found in the PR diff. The Core remains the only eligibility authority. The pilot documents remain internal-only and not student-facing.
+- **Verified evidence:** Exact PR-head worktree: `rtk pytest -q` - PASS (345); RG-08 subset - PASS (186, 129 deselected); `rtk run python -m compileall -q src tests` - PASS; read-only audit - PASS (61 catalog records, 61 metadata records, 1 approved course, 60 blocked). GitHub metadata: PR open, target correct, mergeable, no CI checks, no prior reviews before this review.
+- **Blocker:** `rtk proxy git diff --check 53cc8b5...7a0a4bc` - FAIL. Ten added Markdown lines in `data/knowledge/metadata/alignment_reviews/0112220.md`, `0114150.md`, `0125130.md`, and `0125220.md` contain trailing whitespace; added PDFs also produce diff-check noise without a PDF attribute. Khaled-owned files were not edited.
+- **Team impact:** Abdullah may use the documented evidence-only `retrieve_syllabus()` boundary after a trusted pilot index is provisioned; no Agent integration was performed. Ammar/Core contracts are unchanged. Source permissions, human/blind evidence review, and student-facing generation remain blocked by the handoff.
+- **Merge:** DO NOT MERGE YET into `integration/Ammar` until the diff gate is corrected or an explicit repository exception is coordinated and rerun on the exact PR head. This PR is not a release to `main`.
+- **Next:** Khaled - clean the four review documents and coordinate PDF diff handling, then rerun full tests and diff checks. Ammar - re-review PR #9; after integration, run the post-merge regression and continue AM-10 only after remaining release gates are addressed.
+
+### 2026-11-27 - AM-06 - Merge Khaled PRs #9 and #10 for Abdullah's handoff
+
+- **Result:** PR #9 merged into `integration/Ammar` as `7c34e7d`; PR #10 merged afterward as `fe83818`. GitHub confirms both closed and merged. Local `integration/Ammar` fast-forwarded to `fe83818`, matching origin; the pre-existing roadmap and alignment edits remain uncommitted.
+- **Reviewed scope:** PR #9 delivered the 61-record RG-08 pilot corpus, retrieval service, metadata, PDFs and tests. PR #10 added the full-corpus internal `KnowledgeAPI`, index builder, source-scoped evidence handling, evaluation and Abdullah handoff. The #10 branch contains #9; its incremental diff had 70 changed files. Neither PR changed `src/contracts.py`, `src/core/**`, `src/agent/**`, `data/plan/**` or root `requirements.txt`.
+- **Tests:** PR #9 head: 186 RG-08 and 345 full tests passed. PR #10 head: 72 focused and 332 full tests passed; compilation passed. After both merges on integration: 72 focused RG-08, 5 Agent integration, 2 interface and 332 full tests passed; `python -m compileall -q src tests` and local `git diff --check` passed. GitHub CI checks were absent.
+- **Accepted exception:** The combined PR diff retained ten trailing-space lines in four Khaled review documents and PDF text-diff noise. Ammar explicitly requested the merges after that issue was reported. PR #10's incremental diff check passed; this exception is recorded for later cleanup, not described as a passing combined diff gate.
+- **Index gate:** A local PyMuPDF 1.28.2 rebuild produced 61 profiles, 56 educational courses, 5 limited profiles and 486 chunks, but its SHA-256 did not match the API's pinned `5112242e...` digest, even with LF checkout. The evaluated index was not present locally; live KnowledgeAPI retrieval and Ollama evaluation were NOT RUN. Without the exact artifact the API returns `no_index` or `invalid_index`.
+- **Team impact:** Abdullah can now base an Agent adapter on `origin/integration/Ammar` and `data/knowledge/RG08_API_HANDOFF.md`; keep candidate evidence out of student-facing responses. Khaled must supply and verify the authorized evaluated index and investigate the rebuild mismatch. Ammar's Core remains the only eligibility authority. No release to `main` or student-facing approval was made.
+- **Next:** Abdullah implements and tests the safe adapter. Khaled coordinates index provisioning and hash reconciliation. Ammar reviews that integration and the outstanding Core/release gates before AM-10.
+
+### 2026-11-27 - AM-20 - Verify and provision Khaled's exact RG08 index
+
+- **Branch:** `integration/Ammar` at `fe83818`, matching `origin/integration/Ammar`; existing roadmap/alignment edits were preserved.
+- **Status:** DONE and published for integration review in PR #11; Ammar explicitly approved merging it into `integration/Ammar`. No release to `main` is approved.
+- **Change:** Moved the supplied index package outside Git/OneDrive, set user `RG08_INDEX`, verified exact index/selector pins and schema, provisioned `qwen3:4b` plus `intfloat/multilingual-e5-small`, reproduced and explained the rebuild mismatch, and added `RG08_INDEX_VERIFICATION_REPORT.md`.
+- **Mismatch result:** Both indexes have identical 486 chunks. Only eight provenance hashes and 60 profile `metadata_sha256` fields differ because `core.autocrlf=true` changed LF source bytes to CRLF. Replacing only those hash fields reproduces the exact evaluated bytes and pinned SHA-256.
+- **Tests:** Focused API/pipeline `python -m pytest -q tests/test_rg08_api.py tests/test_rg08_retrieval_first_probe.py` - PASS (47); live English/Arabic and fail-closed routing smoke - PASS; isolated `.venv` `pip check` - PASS; isolated full `python -m pytest -q` - PASS (332); `python -m compileall -q src tests` - PASS. Global Python still has unrelated protobuf/pytest/Pillow conflicts.
+- **Handoff:** Abdullah can initialize `KnowledgeAPI` from `RG08_INDEX` and implement the safe Agent adapter. Raw evidence stays internal and all eligibility/prerequisite decisions stay with Core.
+- **Publication:** [PR #11](https://github.com/loplop05/Register-Guard/pull/11) targets `integration/Ammar`; final GitHub merge state must be verified after the merge action.
+- **Blockers:** The separately named final handoff ZIP was not found; Agent adapter/tests, source authorization, independent evidence review, UI safety, and release audit remain open.
+- **Merge:** **DO NOT MERGE TO `main` YET**. This is local integration provisioning, not student-facing approval.
+- **Next:** Abdullah implements the adapter and synthetic non-disclosure/Core-routing tests; Ammar reviews before AM-10.
+
+### 2026-12-01 - AM-21 - Review Abdullah PR #12 RG08 Agent adapter
+
+- **Branch/PR:** Clean `integration/Ammar` at `6fe042c`, matching origin; PR #12 head `96cb2ca` targets that exact base and remains open/draft.
+- **Status:** REVIEWED and **BLOCKED BEFORE INTEGRATION**. GitHub review `6120670337` requested changes; follow-up comment `7292152240` records two additional exact-head reproductions. No merge, commit, push, or teammate-file edit was performed.
+- **Reviewed scope:** Five Abdullah-owned Agent files and two shared synthetic test files (1,132 additions / 34 deletions). No Core, contract, Knowledge, data, requirement, or root-configuration change; merge-tree simulation had no conflicts.
+- **Verified safety:** RAG cannot create or override a deterministic Core status. The adapter validates seven-digit ASCII IDs, bounded questions, the exact internal API envelope, and returns only fixed actions/messages; raw evidence, profile context, diagnostic reasons, and exceptions do not enter Agent state or output.
+- **Blockers reproduced:** Comparative wording (`مقارنة`) and a second course placed before the selected reference can call KnowledgeAPI for only one course instead of clarifying. A checkpoint without the new private `last_student_message_id` can replay its last HumanMessage on an empty invocation. These contradict the PR's stated multi-course/replay fixes.
+- **Tests:** Integration baseline `rtk pytest -q` - PASS (332). PR head focused gate - PASS (215); full suite - PASS (404); `compileall`, `git diff --check`, isolated `.venv` `pip check`, and merge-tree simulation - PASS. The real evaluated index first returned `generation_unavailable` while Ollama was unavailable and the adapter failed closed; after local Ollama startup, the same approved evaluation case returned the fixed safe `review_required` projection with no evidence leak. Live DeepSeek - NOT RUN.
+- **GitHub:** PR #12 had no Actions run or prior human review; only Devin Review reported success. The Ammar Python workflow is not present on the integration branch, so local exact-head evidence was required.
+- **Team impact:** Abdullah owns the required implementation fix. Khaled's KnowledgeAPI and Ammar's Core/contracts remain unchanged. PR #12 must be re-reviewed at its new exact head before any integration.
+- **Merge:** **DO NOT MERGE YET** into `integration/Ammar`; consequently **DO NOT MERGE TO `main`**.
+- **Next:** Abdullah fixes the three reproduced boundary cases and reruns the gates. Ammar then refreshes GitHub state, reviews the new diff, reruns exact-head and post-merge regressions, and only then decides on integration.
+
+### 2026-12-02 - AM-21 - Integrate Abdullah PR #12 after re-review
+
+- **Branch/PR:** Refreshed `integration/Ammar` and PR #12. The PR targeted `integration/Ammar`, head `b55ce97` was unchanged, and GitHub reported it mergeable. It was converted from draft, approved at the exact head, and merged as `d2fa01e`.
+- **Status:** DONE. The compound-course comparison guard now covers Arabic and English comparison wording and the legacy/empty-checkpoint replay guard is covered by assembled-graph regressions. The deterministic Core remains the only eligibility authority.
+- **Reviewed scope:** Seven changed files: five Abdullah-owned Agent files, the Agent handoff, and two shared synthetic test files. No Core, contract, Knowledge, data, dependency, or root-configuration files changed; merge-tree simulation had no conflicts.
+- **Tests:** Exact PR head focused Agent/adapter/graph gate - PASS (146); full synthetic suite - PASS (473); interface - PASS (2); special rules - PASS (32); course matcher - PASS (30); `compileall` and PR diff-check - PASS. The post-merge tree reproduced the Agent gate (146), full suite (473), compile, and merge diff-check successfully.
+- **Team impact:** Abdullah's RG08 Agent adapter is now available on `integration/Ammar`; Khaled's KnowledgeAPI and Ammar's Core/contracts were not modified. The adapter remains an internal, fail-closed explanation path and does not make eligibility decisions.
+- **Merge:** **MERGE READY** for this integration task; PR #12 is merged into `integration/Ammar`. This does not approve release to `main`.
+- **Next:** AM-09 remains blocked on UI technology/ownership; then AM-10 release audit after RG08 evidence and source-review gates are complete.
+
+### 2026-12-02 - AM-22 - Close Ammar Core safety findings and reconnect the report boundary
+
+- **Branch:** `integration/Ammar` at `02ed806`; changes are Ammar-owned and currently uncommitted.
+- **Status:** DONE locally. The Core now validates malformed direct and nested academic context before evaluation and treats a completed prerequisite with an unreviewed catalog record as unresolved `needs_review`.
+- **Files:** `src/contracts.py`, `src/core/checker.py`, `tests/test_core_safety_review.py`, `tests/test_interface_contract.py`, `README.md`, and this roadmap. No Khaled or Abdullah implementation files changed.
+- **Input -> processing -> output:** malformed context or unreviewed prerequisite -> deterministic Core safety guard -> structured `needs_review` with a stable condition code, preserved sources, and no unsupported `eligible` result.
+- **Tests:** focused Core/special/interface/Agent suite - PASS (108); full `rtk python -m pytest -q` - PASS (485); `compileall` - PASS; `git diff --check` - PASS; isolated `.venv` dependency check - PASS; global `pip check` remains an unrelated environment failure.
+- **Team impact:** The frontend can rely on the same `AuditRequest`/`AuditReport` boundary for these failure cases. Khaled's RG08 evidence review, Abdullah's real-runtime Agent smoke, and UI technology/ownership remain separate gates.
+- **Merge:** NOT AT A MERGE GATE; local changes need Ammar's normal commit/PR decision. This does not approve release to `main`.
+- **Next:** Agree the UI transport/owner for AM-09, then complete the remaining RG08 and release gates before AM-10.
+
+### 2026-12-03 - AM-23 - Restore Core input fail-closed guards
+
+- **Branch:** `integration/Ammar` at `6e92068`; remote fetch succeeded and the working tree was clean before this task.
+- **Status:** DONE locally; changes are uncommitted and no commit, push, merge, or teammate-file edit was performed.
+- **Change:** Restored validation for completed and desired course-ID containers, rejected unknown completed/request IDs before alternatives, guarded academic-context membership checks against unhashable values, and rejected out-of-range placement scores when no placement rule would otherwise inspect them. Existing placement-specific condition codes and unresolved external-prerequisite details were preserved.
+- **Files:** `src/core/checker.py`, `src/core/alternatives.py`, `tests/test_core_safety_review.py`, and this roadmap. No `src/agent/**`, `src/knowledge/**`, or `data/**` files changed.
+- **Input -> processing -> output:** malformed/unknown request or academic facts -> deterministic Core validation -> structured `needs_review` or an empty alternative list; valid placement-specific cases keep their existing rule-specific result.
+- **Tests:** `python -m pytest -q tests/test_core_safety_review.py tests/test_special_rules.py tests/test_interface_contract.py tests/test_agent_integration.py` - PASS (122); `python -m pytest -q` - PASS (499); `python -m compileall -q src tests` - PASS; Core-scope `git diff --check` - PASS. The full requested diff check still reports existing non-Core whitespace/PDF noise in added documentation and knowledge files.
+- **Team impact:** The Core interface remains compatible for Abdullah's Agent adapter; Khaled's Knowledge/data modules were untouched. Malformed direct Core inputs now fail closed without creating unsupported eligibility.
+- **Merge:** DO NOT MERGE YET into `main`; local changes are uncommitted, the full diff hygiene gate still has non-Core blockers, and the release audit AM-10 remains open.
+- **Next:** Keep AM-09 blocked pending UI ownership/technology, then complete AM-10 release audit after this local change is reviewed and published by Ammar.
+
+### 2026-12-03 - AM-24 - Review and integrate Abdullah PR #13 frontend-safe output handoff
+
+- **Branch/PR:** Refreshed `integration/Ammar` at `0410b3a` and PR #13. The PR targets `integration/Ammar`, head `12ff15a`, remains open/draft, and changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md` (41 additions). The current branch included AM-23 after the PR base, so the PR head was one commit ahead and one current-branch commit behind.
+- **Status:** DONE for local integration. Exact-head review found no ownership, contract, dependency, source-safety, or merge-conflict issue. The PR commit was cherry-picked as `1a874a1`; no teammate source, tests, contracts, data, or root configuration changed.
+- **Compatibility:** The handoff correctly documents `build_advisor_graph`, `run_advisor`, `AuditRequest`/`AuditReport`, current-turn Core freshness, safe projected RG08 messages, evidence non-disclosure, seven-digit string IDs, and Arabic RTL/LTR guidance. It does not implement the UI or authorize student-facing evidence.
+- **Tests:** `python -m pytest -q` - PASS (499); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS; `git diff --check origin/main...HEAD` - PASS. GitHub head status has only Devin Review success; workflow runs are NOT RUN.
+- **Team impact:** Abdullah should update his feature branch from current `origin/integration/Ammar` before further Agent work and still needs the real Agent-to-KnowledgeAPI runtime smoke. UI technology, owner, transport, RG08 source authorization, independent evidence review, blind benchmark, and AM-10 release audit remain open.
+- **Merge:** **MERGE READY** for local integration into `integration/Ammar`; PR #13 itself remains an open/draft GitHub PR and was not merged remotely. **DO NOT MERGE TO `main` YET**.
+- **Next:** Decide the UI technology/owner/transport, coordinate Abdullah's runtime smoke, complete Khaled's evidence gates, then run AM-10 release audit.
+
+### 2026-12-03 - AM-25 - Prepare Khaled's final RG08 synchronization handoff
+
+- **Branch:** `integration/Ammar` at `9b870a2`, clean and matching `origin/integration/Ammar` after publication of this handoff.
+- **Status:** DONE for the Ammar-owned coordination package. Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed `docs/INTEGRATION_GATE_CHECKLIST.md` with finite K-1 through K-4 acceptance criteria and a precise definition of 100% backend readiness for starting frontend integration.
+- **Khaled scope:** source authorization, independent human evidence review, blind/held-out benchmark, exact index/environment reproducibility, final RG08 report updates, and verification of focused/full gates. Khaled-owned `data/**` and `src/knowledge/**` files were not changed.
+- **Team scope:** Abdullah's runtime smoke and the UI technology/owner/transport decision remain separate readiness checks. Frontend readiness is not student release approval and does not authorize a merge to `main`.
+- **Tests:** No runtime code changed. Baseline remains `python -m pytest -q` - PASS (499), `python -m compileall -q src tests` - PASS, and `git diff --check` - PASS from the current published baseline; the documentation changes require the final gate rerun after commit.
+- **Next:** Khaled syncs `origin/integration/Ammar`, completes K-1 through K-4, and returns exact evidence. Ammar then verifies the final gate before frontend integration starts.
+
+### 2026-12-03 - AM-26 - Complete live KnowledgeAPI and Agent-adapter smoke
+
+- **Branch:** `integration/Ammar` at `4bdd6a4`, clean and matching `origin/integration/Ammar` before this verification task.
+- **Status:** DONE for the direct live RG08 boundary. The exact configured index and local Ollama `qwen3:4b` were used; Khaled-owned KnowledgeAPI/data files were not changed.
+- **Live results:** `0114150` -> `evidence_review_pending` with 3 internal evidence items; `0142492` -> `core_only` with no evidence; `0142490` -> `profile_only` with no evidence. All public answers were empty and `student_facing` was false. The Agent adapter returned only `review_required`, `delegate_core`, or `limited_profile` with fixed `action`/`message` fields.
+- **Tests:** focused Agent/API suite - PASS (193); full synthetic suite - PASS (499); compile and diff checks - PASS. Full natural-language DeepSeek graph smoke - NOT RUN because `DEEPSEEK_API_KEY` is absent.
+- **Next:** Khaled continues K-1 through K-4. If the team requires full production-like graph routing evidence, provide a controlled DeepSeek credential and rerun without printing or committing secrets.
+
+### 2026-12-04 - AM-27 - Review Khaled PR #14 RG08 final delivery
+
+- **Branch/PR:** Remote state refreshed successfully. `integration/Ammar` is clean at `c4422a2`, matching `origin/integration/Ammar`. PR #14 is open, non-draft, mergeable, and targets `integration/Ammar`; head `009ac0e` is `origin/feat/khaled-final-rg08`.
+- **Reviewed scope:** Nine files, 113 additions and 7 deletions. Changes are limited to Khaled's `src/knowledge/**` and `data/knowledge/**`, coordinated `docs/**`, and the focused RG08 test. No Core, Agent, UI, contract, dependency, or root configuration changes; no diff-check errors.
+- **Verification:** Exact PR-head worktree passed `python -m pytest -q tests/test_rg08_retrieval_first_probe.py tests/test_rg08_api.py` (55), `python -m pytest -q` (507), `python -m compileall -q src tests`, and `git diff --check`. The new selector hash computed from the changed file matches the pinned value `f299e258...512e6`.
+- **Review disposition:** Independent human evidence review was skipped at Ammar's request and remains unsatisfied. Student-facing evidence remains disabled. The PR documents fresh Arabic coverage limitations, incomplete DeepSeek graph smoke, and no release approval.
+- **GitHub status:** No GitHub Actions workflow run exists for the head; Devin Review is successful; Copilot review could not run because of quota. The PR has not been merged.
+- **Merge:** **REVIEW READY for internal integration; MERGE PENDING Ammar's explicit approval. DO NOT MERGE TO `main`.** Skipping human review does not authorize student-facing evidence or release.
+- **Next:** If Ammar explicitly approves, merge PR #14 into `integration/Ammar`, refresh the post-merge head, rerun the full regression, and record the merge SHA. Otherwise keep PR #14 open while the release gates remain pending.
+
+### 2026-12-04 - AM-28 - Post-merge backend validation and main release gate
+
+- **Integration:** PR #14 was explicitly approved and merged by Ammar into `origin/integration/Ammar` as `8a80d1b`. The local checkout remains at `c4422a2` with the pre-existing uncommitted roadmap update preserved.
+- **Tests on the exact merged remote tree:** interface 3, special rules 32, matcher 30, Agent integration 5, RG08 focused 55, and full synthetic suite 507 all passed. `compileall` passed. The PR-specific diff check passed.
+- **Live safety smoke:** With the exact index hash `5112242e...8628bf` and local Ollama `qwen3:4b`, `0114150` returned `evidence_review_pending` and projected to `review_required`; `0142492` returned `core_only` and projected to `delegate_core`; `0142490` returned `profile_only` and projected to `limited_profile`. All public answers were empty and `student_facing` was false.
+- **Release blockers:** Independent human evidence review remains skipped; the fresh benchmark is not independently authored; source redistribution rights are not independently verified; full DeepSeek graph smoke is not run because no key is configured; frontend technology/owner/transport are not selected; and `git diff --check origin/main...origin/integration/Ammar` still reports pre-existing trailing whitespace in four metadata Markdown files plus binary PDF noise.
+- **Decision:** **INTERNAL INTEGRATION READY. DO NOT MERGE TO `main` YET.** The backend cannot be called 100% frontend/release ready while the listed gates remain open.
+- **Next:** Resolve or explicitly record each release-gate exception, then create and review a release PR from `integration/Ammar` to `main`; rerun the final audit before merging.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
-

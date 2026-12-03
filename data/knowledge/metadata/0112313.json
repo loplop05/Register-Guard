@@ -1,0 +1,115 @@
+{
+  "schema_version": "rg08_syllabus_profile_v1",
+  "record_type": "syllabus_content_source",
+  "canonical_plan": "2023/2024",
+  "canonical_course_id": "0112313",
+  "canonical_course_name_ar": "الخوارزميات",
+  "canonical_course_name_en": "Algorithms",
+  "canonical_course_category": "major_family_required",
+  "credits": 3,
+  "active_pdf": "data/knowledge/raw/0112313.pdf",
+  "adaptation_status": "project_adaptation_not_official",
+  "original_source": {
+    "file_name": "0112313_Algorithms 20252-course_description.pdf",
+    "sha256": "4d25936d702432a8d8eb6248d354e0ba6c771032dfd4d0dfc67d969a8171659c",
+    "source_course_id": "0112313",
+    "source_course_name": "Algorithms",
+    "source_plan_display": "2025/2026, 2nd semester (Computer Science)",
+    "source_revision": "October 2025",
+    "source_production_label": "2024-2025",
+    "source_page_count": 6,
+    "source_kind": "university_syllabus"
+  },
+  "course_identity_check": "matched",
+  "core_rules_only": {
+    "prerequisite_course_ids": [
+      "0112212"
+    ],
+    "prerequisite_check": "conflict_original_source_p2",
+    "original_source_prerequisite_text": "Data Structures (0102212)",
+    "original_source_prerequisite_course_id": "0102212",
+    "project_prerequisite_course_id": "0112212",
+    "eligibility_authority": "deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "id": "description",
+      "source_pages": [
+        2,
+        3
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "learning_outcomes",
+      "source_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "weekly_topics",
+      "source_pages": [
+        4,
+        5
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "assessment_snapshot",
+      "source_pages": [
+        5
+      ],
+      "retrieval_allowed": false,
+      "historical_context_required": true
+    },
+    {
+      "id": "practice_activities",
+      "source_pages": [
+        4,
+        5,
+        6
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "learning_resources",
+      "source_pages": [
+        3
+      ],
+      "retrieval_allowed": true,
+      "historical_context_required": true
+    }
+  ],
+  "excluded_from_rag": [
+    "canonical academic plan",
+    "original source course prerequisites",
+    "course eligibility and academic rules",
+    "faculty contacts",
+    "office hours",
+    "section schedules",
+    "attendance and disciplinary policies",
+    "course source alignment"
+  ],
+  "source_alignment": {
+    "source_plan_differs_from_project_plan": true,
+    "source_program_differs_from_project_program": true,
+    "content_version_status": "later_source_assumed_usable_for_project_content_only",
+    "content_equivalence_to_2023_2024": "not_independently_verified",
+    "prerequisite_conflict_detected": true,
+    "prerequisite_conflict_details": {
+      "source_page": 2,
+      "source_id": "0102212",
+      "canonical_id": "0112212",
+      "course_name": "Data Structures"
+    },
+    "source_preservation_required": true,
+    "review_status": "project_aligned_with_documented_discrepancy"
+  },
+  "review_note": "Project-normalized, source-page-grounded profile. Original source revision: Oct 2025. Prerequisite discrepancy recorded; Core-only rule. No university endorsement implied.",
+  "course_name_ar": "الخوارزميات",
+  "catalog_category": "major_family_required",
+  "credit_hours": 3
+}

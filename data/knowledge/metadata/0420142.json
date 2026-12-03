@@ -1,0 +1,822 @@
+{
+  "schema_version": "rg08_metadata_v1",
+  "record_type": "project_adapted_syllabus",
+  "course_id": "0420142",
+  "canonical_course_id": "0420142",
+  "course_name_ar": "الحضارة الإنسانية",
+  "course_name_en": "Human Civilization",
+  "english_title_provenance": "project translation, not printed as English course title",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "canonical_plan": "2023/2024",
+  "collection": {
+    "name": "university_electives",
+    "group_number": 7,
+    "course_position": 8,
+    "group_size": 9,
+    "overall_prepared": 51,
+    "overall_catalog": 61
+  },
+  "source": {
+    "original_filename": "0420142_الحضارة الإنسانية.pdf",
+    "original_course_id": "0420142",
+    "original_course_title": "الحضارة الإنسانية",
+    "original_source_pages": 6,
+    "sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+    "source_study_plan_as_printed": "2025/2024",
+    "source_category_checked": "university_elective",
+    "source_prerequisite_field": "لا يوجد",
+    "reference_form": "QF04/0408-4.0",
+    "source_type": "user_supplied_university_branded_PDF",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "external_university_authentication": "not_performed"
+  },
+  "original_source": {
+    "filename": "0420142_الحضارة الإنسانية.pdf",
+    "sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+    "page_count": 6,
+    "page_count_definition": "six physical PDF pages; internal form references pages 1/5 through 5/5",
+    "year": "2025/2024 as printed",
+    "year_as_printed": "2025/2024",
+    "plan_year": "2025/2024 (literal display)",
+    "year_order_status": "not_chronologically_normalized_RTL_ambiguity",
+    "source_type": "user_supplied_university_branded_PDF",
+    "preservation_policy": "preserve unchanged outside active RAG raw corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420142.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420142.pdf",
+    "active_pdf_sha256": "6cd62f6c8cdc8f39a0efe80e3c136e46c2a6b3b8a3be40552ba55346de763eed",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "source_content_prepared_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_pending_human_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "لا يوجد",
+    "source_page": 1,
+    "status": "direct_prerequisites_match",
+    "comparison": "source_none_and_core_no_direct_edges",
+    "rule_source": "data/plan/prerequisites.csv and courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "general_registration_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "physical original PDF pages [1] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "permanently_metadata_or_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "physical original PDF pages [1] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 2,
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_locator": "physical original PDF pages [2, 3] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_locator": "physical original PDF pages [3, 4] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 3,
+      "source_pages": [
+        3
+      ],
+      "source_locator": "physical original PDF pages [3] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 4,
+      "source_pages": [
+        4,
+        5,
+        6
+      ],
+      "source_locator": "physical original PDF pages [4, 5, 6] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "source_locator": "physical original PDF pages [1, 2, 4, 5, 6] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_for_ingestion"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420142",
+      "source_file": "0420142_الحضارة الإنسانية.pdf",
+      "source_page": 1,
+      "source_pages": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_locator": "physical original PDF pages [1, 3, 4, 5, 6] of 6",
+      "original_source_sha256": "6934013e30e0f41feb85032a38b95a5d173b5f76f784320b17a42cd21f8b84e6",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "permanently_metadata_or_core_only"
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_ar": "تحديد المفاهيم المتعلقة بالحضارة واستيعاب الفروق بينها.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "K2",
+        "text_ar": "ذكر أبرز إنجازات الحضارات الإنسانية العالمية الرئيسية.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "K3",
+        "text_ar": "إدراك مكانة الإنسان العربي ومساهمته في تطور الحضارة الإنسانية.",
+        "source_pages": [
+          2
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_ar": "تنمية التفكير السليم والقدرة على البحث.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "S2",
+        "text_ar": "استيعاب الآخر والتعامل مع ثقافات مختلفة.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "S3",
+        "text_ar": "تلخيص الأفكار وصياغة البراهين وتشكيل وجهات النظر حول القضايا والأفكار الجدلية.",
+        "source_pages": [
+          2
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_ar": "الاعتزاز بالحضارة العربية الإسلامية ومساهمتها في الحضارة الإنسانية.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "C2",
+        "text_ar": "الوعي بتراكمية المعرفة الإنسانية واحترام التنوع.",
+        "source_pages": [
+          3
+        ]
+      },
+      {
+        "code": "C3",
+        "text_ar": "الإيمان بأهمية الحفاظ على المنجزات الحضارية وتوجيهها لفائدة البشرية.",
+        "source_pages": [
+          3
+        ]
+      }
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topics": "تعريف الحضارة والثقافة والمدنية.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 2,
+      "topics": "مفهوم الحضارة عند ابن خلدون.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 3,
+      "topics": "عوامل ظهور الحضارة.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 4,
+      "topics": "مظاهر الحضارة.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 5,
+      "topics": "حضارة بلاد ما بين النهرين.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 6,
+      "topics": "حضارة وادي النيل.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 7,
+      "topics": "حضارة بلاد الشام.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 8,
+      "topics": "اختبار منتصف الفصل (اختبار الميد).",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": true
+    },
+    {
+      "week": 9,
+      "topics": "الحضارة اليونانية.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 10,
+      "topics": "الحضارة الرومانية.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 11,
+      "topics": "الحضارة الفارسية.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 12,
+      "topics": "الحضارة العربية الإسلامية.",
+      "source_pages": [
+        3
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 13,
+      "topics": "الحضارة الأوروبية الوسيطة.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 14,
+      "topics": "تفاعل الحضارات.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": false
+    },
+    {
+      "week": 15,
+      "topics": "الاختبار النهائي.",
+      "source_pages": [
+        4
+      ],
+      "is_assessment_only": true
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3
+    ],
+    "6": [
+      3
+    ],
+    "7": [
+      3
+    ],
+    "8": [
+      3
+    ],
+    "9": [
+      3
+    ],
+    "10": [
+      3
+    ],
+    "11": [
+      3
+    ],
+    "12": [
+      3
+    ],
+    "13": [
+      4
+    ],
+    "14": [
+      4
+    ],
+    "15": [
+      4
+    ]
+  },
+  "source_weekly_meeting_rows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "missing_source_meeting_weeks": [],
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "activity": "جمع قائمة بالمصادر والمراجع التي تتحدث عن الحضارة.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 2,
+      "activity": "كتابة تقرير عن حضارة إنسانية لم تُذكر في المساق.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 3,
+      "activity": "قراءة فصل من كتاب «الحضارة» لحسين مؤنس وتلخيصه.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 4,
+      "activity": "مشاهدة وثائقي عن ابن خلدون ونظرياته في المقدمة وتقديم ملخص.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 5,
+      "activity": "مشاهدة وثائقي عن ملحمة جلجامش وتلخيص الأفكار الواردة.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 6,
+      "activity": "قراءة مقال عن الفيلسوف سقراط واستخراج أبرز أفكاره.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 7,
+      "activity": "قراءة مقال عن تأثير الفلسفة العربية الإسلامية في الغرب اللاتيني واستخراج الأفكار.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 8,
+      "activity": "تلخيص محاضرة للدكتور أحمد داود عن الأبجدية الفينيقية.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 9,
+      "activity": "قراءة فصل من «أفستا» واستخراج أبرز الأفكار.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 10,
+      "activity": "مشاهدة وثائقي عن الأهرامات وتلخيص أبرز المعلومات.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 11,
+      "activity": "قراءة مقال عن حضارة الأنباط واستخراج أبرز المعلومات.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 12,
+      "activity": "كتابة تقرير عن أحد علماء الحضارة العربية الإسلامية.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 13,
+      "activity": "مناظرة بين الطلبة حول مستقبل الحضارة الإنسانية.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 14,
+      "activity": "بحث في مفاهيم صراع الحضارات وحوار الثقافات.",
+      "source_pages": [
+        6
+      ]
+    }
+  ],
+  "activity_to_source_pages": {
+    "1": [
+      4
+    ],
+    "2": [
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      4
+    ],
+    "6": [
+      5
+    ],
+    "7": [
+      5
+    ],
+    "8": [
+      5
+    ],
+    "9": [
+      5
+    ],
+    "10": [
+      5
+    ],
+    "11": [
+      5
+    ],
+    "12": [
+      5
+    ],
+    "13": [
+      5
+    ],
+    "14": [
+      6
+    ]
+  },
+  "historical_assessment": {
+    "historical_only": true,
+    "source_pages": [
+      3
+    ],
+    "table_contains_duplicate_midterm_row": true,
+    "duplicate_midterm_row_note": "Additional 30 entry is duplicate display, not interpreted as separate exam",
+    "delivery_modes": [
+      {
+        "mode": "e_learning",
+        "midterm": "30%",
+        "participation_or_practical": "0%",
+        "asynchronous": "30%",
+        "final": "40%"
+      },
+      {
+        "mode": "blended",
+        "midterm": "30%",
+        "participation_or_practical": "0%",
+        "asynchronous": "30%",
+        "final": "40%"
+      },
+      {
+        "mode": "face_to_face_theory",
+        "midterm": "40%",
+        "participation_or_practical": "10%",
+        "asynchronous": "0%",
+        "final": "50%"
+      },
+      {
+        "mode": "face_to_face_practical",
+        "midterm": "30%",
+        "participation_or_practical": "30%",
+        "asynchronous": "0%",
+        "final": "40%"
+      }
+    ]
+  },
+  "references_and_resources": [
+    {
+      "type": "Assigned textbook",
+      "text": "تاريخ الحضارة الإنسانية، محمد خريسات وآخرون (2011)، اليازوري، عمّان.",
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "type": "Supporting book",
+      "text": "مقدمة ابن خلدون، عبد الرحمن بن خلدون.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Supporting book",
+      "text": "موجز تاريخ الحضارة، نور الدين حاطوم وآخرون، مطبعة الكمال، دمشق.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Supporting book",
+      "text": "الحضارة، حسين مؤنس، سلسلة عالم المعرفة، الكويت.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Supporting book",
+      "text": "تاريخ حضارات العالم، شارل سنيوبوس، لبنان.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Supporting book",
+      "text": "ملامح من تاريخ الحضارات، حسّان حلاق، الدار الجامعية، بيروت.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Supporting book",
+      "text": "في معركة الحضارة، قسطنطين زريق، بيروت.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Supporting book",
+      "text": "قصة الحضارة، ول ديورانت، بيروت.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Supporting online resources",
+      "text": "مواقع Hekmah وTaree5com وMawdoo3 وHadaarah وHistory Cooperative وNippon، كما ترد في المصدر.",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "type": "Activity references",
+      "text": "مواد ومقالات وأفلام مرتبطة بابن خلدون وجلجامش وسقراط والأبجدية الفينيقية والأهرامات وحضارة الأنباط، حسب إحالات جدول الأنشطة.",
+      "source_pages": [
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "excluded_from_rag": [
+    "section 01 identity/provenance",
+    "section 05 historical assessment as current policy",
+    "section 08 Core eligibility rules",
+    "all educational content until human ingestion approval",
+    "source contact details and unverified split URLs"
+  ],
+  "source_alignment": {
+    "course_id_matches_catalog": true,
+    "course_name_matches_catalog": true,
+    "credits_match_catalog": true,
+    "category_match": true,
+    "source_category_as_checked": "university_elective",
+    "canonical_category": "university_elective",
+    "source_academic_year_as_printed": "2025/2024",
+    "source_year_independent_from_canonical_year": true,
+    "source_prerequisite_text": "لا يوجد",
+    "canonical_required_course_ids": [],
+    "prerequisite_comparison": "matches_none",
+    "source_pages_with_substance": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "source_pdf_page_count": 6,
+    "internal_form_page_count": 5,
+    "learning_outcome_count": 9,
+    "topic_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "topic_assessment_weeks": [
+      8,
+      15
+    ],
+    "activity_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "historical_assessment_repeated_midterm_row": true,
+    "notes": [
+      "Canonical ID, Arabic title, credits, and university-elective checkbox match the reviewed project Catalog (source p. 1).",
+      "Source plan printed 2025/2024, project 2023/2024; literal RTL year representation preserved without chronological inference.",
+      "No direct source prerequisite (لا يوجد) and no Core direct prerequisite edge; catalog prerequisite coverage complete, general rules still apply.",
+      "The source has six physical PDF pages but five internal form pages; original page citation references physical PDF pages.",
+      "Source p. 3 repeats the e-learning midterm row with 30; do not infer an additional exam.",
+      "The source topic sequence is weeks 1–15 only, week 8 midterm and 15 final; do not fabricate week 16.",
+      "The source asynchronous activity schedule is weeks 1–14 only; some online links are malformed or RTL-split in the original.",
+      "All RAG sections remain retrieval_allowed=false and ingestion_approved=false pending final human review."
+    ]
+  },
+  "review_status": "needs_human_review_source_provenance_and_assessment_table_duplicate",
+  "ingestion_approved": false,
+  "pdf_sha256": "6cd62f6c8cdc8f39a0efe80e3c136e46c2a6b3b8a3be40552ba55346de763eed",
+  "qa": {
+    "all_eight_sections_present": true,
+    "source_pdf_page_count": 6,
+    "source_hash_recorded": true,
+    "active_pdf_hash_matches": true,
+    "active_pdf_page_count": 3,
+    "learning_outcome_count": 9,
+    "weekly_meeting_row_count": 15,
+    "activities_row_count": 14,
+    "all_rag_retrieval_disabled_pending_review": true,
+    "core_rules_unchanged": true
+  }
+}

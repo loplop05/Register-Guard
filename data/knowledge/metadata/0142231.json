@@ -1,0 +1,165 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142231",
+  "course_name_ar": "أساسيات الذكاء الاصطناعي",
+  "course_name_en": "Principles of Artificial Intelligence",
+  "credit_hours": 3,
+  "catalog_category": "major_family_required",
+  "source": {
+    "original_filename": "0142231_أساسيات الذكاء االصطناعي.pdf",
+    "sha256": "0875aaa3632e93cee2f875592d7858a26ce5b8ad9eac78a2869dc226b97fd373",
+    "source_type": "university_course_plan",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": "2021/2022",
+    "source_academic_year": null,
+    "source_semester": null,
+    "source_document_production": null,
+    "source_revision_date": null,
+    "original_course_id": "0142231",
+    "original_course_name": "Principles of Artificial Intelligence",
+    "original_course_category": "mandatory_requirements_checked",
+    "original_prerequisite": "Introduction to Information Technology",
+    "original_prerequisite_course_id": null,
+    "physical_pdf_page_count": 4,
+    "pages_with_substantive_content": 4,
+    "text_language": "English with Arabic letterhead",
+    "source_available": "Original university PDF kept separately outside active RAG corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142231.pdf",
+    "active_pdf_sha256": "7fa4f42131b39de936f160eff91067f1852ef36c98c69473d272546ad86d6efe",
+    "label": "RegisterGuard - 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic overview is editorial summary of source p. 1; English learning topics and outcomes condensed faithfully from supplied source.",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [],
+    "source_declared_names": [
+      "Introduction to Information Technology"
+    ],
+    "source_course_id_missing": true,
+    "canonical_required_course_ids": [
+      "0125130"
+    ],
+    "canonical_required_course_names_ar": [
+      "مقدمة في تكنولوجيا المعلومات"
+    ],
+    "status": "source_name_matches_canonical_title_course_code_not_printed",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core"
+  },
+  "additional_alignment": {
+    "source_study_plan_mismatch": true,
+    "source_plan": "2021/2022",
+    "canonical_plan": "2023/2024",
+    "source_category": "mandatory_requirements_checked",
+    "canonical_category": "major_family_required",
+    "category_wording_differs": true,
+    "category_policy_conflict_proven": false,
+    "requires_project_content_review": true
+  },
+  "content_source_page_map": {
+    "identity": [
+      1
+    ],
+    "course_description": [
+      1
+    ],
+    "learning_outcomes": [
+      2
+    ],
+    "weekly_topics": [
+      3,
+      4
+    ],
+    "assessment": [
+      2,
+      3,
+      4
+    ],
+    "activities": [
+      3,
+      4
+    ],
+    "learning_resources": [
+      1
+    ],
+    "academic_plan_and_prerequisite": [
+      1
+    ]
+  },
+  "rag_sections": [
+    {
+      "id": "02",
+      "title": "course_description",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "05",
+      "title": "assessment_snapshot",
+      "original_pages": [
+        2,
+        3,
+        4
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "06",
+      "title": "activities",
+      "original_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "08",
+      "title": "source_alignment",
+      "original_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "retrieval_allowed": false
+    }
+  ],
+  "review_status": "source_identified_with_older_plan_name_only_prerequisite",
+  "needs_additional_content_review": true,
+  "extraction_note": "All four physical pages contain text. Arabic letterhead is represented with presentation forms in source text layer; English course content is readable. Adapted content includes editorial Arabic summary labeled non-official.",
+  "canonical_course_id": "0142231"
+}

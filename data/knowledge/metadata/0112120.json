@@ -1,0 +1,317 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "project_adapted_user_supplied_university_branded_syllabus",
+  "course_id": "0112120",
+  "canonical_course_id": "0112120",
+  "course_name_ar": "مبادئ البرمجة",
+  "course_name_en": "Programming Principles",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 4,
+    "group_total": 8,
+    "overall_completed_count": 27,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_course_plan",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0112120_مبادئ البرمجة.pdf",
+    "sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+    "source_study_plan": "2021-2020",
+    "printed_plan_year_literal": "2021-2020",
+    "source_study_plan_order_unusual": true,
+    "original_course_id": "0112120",
+    "original_course_name": "Programming Principles",
+    "original_source_program": "Computer Science",
+    "original_department": "Computer Science Department",
+    "physical_pdf_page_count": 6,
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "0112120",
+          "Arabic name",
+          "3 credits",
+          "college_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1|tree_2023",
+        "claims": [
+          "0112120 requires 0125130",
+          "0112220 requires 0112120",
+          "0125220 requires 0112120",
+          "0142220 requires 0112120"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Core owns eligibility",
+          "0112120 not listed in special 90-credit+approval gate"
+        ]
+      },
+      {
+        "path": "0112120_مبادئ البرمجة.pdf",
+        "source_ref": "user_supplied_pdf_sha256:017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+        "claims": [
+          "course code and original study-plan field",
+          "Java content",
+          "prerequisite title",
+          "K/S/C outcomes",
+          "weekly topics",
+          "historical assessment table",
+          "resources"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag"
+  },
+  "original_source": {
+    "filename": "0112120_مبادئ البرمجة.pdf",
+    "sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+    "page_count": 6,
+    "year": "2021-2020",
+    "plan_year": "2021-2020",
+    "source_type": "user_supplied_university_branded_course_plan",
+    "source_locator": "original PDF physical pp. 1-6",
+    "preservation_policy": "retain unmodified outside active data/knowledge/raw corpus",
+    "year_note": "Printed literally as 2021-2020, chronological order unusual; not silently normalized"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0112120.pdf",
+    "active_pdf_path": "data/knowledge/raw/0112120.pdf",
+    "active_pdf_sha256": "82e4bbe8138258318ba7bd63b108a0455a17eebed88823198f36863205d6b99f",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Programming Principles project adaptation, AI 2023/2024, source prints 2021-2020",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "rag_retrieval_scope": "sections_02_03_04_06_07_and_historical_05_with_qualifier",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0125130"
+    ],
+    "canonical_required_course_names_ar": [
+      "مقدمة في تكنولوجيا المعلومات"
+    ],
+    "status": "matches_source_named_prerequisite_by_catalog_title",
+    "source_declared_ids": null,
+    "source_declared_text": "Introduction to Information Technology (original p.1)",
+    "source_page": 1,
+    "comparison": "matches",
+    "matched_catalog_course_id": "0125130",
+    "match_basis": "source text course title matches 0125130 in reviewed courses.csv",
+    "rule_source": "data/plan/prerequisites.csv, courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false,
+    "dependent_courses_not_prerequisites": [
+      {
+        "course_id": "0112220",
+        "relation": "0112220 requires 0112120"
+      },
+      {
+        "course_id": "0125220",
+        "relation": "0125220 requires 0112120"
+      },
+      {
+        "course_id": "0142220",
+        "relation": "0142220 requires 0112120"
+      }
+    ]
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0125130"
+    ],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "rules_source": [
+      "data/plan/courses.csv",
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ],
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_source_provenance",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF pp. 1",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Project metadata and source identity; not content retrieval"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF pp. 1",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Source-based Java programming course description"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original physical PDF pp. 2",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "K1-K5, S1-S8, C1-C5 condensed from original table"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        3,
+        4,
+        5
+      ],
+      "source_page": 3,
+      "source_locator": "original physical PDF pp. 3,4,5",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Original weeks 1-16; week 2 spans pp. 3-4"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original physical PDF pp. 2,3",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "HISTORICAL only; traditional theory table 20/20/10/50; teaching mode unselected"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        2,
+        4,
+        5
+      ],
+      "source_page": 2,
+      "source_locator": "original physical PDF pp. 2,4,5",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Learning skills, programming examples, homework discussion and week 15 project"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF pp. 1,2",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "usage_notes": "Listed books and website; NetBeans software historically on p. 2"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "source_file": "0112120_مبادئ البرمجة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original physical PDF pp. 1",
+      "canonical_course_id": "0112120",
+      "original_source_sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "usage_notes": "Core-only prerequisite mapping and year boundary; never use for RAG decisions"
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity and provenance",
+    "08 Core prerequisite and academic eligibility policy",
+    "source prerequisite statement as eligibility authority",
+    "teaching style claimed as selected when no checkbox is selected",
+    "historical assessment without explicit source-period qualification",
+    "semester-specific faculty contact and section schedules",
+    "blank asynchronous task tables on original pp. 5-6"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_study_plan_year_as_printed": "2021-2020",
+    "canonical_plan_year": "2023/2024",
+    "source_category_as_printed": "no checked course-type option on p.1",
+    "canonical_category": "college_required",
+    "category_comparison": "source category unselected; no independent confirmation of 2023/2024 designation from source",
+    "source_prerequisite_claim": "Introduction to Information Technology, p. 1",
+    "canonical_prerequisite_ids": [
+      "0125130"
+    ],
+    "prerequisite_comparison": "matches_by_catalog_course_title",
+    "source_original_program": "Computer Science",
+    "canonical_project_program": "Artificial Intelligence",
+    "content_equivalence_across_years_and_programs": "not_independently_verified",
+    "historical_assessment": "original Traditional Learning Theory column: first 20%, second 20%, participation 10%, final 50%; no delivery mode selected on source p.1",
+    "notes": [
+      "Original printed study-plan year is exactly 2021-2020; do not silently transform to 2020/2021 or 2021/2022.",
+      "Source name \"Introduction to Information Technology\" maps to catalog 0125130 and matches direct prerequisite.",
+      "Dependent course edges cannot be reversed into direct prerequisites.",
+      "Source p.1 course-type and teaching-style checkboxes do not identify a selected option.",
+      "Weeks 10 and 15 contain homework, programming examples and a project; no project rubric provided.",
+      "Original p.6 carries no populated asynchronous activity list.",
+      "Original has not been independently authenticated; final reviewer approval needed for RAG ingestion."
+    ]
+  },
+  "review_status": "source_content_transcribed_prerequisite_aligned_pending_final_human_review",
+  "pdf_sha256": "82e4bbe8138258318ba7bd63b108a0455a17eebed88823198f36863205d6b99f"
+}

@@ -1,0 +1,413 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "user_supplied_course_description_with_editorial_draft",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142351",
+  "canonical_course_id": "0142351",
+  "course_name_ar": "الروبوتات",
+  "course_name_en": "Robotics",
+  "credit_hours": 3,
+  "catalog_category": "major_required",
+  "collection": {
+    "category": "major_required",
+    "group_course_number": 9,
+    "group_total": 12,
+    "overall_completed_count": 20,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_provided_course_information_chat",
+    "university_issued_source_available": false,
+    "original_filename": null,
+    "sha256": null,
+    "source_text_sha256": "dabdbdba525df74d6a3aee6809656ac5a378804c85b2791e2aaef3df361bbf33",
+    "source_message_date": "2026-11-12",
+    "source_study_plan": null,
+    "original_course_id": null,
+    "original_course_name": null,
+    "original_course_category": null,
+    "original_prerequisite": null,
+    "original_prerequisite_course_ids": null,
+    "physical_pdf_page_count": null,
+    "source_pages_applicable": false,
+    "source_text": "This course introduces the fundamental concepts of robotics from an AI and Data Science perspective. It is a project-based course where students will incrementally build a complete autonomous navigation system for a simulated vehicle. The course covers perception, localization, mapping, planning, and control, with a strong emphasis on practical implementation in a Python-based simulation environment (PyBullet).",
+    "faculty_repository_url": null,
+    "faculty_repository_verified": false,
+    "source_description_not_equivalent_to_official_syllabus": true
+  },
+  "original_source": {
+    "filename": null,
+    "sha256": null,
+    "page_count": null,
+    "year": null,
+    "source_type": "user_supplied_text",
+    "source_text_sha256": "dabdbdba525df74d6a3aee6809656ac5a378804c85b2791e2aaef3df361bbf33",
+    "source_locator": "user chat message 2026-11-12; no physical pages"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142351.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142351.pdf",
+    "active_pdf_sha256": "20d35c5cc57767baedf6e288e10e6c0052463b00891fe85b8bf8ad6da609fae2",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard — 2023/2024 Draft Course Profile (unofficial; user-provided course information)",
+    "not_official_syllabus": true,
+    "adaptation_status": "editorial_draft_pending_instructor_review",
+    "rag_retrieval_scope": "source_backed_course_content_only",
+    "active_source_duplication": false,
+    "project_weekly_plan_is_official": false,
+    "project_learning_outcomes_are_official": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": null,
+    "source_declared_names": null,
+    "source_to_canonical_match_type": "not_comparable_no_official_source",
+    "canonical_required_course_ids": [
+      "0142443"
+    ],
+    "canonical_required_course_names_ar": [
+      "الرؤية الحاسوبية"
+    ],
+    "canonical_required_course_names_en": [
+      "Computer Vision"
+    ],
+    "status": "core_authoritative_source_unavailable",
+    "rule_source": "data/plan/prerequisites.csv, feat/khaled-syllabus-rag, student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0142443"
+    ],
+    "rag_retrieval_allowed": false,
+    "registration_eligibility_owner": "Deterministic Core",
+    "special_course_rule_note": "No special 90-credit rule for this course in academic_rules.json; course-specific prerequisites and any generally applicable rules remain Core-owned"
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "project catalog / GitHub source, no university PDF",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "user message dated 2026-11-12; no physical page",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": "dabdbdba525df74d6a3aee6809656ac5a378804c85b2791e2aaef3df361bbf33",
+      "retrieval_allowed": true,
+      "review_required": true
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "proposed editorial goals, official outcomes unavailable",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "editorial proposed sequence, not provided in source",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "not provided in source",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "section mixes source-backed project focus and proposed breakdown; exact source claim may be extracted only with paragraph-level filtering",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": "dabdbdba525df74d6a3aee6809656ac5a378804c85b2791e2aaef3df361bbf33",
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "Python/PyBullet named; no validated textbooks / GitHub repository",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "08",
+      "section_name": "alignment_boundaries",
+      "source_file": null,
+      "source_pages": [],
+      "original_source_page": null,
+      "source_locator": "project-only metadata",
+      "canonical_course_id": "0142351",
+      "original_source_sha256": null,
+      "user_source_text_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    }
+  ],
+  "retrieval_policy": {
+    "production_ready": false,
+    "user_description_directly_quoted_in_section_02": true,
+    "user_description_course_content_candidate": true,
+    "proposed_outcomes_retrieval_allowed": false,
+    "proposed_schedule_retrieval_allowed": false,
+    "proposed_projects_retrieval_allowed": false,
+    "section_06_whole_section_retrieval_allowed": false,
+    "require_instructor_validation": true,
+    "original_pdf_page_citations_available": false
+  },
+  "proposed_learning_outcomes": [
+    {
+      "code": "K1",
+      "text": "Explain the relationship among perception, localization, mapping, planning and control in autonomous navigation.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "retrieval_allowed": false
+    },
+    {
+      "code": "K2",
+      "text": "Describe the purpose of a simulated vehicle and a Python/PyBullet development workflow.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "retrieval_allowed": false
+    },
+    {
+      "code": "S1",
+      "text": "Implement and test basic robotic navigation components in Python-based simulation.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "retrieval_allowed": false
+    },
+    {
+      "code": "S2",
+      "text": "Integrate perception, localization, mapping, planning and control into an incremental project.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "retrieval_allowed": false
+    },
+    {
+      "code": "C1",
+      "text": "Evaluate a simulated autonomous navigation system using repeatable scenarios.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "retrieval_allowed": false
+    },
+    {
+      "code": "C2",
+      "text": "Communicate implementation decisions and limitations in a project demonstration.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "retrieval_allowed": false
+    }
+  ],
+  "proposed_weekly_schedule": [
+    {
+      "week": 1,
+      "topic": "Introduction to robotics in AI and Data Science; autonomous navigation system overview.",
+      "suggested_project_checkpoint": "Scope and define the simulated vehicle project.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 2,
+      "topic": "Python/PyBullet simulation environment and simulated vehicle workflow.",
+      "suggested_project_checkpoint": "Prepare an initial runnable simulation.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 3,
+      "topic": "Perception: interpreting simulated environmental observations.",
+      "suggested_project_checkpoint": "Prototype a perception input/output pipeline.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 4,
+      "topic": "Perception: using observations for navigation decisions.",
+      "suggested_project_checkpoint": "Test perception under varied simulated conditions.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 5,
+      "topic": "Localization: estimating a vehicle's position in the environment.",
+      "suggested_project_checkpoint": "Define and test a location-estimation interface.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 6,
+      "topic": "Localization: estimate updates and consistency checks.",
+      "suggested_project_checkpoint": "Connect perception results to localization.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 7,
+      "topic": "Mapping: represent the surroundings for navigation.",
+      "suggested_project_checkpoint": "Develop a simple environment-map representation.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 8,
+      "topic": "Integration checkpoint: perception, localization and mapping.",
+      "suggested_project_checkpoint": "Demonstrate the first integrated prototype; no exam is implied.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 9,
+      "topic": "Planning: selecting a route toward a goal in a mapped environment.",
+      "suggested_project_checkpoint": "Develop a route-planning interface and test cases.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 10,
+      "topic": "Planning: obstacle-aware route selection and replanning.",
+      "suggested_project_checkpoint": "Test planner responses to simulated changes.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 11,
+      "topic": "Control: translating the route into simulated vehicle actions.",
+      "suggested_project_checkpoint": "Build a basic movement-control interface.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 12,
+      "topic": "Control: feedback and tracking desired behavior.",
+      "suggested_project_checkpoint": "Tune and evaluate vehicle behavior in simulation.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 13,
+      "topic": "System integration: perception → localization → mapping → planning → control.",
+      "suggested_project_checkpoint": "Join the subsystems into an end-to-end pipeline.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 14,
+      "topic": "Autonomous navigation test scenarios and fault analysis.",
+      "suggested_project_checkpoint": "Test failures, unexpected observations and safe navigation.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 15,
+      "topic": "Project demonstration and review of the integrated navigation system.",
+      "suggested_project_checkpoint": "Present a full simulated navigation demonstration.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    },
+    {
+      "week": 16,
+      "topic": "Consolidation, project reflection and final technical documentation.",
+      "suggested_project_checkpoint": "Summarize design choices and observed limitations; not an official final exam.",
+      "source_status": "editorial_proposal_not_university_approved",
+      "original_source_page": null,
+      "retrieval_allowed": false
+    }
+  ],
+  "historical_assessment_by_learning_style": null,
+  "additional_alignment": {
+    "source_study_plan_differs_from_project_plan": null,
+    "source_course_id_matches_canonical": null,
+    "source_to_project_identity_review_status": "no_official_document_provided",
+    "source_to_project_content_equivalence": "not_verifiable",
+    "source_pdf_page_mapping_available": false,
+    "review_status": "draft_requires_instructor_verification",
+    "faculty_repo_link_missing": true,
+    "no_official_weekly_schedule": true,
+    "no_official_learning_outcomes": true,
+    "no_official_assessment_weights": true,
+    "source_confirmed_components": [
+      "perception",
+      "localization",
+      "mapping",
+      "planning",
+      "control",
+      "Python",
+      "PyBullet",
+      "incremental simulated-vehicle autonomous navigation project"
+    ]
+  },
+  "excluded_from_rag": [
+    "Section 01 identity/prerequisite",
+    "Section 03 proposed outcomes",
+    "Section 04 proposed 16-week schedule",
+    "Section 05 no confirmed grading",
+    "Section 06 proposed milestones",
+    "Section 07 unsupplied references",
+    "Section 08 rules/retrieval boundary",
+    "Any claim the source is university-issued"
+  ],
+  "review_notes": [
+    "No original university syllabus supplied, thus there is no physical page reference and no original PDF checksum.",
+    "The user description is quoted in section 02 and hashed as text; its digest is not misrepresented as a PDF SHA-256.",
+    "The faculty GitHub repository was mentioned but its URL was not included; no unverified GitHub repository content was included.",
+    "Proposed schedule and outcomes are instructional editorial suggestions, not official curriculum.",
+    "The only approved direct prerequisite is 0142443, from the project Core plan."
+  ],
+  "git_status": "files_created_locally_no_commit_push_or_merge"
+}

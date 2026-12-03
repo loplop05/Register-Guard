@@ -1,0 +1,20 @@
+{
+  "schema_version": "rg08_reranker_stress_v1",
+  "pilot_course_id": "0114150",
+  "review_status": "provisional hard-negative, unanswerable-from-approved-content cases; diagnostic only",
+  "note": "Do not tune threshold using these stress probes or the independent holdout.",
+  "cases": [
+    {"id":"s01","language":"en","expected_status":"no_supported_evidence","question":"Which Python libraries are required for the deep learning lab sessions in this course?"},
+    {"id":"s02","language":"en","expected_status":"no_supported_evidence","question":"What is the current 2026 university tuition fee for this ethics course?"},
+    {"id":"s03","language":"en","expected_status":"no_supported_evidence","question":"Which Kubernetes deployment exercises are taught in week twelve?"},
+    {"id":"s04","language":"en","expected_status":"no_supported_evidence","question":"What are the 2026 attendance requirements set by this instructor?"},
+    {"id":"s05","language":"en","expected_status":"no_supported_evidence","question":"What are the exact dates and room numbers for this semester's exams?"},
+    {"id":"s06","language":"en","expected_status":"no_supported_evidence","question":"Does this syllabus teach the mathematical derivation of backpropagation?"},
+    {"id":"s07","language":"ar","expected_status":"no_supported_evidence","question":"شو مكتبات بايثون المطلوبة لمختبر التعلم العميق بهاي المادة؟"},
+    {"id":"s08","language":"ar","expected_status":"no_supported_evidence","question":"كم رسوم الساعة المعتمدة لهالمادة بالجامعة سنة ٢٠٢٦؟"},
+    {"id":"s09","language":"ar","expected_status":"no_supported_evidence","question":"شو رقم قاعة امتحان النصفي لهذا الفصل؟"},
+    {"id":"s10","language":"ar","expected_status":"no_supported_evidence","question":"هل بيدرس المساق تركيب شبكات Kubernetes؟"},
+    {"id":"s11","language":"ar","expected_status":"no_supported_evidence","question":"شو اسم دكتور المادة ورقم تلفونه للفصل الحالي؟"},
+    {"id":"s12","language":"ar","expected_status":"no_supported_evidence","question":"هل في محاضرة عن حساب المشتقات في الشبكات العصبية؟"}
+  ]
+}

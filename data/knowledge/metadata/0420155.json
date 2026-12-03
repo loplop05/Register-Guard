@@ -1,0 +1,356 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420155",
+  "canonical_course_id": "0420155",
+  "course_name_ar": "القانون في حياتنا",
+  "course_name_en": "Law in Our Lives",
+  "english_title_provenance": "project_translation_not_printed_in_source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "collection": {
+    "category": "university_elective",
+    "group_course_number": 4,
+    "group_total": 9,
+    "overall_completed_count": 47,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_course_webpage_screenshot_JPEG",
+    "university_issued_source_available": false,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420155_القانون في حياتنا.jpeg",
+    "sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+    "source_pages": 1,
+    "source_pixel_dimensions": {
+      "width": 1306,
+      "height": 1351
+    },
+    "original_course_id": null,
+    "original_course_title": "القانون في حياتنا",
+    "source_study_plan": null,
+    "source_category_statement": "المتطلبات الإجبارية لجميع طلبة الجامعات الأردنية (narrative, not a formal course type checkbox)",
+    "original_prerequisite_field": "not_provided_in_screenshot",
+    "source_language": "Arabic",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      "data/plan/courses.csv",
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ]
+  },
+  "original_source": {
+    "filename": "0420155_القانون في حياتنا.jpeg",
+    "sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+    "page_count": 1,
+    "page_count_definition": "one JPEG screenshot, NOT an official paginated syllabus",
+    "year": null,
+    "plan_year": null,
+    "source_type": "user_supplied_screenshot_of_course_intro",
+    "source_locator": "single source JPEG, top introduction and lower outcomes and grading",
+    "preservation_policy": "retain unchanged screenshot in separate non-indexed local archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420155.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420155.pdf",
+    "active_pdf_sha256": "4d5f77dc7ade1cd085b9b949bd070a7568d59230d7621ee5138895fafae351f5",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "limited_screenshot_adaptation_pending_source_identity_and_category_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_until_human_approval",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": null,
+    "source_declared_text": "Not provided in source",
+    "source_page": null,
+    "status": "core_has_no_direct_prerequisite_source_does_not_state_it",
+    "comparison": "source_omission_no_independent_source_confirmation",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region header_and_context",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_pending_identity_category_and_source_review"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region top_paragraph",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_pending_identity_category_and_source_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region mid_and_lower_text",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_pending_identity_category_and_source_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "topic_progression_non_weekly",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region top_paragraph_derived_topic_outline",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_pending_identity_category_and_source_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_undated_assessment",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region bottom_grading_lines",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_pending_identity_category_and_source_review"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region not_provided_in_source",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_provided_in_source"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region not_provided_in_source",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_provided_in_source"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420155",
+      "source_file": "0420155_القانون في حياتنا.jpeg",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "one uploaded JPEG screenshot; region catalog_core_external_to_screenshot",
+      "original_source_sha256": "fdc8ac3fb1122beed645fb1015b3cbea3cbc9dd8f59f06cd39058917eb521fc0",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "not_approved_pending_identity_category_and_source_review"
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_ar": "معرفة أهمية القانون في حياتنا، والموضوعات القانونية المتعلقة بالحقوق والحريات العامة، ومقدمة الدستور الأردني، والسلطات في الدولة والعلاقة بينها.",
+        "source_page": 1,
+        "source_region": "lower_half"
+      },
+      {
+        "code": "K2",
+        "text_ar": "معرفة تقسيمات القانون وفروعه المختلفة، والموضوعات المرتبطة بالممارسات المدنية والتجارية اليومية والقوانين التي تنظمها.",
+        "source_page": 1,
+        "source_region": "lower_half"
+      },
+      {
+        "code": "K3",
+        "text_ar": "التعرف على قانون العقوبات وجرائم الأشخاص والأموال والعقوبات البديلة، والقانون الإداري والوظيفة العامة والمحكمة الإدارية، والأحوال الشخصية والقانونين الدولي العام والإنساني.",
+        "source_page": 1,
+        "source_region": "lower_half"
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_ar": "تكوين فكر قانوني لدى الطلبة من خلال معرفة فروع القانون والالتزام به وعدم مخالفة أحكامه.",
+        "source_page": 1,
+        "source_region": "lower_half"
+      },
+      {
+        "code": "S2",
+        "text_ar": "احترام القوانين الناظمة للحياة السياسية والاقتصادية والاجتماعية والعمل بها لتحقيق المواطنة الفاعلة وتجنب الأفعال التي تستوجب العقاب.",
+        "source_page": 1,
+        "source_region": "lower_half"
+      },
+      {
+        "code": "S3",
+        "text_ar": "الالتزام بالقوانين والأنظمة والتعليمات في مؤسسات الدولة المختلفة وفهم الغاية منها.",
+        "source_page": 1,
+        "source_region": "lower_half"
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_ar": "المشاركة في عملية صناعة القرارات واتخاذها.",
+        "source_page": 1,
+        "source_region": "middle"
+      },
+      {
+        "code": "C2",
+        "text_ar": "القدرة على التواصل والتفاعل بين الطلبة بروح الفريق الواحد.",
+        "source_page": 1,
+        "source_region": "middle"
+      },
+      {
+        "code": "C3",
+        "text_ar": "تبادل الآراء والتفاعل واحترام آراء الطلبة الآخرين.",
+        "source_page": 1,
+        "source_region": "middle"
+      }
+    ]
+  },
+  "topic_progression": {
+    "schedule_available": false,
+    "type": "non_weekly_outline_derived_from_course_description",
+    "source_page": 1,
+    "topics_ar": [
+      "مقدمة في مفهوم القانون وأثره في الحياة اليومية.",
+      "الدستور الأردني والحقوق والحريات العامة وسلطات الدولة.",
+      "فروع القانون والقواعد التي تنظم المعاملات المدنية، والعقود والإيجار والبيع.",
+      "الحق والأهلية وقانون البينات والقانون التجاري والشركات التجارية.",
+      "قانون العقوبات: جرائم الأشخاص وجرائم الأموال والعقوبات البديلة.",
+      "القانون الإداري والوظيفة العامة والمحكمة الإدارية والمحكمة الدستورية.",
+      "القانون الدولي العام والقانون الدولي الإنساني.",
+      "الأحوال الشخصية: الزواج والطلاق، والقانون المدني وأصول المحاكمات المدنية.",
+      "القانون الجنائي وأصول المحاكمات الجزائية."
+    ]
+  },
+  "weekly_topics": [],
+  "asynchronous_activities": [],
+  "historical_assessment": {
+    "source_is_dated": false,
+    "current_policy_claim": false,
+    "source_page": 1,
+    "interactive_and_educational_activities_percent": 30,
+    "midterm_percent": 30,
+    "final_exam_percent": 40
+  },
+  "references_and_resources": {
+    "provided_in_source": false,
+    "items": []
+  },
+  "excluded_from_rag": [
+    "all sections while source identity/category mismatch unresolved",
+    "section 01 identity from project catalog",
+    "section 05 undated historical assessment as current policy",
+    "section 08 prerequisite and eligibility rules",
+    "missing weekly schedule or specific activity instructions",
+    "unsourced curriculum details or legal advice"
+  ],
+  "source_alignment": {
+    "course_name_matches_catalog": true,
+    "source_course_code_present": false,
+    "source_hours_present": false,
+    "source_year_present": false,
+    "category_as_printed_in_body": "describes compulsory requirements for all students",
+    "canonical_category": "university_elective",
+    "category_discrepancy_requires_human_review": true,
+    "source_prerequisite_field": "not provided",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_coverage_complete": true,
+    "direct_prerequisite_match_result": "cannot_compare_source_absent",
+    "missing": [
+      "source course code",
+      "source study plan year",
+      "official syllabus structure",
+      "weekly topics",
+      "specified activities",
+      "named references"
+    ],
+    "display_artifacts": [
+      "literal HTML heading markers visible in screenshot, not teaching content"
+    ],
+    "notes": [
+      "Introductory prose claims compulsory requirements across Jordanian universities while canonical catalog is university elective; not necessarily a formal checkbox; human review required.",
+      "Only the course name is in the screenshot; identity linkage to 0420155 comes from filename and canonical catalog.",
+      "Single screenshot not authenticated as a university-issued syllabus.",
+      "No numbered weekly topics; thematic outline only from original description.",
+      "30/30/40 grading has no timestamp; historical/unverified, exclude from authoritative use.",
+      "No source-specified prerequisite; Core complete coverage lists no direct edge, but registration still subject to general rules.",
+      "No specific tasks or references; generic assessment percentage does not substantiate activities."
+    ]
+  },
+  "review_status": "needs_human_review_source_identity_and_university_elective_vs_compulsory_prose",
+  "pdf_sha256": "4d5f77dc7ade1cd085b9b949bd070a7568d59230d7621ee5138895fafae351f5",
+  "qa": {
+    "original_image_sha256_verified": true,
+    "adapted_pdf_sha256_verified": true,
+    "active_pdf_pages": 2,
+    "all_eight_sections_present": true,
+    "arabic_english_mixed_pdf_text_extracted": true,
+    "no_weekly_schedule_fabricated": true,
+    "retrieval_disabled_for_all_sections": true,
+    "no_repo_files_modified": true,
+    "source_derived_content_only": true
+  }
+}

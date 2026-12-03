@@ -1,0 +1,162 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142230",
+  "course_name_ar": "أساسيات علم البيانات",
+  "course_name_en": "Introduction to Data Science",
+  "credit_hours": 3,
+  "catalog_category": "major_family_required",
+  "source": {
+    "original_filename": "0142230_أساسيات علم البيانات.pdf",
+    "sha256": "e1466cf253d368f65dea7f0f1d66085b6e801704a969935108b40b49faf883b0",
+    "source_type": "university_course_plan",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": "2024/2025",
+    "source_academic_year": "2024/2025",
+    "source_semester": null,
+    "source_document_production": null,
+    "source_revision_date": null,
+    "original_course_id": "0142230",
+    "original_course_name": "Introduction to Data Science",
+    "original_course_category": "elective_requirements_checked",
+    "original_prerequisite": "Probabilities and Statistics",
+    "original_prerequisite_course_id": null,
+    "physical_pdf_page_count": 4,
+    "pages_with_substantive_content": 4,
+    "text_language": "English with Arabic form headings",
+    "source_available": "Original university PDF kept separately outside active RAG corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142230.pdf",
+    "active_pdf_sha256": "911c1ffcb9002396fc3f1b25e98b32946fe1685583aa8df6d20d68f08abc5ace",
+    "label": "RegisterGuard - 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic overview is an editorial summary; other learning content is condensed from the supplied English-language document.",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [],
+    "source_declared_names": [
+      "Probabilities and Statistics"
+    ],
+    "source_course_id_missing": true,
+    "canonical_required_course_ids": [
+      "0101140"
+    ],
+    "canonical_required_course_names_ar": [
+      "إحصاء واحتمالات"
+    ],
+    "status": "source_name_only_numeric_id_unresolved",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core"
+  },
+  "additional_alignment": {
+    "source_study_plan_mismatch": true,
+    "source_plan": "2024/2025",
+    "canonical_plan": "2023/2024",
+    "source_category": "elective_requirements_checked",
+    "canonical_category": "major_family_required",
+    "category_mismatch": true,
+    "requires_project_content_review": true
+  },
+  "content_source_page_map": {
+    "identity": [
+      1
+    ],
+    "course_description": [
+      2
+    ],
+    "learning_outcomes": [
+      2
+    ],
+    "weekly_topics": [
+      3,
+      4
+    ],
+    "assessment": [
+      2,
+      3
+    ],
+    "activities": [
+      3,
+      4
+    ],
+    "learning_resources": [
+      2
+    ],
+    "academic_plan_and_prerequisite": [
+      1
+    ]
+  },
+  "rag_sections": [
+    {
+      "id": "02",
+      "title": "course_description",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "05",
+      "title": "assessment_snapshot",
+      "original_pages": [
+        2,
+        3
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "06",
+      "title": "activities",
+      "original_pages": [
+        3,
+        4
+      ],
+      "retrieval_allowed": true
+    },
+    {
+      "id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": false
+    },
+    {
+      "id": "08",
+      "title": "source_alignment",
+      "original_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "retrieval_allowed": false
+    }
+  ],
+  "review_status": "source_identified_with_plan_and_category_discrepancies",
+  "needs_additional_content_review": true,
+  "extraction_note": "PDF text layer is readable in English; some Arabic letter order in original form headers is imperfect. Citations use original physical pages.",
+  "canonical_course_id": "0142230"
+}

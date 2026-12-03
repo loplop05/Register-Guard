@@ -1,0 +1,750 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "syllabus_content_source",
+  "canonical_plan": "2023/2024",
+  "course_id": "0142443",
+  "canonical_course_id": "0142443",
+  "course_name_ar": "الرؤية الحاسوبية",
+  "course_name_en": "Computer Vision",
+  "credit_hours": 3,
+  "catalog_category": "major_required",
+  "collection": {
+    "category": "major_required",
+    "group_course_number": 8,
+    "group_total": 12,
+    "overall_completed_count": 19,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "original_filename": "0142443_الرؤية الحاسوبية.pdf",
+    "sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+    "source_type": "university_course_plan",
+    "university": "Al-Zaytoonah University of Jordan",
+    "source_study_plan": "2025/2026",
+    "original_course_id": "0135326",
+    "original_course_name": "Computer Vision",
+    "original_department": "Artificial Intelligence Department",
+    "original_course_category": "Mandatory University Requirement appears selected on source physical p.1",
+    "original_prerequisite": "blank / not provided in original source p.1",
+    "original_prerequisite_course_ids": [],
+    "physical_pdf_page_count": 5,
+    "printed_page_count": "1/5 through 5/5",
+    "source_language": "English educational content; university headings in Arabic and English",
+    "original_preservation": "Keep original unchanged outside indexed data/knowledge/raw, in Syllabus_Of_Courses source archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142443.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142443.pdf",
+    "active_pdf_sha256": "2d810c14868543cbfc9d1f3de018bc58ff2372c8b46d95ce39c23aafed989d7b",
+    "active_pdf_page_count": 3,
+    "label": "RegisterGuard — 2023/2024 Aligned Course Description (unofficial project adaptation)",
+    "not_official_syllabus": true,
+    "translation_policy": "Arabic editorial summary, not official university translation",
+    "retrieval_scope": "course_content_only",
+    "eligible_for_prerequisite_or_eligibility_retrieval": false,
+    "active_source_duplication": false,
+    "source_to_project_identity_provisional": true
+  },
+  "prerequisite_alignment": {
+    "source_declared_ids": [],
+    "source_declared_names": [],
+    "source_to_canonical_match_type": "no prerequisite printed; canonical requirement from project plan only",
+    "canonical_required_course_ids": [
+      "0142232"
+    ],
+    "canonical_required_course_names_ar": [
+      "التعلم الآلي"
+    ],
+    "canonical_required_course_names_en": [
+      "Machine Learning"
+    ],
+    "status": "source_field_blank_core_only_authority",
+    "rule_source": "data/plan/prerequisites.csv (feat/khaled-syllabus-rag), student_study_plan_p2|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "additional_alignment": {
+    "source_course_id_matches_canonical": false,
+    "source_course_name_corresponds_to_catalog": true,
+    "source_study_plan_differs_from_project_plan": true,
+    "source_course_category_matches_project": false,
+    "source_to_project_2023_2024_content_equivalence": "not_independently_verified",
+    "review_status": "provisional_identity_alignment",
+    "requires_manual_review_before_production_rag_ingestion": true,
+    "learning_outcome_count": 9,
+    "learning_outcome_groups": {
+      "Knowledge": 3,
+      "Skills": 3,
+      "Competences": 3
+    },
+    "face_to_face_week_count": 16,
+    "source_lectures_consistent_with_computer_vision": true,
+    "source_async_schedule_inconsistent_with_computer_vision": true,
+    "anomalous_async_schedule_source_pages": [
+      3,
+      4,
+      5
+    ],
+    "anomalous_async_activity_record_count": 16,
+    "anomalous_async_content_action": "retain_in_metadata_and_review_but_exclude_from_educational_retrieval",
+    "source_study_style": "Traditional learning checked on source p. 1"
+  },
+  "historical_assessment_by_learning_style": {
+    "fully_electronic": {
+      "pbl": 0,
+      "midterm": 30,
+      "participation": 0,
+      "asynchronous": 30,
+      "final": 40,
+      "sum_numeric_percent": 100
+    },
+    "blended": {
+      "pbl": 10,
+      "midterm": 30,
+      "participation": 10,
+      "asynchronous": 10,
+      "final": 40,
+      "sum_numeric_percent": 100
+    },
+    "traditional_theory": {
+      "pbl": 20,
+      "midterm": 20,
+      "participation": 10,
+      "asynchronous": 0,
+      "final": 50,
+      "sum_numeric_percent": 100
+    },
+    "traditional_practical": {
+      "pbl": 15,
+      "midterm": 30,
+      "participation": 10,
+      "asynchronous": 5,
+      "final": 40,
+      "sum_numeric_percent": 100
+    },
+    "current_grading_policy_authoritative": false
+  },
+  "content_source_page_map": {
+    "identity": [
+      1
+    ],
+    "course_description": [
+      1
+    ],
+    "learning_outcomes": [
+      2
+    ],
+    "weekly_topics": [
+      3
+    ],
+    "historical_assessment": [
+      2,
+      3
+    ],
+    "course_specific_laboratory_activities": [
+      1,
+      3
+    ],
+    "anomalous_asynchronous_activities": [
+      3,
+      4,
+      5
+    ],
+    "learning_resources": [
+      1,
+      2
+    ],
+    "academic_plan_and_prerequisite": [
+      1
+    ]
+  },
+  "weekly_schedule": {
+    "week_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "topics": [
+      {
+        "week": 1,
+        "lecture_topic": "Introduction to Computer Vision and image formation.",
+        "textbook_reference": "T1, chapters 1-2",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 2,
+        "lecture_topic": "Image processing: point operations and histograms.",
+        "textbook_reference": "T1, chapter 3; Lab 1",
+        "learning_style": "Lecture + Lab",
+        "original_source_page": 3
+      },
+      {
+        "week": 3,
+        "lecture_topic": "Image processing: spatial filtering (convolution).",
+        "textbook_reference": "T1, chapter 3; Lab 1",
+        "learning_style": "Lecture + Lab",
+        "original_source_page": 3
+      },
+      {
+        "week": 4,
+        "lecture_topic": "Image processing: frequency domain (Fourier transform).",
+        "textbook_reference": "T1, chapter 3; Lab 2",
+        "learning_style": "Lecture + Lab",
+        "original_source_page": 3
+      },
+      {
+        "week": 5,
+        "lecture_topic": "Edge detection: gradient-based (Sobel) and Laplacian.",
+        "textbook_reference": "T1, chapter 4; Lab 3",
+        "learning_style": "Lecture + Lab",
+        "original_source_page": 3
+      },
+      {
+        "week": 6,
+        "lecture_topic": "Edge detection: Canny edge detector.",
+        "textbook_reference": "T1, chapter 4; Lab 3",
+        "learning_style": "Lecture + Lab",
+        "original_source_page": 3
+      },
+      {
+        "week": 7,
+        "lecture_topic": "Boundary detection: Hough transform (lines and circles).",
+        "textbook_reference": "T1, chapter 4; Lab 4",
+        "learning_style": "Lecture + Lab",
+        "original_source_page": 3
+      },
+      {
+        "week": 8,
+        "lecture_topic": "Midterm exam.",
+        "textbook_reference": "Not provided in source",
+        "learning_style": "Exam",
+        "original_source_page": 3
+      },
+      {
+        "week": 9,
+        "lecture_topic": "Feature detection: SIFT scale-space and Difference of Gaussians (DoG).",
+        "textbook_reference": "T1, chapter 7",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 10,
+        "lecture_topic": "SIFT: keypoint localization and orientation.",
+        "textbook_reference": "T1, chapter 7",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 11,
+        "lecture_topic": "SIFT: descriptor construction and matching.",
+        "textbook_reference": "T1, chapter 7",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 12,
+        "lecture_topic": "Face detection: Haar features and integral images.",
+        "textbook_reference": "T2, chapter 14",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 13,
+        "lecture_topic": "Face detection: AdaBoost and attentional cascade.",
+        "textbook_reference": "T2, chapter 14",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 14,
+        "lecture_topic": "Object tracking: change detection and template matching.",
+        "textbook_reference": "T1, chapter 8",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 15,
+        "lecture_topic": "Object tracking: feature-based tracking.",
+        "textbook_reference": "T1, chapter 8",
+        "learning_style": "Lecture",
+        "original_source_page": 3
+      },
+      {
+        "week": 16,
+        "lecture_topic": "Final exam.",
+        "textbook_reference": "Not provided in source",
+        "learning_style": "Exam",
+        "original_source_page": 3
+      }
+    ]
+  },
+  "learning_outcomes": [
+    {
+      "code": "K1",
+      "group": "Knowledge",
+      "outcome": "Understand the fundamentals of image formation, representation, and processing.",
+      "program_outcome_code": "MK1, MK2",
+      "original_source_page": 2
+    },
+    {
+      "code": "K2",
+      "group": "Knowledge",
+      "outcome": "Explain edge detection, feature detection (SIFT), and boundary detection (Hough Transform).",
+      "program_outcome_code": "MK2",
+      "original_source_page": 2
+    },
+    {
+      "code": "K3",
+      "group": "Knowledge",
+      "outcome": "Describe modern object-detector architecture (Viola-Jones) and tracking systems.",
+      "program_outcome_code": "MK2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S1",
+      "group": "Skills",
+      "outcome": "Implement image filtering, transformation and analysis algorithms using Python and OpenCV.",
+      "program_outcome_code": "MS1, MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S2",
+      "group": "Skills",
+      "outcome": "Apply feature detection and description for image matching and object recognition.",
+      "program_outcome_code": "MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "S3",
+      "group": "Skills",
+      "outcome": "Design and implement face-detection and object-tracking systems for video streams.",
+      "program_outcome_code": "MS2",
+      "original_source_page": 2
+    },
+    {
+      "code": "C1",
+      "group": "Competences",
+      "outcome": "Analyze and evaluate performance of computer-vision algorithms for specific tasks.",
+      "program_outcome_code": "MC1, MC2",
+      "original_source_page": 2
+    },
+    {
+      "code": "C2",
+      "group": "Competences",
+      "outcome": "Integrate multiple computer-vision techniques into complete real-world applications.",
+      "program_outcome_code": "MC1, MC2",
+      "original_source_page": 2
+    },
+    {
+      "code": "C3",
+      "group": "Competences",
+      "outcome": "Select appropriate algorithms and parameters for a computer-vision problem using critical thinking.",
+      "program_outcome_code": "MC2",
+      "original_source_page": 2
+    }
+  ],
+  "practical_activities": [
+    {
+      "lab": 1,
+      "topic": "Image processing foundations, point operations, histograms and spatial filtering",
+      "weeks": [
+        2,
+        3
+      ],
+      "original_source_pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "lab": 2,
+      "topic": "Fourier transform and frequency-domain image analysis",
+      "weeks": [
+        4
+      ],
+      "original_source_pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "lab": 3,
+      "topic": "Sobel, Laplacian and Canny edge detection",
+      "weeks": [
+        5,
+        6
+      ],
+      "original_source_pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "lab": 4,
+      "topic": "Hough transform line and circle detection",
+      "weeks": [
+        7
+      ],
+      "original_source_pages": [
+        1,
+        3
+      ]
+    }
+  ],
+  "excluded_anomalous_original_asynchronous_activities": [
+    {
+      "week": 1,
+      "activity_summary": "Introduction to Robotics; watch robot-applications video and take quiz",
+      "original_source_pages": [
+        3,
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 2,
+      "activity_summary": "Environment setup: Conda, PyBullet and OpenCV",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 3,
+      "activity_summary": "Object detection: color spaces and thresholding",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 4,
+      "activity_summary": "Color-based object detection laboratory",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 5,
+      "activity_summary": "Localization: odometry calculation",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 6,
+      "activity_summary": "Odometry-based localization implementation",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 7,
+      "activity_summary": "Project proposal and scope",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 8,
+      "activity_summary": "Mapping laboratory: create occupancy grid",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 9,
+      "activity_summary": "Path planning: A* algorithm",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 10,
+      "activity_summary": "Project progress report 1",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 11,
+      "activity_summary": "Motion planning: trajectory generation",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 12,
+      "activity_summary": "Project progress report 2: integration testing",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 13,
+      "activity_summary": "Control laboratory: PID theory",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 14,
+      "activity_summary": "Project final implementation",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 15,
+      "activity_summary": "Project presentation and demonstration",
+      "original_source_pages": [
+        4
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    },
+    {
+      "week": 16,
+      "activity_summary": "Final paper exam",
+      "original_source_pages": [
+        5
+      ],
+      "reason": "separate source asynchronous table appears derived from robotics rather than Computer Vision",
+      "retrieval_allowed": false
+    }
+  ],
+  "rag_sections": [
+    {
+      "id": "01",
+      "section_id": "01",
+      "title": "identity_and_source_provenance",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": false,
+      "candidate_for_rag_after_manual_identity_review": false,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "02",
+      "section_id": "02",
+      "title": "course_description",
+      "original_pages": [
+        1
+      ],
+      "retrieval_allowed": true,
+      "candidate_for_rag_after_manual_identity_review": true,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        1
+      ]
+    },
+    {
+      "id": "03",
+      "section_id": "03",
+      "title": "learning_outcomes",
+      "original_pages": [
+        2
+      ],
+      "retrieval_allowed": true,
+      "candidate_for_rag_after_manual_identity_review": true,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        2
+      ]
+    },
+    {
+      "id": "04",
+      "section_id": "04",
+      "title": "weekly_topics",
+      "original_pages": [
+        3
+      ],
+      "retrieval_allowed": true,
+      "candidate_for_rag_after_manual_identity_review": true,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        3
+      ]
+    },
+    {
+      "id": "05",
+      "section_id": "05",
+      "title": "historical_assessment",
+      "original_pages": [
+        2,
+        3
+      ],
+      "retrieval_allowed": false,
+      "candidate_for_rag_after_manual_identity_review": false,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "06",
+      "section_id": "06",
+      "title": "practical_activities",
+      "original_pages": [
+        1,
+        3
+      ],
+      "retrieval_allowed": true,
+      "candidate_for_rag_after_manual_identity_review": true,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "07",
+      "section_id": "07",
+      "title": "learning_resources",
+      "original_pages": [
+        1,
+        2
+      ],
+      "retrieval_allowed": false,
+      "candidate_for_rag_after_manual_identity_review": false,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "08",
+      "section_id": "08",
+      "title": "alignment_and_usage_notes",
+      "original_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "retrieval_allowed": false,
+      "candidate_for_rag_after_manual_identity_review": false,
+      "citation_source_file": "0142443_الرؤية الحاسوبية.pdf",
+      "citation_original_sha256": "b35a6424c38a2812489ee5fa91a36ecb5fb857916ce0a61049fc43df9d647aad",
+      "citation_course_id": "0142443",
+      "citation_original_page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "citation_required_fields": [
+    "source_file",
+    "source_page",
+    "canonical_course_id",
+    "section_id",
+    "original_source.sha256"
+  ],
+  "retrieval_policy": {
+    "allow_content_sections_after_manual_approval": [
+      "02",
+      "03",
+      "04",
+      "06"
+    ],
+    "never_index_sections": [
+      "01",
+      "08"
+    ],
+    "exclude_by_default": [
+      "05",
+      "07"
+    ],
+    "exclude_source_activities": [
+      "source_asynchronous_table_physical_pages_3_to_5"
+    ],
+    "core_registration_questions_excluded": true,
+    "production_ingestion_blocked_pending_identity_and_syllabus_equivalence_review": true,
+    "production_ingestion_blocked_pending_async_table_conflict_review": true,
+    "do_not_index_source_pdf_separately": true
+  },
+  "source_alignment": {
+    "status": "provisional_identity_alignment_and_source_activity_content_conflict",
+    "identity_status": "source ID 0135326 vs canonical 0142443; crosswalk unverified",
+    "course_title_status": "Computer Vision title and face-to-face lecture topics correspond to canonical subject",
+    "prerequisite_status": "source prerequisite blank; only approved rule 0142443 -> 0142232 comes from project catalog",
+    "category_status": "Mandatory University Requirement appears checked, differs from project major_required",
+    "assessment_status": "historical four columns all sum to 100%; traditional learning checked p.1",
+    "activity_status": "source asynchronous schedule has robotics/odometry/path-planning/control content, excluded",
+    "readiness": "prepared_for_internal_review_only_not_production_ingestion"
+  },
+  "qa": {
+    "all_16_face_to_face_weeks_preserved": true,
+    "all_9_nonblank_outcomes_preserved": true,
+    "all_16_anomalous_source_async_entries_flagged_and_excluded": true,
+    "original_physical_page_references": true,
+    "original_sha256_stored": true,
+    "pdf_extractable": true,
+    "rules_unchanged": true,
+    "git_commit_or_push_performed": false
+  }
+}

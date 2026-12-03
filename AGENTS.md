@@ -1,4 +1,4 @@
-# RegisterGuard â€” Codex Working Rules
+# RegisterGuard - Codex Working Rules
 
 Read `AMMAR_CODEX_ROADMAP.md` at the start of every task. It is the project task list, branch guide, merge checklist, and change log. If it is missing, tell Ammar before editing code.
 
@@ -12,7 +12,7 @@ Build a small, reliable course eligibility advisor for a reviewed Al-Zaytoonah U
 2. State the active branch, task ID, files you plan to edit, current related branch/PR changes, risks, and a small plan. Never assume an old branch report is still current.
 3. Work on **one approved task at a time**, in a feature branch. Do not edit `main` directly. Do not modify a teammate's branch, files, or history. Do not auto-commit, push, merge, rebase, reset, or force-push without Ammar's explicit permission.
 4. **Keep code simple:** Python 3.11, clear names, short functions, basic English README/comments, and only needed dependencies. Explain *why* tricky logic exists, not every line. Avoid introducing Docker, a server, a database, vector DB, or extra frameworks without an agreed need.
-5. Respect ownership: Ammar owns `app.py`, `src/contracts.py`, `src/core/**`, shared root configuration and (after team confirmation) `src/ui/**`; Khaled owns `src/knowledge/**`, `data/plan/**`, `data/knowledge/**`; Abdullah owns `src/agent/**`; Rakan owns `tests/**`, `data/demo/**`; Mohammad owns `docs/**`. Root roadmap and AGENTS are Ammar-owned. UI ownership is **pending confirmation** with Mohammad. If a change crosses ownership, report it and request coordination rather than editing.
+5. Respect ownership: Ammar owns the future web entrypoint, `src/contracts.py`, `src/core/**`, and shared root configuration; Khaled owns `src/knowledge/**`, `data/plan/**`, `data/knowledge/**`; Abdullah owns `src/agent/**`; testing is shared by Khaled, Ammar, and Abdullah in `tests/**` and `data/demo/**`; documentation is coordinated with Ammar and is not product code. Root roadmap and AGENTS are Ammar-owned. Future UI ownership is **pending confirmation** with Mohammad. If a change crosses ownership, report it and request coordination rather than editing.
 6. **Safety rules:** only the deterministic Python core sets course status; the agent and RAG only coordinate/explain. Unverified, ambiguous, unknown, or incomplete rules must never become `eligible`. Course codes are seven-character strings (leading zeros matter). Do not treat blank prerequisite cells as proof that there are no prerequisites. The pilot catalog and screenshots are not verified policy. Use synthetic student data only.
 7. Run the smallest relevant tests and `python -m pytest -q` when available. If tests are missing, fail, or cannot run, say so clearly. Do not claim something works without evidence.
 8. **After every task:** show a plain-English report: what changed, why, files changed, tests and exact outcomes, effect on other modules, branch comparison, merge recommendation, and next task. Update the task checkbox/status and append a dated entry to the change log section of `AMMAR_CODEX_ROADMAP.md`. Never mark tests passed or PR merged unless verified.
@@ -21,7 +21,7 @@ Build a small, reliable course eligibility advisor for a reviewed Al-Zaytoonah U
 
 ## Your teaching role
 
-After each task, teach Ammar in basic English: **what**, **why**, **input â†’ processing â†’ output**, **how to test**, **how it connects to teammates**, and **what to do next**. Do not bury the explanation in heavy technical language.
+After each task, teach Ammar in basic English: **what**, **why**, **input -> processing -> output**, **how to test**, **how it connects to teammates**, and **what to do next**. Do not bury the explanation in heavy technical language.
 
 ## Important limit
 

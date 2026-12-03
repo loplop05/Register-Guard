@@ -1,0 +1,459 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420002",
+  "canonical_course_id": "0420002",
+  "course_name_ar": "اللغة الإنجليزية الاستدراكية",
+  "course_name_en": "English 99",
+  "english_title_provenance": "source printed English 99; canonical Arabic title from data/plan/courses.csv",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "remedial",
+  "collection": {
+    "category": "remedial",
+    "group_course_number": 3,
+    "group_total": 3,
+    "overall_completed_count": 34,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_legacy_word_doc",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+    "sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+    "source_study_plan": "2023/2024",
+    "printed_plan_year_literal": "2023/2024",
+    "source_study_plan_year_field": "Study plan No. = 2023/2024 (source DOC page 1)",
+    "original_course_id": "0420002",
+    "original_course_name_en": "English 99",
+    "original_source_program": "English Language",
+    "original_source_department": "Department of Basic Sciences",
+    "original_faculty": "Faculty of Arts",
+    "original_source_category_literal": "MANDATORY UNIVERSITY REQUIREMENT checked on original page 1",
+    "physical_rendered_page_count": 5,
+    "source_language": "English (bilingual Arabic/English university header)",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p2",
+        "claims": [
+          "canonical course 0420002, Arabic title, 3 hours, remedial category, reviewed prerequisite coverage"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "0420123 requires 0420002; no direct prerequisite edge for 0420002"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "English placement score ranges, remedial waivers, degree-credit policy, Core-owned eligibility"
+        ]
+      },
+      {
+        "path": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+        "source_ref": "user_supplied_legacy_word_sha256:7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+        "claims": [
+          "source identity and description p1",
+          "outcomes and assessment p2-3",
+          "weekly topics p3-4",
+          "asynchronous activities p4-5",
+          "references p1-2"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+    "sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+    "page_count": 5,
+    "year": "2023/2024",
+    "plan_year": "2023/2024",
+    "source_type": "legacy Microsoft Word .doc user-supplied; rendered with LibreOffice to confirm five source page labels",
+    "source_locator": "original DOC rendered PDF physical pages 1-5",
+    "preservation_policy": "retain original DOC unchanged in a separate non-indexed archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420002.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420002.pdf",
+    "active_pdf_sha256": "cdfe175aba601e241ff34f15cc646ac77fe85177b5de76c4027771c26d2f24aa",
+    "active_pdf_page_count": 4,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard 0420002 project adaptation; not a university-issued syllabus",
+    "adaptation_status": "source_content_adapted_name_and_category_review_required",
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_review",
+    "ingestion_approved": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": null,
+    "source_declared_text": "blank prerequisite line on original p1",
+    "source_page": 1,
+    "status": "source_blank_and_no_canonical_direct_edges",
+    "comparison": "no_direct_prerequisite_conflict",
+    "direct_prerequisite_coverage_complete": true,
+    "downstream_course_ids_requiring_this_course": [
+      "0420123"
+    ],
+    "rule_source": "data/plan/prerequisites.csv; 2023/2024 project study plan",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "downstream_course_ids_requiring_this_course": [
+      "0420123"
+    ],
+    "english_placement_exam_special_case": {
+      "exam": "english",
+      "remedial_course_id": "0420002",
+      "following_course_id": "0420123",
+      "score_ranges": [
+        {
+          "min": 0,
+          "max": 49,
+          "rule": "must_take_and_pass_remedial_course"
+        },
+        {
+          "min": 50,
+          "max": 79,
+          "rule": "remedial_waived_following_course_can_be_taken"
+        },
+        {
+          "min": 80,
+          "max": 100,
+          "rule": "remedial_and_following_course_waived"
+        }
+      ],
+      "passed_remedial_unlocks_following_course": true,
+      "exempted_following_course_satisfies_later_prerequisites": true,
+      "score_80_plus_degree_credit_award": "not_specified_for_project",
+      "remedial_credits_excluded_from_133_degree_hours": true,
+      "source": "data/plan/academic_rules.json -> placement_exams",
+      "never_answer_registration_with_rag": true
+    },
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC converted to PDF pages 1",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC converted to PDF pages 1",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original DOC converted to PDF pages 2",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        3,
+        4
+      ],
+      "source_page": 3,
+      "source_locator": "original DOC converted to PDF pages 3,4",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original DOC converted to PDF pages 2,3",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical_assessment_not_current_policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        4,
+        5
+      ],
+      "source_page": 4,
+      "source_locator": "original DOC converted to PDF pages 4,5",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC converted to PDF pages 1,2",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "historical_sources_only_after_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "alignment_and_usage_notes",
+      "canonical_course_id": "0420002",
+      "source_file": "0420002_اللغة اإلنجليزية االستدراكية.doc",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC converted to PDF pages 1,2,3,4,5",
+      "original_source_sha256": "7be15bdee3621869430b38ade4059ef5a17f96e89e0aa1274a91c59dbd01e588",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_core_only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3
+    ],
+    "6": [
+      3
+    ],
+    "7": [
+      3
+    ],
+    "8": [
+      3
+    ],
+    "9": [
+      3
+    ],
+    "10": [
+      3
+    ],
+    "11": [
+      3
+    ],
+    "12": [
+      3
+    ],
+    "13": [
+      4
+    ],
+    "14": [
+      4
+    ],
+    "15": [
+      4
+    ],
+    "16": [
+      4
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      4
+    ],
+    "2": [
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      4
+    ],
+    "6": [
+      4
+    ],
+    "7": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4
+    ],
+    "10": [
+      4
+    ],
+    "11": [
+      4
+    ],
+    "12": [
+      4,
+      5
+    ],
+    "13": [
+      5
+    ],
+    "14": [
+      5
+    ],
+    "15": [
+      5
+    ],
+    "16": [
+      5
+    ]
+  },
+  "excluded_from_rag": [
+    "Identity and provenance section 01",
+    "Historical grading section 05",
+    "Core alignment, prerequisites, and placement/exemptions section 08",
+    "Faculty details, instructor contact, group times, enrolment counts, transient delivery schedule",
+    "Unrelated masters-degree grading note",
+    "Original source document as duplicate active index"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": "alias_or_semantic_match_pending_review",
+    "source_credits_match": true,
+    "source_original_study_plan_year": "2023/2024",
+    "canonical_plan_year": "2023/2024",
+    "year_comparison": "matched",
+    "source_category_as_printed": "Mandatory University Requirement (checked)",
+    "canonical_category": "remedial",
+    "category_comparison": "source_university_required_vs_canonical_remedial; human review required",
+    "source_name_as_printed": "English 99",
+    "canonical_title_ar": "اللغة الإنجليزية الاستدراكية",
+    "source_prerequisite_claim": "blank line (source p1)",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_comparison": "no direct edges in canonical reviewed plan; blank source does not prove unrestricted eligibility",
+    "downstream_edges": [
+      "0420123 -> 0420002"
+    ],
+    "special_placement_rules_separate_from_prerequisites": true,
+    "source_original_program": "Department of Basic Sciences; English Language; Faculty of Arts",
+    "canonical_project_program": "AI specialization",
+    "cross_program_course_content_equivalence": "provisional; identity match by course code and year, naming/category require approval",
+    "historical_assessment": {
+      "mode": "blended-learning column (only populated source assessment column)",
+      "midterm_percent": 30,
+      "participation_percent": 0,
+      "asynchronous_activities_percent": 20,
+      "final_exam_percent": 50,
+      "source_pages": [
+        2,
+        3
+      ]
+    },
+    "notes": [
+      "Source title English 99 is not identical to canonical Arabic title; expected remedial-semantic match requires human verification.",
+      "Original source course-type checkbox indicates mandatory university requirement, while canonical category is remedial.",
+      "Original source and project study plan both state 2023/2024.",
+      "Original source p3 contains an unrelated master's degree grading note; this is not applied to undergraduate English 99.",
+      "DOC p4 week 10 asynchronous activity text has table wrap/repetition; conservatively normalized to fill-in-the-blanks exercise.",
+      "The course has 16 weekly teaching-topic entries and asynchronous-activity entries; course descriptions and historical grading are not current policies.",
+      "No specific English placement exemption degree-credit award is defined in project rules.",
+      "Teacher identification and section meeting information excluded from adaptation."
+    ]
+  },
+  "review_status": "needs_human_review_source_title_and_category",
+  "pdf_sha256": "cdfe175aba601e241ff34f15cc646ac77fe85177b5de76c4027771c26d2f24aa",
+  "qa": {
+    "original_sha256_recorded": true,
+    "pdf_sha256_verified": true,
+    "pdf_pages": 4,
+    "source_rendered_pages": 5,
+    "sections_in_order": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08"
+    ],
+    "weekly_source_rows": 16,
+    "asynchronous_source_rows": 16,
+    "source_original_preserved": true,
+    "markdown_pdf_json_shared_hashes": true,
+    "ready_for_local_review": true,
+    "approved_for_rag_ingestion": false
+  }
+}

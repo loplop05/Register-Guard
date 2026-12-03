@@ -1,0 +1,258 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "project_only_course_profile_with_unverified_student_note_no_official_syllabus",
+  "course_id": "0142491",
+  "canonical_course_id": "0142491",
+  "course_name_ar": "منهجية بناء مشروع",
+  "course_name_en": "Project Development Methodology (project-facing translation, not verified official English title)",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 1,
+  "catalog_category": "major_required",
+  "collection": {
+    "category": "major_required",
+    "group_course_number": 12,
+    "group_total": 12,
+    "overall_completed_count": 23,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "project_canonical_catalog_and_core_rule_data_plus_unverified_student_note",
+    "university_issued_source_available": false,
+    "original_filename": null,
+    "sha256": null,
+    "source_study_plan": null,
+    "original_course_id": null,
+    "original_course_name": null,
+    "original_prerequisite": null,
+    "physical_pdf_page_count": null,
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p2",
+        "claims": [
+          "course ID",
+          "Arabic name",
+          "1 credit hour",
+          "major_required"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "verified course-to-course relationships",
+        "claims": [
+          "no direct course prerequisite listed for 0142491; prerequisite coverage marked complete"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "rule_key": "credit_and_approval_conditions",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "90 passed credit hours",
+          "department approval required",
+          "in-progress hours excluded",
+          "self-report / unknown handling"
+        ]
+      },
+      {
+        "source_type": "user_provided_unverified_note",
+        "source_locator": "User statement in Khaled 2 conversation on 2026-11-12",
+        "claims": [
+          "The subject may consist of completing a designated course"
+        ],
+        "verified_official_academic_content": false,
+        "rag_retrieval_allowed": false
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_description_not_equivalent_to_official_syllabus": true,
+    "no_original_source_pdf_pages": true
+  },
+  "original_source": {
+    "filename": null,
+    "sha256": null,
+    "page_count": null,
+    "year": null,
+    "source_type": "project_plan_data_only",
+    "source_locator": "GitHub data/plan/courses.csv; data/plan/prerequisites.csv; data/plan/academic_rules.json — no original university syllabus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0142491.pdf",
+    "active_pdf_path": "data/knowledge/raw/0142491.pdf",
+    "active_pdf_sha256": "9658c53599a40e6d376302ac29467a467975ff3af4de473d89f19f99bbc3ab2e",
+    "active_pdf_page_count": 1,
+    "label": "RegisterGuard — 2023/2024 Project Development Methodology Course Profile (not university issued)",
+    "not_official_syllabus": true,
+    "adaptation_status": "project_only_missing_official_academic_content_with_unverified_user_note",
+    "rag_retrieval_scope": "none_until_official_content_received_and_reviewed",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "status": "none_direct_in_reviewed_prerequisites_csv; additional_noncourse_rules_apply",
+    "source_declared_ids": null,
+    "source_declared_names": null,
+    "rule_source": "data/plan/prerequisites.csv; data/plan/courses.csv (prerequisite_coverage_complete=true)",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "minimum_completed_passed_credit_hours": 90,
+    "currently_enrolled_credit_hours_count": false,
+    "department_approval_required": true,
+    "all_conditions_required": true,
+    "department_approval_input": "student_self_report_yes_no_unknown",
+    "require_department_approval_proof": false,
+    "if_student_reports_no_approval": "report_department_approval_missing",
+    "if_approval_unknown": "ask_or_return_needs_review",
+    "core_source": "data/plan/academic_rules.json -> credit_and_approval_conditions",
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false,
+    "other_applicable_rules_still_apply": true
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "project catalog source; not a syllabus",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "official description unavailable; includes separate user-provided unverified possible course-completion note",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable; no weekly or course-completion schedule asserted",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "no official tasks supplied; student-provided course-completion possibility is unverified",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "unavailable",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "read-only project rule sources; Core-only",
+      "canonical_course_id": "0142491",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity & provenance",
+    "02 no verified university description; student-provided possible course-completion format is unverified",
+    "03 no verified learning outcomes",
+    "04 no verified weekly or course-completion schedule",
+    "05 no verified assessment",
+    "06 no verified activities/deliverables",
+    "07 no verified learning references",
+    "08 Core academic rules / eligibility decisions"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "course_category_from_project_catalog": "major_required",
+    "official_syllabus_available": false,
+    "original_academic_year": null,
+    "no_direct_course_prerequisite": true,
+    "additional_registration_conditions_present": true,
+    "needs_official_content_review_before_educational_rag_ingestion": true,
+    "project_facing_document_is_unofficial": true,
+    "notes": [
+      "No academic syllabus, approved description, topic list, learning outcomes, evaluation procedure or resources supplied.",
+      "Student stated that this subject might consist of completing a course. This is recorded as a possible unverified format, not a university-approved requirement.",
+      "The user-provided possibility and all project-generated sections are excluded from educational RAG retrieval.",
+      "The 90 passed-hour and department-approval conditions belong exclusively to Core."
+    ]
+  },
+  "review_status": "project_core_rules_verified_official_academic_content_missing_user_note_unverified",
+  "pdf_sha256": "9658c53599a40e6d376302ac29467a467975ff3af4de473d89f19f99bbc3ab2e",
+  "user_provided_course_content_note": {
+    "note_ar": "قد يكون محتوى مساق منهجية بناء مشروع عبارة عن كورس ينجزه الطالب.",
+    "note_en": "The subject might be completed by taking and finishing a designated course.",
+    "source_type": "user_provided_claim",
+    "source_locator": "Khaled 2 conversation, 2026-11-12",
+    "officially_verified": false,
+    "university_requirement_confirmed": false,
+    "course_provider": null,
+    "course_topic": null,
+    "course_duration": null,
+    "required_deliverables": null,
+    "allowed_usage": "clearly labeled informational possibility only; do not use as official course content, enrollment rule, or approved RAG evidence",
+    "rag_retrieval_allowed": false,
+    "future_action": "verify against academic department or authentic course description before promoting to reviewed educational content"
+  }
+}

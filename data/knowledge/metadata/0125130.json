@@ -1,0 +1,319 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0125130",
+  "canonical_course_id": "0125130",
+  "course_name_ar": "مقدمة في تكنولوجيا المعلومات",
+  "course_name_en": "Introduction to Information Technology",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "college_required",
+  "collection": {
+    "category": "college_required",
+    "group_course_number": 7,
+    "group_total": 8,
+    "overall_completed_count": 30,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_course_plan",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+    "sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+    "source_study_plan": "2021-2022",
+    "printed_plan_year_literal": "2021-2022",
+    "source_study_plan_year_field": "2021-2022 printed on p.1",
+    "original_course_id": "0125130",
+    "original_course_name": "Introduction to Information Technology",
+    "original_source_program": "Cyber Security",
+    "original_source_department": "Cyber Security Department",
+    "original_faculty": "Faculty of Science and Information Technology",
+    "physical_pdf_page_count": 3,
+    "source_language": "English with bilingual university header",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "canonical course 0125130",
+          "Arabic title",
+          "3 credit hours",
+          "college_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "student_study_plan_p1|tree_2023",
+        "claims": [
+          "0125130 requires 0120001"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "computer placement exam ranges and exemption paths",
+          "Deterministic Core owns eligibility"
+        ]
+      },
+      {
+        "path": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+        "source_ref": "user_supplied_pdf_sha256:bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+        "claims": [
+          "source identity",
+          "named prerequisite",
+          "description",
+          "K/S/C outcomes",
+          "16-week lectures and async activities",
+          "historical grades",
+          "references"
+        ]
+      }
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag"
+  },
+  "original_source": {
+    "filename": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+    "sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+    "page_count": 3,
+    "year": "2021-2022",
+    "plan_year": "2021-2022",
+    "source_type": "user_supplied_university_branded_course_plan",
+    "source_locator": "original physical PDF pages 1-3",
+    "preservation_policy": "retain original unchanged in separate non-indexed archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0125130.pdf",
+    "active_pdf_path": "data/knowledge/raw/0125130.pdf",
+    "active_pdf_sha256": "c42c8ca085c82c9837505ebf27431b6f270558fab6572eba9cd5f04e783bb87e",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard 0125130 project adaptation for AI plan 2023/2024; original source Cyber Security 2021-2022",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_only_after_review",
+    "ingestion_approved": false,
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [
+      "0120001"
+    ],
+    "canonical_required_course_names_ar": [
+      "مهارات الحاسوب الاستدراكية"
+    ],
+    "source_declared_ids": null,
+    "source_declared_text": "Remedial Computer Skills",
+    "source_page": 1,
+    "status": "matches_source_named_prerequisite_by_catalog_title",
+    "comparison": "matches",
+    "match_basis": "original source name + canonical catalog title + reviewed 0125130,0120001 edge",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1|tree_2023",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [
+      "0120001"
+    ],
+    "prerequisite_coverage_complete": true,
+    "computer_placement_exam_special_case": {
+      "exam": "computer",
+      "remedial_course_id": "0120001",
+      "following_course_id": "0125130",
+      "score_ranges": [
+        {
+          "min": 0,
+          "max": 49,
+          "rule": "must_take_and_pass_remedial_course"
+        },
+        {
+          "min": 50,
+          "max": 79,
+          "rule": "remedial_waived_following_course_can_be_taken"
+        },
+        {
+          "min": 80,
+          "max": 100,
+          "rule": "remedial_and_following_course_waived"
+        }
+      ],
+      "passed_remedial_unlocks_following_course": true,
+      "exempted_following_course_satisfies_later_prerequisites": true,
+      "score_80_plus_awards_following_course_degree_credits": 3,
+      "source": "data/plan/academic_rules.json -> placement_exams",
+      "never_answer_registration_with_rag": true
+    },
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity",
+      "canonical_course_id": "0125130",
+      "source_file": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pages 1",
+      "original_source_sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata/Core only or historical grading - do not ingest"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0125130",
+      "source_file": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original PDF physical pages 1",
+      "original_source_sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content only; pending final human approval"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0125130",
+      "source_file": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical pages 2",
+      "original_source_sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content only; pending final human approval"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0125130",
+      "source_file": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": null,
+      "source_locator": "original PDF physical pages 2,3",
+      "original_source_sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content only; pending final human approval"
+    },
+    {
+      "section_id": "05",
+      "section_name": "assessment",
+      "canonical_course_id": "0125130",
+      "source_file": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original PDF physical pages 2",
+      "original_source_sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata/Core only or historical grading - do not ingest"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_activities",
+      "canonical_course_id": "0125130",
+      "source_file": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+      "source_pages": [
+        3
+      ],
+      "source_page": 3,
+      "source_locator": "original PDF physical pages 3",
+      "original_source_sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content only; pending final human approval"
+    },
+    {
+      "section_id": "07",
+      "section_name": "learning_resources",
+      "canonical_course_id": "0125130",
+      "source_file": "0125130_مقدمة في تكنولوجيا المعلومات.pdf",
+      "source_pages": [
+        1,
+        2
+      ],
+      "source_page": null,
+      "source_locator": "original PDF physical pages 1,2",
+      "original_source_sha256": "bc1f8620508e7ca389e58b95c46bd91d42d2bda83dc566984cdbc34ae66dd2ec",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content only; pending final human approval"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_rule_alignment",
+      "canonical_course_id": "0125130",
+      "source_file": null,
+      "source_pages": [],
+      "source_page": null,
+      "source_locator": "project Core CSV/JSON",
+      "original_source_sha256": null,
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata/Core only or historical grading - do not ingest"
+    }
+  ],
+  "excluded_from_rag": [
+    "01 identity/provenance",
+    "05 historical assessment values (grading policy)",
+    "08 course prerequisite, placement exemptions, Core eligibility",
+    "original p.1 prerequisite as an actionable registration decision",
+    "unverified cross-program/year curriculum equivalence",
+    "source textbook bibliographies as current purchase requirements",
+    "instructor/semester logistical details and blank fields"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_original_study_plan_year": "2021-2022",
+    "canonical_plan_year": "2023/2024",
+    "source_category_as_printed": "faculty mandatory requirement (checked)",
+    "canonical_category": "college_required",
+    "category_comparison": "broad faculty/college compulsory classification aligned; canonical category kept",
+    "source_prerequisite_claim": "Remedial Computer Skills (original p.1; no numeric ID printed)",
+    "canonical_prerequisite_ids": [
+      "0120001"
+    ],
+    "prerequisite_comparison": "matches_by_catalog_course_title",
+    "special_placement_rules_separate_from_prerequisites": true,
+    "source_original_program": "Cyber Security",
+    "canonical_project_program": "Artificial Intelligence",
+    "cross_program_or_year_course_content_equivalence": "not_independently_verified",
+    "source_delivery_style": "blended learning checked (original p.1)",
+    "historical_assessment": "blended midterm 30%, asynchronous activities 30%, final 40% (original p.2)",
+    "source_schedule_note": "face-to-face lecture weeks 1-16 on pp.2-3; separate asynchronous assignments weeks 1-15 on p.3",
+    "notes": [
+      "Source date 2021-2022 must not be silently relabeled as university AI 2023/2024.",
+      "Source title/code match exact canonical ID/title, but source Cyber Security vs project AI program and year differs.",
+      "Computer placement policy permits multiple exemption paths: Core must decide case-by-case.",
+      "Do not treat 0120001 as unconditionally required if the placement rules grant a valid exemption.",
+      "Original p.2 assessment values are historical, not current grading guarantees.",
+      "No change made to data/plan/ or Core; RAG only answers educational questions."
+    ]
+  },
+  "review_status": "source_content_transcribed_prerequisite_and_placement_rules_aligned_pending_final_human_review",
+  "pdf_sha256": "c42c8ca085c82c9837505ebf27431b6f270558fab6572eba9cd5f04e783bb87e"
+}

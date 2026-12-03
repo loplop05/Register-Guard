@@ -1,0 +1,95 @@
+{
+  "schema_version": "rg08_syllabus_v1",
+  "canonical_course_id": "0142211",
+  "canonical_course_name_ar": "الإحصاء والاحتمالات في الذكاء الاصطناعي",
+  "canonical_course_name_en": "Probabilities and Statistics for Science and Artificial Intelligence",
+  "canonical_study_plan": "2023/2024",
+  "course_category": "major_family_required",
+  "credits": 3,
+  "source": {
+    "source_filename": "0142211_اإلحصاء واالحتماالت في الذكاء االصطناعي.pdf",
+    "original_course_id": "0142211",
+    "original_course_title": "Probabilities and Statistics for science and Artificial Intelligence",
+    "original_academic_plan_as_printed": "2023-2024",
+    "original_pages": 3,
+    "sha256": "4bb070932492cf065efab127c8c251aab68f310957584030d9f0f6e40631e221",
+    "source_type": "user-provided university-branded course plan",
+    "external_authentication": "not performed",
+    "source_language": "English main body, Arabic headers"
+  },
+  "project_alignment": {
+    "status": "prerequisite_conflict_source_vs_project",
+    "review_date": "2026-11-12",
+    "course_identity_matches_catalog": true,
+    "academic_year_matches_project": true,
+    "source_prerequisite_field": "blank",
+    "source_prerequisite_description_claim": "There is no prerequisite course needed since this is an introductory course.",
+    "canonical_prerequisite_ids": [
+      "0101140"
+    ],
+    "canonical_prerequisite_source_ref": "student_study_plan_p2|tree_2023",
+    "prerequisite_comparison": "conflict",
+    "source_category_as_printed": "faculty mandatory requirement",
+    "canonical_category": "major_family_required",
+    "category_comparison": "different classification labels; no data/plan change",
+    "special_rules_changed": false,
+    "academic_rules_changed": false,
+    "source_content_equivalence": "content carried from source for project RAG; no additional independent syllabus verification performed"
+  },
+  "active_document": {
+    "filename": "0142211.pdf",
+    "relative_path": "data/knowledge/raw/0142211.pdf",
+    "sha256": "1dc83f361f0181652dd81d30d139e810e5a1c4a2c8c36fa1a747a6f30a2ea71e",
+    "description": "RegisterGuard unified project-adapted course description (not university-issued)",
+    "citation_policy": "Cite source PDF page numbers (1-3), not adapted PDF pagination",
+    "rag_sections": [
+      "course_description",
+      "learning_outcomes",
+      "weekly_topics",
+      "assessment",
+      "teaching_methods",
+      "learning_resources"
+    ],
+    "rag_exclusions": [
+      "identity_alignment_and_prerequisites",
+      "eligibility_decisions",
+      "original_no_prerequisite_claim",
+      "source_course_policy_as_current_rule",
+      "faculty_contact_timetable"
+    ]
+  },
+  "source_page_map": {
+    "identity_and_original_prerequisite_claim": [
+      1
+    ],
+    "course_description": [
+      1
+    ],
+    "learning_outcomes": [
+      2
+    ],
+    "assessment": [
+      2
+    ],
+    "learning_resources": [
+      2
+    ],
+    "weekly_topics": [
+      3
+    ],
+    "teaching_methods_and_activities": [
+      3
+    ]
+  },
+  "extraction_notes": [
+    "The original prerequisite field is empty and the description explicitly says no prerequisite; both conflict with canonical prereq 0101140 and are excluded from retrieval-ready text.",
+    "The source category is faculty mandatory but the reviewed project catalog category is major_family_required; retain this difference in metadata only.",
+    "The source p. 2 technical-support row unexpectedly says \"computer vision\" in a statistics course; this appears inconsistent and was excluded rather than presented as course content.",
+    "Competences section is blank; no new outcome added.",
+    "Week 15 and a specific midterm week are not supplied by the source, so neither was invented.",
+    "Description is edited for brevity and readability; all included educational themes derive from original p. 1.",
+    "Assessment percentages reflect the source blended-learning column only; do not claim current institutional policy."
+  ],
+  "course_name_ar": "الإحصاء والاحتمالات في الذكاء الاصطناعي",
+  "credit_hours": 3
+}

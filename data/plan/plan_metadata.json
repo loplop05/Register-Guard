@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "plan_id": "zuj_ai_2023",
+  "university": "Al-Zaytoonah University of Jordan",
+  "faculty": "Science and Information Technology",
+  "program": "Artificial Intelligence",
+  "study_plan_year": "2023/2024",
+  "degree": "Bachelor",
+  "total_graduation_credits": 133,
+  "requirements": {
+    "university_required": {"required_credits": 21},
+    "university_elective": {"required_credits": 6},
+    "college_required": {"required_credits": 24},
+    "major_required": {"required_credits": 34},
+    "major_family_required": {"required_credits": 33},
+    "supporting_required": {"required_credits": 6},
+    "major_elective": {
+      "required_credits": 9,
+      "available_courses": 9,
+      "required_courses": 3,
+      "maximum_courses": 3,
+      "credits_per_course": 3,
+      "fourth_elective_allowed": false,
+      "count_completed_and_requested_electives_together": true
+    }
+  },
+  "services": {
+    "eligibility_check": {
+      "enabled_in_project_scope": true,
+      "description": "Check requested courses against completed prerequisites and applicable academic conditions.",
+      "requires_deterministic_core_decision": true,
+      "allowed_statuses": ["eligible", "ineligible", "already_completed", "needs_review"],
+      "report_missing_prerequisites_and_conditions": true,
+      "basic_checker_requires_extension_for_special_rules": true
+    },
+    "semester_plan_recommendation": {
+      "enabled_in_project_scope": true,
+      "implementation_status": "agreed_requirement_pending_integration",
+      "description": "Suggest a set of suitable courses for a future semester, not a university timetable.",
+      "consider_completed_courses": true,
+      "consider_passed_credit_hours": true,
+      "consider_study_level": true,
+      "consider_student_target_credit_hours": true,
+      "consider_prerequisites_and_exemptions": true,
+      "respect_major_elective_limit": true,
+      "respect_special_registration_conditions": true,
+      "use_eligibility_checker_before_recommending": true,
+      "exclude_already_completed_courses": true,
+      "currently_enrolled_courses_do_not_satisfy_prerequisites": true,
+      "flag_courses_requiring_department_approval": true,
+      "verify_course_offerings_or_seats": false,
+      "build_conflict_free_class_times": false
+    }
+  },
+  "supporting_capabilities": {
+    "eligible_course_alternatives": true,
+    "arabic_and_english_course_name_matching": true,
+    "syllabus_based_retrieval_for_explanations": true,
+    "llm_may_override_eligibility_decisions": false
+  },
+  "student_information_policy": {
+    "information_source": "user_self_reported",
+    "require_transcript_upload": false,
+    "require_official_documents": false,
+    "require_department_approval_proof": false,
+    "ask_about_missing_conditions": true,
+    "report_missing_conditions": true,
+    "results_are_advisory_only": true,
+    "perform_actual_registration": false
+  },
+  "prerequisite_policy": {
+    "use_2023_tree_graph": true,
+    "use_student_study_plan_prerequisites": true,
+    "completed_prerequisites_required": true,
+    "exempted_prerequisites_accepted": true,
+    "currently_enrolled_courses_are_not_completed": true,
+    "unknown_or_conflicting_prerequisites_need_review": true
+  },
+  "special_registration_conditions": {
+    "course_ids": ["0142490", "0142491", "0142492", "0142451", "0142453"],
+    "minimum_completed_and_passed_credits": 90,
+    "currently_enrolled_credits_count": false,
+    "department_approval_required": true,
+    "department_approval_handling": "user_self_reported",
+    "require_approval_document_upload": false,
+    "tell_student_if_approval_is_missing": true
+  },
+  "course_specific_registration_conditions": {
+    "0420101": {
+      "course_name_ar": "العلوم العسكرية",
+      "condition": "last_semester_only",
+      "applies_to": "all_students",
+      "review_status": "verified",
+      "source_ref": "project_confirmed_rules",
+      "detailed_rules_file": "data/plan/academic_rules.json",
+      "requires_core_implementation": true
+    }
+  },
+  "remedial_courses": {
+    "course_ids": ["0120001", "0420001", "0420002"],
+    "credits_per_course": 3,
+    "included_in_graduation_credits": false
+  },
+  "placement_exams": {
+    "score_min": 0,
+    "score_max": 100,
+    "below_50": "remedial_course_required",
+    "from_50_to_79": "remedial_exempt_and_following_course_available",
+    "from_80_to_100": "remedial_and_following_course_exempt",
+    "general_exam_window_semesters": 3,
+    "computer_exam_required_semester": 1,
+    "passed_remedial_course_unlocks_following_course": true,
+    "exempted_following_course_satisfies_prerequisites": true,
+    "exams": {
+      "0120001": {
+        "name": "Computer Placement",
+        "following_course_id": "0125130",
+        "following_course_credits": 3,
+        "high_score_following_course_exemption_counts_toward_degree": true
+      },
+      "0420001": {
+        "name": "Arabic Placement",
+        "following_course_id": "0420115",
+        "high_score_following_course_credit_treatment": "not_specified"
+      },
+      "0420002": {
+        "name": "English Placement",
+        "following_course_id": "0420123",
+        "high_score_following_course_credit_treatment": "not_specified"
+      }
+    }
+  },
+  "data_policy": {
+    "confirmed_project_rules_status": "verified",
+    "unknown_or_conflicting_rules_status": "needs_review",
+    "verified_means_accepted_for_project_not_university_certified": true,
+    "student_personal_data_excluded": true,
+    "synthetic_data_for_testing_only": true
+  },
+  "syllabus_policy": {
+    "base_study_plan": "2023/2024",
+    "allow_syllabus_from_2026_2027": true,
+    "require_matching_course_identity": true,
+    "newer_syllabus_cannot_override_2023_plan_rules": true
+  },
+  "integration_policy": {
+    "metadata_documents_requirements_but_does_not_implement_features": true,
+    "shared_contracts_and_core_owner": "Ammar",
+    "agent_workflow_owner": "Abdullah",
+    "do_not_modify_other_members_files_from_data_branch": true,
+    "handoff_required_for_new_request_fields_and_semester_planner": true
+  },
+  "sources": [
+    {
+      "source_id": "tree_2023",
+      "description": "AI Study Plan Prerequisite Tree 2023",
+      "purpose": "Course sequencing and prerequisite graph"
+    },
+    {
+      "source_id": "student_study_plan",
+      "description": "Student Study Plan for AI Specialization 2023",
+      "document_term": "2026/2027 Semester 1",
+      "purpose": "Course codes, names, categories, hours and listed prerequisites",
+      "use_academic_data_only": true
+    },
+    {
+      "source_id": "project_confirmed_rules",
+      "description": "Academic conditions supplied and accepted for the RegisterGuard project"
+    }
+  ]
+}

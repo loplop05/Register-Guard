@@ -1,0 +1,419 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420171",
+  "canonical_course_id": "0420171",
+  "course_name_ar": "مهارات حياتية",
+  "course_name_en": "Life Skills",
+  "english_title_provenance": "project_translation_not_official_source_course_title",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_required",
+  "collection": {
+    "category": "university_required",
+    "group_course_number": 3,
+    "group_total": 7,
+    "overall_completed_count": 39,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_legacy_doc",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420171_مهارات حياتية.doc",
+    "sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+    "source_study_plan": "2022/2023",
+    "printed_plan_year_literal": "2022/2023",
+    "original_course_id": "420171",
+    "original_course_name": "المهارات الحياتية",
+    "source_code_normalization": "prefix one 0 to match seven-digit catalog canonical ID 0420171",
+    "original_source_program": "متطلب جامعة إجباري",
+    "original_source_department": "قسم العلوم الأساسية الإنسانية والعلمية",
+    "original_faculty": "كلية الآداب",
+    "printed_form_page_count": 6,
+    "local_libreoffice_render_page_count": 4,
+    "pagination_note": "Citations refer to printed QF04/0408 page n/6 labels in original DOC; local LibreOffice conversion reflows to 4 pages, not interchangeable.",
+    "source_language": "Arabic with bilingual university header",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "canonical ID 0420171/name مهارات حياتية",
+          "3 credit hours",
+          "university_required",
+          "prerequisite_coverage_complete=true"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "claims": [
+          "no direct edge where course_id is 0420171"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "Core-only registration authority; syllabi are educational context only"
+        ]
+      },
+      {
+        "path": "0420171_مهارات حياتية.doc",
+        "source_ref": "user_supplied_doc_sha256:22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+        "claims": [
+          "source ID printed as 420171",
+          "2022/2023 plan",
+          "course content and outcomes",
+          "weekly topics and 8 asynchronous activities",
+          "original resources and historical assessment"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420171_مهارات حياتية.doc",
+    "sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+    "page_count": 6,
+    "page_count_definition": "original DOC printed QF04/0408 form page labels; rendered PDF pagination differs",
+    "year": "2022/2023",
+    "plan_year": "2022/2023",
+    "source_type": "user_supplied_university_branded_legacy_DOC",
+    "source_locator": "original printed DOC pages 1–6",
+    "preservation_policy": "retain original unchanged in a non-indexed secure local archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420171.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420171.pdf",
+    "active_pdf_sha256": "f930ff25af379c8cf6ad63f6c1fdf6d62e2e2e35976a0db9e37a969f614c44ba",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned course profile, NOT university issued",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_after_human_review_only",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "لا يوجد",
+    "source_page": 1,
+    "status": "explicit_no_prerequisite_source_and_core_no_direct_edges",
+    "comparison": "matches_no_direct_prerequisite",
+    "direct_prerequisite_coverage_complete": true,
+    "rule_source": "data/plan/prerequisites.csv + data/plan/courses.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "special_90_credit_department_approval_rule_applies": false,
+    "special_last_semester_rule_applies": false,
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false,
+    "do_not_infer_eligibility_from_no_direct_prerequisite": true
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC QF04/0408 printed pages 1",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata only — do not index"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC QF04/0408 printed pages 1",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "educational content only, after human review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        3
+      ],
+      "source_page": 3,
+      "source_locator": "original DOC QF04/0408 printed pages 3",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "source-stated learning outcomes, after human review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        3,
+        4,
+        5
+      ],
+      "source_page": 3,
+      "source_locator": "original DOC QF04/0408 printed pages 3,4,5",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "source-stated weeks; exam weeks are not educational content"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        3
+      ],
+      "source_page": 3,
+      "source_locator": "original DOC QF04/0408 printed pages 3",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical grading, not a current policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        6
+      ],
+      "source_page": 6,
+      "source_locator": "original DOC QF04/0408 printed pages 6",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "weeks 1–8 plus unnumbered application letter task; after review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_learning_resources",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC QF04/0408 printed pages 1,2,3,4,5",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": true,
+      "review_required": true,
+      "retrieval_qualification": "historical resources; local file URLs not usable"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420171",
+      "source_file": "0420171_مهارات حياتية.doc",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_page": 1,
+      "source_locator": "original DOC QF04/0408 printed pages 1,2,3,4,5,6",
+      "original_source_sha256": "22e8803fc1726b255576e945323a8f698b69833d568d0112bbfc80c4af940fb3",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "Core-only rules and review notes — do not index"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      4
+    ],
+    "6": [
+      4
+    ],
+    "7": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4,
+      5
+    ],
+    "10": [
+      5
+    ],
+    "11": [
+      5
+    ],
+    "12": [
+      5
+    ],
+    "13": [
+      5
+    ],
+    "14": [
+      5
+    ],
+    "15": [
+      5
+    ],
+    "16": [
+      5
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      6
+    ],
+    "2": [
+      6
+    ],
+    "3": [
+      6
+    ],
+    "4": [
+      6
+    ],
+    "5": [
+      6
+    ],
+    "6": [
+      6
+    ],
+    "7": [
+      6
+    ],
+    "8": [
+      6
+    ]
+  },
+  "unnumbered_task": {
+    "text_ar": "أكتب خطابا تقديميا ترغب بتقديمه لمؤسسة ترغب العمل بها",
+    "source_page": 6,
+    "week": null,
+    "warning": "unnumbered task below source week 8 table; do not invent week assignment"
+  },
+  "historical_assessment": {
+    "source_page": 3,
+    "models": {
+      "full_online": {
+        "midterm": 30,
+        "participation": 10,
+        "asynchronous": 10,
+        "final": 50
+      },
+      "blended": {
+        "midterm": 30,
+        "participation": 0,
+        "asynchronous": 30,
+        "final": 40
+      },
+      "face_to_face_theory": {
+        "midterm": 40,
+        "participation": 10,
+        "asynchronous": 0,
+        "final": 50
+      },
+      "face_to_face_practical": {
+        "midterm": 30,
+        "participation": 30,
+        "asynchronous": 0,
+        "final": 40
+      }
+    },
+    "current_policy_assertion": false,
+    "rag_retrieval_allowed": false
+  },
+  "excluded_from_rag": [
+    "section 01 identity/source provenance",
+    "section 05 historical grading and related policy",
+    "section 08 Core/registration authority",
+    "masters-degree grading note",
+    "source student-services logistics",
+    "file:/// local file links (not retrievable)",
+    "duplicate original DOC as second indexed source",
+    "exam-only weeks in section 04 as instructional text"
+  ],
+  "source_alignment": {
+    "identity_status": "catalog_id_matched_after_leading_zero_normalization; source_title_has_definite_article",
+    "classification_status": "source_university_required_matches_catalog",
+    "prerequisite_status": "source_explicit_no_prerequisite_and_core_no_direct_edges_coverage_complete",
+    "source_year_vs_plan": "source_2022_2023_vs_project_2023_2024",
+    "source_version_conflicts": [],
+    "source_document_warnings": [
+      "source course ID 420171 is six digits, normalized to 0420171",
+      "source course title المهارات الحياتية vs catalog مهارات حياتية (definite article only)",
+      "source selects both full-online and blended teaching styles (p1)",
+      "local file:///C:/ reference URLs on p2 inaccessible; resource titles partially incomplete",
+      "unnumbered cover-letter assignment below activities table on p6",
+      "original DOC form has 6 printed pages but local conversion has 4 physical pages"
+    ],
+    "source_content_matches_canonical_year_independently_verified": false,
+    "human_review_required": true,
+    "notes": [
+      "No academic rules overridden",
+      "The source original file and printed form-page citations are preserved",
+      "Original document not included in active indexed corpus"
+    ]
+  },
+  "review_status": "identity_normalized_source_version_notes_pending_human_review",
+  "pdf_sha256": "f930ff25af379c8cf6ad63f6c1fdf6d62e2e2e35976a0db9e37a969f614c44ba",
+  "qa": {
+    "active_pdf_page_count": 3,
+    "original_doc_printed_page_count": 6,
+    "local_source_conversion_page_count": 4,
+    "source_hash_verified": true,
+    "active_pdf_hash_verified": true,
+    "eight_sections_present": true,
+    "weekly_topic_rows": 16,
+    "source_backed_activities_count": 8,
+    "source_unnumbered_cover_letter_task_preserved": true,
+    "source_id_six_digit_variant_recorded": true,
+    "excluded_core_and_policy_from_rag": true,
+    "human_review_pending": true,
+    "git_mutation_performed": false
+  }
+}

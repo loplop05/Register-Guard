@@ -1,0 +1,303 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420101",
+  "canonical_course_id": "0420101",
+  "course_name_ar": "العلوم العسكرية",
+  "course_name_en": "Military Sciences",
+  "english_title_provenance": "project_translation_not_in_image",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_required",
+  "collection": {
+    "category": "university_required",
+    "group_course_number": 7,
+    "group_total": 7,
+    "overall_completed_count": 43,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_course_information_infographic_JPEG_not_full_syllabus",
+    "university_issued_source_available": "not_verified_from_image_only",
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420101_العلوم العسكرية.jpeg",
+    "sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+    "source_study_plan": null,
+    "source_publication_year": null,
+    "textbook_or_program_reference_year": "2025/2026",
+    "original_course_id": null,
+    "original_course_title": "مساق العلوم العسكرية والمواطنة",
+    "original_source_organization": "القيادة العامة للقوات المسلحة الأردنية — الجيش العربي / مديرية التربية والتعليم والثقافة العسكرية / دائرة التعليم الجامعي (as shown on image)",
+    "image_count": 1,
+    "original_page_count": 1,
+    "source_language": "Arabic",
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "source_documents": [
+      {
+        "path": "data/plan/courses.csv",
+        "source_ref": "student_study_plan_p1",
+        "claims": [
+          "0420101 canonical ID",
+          "العلوم العسكرية title",
+          "3 credits",
+          "university_required",
+          "prerequisite coverage complete"
+        ]
+      },
+      {
+        "path": "data/plan/prerequisites.csv",
+        "source_ref": "project reviewed prerequisite edges",
+        "claims": [
+          "no direct course prerequisite row for 0420101"
+        ]
+      },
+      {
+        "path": "data/plan/academic_rules.json",
+        "source_ref": "project_confirmed_rules",
+        "claims": [
+          "0420101 last-semester-only condition"
+        ]
+      },
+      {
+        "path": "0420101_العلوم العسكرية.jpeg",
+        "source_ref": "user_supplied_image_sha256:2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+        "claims": [
+          "course name variant and general goal",
+          "3 credits",
+          "30/30/40 historical grading",
+          "general resources and course administration"
+        ]
+      }
+    ]
+  },
+  "original_source": {
+    "filename": "0420101_العلوم العسكرية.jpeg",
+    "sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+    "page_count": 1,
+    "page_count_definition": "one supplied JPEG infographic (not a multi-page syllabus)",
+    "year": null,
+    "plan_year": null,
+    "source_type": "user_supplied_JPEG_course_information_infographic",
+    "source_locator": "single image 1 of 1",
+    "preservation_policy": "retain original image unchanged outside active indexed corpus"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420101.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420101.pdf",
+    "active_pdf_sha256": "5c78c9208c67e23d57b02346bc2c4935bb5e4db84f4abf644958a46be6ac7e85",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard project adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "source_summary_pending_human_identity_and_completeness_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_until_image_identity_and_source_completeness_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": null,
+    "source_declared_text": "Not provided in source image",
+    "source_page": null,
+    "status": "core_no_direct_course_to_course_prerequisite; special_registration_conditions_present",
+    "comparison": "image lacks prerequisite/eligibility conditions; Core confirms last-semester-only requirement",
+    "rule_source": "data/plan/prerequisites.csv + data/plan/academic_rules.json",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [
+      "last_semester_only"
+    ],
+    "student_must_be_in_final_semester": true,
+    "if_student_reports_not_final_semester": "ineligible",
+    "if_final_semester_unknown": "ask_or_return_needs_review",
+    "rule_implementation_status": "pending_deterministic_core_and_agent_integration",
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Ammar_deterministic_core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_source_provenance",
+      "canonical_course_id": "0420101",
+      "source_file": "0420101_العلوم العسكرية.jpeg",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "user-supplied single JPEG image (image 1)",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": false,
+      "retrieval_qualification": "metadata_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420101",
+      "source_file": "0420101_العلوم العسكرية.jpeg",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "user-supplied single JPEG image (image 1)",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": true,
+      "retrieval_qualification": "identity and content review needed before educational RAG"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420101",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_locator": "not provided in original image",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": false,
+      "retrieval_qualification": "not_provided_in_source"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420101",
+      "source_file": null,
+      "source_page": null,
+      "source_pages": [],
+      "source_locator": "not provided in original image",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": false,
+      "retrieval_qualification": "not_provided_in_source"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420101",
+      "source_file": "0420101_العلوم العسكرية.jpeg",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "user-supplied single JPEG image (image 1)",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": false,
+      "retrieval_qualification": "historical_grading_excluded"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420101",
+      "source_file": "0420101_العلوم العسكرية.jpeg",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "user-supplied single JPEG image (image 1)",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": false,
+      "retrieval_qualification": "only generic course-work examples, no independent assignment brief"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_learning_resources",
+      "canonical_course_id": "0420101",
+      "source_file": "0420101_العلوم العسكرية.jpeg",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "user-supplied single JPEG image (image 1)",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": true,
+      "retrieval_qualification": "image only identifies textbook title/edition, pending human review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage_notes",
+      "canonical_course_id": "0420101",
+      "source_file": "0420101_العلوم العسكرية.jpeg",
+      "source_page": 1,
+      "source_pages": [
+        1
+      ],
+      "source_locator": "user-supplied single JPEG image (image 1)",
+      "original_source_sha256": "2fbbbf7dc04c96015969087886eafc343ba7379d4c83aba6a46747545899b68c",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "post_review_educational_candidate": false,
+      "retrieval_qualification": "core_only_and_identity_review_excluded"
+    }
+  ],
+  "excluded_from_rag": [
+    "all sections while source image-to-course identity is not independently confirmed and human approval is pending",
+    "section 01 metadata",
+    "section 03 unavailable outcomes",
+    "section 04 unavailable weekly schedule",
+    "section 05 historical grading",
+    "section 06 generic activities without assignment briefs",
+    "section 08 Core enrollment rules",
+    "all claims about last semester as syllabus educational content",
+    "attendance/disciplinary policies",
+    "unverified source year or current official applicability"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_prints_course_id": false,
+    "source_title": "مساق العلوم العسكرية والمواطنة",
+    "canonical_title": "العلوم العسكرية",
+    "source_title_identity_match": "partial_title_overlap_requires_human_review",
+    "source_credits_match": true,
+    "source_category_matches": "source says university required; canonical university_required",
+    "source_academic_year_matches_project": null,
+    "source_academic_year": null,
+    "year_2025_2026_context": "textbook/academic program reference only, not printed syllabus plan year",
+    "source_prerequisite_field": "not present in image",
+    "canonical_prerequisite_ids": [],
+    "canonical_special_registration_conditions": [
+      "last_semester_only"
+    ],
+    "historical_assessment": {
+      "midterm_percent": 30,
+      "coursework_percent": 30,
+      "final_exam_percent": 40,
+      "source_page": 1
+    },
+    "missing_sections": [
+      "week-by-week syllabus",
+      "K/S/C learning outcomes",
+      "independent detailed tasks",
+      "full bibliographic details"
+    ],
+    "notes": [
+      "Image provides course overview only and no literal course ID.",
+      "Original image is not a full university syllabus or registration rules document.",
+      "Final semester requirement is project-confirmed but core/agent implementation status is pending.",
+      "Keep textbook 2025/2026 reference distinct from unspecified source plan year.",
+      "RAG ingestion blocked pending identity and source completeness review."
+    ]
+  },
+  "review_status": "needs_human_review_identity_source_completeness",
+  "review_required": true,
+  "source_fidelity_policy": "only verified source claims; no invented topics/outcomes or current rules",
+  "worklog_update_deferred": true,
+  "git_changes_performed": false
+}

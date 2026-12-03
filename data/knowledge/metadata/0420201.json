@@ -1,0 +1,726 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420201",
+  "canonical_course_id": "0420201",
+  "course_name_ar": "الإسعافات الأولية",
+  "course_name_en": "First Aid",
+  "english_title_provenance": "project_translation_not_printed_in_source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "collection": {
+    "category": "university_elective",
+    "group_course_number": 1,
+    "group_total": 9,
+    "overall_completed_count": 44,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_PDF",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420201_الإسعافات الأولية.pdf",
+    "sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+    "original_source_pages": 9,
+    "original_course_id": "0420201",
+    "original_course_title": "الإسعافات الأولية",
+    "source_study_plan": "2023/2024",
+    "source_academic_year_display_note": "Extracted PDF text reads 2023/2024; visual RTL table may render as 2024/2023",
+    "source_category_checked": "university_required",
+    "original_prerequisite_field": "dash / no prerequisite stated",
+    "source_languages": [
+      "Arabic",
+      "English references"
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "reference_form": "QF04/0408-4.0"
+  },
+  "original_source": {
+    "filename": "0420201_الإسعافات الأولية.pdf",
+    "sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+    "page_count": 9,
+    "page_count_definition": "original PDF printed QF04/0408 pages 1–9",
+    "year": "2023/2024",
+    "plan_year": "2023/2024",
+    "source_type": "user_supplied_university_branded_PDF",
+    "preservation_policy": "retain original PDF unchanged in separate non-indexed local archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420201.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420201.pdf",
+    "active_pdf_sha256": "d497cafccebb2ceda29b269c48b2dd039c5fc30c48b1cda064b1fbbec61a04d1",
+    "active_pdf_page_count": 3,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard source-aligned course profile, NOT university issued",
+    "adaptation_status": "source_content_adapted_pending_category_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "none_before_human_review",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "- (dash; no direct prerequisite specified)",
+    "source_page": 1,
+    "status": "direct_prerequisite_alignment_matches",
+    "comparison": "no_direct_prerequisite_both_source_and_core",
+    "rule_source": "data/plan/prerequisites.csv",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 1 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_or_historical_core_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 1 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_category_conflict_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 2 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_category_conflict_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_page": 3,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 3, 4, 5, 6, 7 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_category_conflict_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        3
+      ],
+      "source_page": 3,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 3 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_or_historical_core_only"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        7,
+        8,
+        9
+      ],
+      "source_page": 7,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 7, 8, 9 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_category_conflict_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source_page": 1,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 1, 2, 3, 4, 5, 6, 7, 8, 9 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "held_pending_category_conflict_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420201",
+      "source_file": "0420201_الإسعافات الأولية.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source_page": 1,
+      "source_locator": "original university PDF printed QF04/0408 page(s) 1, 2, 3, 4, 5, 6, 7, 8, 9 of 9",
+      "original_source_sha256": "6beca48fac3b126e43cac2e849d18516a15327a0a10c77f871252ba3ccebce0f",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_or_historical_core_only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      3
+    ],
+    "2": [
+      3,
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      4
+    ],
+    "6": [
+      4,
+      5
+    ],
+    "7": [
+      5
+    ],
+    "8": [
+      5
+    ],
+    "9": [
+      5,
+      6
+    ],
+    "10": [
+      6,
+      7
+    ],
+    "11": [
+      7
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      7
+    ],
+    "2": [
+      7
+    ],
+    "3": [
+      7,
+      8
+    ],
+    "4": [
+      8
+    ],
+    "5": [
+      8
+    ],
+    "6": [
+      8,
+      9
+    ],
+    "7": [
+      9
+    ],
+    "8": [
+      9
+    ],
+    "16": [
+      9
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "unit": "الوحدة الأولى: مقدمة في الإسعافات الأولية",
+      "topics": "تعريف الإسعافات الأولية، أهدافها ومبادئها، المهارات الأساسية، تعريف المسعف وصفاته وواجباته، مكونات حقيبة الإسعاف، إدارة مكان الحادث وتقييم الموقف، أولويات الإسعاف.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "week": 1,
+      "unit": "الوحدة الثانية: العلامات الحيوية",
+      "topics": "درجة حرارة الجسم، النبض، معدل التنفس، ضغط الدم الشرياني.",
+      "source_pages": [
+        3
+      ]
+    },
+    {
+      "week": 2,
+      "unit": "الوحدة الثالثة: الجهاز التنفسي",
+      "topics": "وظائف ومكونات الجهاز التنفسي، الاختناق والشرقة وابتلاع جسم غريب، الغرق، الربو القصبي، التنفس الاصطناعي.",
+      "source_pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "week": 3,
+      "unit": "الوحدة الرابعة: الجهاز الدوراني",
+      "topics": "وظائف ومكونات الجهاز الدوراني؛ اضطرابات ضغط الدم، الأمراض القلبية الطارئة، الإغماء والغيبوبة، السكتة الدماغية، الصدمة، الإنعاش القلبي الرئوي.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 4,
+      "unit": "الوحدة الخامسة: الجلد",
+      "topics": "وظائف الجلد ومكوناته؛ الجروح والنزيف والكدمات والحروق.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 5,
+      "unit": "امتحان منتصف الفصل",
+      "topics": "موعد الامتحان وفق جدول اللقاءات؛ مختلف عن الأسبوع المحدد بجدول الأنشطة.",
+      "source_pages": [
+        4
+      ]
+    },
+    {
+      "week": 6,
+      "unit": "الوحدة السادسة: الجهاز العضلي الهيكلي",
+      "topics": "وظائف ومكونات الجهاز؛ الكسور وإصابات المفاصل (الخلع والالتواء) وإصابات العضلات (الكدمة والشد والتمزق)، الجبائر، حمل المصاب ونقله.",
+      "source_pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "week": 7,
+      "unit": "الوحدة السابعة: الجهاز الهضمي والتسمم",
+      "topics": "وظائف الجهاز الهضمي ومكوناته؛ ألم البطن، الالتهاب المعوي، التهاب الزائدة الدودية، التسمم.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 8,
+      "unit": "الوحدة الثامنة: حالات أخرى",
+      "topics": "لدغات الحشرات وعضات الحيوانات، الأجسام الغريبة في العين والأنف والأذن والجلد، الإجهاد الحراري وضربة الشمس، التشنجات الحرارية، نوبات الصرع، السكري.",
+      "source_pages": [
+        5
+      ]
+    },
+    {
+      "week": 9,
+      "unit": "الوحدة التاسعة: الحوادث المنزلية والوقاية",
+      "topics": "مواصفات المنزل الآمن؛ مخاطر الكهرباء والمطبخ والغاز والزيوت والأدوات الحادة والمبيدات وسخانات المياه ووسائل التدفئة والسقوط والتسمم والغرق والمصاعد والحروق والاختناق؛ سلامة الأطفال والإخلاء.",
+      "source_pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "week": 10,
+      "unit": "الوحدة العاشرة: الأزمات والكوارث",
+      "topics": "مفاهيم الأزمات والكوارث وأنواعها، الإدارة والتخطيط ومراحل الاستجابة والتطوع، الزلازل والحرائق.",
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "week": 10,
+      "unit": "الوقاية والحماية الذاتية",
+      "topics": "موضوع مستقل مدرج برقم الأسبوع 10، مع مرجع الدفاع المدني.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 11,
+      "unit": "الامتحان النهائي",
+      "topics": "وارد في جدول اللقاءات برقم الأسبوع 11؛ بينما جدول الأنشطة يذكره في الأسبوع 16.",
+      "source_pages": [
+        7
+      ]
+    }
+  ],
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "activity": "منتدى حوار: أهم صفة من صفات المسعف.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 1,
+      "activity": "نشاط تفاعلي (سحب كلمات): المعدلات الطبيعية للعلامات الحيوية.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 2,
+      "activity": "نشاط ملء الفراغ: إصابات الجهاز التنفسي وطرق إسعافها.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 2,
+      "activity": "فيديو تفاعلي: التنفس الاصطناعي.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 3,
+      "activity": "نشاط ملء الفراغ: الأمراض القلبية الطارئة وطرق إسعافها.",
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "week": 3,
+      "activity": "فيديو تفاعلي: الإنعاش القلبي الرئوي.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "week": 4,
+      "activity": "نشاط تخمين الجواب: درجات تصنيف الحروق.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "week": 4,
+      "activity": "امتحان منتصف الفصل (مذكور بالأسبوع 4 في جدول الأنشطة؛ مقابل الأسبوع 5 في جدول اللقاءات).",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "week": 5,
+      "activity": "نشاط تخمين الجواب: أنواع الكسور وطرق إسعافها.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "week": 5,
+      "activity": "سؤال اختيار من متعدد: التهاب الزائدة الدودية ومقارنته بمشكلات الجهاز الهضمي الأخرى.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "week": 6,
+      "activity": "نشاط ملء الفراغ: الفرق بين الإجهاد الحراري وضربة الشمس.",
+      "source_pages": [
+        8
+      ]
+    },
+    {
+      "week": 6,
+      "activity": "نشاط سحب كلمات: أنواع السكري والتعامل مع الحالات الطارئة.",
+      "source_pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "week": 7,
+      "activity": "نشاط ملء الفراغ: مواصفات المنزل الآمن وطرق تشييده.",
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "week": 7,
+      "activity": "سؤال اختيار من متعدد: الوقاية من الحوادث المنزلية لدى الأطفال.",
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "week": 8,
+      "activity": "نشاط ملء الفراغ: مراحل التعامل مع الكارثة.",
+      "source_pages": [
+        9
+      ]
+    },
+    {
+      "week": 16,
+      "activity": "الامتحان النهائي، كما هو مدرج في جدول الأنشطة.",
+      "source_pages": [
+        9
+      ]
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_ar": "معرفة أساسيات ومبادئ الإسعافات الأولية ومهام المسعف وواجباته.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "K2",
+        "text_ar": "التعرف على الحالات المرضية والإصابات المختلفة وإجراءات إسعافها حسب أجهزة الجسم، والوقاية من الحوادث المنزلية والحماية الذاتية.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "K3",
+        "text_ar": "معرفة الحالات المهددة للحياة وأولويات الإسعاف والإجراءات المذكورة مثل التنفس الاصطناعي والإنعاش القلبي الرئوي للبالغين والأطفال.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "K4",
+        "text_ar": "معرفة طبيعة الكوارث ومراحلها والاستعداد لمواجهتها.",
+        "source_pages": [
+          2
+        ]
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_ar": "مناقشة مسؤوليات المسعف وواجباته وأولويات الإسعاف.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "S2",
+        "text_ar": "مناقشة تقديم الرعاية للحالات الطارئة والإصابات والحوادث المنزلية لدى البالغين والأطفال وإجراءات الوقاية.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "S3",
+        "text_ar": "المقارنة بين طرق الإسعاف للحالات والإصابات لدى البالغين والأطفال.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "S4",
+        "text_ar": "التواصل المنهجي المتماسك وتعزيز العمل الجماعي.",
+        "source_pages": [
+          2
+        ]
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_ar": "استخدام مهارات الإسعافات الأولية للحالات والإصابات الطارئة والكوارث والوقاية والحماية الذاتية.",
+        "source_pages": [
+          2
+        ]
+      },
+      {
+        "code": "C2",
+        "text_ar": "توظيف التفكير النقدي والأدلة العلمية والاتصال في مناقشة إجراءات الإسعاف للحالات الطارئة والحوادث والكوارث.",
+        "source_pages": [
+          2
+        ]
+      }
+    ]
+  },
+  "historical_assessment": {
+    "source_page": 3,
+    "historical_only": true,
+    "delivery_modes": [
+      {
+        "mode": "التعلم الإلكتروني",
+        "midterm": "30%",
+        "participation_or_practical": "10%",
+        "asynchronous": "10%",
+        "final": "50%"
+      },
+      {
+        "mode": "التعلم المدمج",
+        "midterm": "30%",
+        "participation_or_practical": "0%",
+        "asynchronous": "30%",
+        "final": "40%"
+      },
+      {
+        "mode": "التعلم الوجاهي — مواد نظرية",
+        "midterm": "40%",
+        "participation_or_practical": "10%",
+        "asynchronous": "0%",
+        "final": "50%"
+      },
+      {
+        "mode": "التعلم الوجاهي — مواد عملية",
+        "midterm": "30%",
+        "participation_or_practical": "30%",
+        "asynchronous": "0%",
+        "final": "40%"
+      }
+    ],
+    "timing_conflict": {
+      "midterm_week_in_topics": 5,
+      "midterm_week_in_activities": 4,
+      "final_week_in_topics": 11,
+      "final_week_in_activities": 16
+    }
+  },
+  "references_and_resources": {
+    "source_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "items": [
+      "ملكة ملك وآخرون (2019). الإسعافات الأولية: الطريق إلى الحياة. الطبعة الأولى، دار وائل للنشر — الكتاب المقرر (ص 1–2).",
+      "Furst, J. (2018). The Complete First Aid Pocket Guide. 1st ed., Simon and Schuster — مرجع مساعد (ص 2).",
+      "منظمة الصحة العالمية / WHO، ومراجع مواقع UNFPA والدفاع المدني المذكورة بالمصدر (ص 2).",
+      "مراجع تعليمية محددة من كتاب الإسعافات الأولية موزعة في جدول الموضوعات والأنشطة (ص 3–9)."
+    ]
+  },
+  "excluded_from_rag": [
+    "section 01 provenance and course ID metadata",
+    "section 05 historic assessment and conflicting exam week placement",
+    "section 08 Core alignment and eligibility",
+    "all sections until elective/required mismatch reviewed",
+    "transient class/timetable/lecturer details",
+    "live first-aid medical action instructions not present as validated protocols"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog": true,
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_academic_year_extracted_text_matches_project": true,
+    "source_category_as_printed": "university_required",
+    "canonical_category": "university_elective",
+    "category_match": false,
+    "source_prerequisite_field": "dash (none)",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_comparison": "matches_no_direct_prerequisites",
+    "original_year_bidi_note": "Source PDF extracted text says 2023/2024; visual table may show reversed order due to RTL rendering.",
+    "weekly_schedule_conflicts": [
+      "week 1 repeated with two distinct units",
+      "week 10 repeated with disaster management and self-protection",
+      "midterm: topic grid week 5 versus activities week 4",
+      "final: topic grid week 11 versus activities week 16"
+    ],
+    "topic_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "activity_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      16
+    ],
+    "notes": [
+      "No timetable rows treated as part of course content",
+      "No medical procedure details invented; only sourced educational overview",
+      "Do not override canonical plan categorization based on a syllabus checkbox",
+      "Review category conflict before allowing RAG ingestion"
+    ]
+  },
+  "review_status": "needs_human_review_source_category_conflict",
+  "pdf_sha256": "d497cafccebb2ceda29b269c48b2dd039c5fc30c48b1cda064b1fbbec61a04d1",
+  "qa": {
+    "pdf_page_count": 3,
+    "source_pdf_page_count": 9,
+    "pdf_hash_matches_metadata": true,
+    "all_eight_sections_present": true,
+    "original_source_hash_present": true,
+    "all_rag_retrieval_disabled_pending_review": true,
+    "core_rules_unchanged": true
+  }
+}

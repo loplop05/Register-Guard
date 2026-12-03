@@ -1,0 +1,723 @@
+{
+  "schema_version": "rg08-syllabus-v1",
+  "record_type": "unofficial_project_adapted_course_profile",
+  "course_id": "0420134",
+  "canonical_course_id": "0420134",
+  "course_name_ar": "الرياضة والصحة",
+  "course_name_en": "Sports and Health",
+  "english_title_provenance": "project_translation_not_printed_in_original_source",
+  "canonical_plan": "2023/2024",
+  "credit_hours": 3,
+  "catalog_category": "university_elective",
+  "collection": {
+    "category": "university_elective",
+    "group_course_number": 3,
+    "group_total": 9,
+    "overall_completed_count": 46,
+    "overall_catalog_count": 61
+  },
+  "source": {
+    "source_type": "user_supplied_university_branded_PDF",
+    "university_issued_source_available": true,
+    "external_university_authentication": "not_performed",
+    "original_filename": "0420134_الرياضة والصحة.pdf",
+    "sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+    "original_source_pages": 4,
+    "original_course_id": "420134",
+    "original_course_title": "الرياضة والصحة",
+    "source_study_plan": "2023/2024",
+    "source_category_checked": "university_elective",
+    "original_prerequisite_field": "لا يوجد",
+    "source_languages": [
+      "Arabic",
+      "English university branding"
+    ],
+    "github_repository": "loplop05/Register-Guard",
+    "github_branch_reviewed": "feat/khaled-syllabus-rag",
+    "reference_form": "QF04/0408-4.0",
+    "core_source_documents": [
+      "data/plan/courses.csv",
+      "data/plan/prerequisites.csv",
+      "data/plan/academic_rules.json"
+    ]
+  },
+  "original_source": {
+    "filename": "0420134_الرياضة والصحة.pdf",
+    "sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+    "page_count": 4,
+    "page_count_definition": "physical original PDF pages, consistent with printed page 1/4–4/4",
+    "year": "2023/2024",
+    "plan_year": "2023/2024",
+    "source_type": "user_supplied_university_branded_PDF",
+    "source_locator": "physical pages 1–4",
+    "preservation_policy": "retain original PDF unchanged in separate non-indexed local archive"
+  },
+  "project_adaptation": {
+    "active_pdf_filename": "0420134.pdf",
+    "active_pdf_path": "data/knowledge/raw/0420134.pdf",
+    "active_pdf_sha256": "ba4c8063f304e1288749c1c5403b1284aa8374c64fde697a449a2b1df77c2fb6",
+    "active_pdf_page_count": 2,
+    "not_official_syllabus": true,
+    "label": "RegisterGuard Project Adaptation — NOT a University-issued syllabus",
+    "adaptation_status": "source_content_adapted_pending_final_human_review",
+    "ingestion_approved": false,
+    "rag_retrieval_scope": "educational_sections_02_03_04_06_07_after_human_review_only",
+    "active_source_duplication": false
+  },
+  "prerequisite_alignment": {
+    "canonical_required_course_ids": [],
+    "canonical_required_course_names_ar": [],
+    "source_declared_ids": [],
+    "source_declared_text": "لا يوجد",
+    "source_page": 1,
+    "status": "source_no_prerequisite_matches_core_no_direct_edge",
+    "comparison": "match_no_direct_prerequisite",
+    "rule_source": "data/plan/prerequisites.csv; student_study_plan_p1",
+    "rules_changed": false,
+    "responsible_component": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "core_rules_only": {
+    "direct_prerequisite_course_ids": [],
+    "prerequisite_coverage_complete": true,
+    "course_specific_special_rules": [],
+    "other_applicable_rules_still_apply": true,
+    "registration_eligibility_owner": "Deterministic Core",
+    "rag_retrieval_allowed": false
+  },
+  "rag_sections": [
+    {
+      "section_id": "01",
+      "section_name": "identity_and_provenance",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original uploaded PDF physical page(s) 1 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "metadata_only"
+    },
+    {
+      "section_id": "02",
+      "section_name": "course_description",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        1
+      ],
+      "source_page": 1,
+      "source_locator": "original uploaded PDF physical page(s) 1 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_human_review"
+    },
+    {
+      "section_id": "03",
+      "section_name": "learning_outcomes",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        2
+      ],
+      "source_page": 2,
+      "source_locator": "original uploaded PDF physical page(s) 2 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_human_review"
+    },
+    {
+      "section_id": "04",
+      "section_name": "weekly_topics",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        2,
+        3
+      ],
+      "source_page": 2,
+      "source_locator": "original uploaded PDF physical page(s) 2, 3 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "course_content_only_after_human_review"
+    },
+    {
+      "section_id": "05",
+      "section_name": "historical_assessment",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        2,
+        4
+      ],
+      "source_page": 2,
+      "source_locator": "original uploaded PDF physical page(s) 2, 4 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical_grading_not_current_policy"
+    },
+    {
+      "section_id": "06",
+      "section_name": "practical_tasks_and_activities",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        4
+      ],
+      "source_page": 4,
+      "source_locator": "original uploaded PDF physical page(s) 4 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "source_backed_activities_after_human_review"
+    },
+    {
+      "section_id": "07",
+      "section_name": "references_and_resources",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        1,
+        3,
+        4
+      ],
+      "source_page": 1,
+      "source_locator": "original uploaded PDF physical page(s) 1, 3, 4 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "historical_sources_after_human_review"
+    },
+    {
+      "section_id": "08",
+      "section_name": "core_alignment_and_usage",
+      "canonical_course_id": "0420134",
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "source_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_page": 1,
+      "source_locator": "original uploaded PDF physical page(s) 1, 2, 3, 4 of 4",
+      "original_source_sha256": "84067a0389b186dff837f3c16aba40878e2201a38dea426f4fd07c12805d6422",
+      "retrieval_allowed": false,
+      "review_required": true,
+      "retrieval_qualification": "deterministic_core_only"
+    }
+  ],
+  "week_to_source_pages": {
+    "1": [
+      2
+    ],
+    "2": [
+      3
+    ],
+    "3": [
+      3
+    ],
+    "4": [
+      3
+    ],
+    "5": [
+      3
+    ],
+    "6": [
+      3
+    ],
+    "7": [
+      3
+    ],
+    "8": [
+      3
+    ],
+    "9": [
+      3
+    ],
+    "10": [
+      3
+    ],
+    "11": [
+      3
+    ],
+    "12": [
+      3
+    ],
+    "13": [
+      3
+    ],
+    "14": [
+      3
+    ],
+    "15": [
+      3
+    ],
+    "16": [
+      3
+    ]
+  },
+  "activity_to_source_pages": {
+    "1": [
+      4
+    ],
+    "2": [
+      4
+    ],
+    "3": [
+      4
+    ],
+    "4": [
+      4
+    ],
+    "5": [
+      4
+    ],
+    "6": [
+      4
+    ],
+    "7": [
+      4
+    ],
+    "8": [
+      4
+    ],
+    "9": [
+      4
+    ],
+    "10": [
+      4
+    ],
+    "11": [
+      4
+    ],
+    "12": [
+      4
+    ],
+    "13": [
+      4
+    ],
+    "14": [
+      4
+    ],
+    "15": [
+      4
+    ]
+  },
+  "weekly_topics": [
+    {
+      "week": 1,
+      "topic_ar": "تطور الرياضة عبر العصور: الإغريق والإسلام والعصر الحديث، والألعاب الأولمبية القديمة والحديثة.",
+      "source_page": 2,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 2,
+      "topic_ar": "تطور الرياضة عبر الحضارات الصينية والهندية والفارسية والرومانية، والألعاب الأولمبية.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 3,
+      "topic_ar": "الرياضة الأردنية والرياضة للجميع؛ اللياقة البدنية وعناصرها.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 4,
+      "topic_ar": "كفاءة الأداء البدني والجرعة التدريبية.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 5,
+      "topic_ar": "أثر النشاط البدني على الأجهزة الوظيفية للجسم: الجهاز الدوري.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 6,
+      "topic_ar": "أثر النشاط البدني على الجهازين التنفسي والعضلي.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 7,
+      "topic_ar": "أثر النشاط البدني على الجهاز العظمي.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 8,
+      "topic_ar": "التغذية وتغذية الرياضيين.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 9,
+      "topic_ar": "القوام المعتدل والتشوهات القوامية المكتسبة.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 10,
+      "topic_ar": "الألعاب الجماعية: كرة القدم والكرة الطائرة.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 11,
+      "topic_ar": "الألعاب الفردية: ألعاب القوى.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 12,
+      "topic_ar": "الألعاب الجماعية: كرة السلة وكرة اليد.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 13,
+      "topic_ar": "كرة اليد (مذكورة مرة أخرى في المصدر).",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 14,
+      "topic_ar": "الرياضة والسياسة.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 15,
+      "topic_ar": "المنشطات والمخدرات وشغب الملاعب.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    },
+    {
+      "week": 16,
+      "topic_ar": "الامتحان النهائي — كما ورد بجدول اللقاءات.",
+      "source_page": 3,
+      "source_file": "0420134_الرياضة والصحة.pdf"
+    }
+  ],
+  "asynchronous_activities": [
+    {
+      "week": 1,
+      "task_ar": "كتابة تقرير عن المنشآت الرياضية في جامعة الزيتونة الأردنية؛ الزيارة الميدانية للملعب.",
+      "kind": "field_report",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 2,
+      "task_ar": "تحديد أبرز مهام اللجنة الأولمبية الأردنية.",
+      "kind": "research",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 3,
+      "task_ar": "بيان المعوقات التي واجهت تطور الرياضة الأردنية.",
+      "kind": "research",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 4,
+      "task_ar": "كتابة برنامج تدريبي أسبوعي لتنمية أحد عناصر اللياقة البدنية.",
+      "kind": "training_plan",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 5,
+      "task_ar": "كتابة أنواع العضلات مع ذكر ثلاث عضلات لكل نوع.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 6,
+      "task_ar": "تحديد المكونات الرئيسية للقلب.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 7,
+      "task_ar": "ذكر نتائج التمرينات البدنية على الجهاز العظمي.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 8,
+      "task_ar": "امتحان منتصف الفصل — مدرج في جدول الأنشطة وليس نشاطًا تدريبيًا.",
+      "kind": "assessment_only",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": false
+    },
+    {
+      "week": 9,
+      "task_ar": "المشاركة في بطولات الجامعة الرياضية.",
+      "kind": "participation",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 10,
+      "task_ar": "كتابة آخر ثلاثة تعديلات على قانون كرة القدم، وفق ما طلبه المصدر.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 11,
+      "task_ar": "كتابة مقاييس ملعب الكرة الطائرة.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 12,
+      "task_ar": "ذكر المهارات الأساسية في لعبة التنس الأرضي.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 13,
+      "task_ar": "كتابة قضية سياسية مرتبطة بالرياضة.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 14,
+      "task_ar": "كتابة أنواع المنشطات الرياضية الهرمونية.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    },
+    {
+      "week": 15,
+      "task_ar": "كتابة ثلاثة أحداث شغب ملاعب حدثت في العالم.",
+      "kind": "written_task",
+      "source_page": 4,
+      "source_file": "0420134_الرياضة والصحة.pdf",
+      "content_retrieval_allowed_after_review": true
+    }
+  ],
+  "learning_outcomes": {
+    "Knowledge": [
+      {
+        "code": "K1",
+        "text_ar": "معرفة فلسفة التربية الرياضية واللياقة البدنية وفوائدها.",
+        "source_page": 2
+      },
+      {
+        "code": "K2",
+        "text_ar": "الإلمام بالرياضة الأردنية ومراحل تطورها.",
+        "source_page": 2
+      },
+      {
+        "code": "K3",
+        "text_ar": "معرفة خطورة المنشطات الرياضية والمخدرات وآثارها السلبية على الجسم.",
+        "source_page": 2
+      },
+      {
+        "code": "K4",
+        "text_ar": "معرفة أساسيات الألعاب الرياضية الجماعية والفردية.",
+        "source_page": 2
+      },
+      {
+        "code": "K5",
+        "text_ar": "معرفة سمات القوام المعتدل والتشوهات القوامية المكتسبة.",
+        "source_page": 2
+      }
+    ],
+    "Skills": [
+      {
+        "code": "S1",
+        "text_ar": "الأداء الصحيح للمهارات الحركية: الحركات الانتقالية وغير الانتقالية والتعامل مع الأدوات.",
+        "source_page": 2
+      },
+      {
+        "code": "S2",
+        "text_ar": "تطبيق أسس علم التدريب الرياضي أثناء ممارسة الأنشطة الرياضية.",
+        "source_page": 2
+      },
+      {
+        "code": "S3",
+        "text_ar": "استخدام أجهزة واختبارات قياس كفاءة الأداء البدني وعناصر اللياقة البدنية.",
+        "source_page": 2
+      },
+      {
+        "code": "S4",
+        "text_ar": "التعامل مع التشوهات القوامية ومعرفة التمرينات لمعالجتها والتخفيف من أثرها.",
+        "source_page": 2
+      }
+    ],
+    "Competences": [
+      {
+        "code": "C1",
+        "text_ar": "استخدام أسس التمرينات البدنية والمهارات الحركية في الحياة العامة.",
+        "source_page": 2
+      },
+      {
+        "code": "C2",
+        "text_ar": "القدرة على تنمية اللياقة البدنية وعناصرها.",
+        "source_page": 2
+      },
+      {
+        "code": "C3",
+        "text_ar": "ممارسة الألعاب الرياضية حسب القوانين الدولية.",
+        "source_page": 2
+      }
+    ]
+  },
+  "historical_assessment": {
+    "delivery_mode": "full_online_selected_in_original",
+    "source_page": 2,
+    "final_exam_original_cell": "50",
+    "final_exam_percent_sign_printed": false,
+    "midterm_percent": 30,
+    "asynchronous_interactive_activities_percent": 20,
+    "participation_percent": 0,
+    "current_grading_policy_claim": false,
+    "midterm_week_in_activity_table": 8
+  },
+  "references_and_resources": {
+    "source_pages": [
+      1,
+      3,
+      4
+    ],
+    "required_book": {
+      "title": "مادة التربية الرياضية",
+      "author": "د. بسام عبد الرازق",
+      "year": 2018
+    },
+    "supporting_books_or_articles": [
+      {
+        "title": "التربية الرياضية (الرياضة للجميع)",
+        "author": "د. صبحي قبّلان",
+        "year": 2014,
+        "edition": "الأولى",
+        "publisher": "مكتبة المجتمع العربي للنشر"
+      },
+      {
+        "title": "تأثير تمرينات البليومترك على تطوير القدرات الحركية والمستوى الرقمي لفعالية الوثب الثلاثي",
+        "author": "د. بسام عبد الرازق",
+        "year": 2015,
+        "publication": "مجلة المنارة للبحوث والدراسات، المجلد 37، العدد الثالث (as printed)"
+      }
+    ],
+    "third_supporting_reference": "blank in original"
+  },
+  "excluded_from_rag": [
+    "section 01 identity/provenance and policy",
+    "section 05 historical assessment as current policy",
+    "section 08 Core alignment and registration eligibility",
+    "midterm exam item in activity table (week 8)",
+    "original academic timetable and transient teaching details",
+    "unsupported health or medical recommendations inferred beyond syllabus"
+  ],
+  "source_alignment": {
+    "course_id_matches_project_catalog_after_leading_zero_normalization": true,
+    "source_original_course_id": "420134",
+    "canonical_course_id": "0420134",
+    "course_id_discrepancy": "source prints six digits; canonical catalog has leading zero",
+    "source_title_matches_course": true,
+    "source_credits_match": true,
+    "source_academic_year_matches_project": true,
+    "source_category_as_printed": "university_elective",
+    "canonical_category": "university_elective",
+    "category_match": true,
+    "source_prerequisite_field": "لا يوجد",
+    "canonical_prerequisite_ids": [],
+    "prerequisite_comparison": "match_no_direct_prerequisite",
+    "topic_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "activity_table_weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "notes": [
+      "Source original p. 1 prints 420134; canonical register ID is 0420134.",
+      "No Core direct edge exists; prerequisite coverage is marked complete. Other registration rules may still apply.",
+      "Course topic week 13 repeats handball already in week 12; preserve both rows.",
+      "Activity table week 8 lists a midterm rather than an educational task; distinct from weekly topic schedule.",
+      "Final assessment entry shows 50 with no percent sign in source; midterm 30%, asynchronous 20%, participation 0. Historical only.",
+      "Reference list has an empty third item; do not invent it.",
+      "Source year 2023/2024 and project plan 2023/2024 coincide.",
+      "No source claims that current university grading policy is identical."
+    ]
+  },
+  "review_status": "source_aligned_pending_final_human_review_with_leading_zero_normalization",
+  "pdf_sha256": "ba4c8063f304e1288749c1c5403b1284aa8374c64fde697a449a2b1df77c2fb6",
+  "qa": {
+    "original_pdf_sha256_verified": true,
+    "adapted_pdf_sha256_verified": true,
+    "source_pdf_physical_pages": 4,
+    "active_pdf_pages": 2,
+    "eight_sections_present": true,
+    "source_content_only": true,
+    "no_registration_rules_from_rag": true,
+    "original_pdf_preserved": true,
+    "no_repo_files_modified": true,
+    "notes": "Rendering inspected separately; ingestion remains unapproved."
+  }
+}
