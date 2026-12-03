@@ -132,3 +132,15 @@
 - Focused API/Agent suite passed 193 tests; full suite passed 499; compile and
   diff checks passed. Full DeepSeek graph smoke is NOT RUN because the local
   environment has no `DEEPSEEK_API_KEY`.
+
+## 2026-12-04 — AM-30 — Clean repository documentation
+
+- Created `feat/ammar-doc-cleanup` from the current `main` baseline at
+  `209a86f`; no application code or teammate-owned data/Agent/Knowledge files
+  were changed.
+- Deleted the zero-byte `docs/agent-workflow-plan.md` and corrected stale
+  current-state references in Ammar-owned coordination records.
+- Confirmed that `data/plan/README.md` and
+  `data/plan/KHALED_REGISTERGUARD_HANDOFF.md` are exact duplicates, but left
+  them unchanged because `data/plan/**` is Khaled-owned and needs coordination.
+- Full suite passed 507 tests; compile and diff checks passed.

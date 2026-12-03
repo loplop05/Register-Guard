@@ -1,9 +1,12 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-04 (AM-28 PR #14 post-merge backend validation)
-**Working branch:** `integration/Ammar`
-**Runtime verification baseline:** `8a80d1b` (`origin/integration/Ammar` after PR #14)
-**Main base:** `origin/main` at `f3ca81e5`; backend integration is merged for internal engineering
+**Last verified:** 2026-12-04 (AM-30 documentation cleanup)
+**Working branch:** `feat/ammar-doc-cleanup`
+**Runtime verification baseline:** `209a86f` (`origin/main` backend baseline)
+**Main base:** `origin/main` at `209a86f`; backend integration is merged for internal engineering
+
+The branch/PR entries below are historical coordination records. The current
+remote refs and the roadmap are authoritative for present work.
 
 This is a compact resume reference, not proof that a feature works. Re-run the
 baseline commands and inspect code before relying on any entry.
@@ -13,7 +16,7 @@ baseline commands and inspect code before relying on any entry.
 | Owner | Ref | Verified state |
 | --- | --- | --- |
 | Ammar | `origin/integration/Ammar` -> `cab75e0` | PR #14 and the AM-28 coordination update are merged; the branch is the verified backend source for main. |
-| Ammar | `origin/main` -> `f3ca81e5` | PR #15 is merged; exact main-tree regression and compilation pass. Do not edit main directly. |
+| Ammar | `origin/main` -> `209a86f` | Backend release PR #15 and later documentation/settings updates are merged; exact main-tree regression and compilation pass. Do not edit main directly. |
 | Khaled | `origin/feat/khaled-data-rag` -> `bc497e3` | Historical data delivery; PR #5 merged. |
 | Khaled | `origin/feat/khaled-course-matcher-rag` -> `bf3c1a1` | RG-07 source branch; PR #6 is merged into integration. |
 | Khaled | `origin/fix/khaled-pre-rag-integration` -> `a954339` | PR #8 merged into integration at `c648db7`; pre-RAG coverage/grounding work is integrated. RG-08 syllabus retrieval is not included. |
@@ -26,11 +29,13 @@ baseline commands and inspect code before relying on any entry.
 | Abdullah | `origin/feat/abdullah-agent` -> `c3e111a` | Older WIP branch with unreviewed/divergent Agent and demo/data changes; do not integrate silently. |
 | Abdullah | `origin/feat/abdullah-agent-pr` -> `2cf3267` | Historical branch; no current integration action. |
 
-GitHub status: PR #12 is closed and merged into `integration/Ammar` as
-`d2fa01e`; PR #13 remains open/draft; PR #14 is closed and merged into
-`integration/Ammar` as `8a80d1b`; PR #15 is closed and merged into `main` as
-`f3ca81e5`. PR #14 had Devin Review success, no GitHub Actions run, and no
-completed independent human evidence review.
+GitHub status at the last integration review: PR #12 was closed and merged
+into `integration/Ammar` as `d2fa01e`; PR #13 was a documentation-only
+frontend handoff; PR #14 was closed and merged into `integration/Ammar` as
+`8a80d1b`; PR #15 was closed and merged into `main` as `f3ca81e5`. Later
+main commits brought the current remote baseline to `209a86f`. PR #14 had
+Devin Review success, no GitHub Actions run, and no completed independent
+human evidence review.
 
 ## Verified interfaces and ownership
 
@@ -104,9 +109,9 @@ completed independent human evidence review.
   review, independently authored held-out evaluation, and complete artifact
   reproducibility remain unresolved after PR #14. The technical handoff records
   these limitations honestly; no student-facing release is approved.
-- Abdullah: PR #12 and PR #13 are integrated. The direct live KnowledgeAPI and
-  adapter smoke passes; sync the feature branch and run the full DeepSeek graph
-  smoke only when a controlled credential is available.
+- Abdullah: PR #12 and the frontend-safe output handoff are integrated. The
+  direct live KnowledgeAPI and adapter smoke passes; a controlled synthetic
+  DeepSeek graph smoke also ran after the local key was configured.
 - RG-08 remains an internal engineering integration. Source permissions,
   independent human evidence review and a blind benchmark remain release gates.
 - UI technology and ownership are undecided; no UI implementation is authorized.

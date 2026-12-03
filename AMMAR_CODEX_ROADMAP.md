@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-03 (AM-25 final Khaled RG08 handoff prepared on the synchronized integration baseline; release to `main` remains pending)
+**Status baseline:** 2026-12-04 (AM-30 documentation cleanup on the backend baseline already merged to `main`)
 
 ## 1. Mission
 
@@ -19,11 +19,11 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Current integration baseline: **499 passed** after AM-23 Core input hardening |
-| Agent                 | PR #7 and PR #12 RG08 adapter are merged; PR #13 frontend handoff is integrated locally into `integration/Ammar` |
-| Evidence/RAG          | PRs #9, #10, and #11 integrated; exact evaluated index/selector verified; PR #12 live adapter returned safe `review_required` after local Ollama startup |
-| UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
-| Release               | Newer integration work is **not merged into `main`**                         |
+| Tests                 | Current backend baseline: **507 passed** on `origin/main` |
+| Agent                 | PR #7, PR #12 RG08 adapter, and the frontend-safe output handoff are present on `main` |
+| Evidence/RAG          | RG08 final delivery is merged for internal engineering; evidence remains non-student-facing and release gates remain documented |
+| UI                    | No web frontend; technology and ownership are not selected. The earlier screen-spec file is not present on current `main`; use the current contracts and frontend handoff as the baseline |
+| Release               | Backend is merged into `main` at the current remote baseline; frontend and student-facing RG08 release remain separate gates |
 
 Never call a component "done" based only on a commit, file, or this table. Check current code, PRs, and test output first.
 
@@ -63,7 +63,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-11 — Optimize Codex workflow.** Create only the project-local alignment, Core-safety, and regression skills needed for recurring RegisterGuard work; add a concise team reference and a read-only Git snapshot helper. **Done:** all skill validators, helper checks, and the existing test gates pass; no application or teammate-owned source changed.
 - [X] **AM-14 — Validate Core request ID lists.** Reject malformed completed-course input and malformed desired-course containers before eligibility or alternatives can be produced. **Verified:** 66 focused Core safety tests and 168 full tests passed; published on Ammar's feature branch.
 - [X] **AM-15 — Refresh current-state documentation.** Correct the README, integration checklist, and team alignment reference using PR #8, 61/61 project-approved coverage, current refs, and exact test output. **Published:** 168 tests passed; no teammate-owned files changed.
-- [X] **AM-13 — Prepare a document-based UI specification.** Define the student flow, screen content, states, contract mapping, RTL rules, and later visual gates using only the supplied UI Director references and current contracts. **Published:** `docs/UI_SCREEN_SPEC.md`; no UI code or Figma screen was reviewed.
+- [X] **AM-13 — Prepare a document-based UI specification.** Defined the student flow, screen content, states, contract mapping, RTL rules, and later visual gates using the supplied UI Director references and current contracts. The historical `docs/UI_SCREEN_SPEC.md` artifact is not present on current `main`; no UI code or Figma screen was reviewed.
 - [X] **AM-17 — Prepare automated Python PR checks.** Add an Ammar-owned GitHub Actions workflow for Python 3.11 dependency, test, and syntax checks on team PRs and integration/main pushes. **Published:** YAML parsed and 168 local tests passed; GitHub Actions run NOT RUN until a matching PR, target-branch push, or manual dispatch.
 - [X] **AM-18 — Publish the Ammar feature branch.** Commit the verified AM-14, AM-15, AM-13, and AM-17 changes on `feat/ammar-core-input-validation` and push that branch to `origin`. No merge or PR is included.
 - [X] **AM-19 — Establish persistent project memory and initial Ammar audit.** Added `.codex/memory/**` and `.codex/skills/registerguard-engineering/SKILL.md`; audited Ammar-owned contracts/Core/configuration without changing application behavior. Verified 168 full tests and 100 focused Core/interface tests; recorded two High follow-up findings and a prioritized optimization backlog.
@@ -76,6 +76,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-27 - Review Khaled PR #14 RG08 final delivery.** Exact PR head `009ac0e` targets `integration/Ammar`; changed files are limited to Khaled-owned Knowledge/docs plus focused tests. Independent human review was skipped as requested and remains a release/frontend gate. Exact-head focused tests: 55 passed; full suite: 507 passed; compile, selector hash, and diff checks passed. PR remains unmerged pending Ammar's explicit merge approval.
 - [X] **AM-28 - Complete post-merge backend and release gate.** PR #14 is merged into `origin/integration/Ammar` at `8a80d1b`; release PR #15 promoted the backend to `origin/main` at `f3ca81e5`. Exact main-tree tests: 507 passed; compilation and diff-check passed. Frontend remains out of scope. RG08 evidence stays internal and non-student-facing.
 - [X] **AM-29 - Verify backend on main.** `origin/main` contains the full integration tree, integration is an ancestor, and the exact main tree passes the full synthetic regression and compilation gates. Remaining evidence limitations are documented and do not expose student-facing RG08 answers.
+- [X] **AM-30 - Clean repository documentation.** Removed the confirmed empty workflow document, corrected stale current-state references in Ammar-owned coordination records, and recorded the exact duplicate Khaled-owned plan documents for owner coordination instead of editing them directly. Full suite: 507 passed; compile and diff checks passed.
 
 - [X] **AM-06 — Review Khaled's RG-08 work.** PRs #9 and #10 reviewed and merged into `integration/Ammar` on 2026-11-27. Structural provenance and course isolation tests pass for the internal API; exact evaluated index provisioning and independent semantic review remain later gates.
 - [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
@@ -85,9 +86,9 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-23 — Restore Core input fail-closed guards.** Reject malformed and unknown request IDs before eligibility or alternatives, handle unhashable academic-context values without crashing, and reject out-of-range placement scores for unrelated courses. Focused suite: 122 passed; full suite: 499 passed.
 - [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
 - [X] **AM-25 — Prepare Khaled's final RG08 synchronization handoff.** Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed the integration gate with finite acceptance criteria for source authorization, independent evidence review, blind/held-out evaluation, reproducibility, final tests, Agent runtime smoke, and frontend readiness. No Khaled-owned data/knowledge files were changed.
-- [X] **AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke.** With the exact configured RG08 index and local Ollama `qwen3:4b`, live cases `0114150`, `0142492`, and `0142490` returned `evidence_review_pending`, `core_only`, and `profile_only` with empty public answers and `student_facing: false`. The Agent adapter projected them safely to `review_required`, `delegate_core`, and `limited_profile`. Full DeepSeek graph smoke is **NOT RUN** because no `DEEPSEEK_API_KEY` is configured.
+- [X] **AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke.** With the exact configured RG08 index and local Ollama `qwen3:4b`, live cases `0114150`, `0142492`, and `0142490` returned `evidence_review_pending`, `core_only`, and `profile_only` with empty public answers and `student_facing: false`. The Agent adapter projected them safely to `review_required`, `delegate_core`, and `limited_profile`. A controlled synthetic DeepSeek graph smoke later ran after the local key was configured; full release evaluation remains separate.
 - [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
-- [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
+- [ ] **AM-10 — Student-facing release audit.** Verify the complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. The backend merge to `main` is already complete; this gate now covers frontend and student-facing release approval.
 
 If an item is already supported by fresh evidence, mark it DONE and cite the evidence; don't repeat completed work. If blocked, skip to the next *independent* safe task and state why.
 
@@ -1097,5 +1098,12 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Safety:** Live RG08 boundary smoke was already verified on the merged integration tree: `0114150` -> `review_required`, `0142492` -> `delegate_core`, `0142490` -> `limited_profile`; answers remained empty and `student_facing` remained false. Core remains the only eligibility authority.
 - **Disposition:** Backend is merged to `main` as an internal engineering baseline. Human evidence review, full DeepSeek smoke, and source-rights verification remain documented limitations; this merge does not authorize student-facing evidence or official registration claims.
 - **API key location:** `src/agent/llm.py` reads `DEEPSEEK_API_KEY` from the process environment or a local project-root `.env` file via `python-dotenv`. Never commit `.env` or print the key.
+
+### 2026-12-04 - AM-30 - Clean repository documentation
+
+- **Branch:** Created `feat/ammar-doc-cleanup` from the verified `main` baseline at `209a86f`; no application code, contracts, data, Agent, or Core files were changed.
+- **Cleanup:** Deleted the zero-byte `docs/agent-workflow-plan.md`. Corrected the roadmap's current backend/test status and recorded that the exact duplicate `data/plan/README.md` and `data/plan/KHALED_REGISTERGUARD_HANDOFF.md` files require Khaled coordination before consolidation.
+- **Verification:** `python -m pytest -q` passed with 507 tests; `python -m compileall -q src tests` passed; `git diff --check` passed.
+- **Next:** Coordinate the duplicate Khaled-owned plan documentation cleanup separately; keep the backend baseline stable while frontend transport and ownership are selected.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

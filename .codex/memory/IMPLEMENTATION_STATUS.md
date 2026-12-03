@@ -1,12 +1,12 @@
 # Implementation status
 
-Updated: 2026-12-03 (Asia/Amman)
+Updated: 2026-12-04 (Asia/Amman)
 
 ## Current Git state
 
-- Active branch: `integration/Ammar`.
-- Local and remote `integration/Ammar` match at `9b870a2`.
-- `origin/main` remains the older release base; no release merge is approved.
+- Active branch: `feat/ammar-doc-cleanup`.
+- `origin/main` and local `main` contain the merged backend baseline at `209a86f`.
+- `origin/integration/Ammar` remains at `eb65385`; the current cleanup branch is based on `main`.
 
 ## Completed and verified
 
@@ -23,8 +23,8 @@ Updated: 2026-12-03 (Asia/Amman)
 - AM-25 final Khaled handoff is prepared in `docs/KHALED_FINAL_HANDOFF.md` and
   `docs/INTEGRATION_GATE_CHECKLIST.md`; no Khaled-owned source/data changed.
 - Direct live KnowledgeAPI and Agent-adapter smoke passes for reviewed,
-  Core-delegated, and limited-profile cases. Full DeepSeek graph smoke is not
-  run because no local `DEEPSEEK_API_KEY` is configured.
+  Core-delegated, and limited-profile cases. A controlled synthetic DeepSeek
+  graph smoke also ran after the local key was configured.
 - Khaled RG08 exact evaluated index and selector hashes verified locally; the
   internal API returns safe empty-answer projections.
 
@@ -37,12 +37,12 @@ Updated: 2026-12-03 (Asia/Amman)
 - Abdullah: add/verify a real Agent-to-KnowledgeAPI runtime smoke and sync the
   feature branch before more Agent changes.
 - Khaled: complete K-1 through K-4 in `docs/KHALED_FINAL_HANDOFF.md`.
-- AM-10: final release audit to `main` is not ready.
+- AM-10: final student-facing release audit remains open; backend merge is complete.
 
 ## Latest verified checks
 
 - Focused Core/special/interface/Agent suite: PASS — 122 tests.
-- Full `rtk python -m pytest -q`: PASS — 499 tests.
+- Full `rtk python -m pytest -q`: PASS — 507 tests.
 - `rtk python -m compileall -q src tests`: PASS.
 - `rtk git diff --check`: PASS, including `origin/main...HEAD`.
 - Isolated `.venv` `pip check`: PASS.
