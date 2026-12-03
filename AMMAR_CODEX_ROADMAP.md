@@ -74,7 +74,8 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 ### LATER: Only when teammate dependencies are available
 
 - [X] **AM-27 - Review Khaled PR #14 RG08 final delivery.** Exact PR head `009ac0e` targets `integration/Ammar`; changed files are limited to Khaled-owned Knowledge/docs plus focused tests. Independent human review was skipped as requested and remains a release/frontend gate. Exact-head focused tests: 55 passed; full suite: 507 passed; compile, selector hash, and diff checks passed. PR remains unmerged pending Ammar's explicit merge approval.
-- [ ] **AM-28 - Complete post-merge backend and release gate.** PR #14 is merged into `origin/integration/Ammar` at `8a80d1b`. Post-merge tests and the live KnowledgeAPI-to-Agent smoke pass, but `main` release remains blocked by the skipped independent human evidence review, missing full DeepSeek graph smoke, unresolved source/redistribution verification, incomplete frontend technology/owner/transport decision, and existing full integration diff-check noise.
+- [X] **AM-28 - Complete post-merge backend and release gate.** PR #14 is merged into `origin/integration/Ammar` at `8a80d1b`; release PR #15 promoted the backend to `origin/main` at `f3ca81e5`. Exact main-tree tests: 507 passed; compilation and diff-check passed. Frontend remains out of scope. RG08 evidence stays internal and non-student-facing.
+- [X] **AM-29 - Verify backend on main.** `origin/main` contains the full integration tree, integration is an ancestor, and the exact main tree passes the full synthetic regression and compilation gates. Remaining evidence limitations are documented and do not expose student-facing RG08 answers.
 
 - [X] **AM-06 — Review Khaled's RG-08 work.** PRs #9 and #10 reviewed and merged into `integration/Ammar` on 2026-11-27. Structural provenance and course isolation tests pass for the internal API; exact evaluated index provisioning and independent semantic review remain later gates.
 - [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
@@ -1087,5 +1088,14 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Release blockers:** Independent human evidence review remains skipped; the fresh benchmark is not independently authored; source redistribution rights are not independently verified; full DeepSeek graph smoke is not run because no key is configured; frontend technology/owner/transport are not selected; and `git diff --check origin/main...origin/integration/Ammar` still reports pre-existing trailing whitespace in four metadata Markdown files plus binary PDF noise.
 - **Decision:** **INTERNAL INTEGRATION READY. DO NOT MERGE TO `main` YET.** The backend cannot be called 100% frontend/release ready while the listed gates remain open.
 - **Next:** Resolve or explicitly record each release-gate exception, then create and review a release PR from `integration/Ammar` to `main`; rerun the final audit before merging.
+
+### 2026-12-04 - AM-29 - Promote backend integration to main
+
+- **Release PR:** Created and reviewed PR #15 from `integration/Ammar` to `main`; the complete diff had no merge-tree conflicts. PR #15 merged successfully as `f3ca81e5`.
+- **Scope:** Backend only. PR #14 RG08 changes, Core, Agent, contracts, catalog, tests, documentation, and integration skills are now present on `main`; no frontend implementation was added.
+- **Verification on exact `origin/main`:** `python -m pytest -q` passed with 507 tests; `python -m compileall -q src tests` passed; `git diff --check` passed; `origin/integration/Ammar` is an ancestor and has no content diff from `origin/main`.
+- **Safety:** Live RG08 boundary smoke was already verified on the merged integration tree: `0114150` -> `review_required`, `0142492` -> `delegate_core`, `0142490` -> `limited_profile`; answers remained empty and `student_facing` remained false. Core remains the only eligibility authority.
+- **Disposition:** Backend is merged to `main` as an internal engineering baseline. Human evidence review, full DeepSeek smoke, and source-rights verification remain documented limitations; this merge does not authorize student-facing evidence or official registration claims.
+- **API key location:** `src/agent/llm.py` reads `DEEPSEEK_API_KEY` from the process environment or a local project-root `.env` file via `python-dotenv`. Never commit `.env` or print the key.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

@@ -3,7 +3,7 @@
 **Last verified:** 2026-12-04 (AM-28 PR #14 post-merge backend validation)
 **Working branch:** `integration/Ammar`
 **Runtime verification baseline:** `8a80d1b` (`origin/integration/Ammar` after PR #14)
-**Main base:** `origin/main` at `e715275`; release integration remains pending
+**Main base:** `origin/main` at `f3ca81e5`; backend integration is merged for internal engineering
 
 This is a compact resume reference, not proof that a feature works. Re-run the
 baseline commands and inspect code before relying on any entry.
@@ -12,8 +12,8 @@ baseline commands and inspect code before relying on any entry.
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
-| Ammar | `origin/integration/Ammar` -> `8a80d1b` | PR #14 is merged; PR #13's handoff and AM-23 Core hardening are present. Local `integration/Ammar` remains at `c4422a2` because the roadmap/checklist changes are uncommitted. |
-| Ammar | `origin/main` -> `e715275` | Stable base; do not edit directly. |
+| Ammar | `origin/integration/Ammar` -> `cab75e0` | PR #14 and the AM-28 coordination update are merged; the branch is the verified backend source for main. |
+| Ammar | `origin/main` -> `f3ca81e5` | PR #15 is merged; exact main-tree regression and compilation pass. Do not edit main directly. |
 | Khaled | `origin/feat/khaled-data-rag` -> `bc497e3` | Historical data delivery; PR #5 merged. |
 | Khaled | `origin/feat/khaled-course-matcher-rag` -> `bf3c1a1` | RG-07 source branch; PR #6 is merged into integration. |
 | Khaled | `origin/fix/khaled-pre-rag-integration` -> `a954339` | PR #8 merged into integration at `c648db7`; pre-RAG coverage/grounding work is integrated. RG-08 syllabus retrieval is not included. |
@@ -28,8 +28,9 @@ baseline commands and inspect code before relying on any entry.
 
 GitHub status: PR #12 is closed and merged into `integration/Ammar` as
 `d2fa01e`; PR #13 remains open/draft; PR #14 is closed and merged into
-`integration/Ammar` as `8a80d1b`. PR #14 had Devin Review success, no GitHub
-Actions run, and no completed independent human evidence review.
+`integration/Ammar` as `8a80d1b`; PR #15 is closed and merged into `main` as
+`f3ca81e5`. PR #14 had Devin Review success, no GitHub Actions run, and no
+completed independent human evidence review.
 
 ## Verified interfaces and ownership
 
@@ -111,10 +112,9 @@ Actions run, and no completed independent human evidence review.
 - UI technology and ownership are undecided; no UI implementation is authorized.
 - A final release audit and release PR to `main` are still pending.
 
-Next integration task: resolve the remaining release gates (human-review
-decision, independent held-out evidence, source rights, DeepSeek smoke, UI
-transport/owner, and diff hygiene), then create and review the release PR to
-`main`.
+Next integration task: keep the backend internal-only and begin frontend work
+when Ammar chooses the technology, owner, and transport. Do not expose RG08
+candidate evidence or treat this merge as official registration approval.
 Do not expose candidate evidence to students.
 
 ## Verification and workflow assets
@@ -141,7 +141,7 @@ Do not expose candidate evidence to students.
 
 **Integration status:** PRs #9, #10, #11, #12, and #14 are MERGED into
 `integration/Ammar`; PR #13 remains open/draft on GitHub but its documentation
-is present in the integration baseline. The backend is **INTERNAL INTEGRATION
-READY**. **DO NOT MERGE TO `main` YET**: independent human evidence review,
-independent held-out evidence, source-rights verification, full DeepSeek smoke,
-UI transport/ownership, full diff hygiene, and the release audit remain open.
+is present in the baseline; PR #15 is MERGED into `main` as `f3ca81e5`. The
+backend is **INTERNAL ENGINEERING READY**. Independent human evidence review,
+independent held-out evidence, source-rights verification, and full DeepSeek
+smoke remain limitations for any future student-facing release.
