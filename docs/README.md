@@ -16,6 +16,8 @@ Use this page to find the current documentation quickly.
 - [`frontend/03_KHALED_EXPERIENCE.md`](frontend/03_KHALED_EXPERIENCE.md) — S01/S02/S08 planning.
 - [`frontend/04_MOHAMMAD_PLANNER_RESULTS.md`](frontend/04_MOHAMMAD_PLANNER_RESULTS.md) — S06/S07 planning.
 - [`frontend/05_TEAM_CHECKLIST.md`](frontend/05_TEAM_CHECKLIST.md) — shared frontend workflow.
+- [`frontend/06_FE_AM_02_DESIGN_HANDOFF.md`](frontend/06_FE_AM_02_DESIGN_HANDOFF.md) — proposed design tokens, shell, S03/S10 wireframes, and styling comparison for review.
+- [Open the FE-AM-02 visual prototype](frontend/visuals/fe-am-02.html) or review its [PNG previews](frontend/visuals/previews/) before team design sign-off.
 - The official FE-AM-01 through FE-AM-11 task backlog is in [`../AMMAR_CODEX_ROADMAP.md`](../AMMAR_CODEX_ROADMAP.md).
 
 ## RG08 knowledge and retrieval

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RegisterGuard · FE-AM-02 visual study</title>
+  <link rel="stylesheet" href="fe-am-02.css">
+  <script src="fe-am-02.js" defer></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 5h4v13h6M11 7h6"/></symbol>
+    <symbol id="i-courses" viewBox="0 0 24 24"><path d="M5 3h13a2 2 0 0 1 2 2v15H7a3 3 0 0 1-3-3V4a1 1 0 0 1 1-1Zm2 17a3 3 0 0 1 0-6h13M8 7h8M8 10h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9 17l11-11"/><path d="M20 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 3V5Z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 18h.01"/></symbol>
+  </svg>
+
+  <div class="preview-bar" aria-label="Design preview controls">
+    <div class="preview-brand"><strong>FE-AM-02</strong><span>Visual study · separate from the app</span></div>
+    <div class="preview-controls">
+      <button type="button" data-preview-screen="overview">S03 Overview</button>
+      <button type="button" data-preview-screen="about">S10 About</button>
+      <button type="button" data-preview-screen="components">Components</button>
+      <button type="button" data-preview-layout="alternate">Layout B</button>
+      <button type="button" data-preview-mode="wireframe">Wireframe</button>
+      <button type="button" data-preview-lang="ar">العربية / English</button>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="?screen=overview" data-screen-link="overview" aria-label="RegisterGuard overview">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-word">RegisterGuard<small data-i18n="brandSub">Course planning</small></span>
+      </a>
+      <div class="sidebar-rule"></div>
+      <p class="nav-caption" data-i18n="workspace">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Workspace">
+        <a href="?screen=overview" data-screen-link="overview" data-nav="overview"><svg class="icon"><use href="#i-overview"/></svg><span data-i18n="navOverview">Overview</span></a>
+        <button type="button" data-scope="tree"><svg class="icon"><use href="#i-tree"/></svg><span data-i18n="navTree">Course tree</span></button>
+        <button type="button" data-scope="courses"><svg class="icon"><use href="#i-courses"/></svg><span data-i18n="navCourses">My courses</span></button>
+        <button type="button" data-scope="eligibility"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="navEligibility">Eligibility</span></button>
+        <button type="button" data-scope="help"><svg class="icon"><use href="#i-help"/></svg><span data-i18n="navHelp">Ask RegisterGuard</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="?screen=about" data-screen-link="about" data-nav="about"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="navAbout">About & limitations</span></a>
+        <div class="sidebar-demo"><span class="demo-dot"></span><span>DEMO</span><small data-i18n="syntheticShort">Synthetic content only</small></div>
+      </div>
+    </aside>
+
+    <div class="app-column">
+      <header class="topbar">
+        <div class="topbar-left"><span class="topbar-brand">RegisterGuard</span><span class="topbar-divider"></span><span class="topbar-context" data-i18n="planningAid">Academic planning aid</span></div>
+        <div class="topbar-actions"><span class="topbar-demo">DEMO</span><button class="language-button" id="language-button" type="button" aria-label="Switch language"><span data-i18n="languageButton">العربية</span></button><button class="more-button" id="more-button" type="button" aria-controls="mobile-more" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg><span data-i18n="more">More</span></button></div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="page page-overview" id="overview-page" aria-labelledby="overview-title">
+          <div class="page-wrap">
+            <div class="breadcrumb"><span data-i18n="workspace">WORKSPACE</span><span class="breadcrumb-slash">/</span><span data-i18n="navOverview">Overview</span></div>
+            <div class="intro-row">
+              <div><p class="eyebrow" data-i18n="overviewEyebrow">YOUR PLANNING DESK</p><h1 id="overview-title" data-i18n="overviewTitle">Planning workspace</h1><p class="intro-copy" data-i18n="overviewIntro">See the course path before choosing what to check.</p></div>
+              <button class="button button-primary intro-action" type="button" data-scroll="path-preview"><span data-i18n="exploreTree">Explore course tree</span><svg class="icon arrow-icon"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="demo-strip"><span class="demo-pill">DEMO</span><span data-i18n="demoExplanation">Synthetic course names, selections and prerequisite links for design review.</span></div>
+
+            <div class="workspace-content">
+              <section class="path-panel" id="path-preview" aria-labelledby="path-title">
+                <div class="section-heading"><div><p class="eyebrow" data-i18n="pathEyebrow">COURSE PATH</p><h2 id="path-title" data-i18n="pathTitle">Understand what comes first</h2></div><button class="text-button" type="button" id="path-view-button" aria-controls="path-list" aria-expanded="false"><span data-i18n="viewAsList">View as list</span><svg class="icon arrow-icon"><use href="#i-arrow"/></svg></button></div>
+                <p class="section-note" data-i18n="pathIntro">A small DEMO path shows how prerequisite connections will be read.</p>
+                <ol class="path-visual" aria-label="Synthetic prerequisite sequence">
+                  <li><span class="path-step">01</span><span class="path-node path-node-completed"><svg class="icon"><use href="#i-check"/></svg></span><span class="course-name" data-i18n="courseOne">Foundations of AI</span><bdi class="course-id" dir="ltr">0001001</bdi><span class="path-caption" data-i18n="selectedCompleted">Selected as completed</span></li>
+                  <li><span class="path-step">02</span><span class="path-node"><span class="node-center"></span></span><span class="course-name" data-i18n="courseTwo">Programming methods</span><bdi class="course-id" dir="ltr">0001002</bdi><span class="path-caption" data-i18n="prerequisiteStep">Prerequisite step</span></li>
+                  <li><span class="path-step">03</span><span class="path-node path-node-desired"><span class="node-center"></span></span><span class="course-name" data-i18n="courseThree">Machine learning</span><bdi class="course-id" dir="ltr">0002001</bdi><span class="path-caption" data-i18n="selectedDesired">Selected as desired</span></li>
+                </ol>
+                <ol class="path-list" id="path-list" hidden>
+                  <li><bdi dir="ltr">0001001</bdi> <span data-i18n="courseOne">Foundations of AI</span></li>
+                  <li><bdi dir="ltr">0001002</bdi> <span data-i18n="courseTwo">Programming methods</span> <span data-i18n="requiresOne">requires the previous DEMO course</span></li>
+                  <li><bdi dir="ltr">0002001</bdi> <span data-i18n="courseThree">Machine learning</span> <span data-i18n="requiresTwo">requires the previous DEMO course</span></li>
+                </ol>
+                <div class="panel-foot"><span data-i18n="treeFoot">The complete interactive tree belongs to the curriculum view.</span><button class="link-button" type="button" data-scope="tree"><span data-i18n="openTree">Open the full tree</span><svg class="icon arrow-icon"><use href="#i-arrow"/></svg></button></div>
+              </section>
+
+              <section class="selection-panel" id="selections" aria-labelledby="selection-title">
+                <div class="section-heading"><div><p class="eyebrow" data-i18n="selectionEyebrow">CURRENT SELECTIONS</p><h2 id="selection-title" data-i18n="selectionTitle">Your courses</h2></div><button class="text-button" type="button" data-scope="courses" data-i18n="editCourses">Edit courses</button></div>
+                <div class="selection-columns">
+                  <div class="selection-group"><div class="selection-group-title"><h3 data-i18n="completed">Completed</h3><span data-i18n="declared">Declared by you</span></div><div class="course-row"><span class="course-row-mark" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span><strong data-i18n="courseOne">Foundations of AI</strong><bdi dir="ltr">0001001</bdi></span></div></div>
+                  <div class="selection-group"><div class="selection-group-title"><h3 data-i18n="desired">Desired</h3><span data-i18n="toCheck">To check later</span></div><div class="course-row"><span class="course-row-mark course-row-mark-desired" aria-hidden="true"><svg class="icon"><use href="#i-tree"/></svg></span><span><strong data-i18n="courseThree">Machine learning</strong><bdi dir="ltr">0002001</bdi></span></div></div>
+                </div>
+                <div class="check-state" id="check-state"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="noCheck">No eligibility check has run in this DEMO session.</span><button class="link-button" type="button" data-scope="eligibility" data-i18n="prepareCheck">Prepare a check</button></div>
+              </section>
+            </div>
+            <div class="advisory-note"><svg class="icon"><use href="#i-info"/></svg><p data-i18n="advisory">Advisory only. RegisterGuard does not verify seats, timetable fit, or official registration.</p><a href="?screen=about" data-screen-link="about" data-i18n="readLimits">Read limitations</a></div>
+          </div>
+        </section>
+
+        <section class="page page-about" id="about-page" aria-labelledby="about-title" hidden>
+          <div class="page-wrap">
+            <div class="breadcrumb"><span data-i18n="workspace">WORKSPACE</span><span class="breadcrumb-slash">/</span><span data-i18n="navAbout">About & limitations</span></div>
+            <div class="about-hero"><p class="eyebrow" data-i18n="aboutEyebrow">SCOPE & TRUST</p><h1 id="about-title" data-i18n="aboutTitle">About & limitations</h1><p class="about-lede" data-i18n="aboutLede">A planning aid for a limited pilot catalog. Understand the boundary before relying on a result.</p></div>
+            <div class="advisory-banner"><svg class="icon"><use href="#i-info"/></svg><div><strong data-i18n="advisoryLabel">Advisory only</strong><p data-i18n="advisoryDescription">RegisterGuard does not verify seats, timetable fit, or official registration.</p></div></div>
+            <div class="about-layout">
+              <div class="reading-column">
+                <section id="coverage"><p class="section-number">01</p><h2 data-i18n="coverageTitle">What this pilot covers</h2><p data-i18n="coverageBody">RegisterGuard explores a limited, reviewed AI-specialization pilot catalog. The catalog and design examples are not verified university policy. Course names and links in this visual study are synthetic DEMO data.</p></section>
+                <section id="meaning"><p class="section-number">02</p><h2 data-i18n="meaningTitle">What a result means</h2><p data-i18n="meaningBody">A status describes only the available reviewed rules and supplied information.</p><div class="status-list"><div><span class="status status-eligible" data-i18n="eligible">Eligible for review</span><p data-i18n="eligibleBody">May proceed to review under available rules; no registration decision.</p></div><div><span class="status status-ineligible" data-i18n="ineligible">Not eligible</span><p data-i18n="ineligibleBody">A displayed prerequisite or condition is unmet.</p></div><div><span class="status status-completed" data-i18n="alreadyCompleted">Already completed</span><p data-i18n="completedBody">The supplied record marks this course completed.</p></div><div><span class="status status-review" data-i18n="needsReview">Needs review</span><p data-i18n="reviewBody">A rule or fact is incomplete, unknown, or ambiguous.</p></div></div></section>
+                <section id="limits"><p class="section-number">03</p><h2 data-i18n="limitsTitle">What is not checked</h2><ul class="plain-list"><li data-i18n="limitSeats">Course seats or section availability</li><li data-i18n="limitTime">Timetable fit or schedule conflicts</li><li data-i18n="limitOfficial">Official enrollment decisions</li><li data-i18n="limitRecords">Real student records in this DEMO</li></ul></section>
+                <section id="method"><p class="section-number">04</p><h2 data-i18n="methodTitle">How decisions are made</h2><p data-i18n="methodBody">Only the deterministic Core sets course status. The Agent and retrieval features may coordinate or explain, but cannot change that status. Missing prerequisite coverage never proves that a course has no prerequisites.</p></section>
+                <a class="button button-primary return-button" href="?screen=overview" data-screen-link="overview"><span data-i18n="returnWorkspace">Return to workspace</span><svg class="icon arrow-icon"><use href="#i-arrow"/></svg></a>
+              </div>
+              <nav class="on-page-nav" aria-label="On this page"><p data-i18n="onThisPage">ON THIS PAGE</p><a href="#coverage" data-i18n="coverageTitle">What this pilot covers</a><a href="#meaning" data-i18n="meaningTitle">What a result means</a><a href="#limits" data-i18n="limitsTitle">What is not checked</a><a href="#method" data-i18n="methodTitle">How decisions are made</a></nav>
+            </div>
+          </div>
+        </section>
+
+        <section class="page page-components" id="components-page" aria-labelledby="components-title" hidden>
+          <div class="page-wrap"><div class="breadcrumb">FE-AM-02 / <span data-i18n="components">Components</span></div><p class="eyebrow" data-i18n="systemEyebrow">SHARED FOUNDATION</p><h1 id="components-title" data-i18n="componentsTitle">Components & tokens</h1><p class="intro-copy" data-i18n="componentsIntro">A visual contract for all four frontend owners. DEMO content only.</p>
+            <div class="component-grid">
+              <section class="component-block palette-block"><h2 data-i18n="palette">Palette</h2><div class="swatches"><div><i style="background:#123A2A"></i><b>Forest</b><code>#123A2A</code></div><div><i style="background:#166534"></i><b>Action</b><code>#166534</code></div><div><i style="background:#F8FAF7"></i><b>Paper</b><code>#F8FAF7</code></div><div><i style="background:#16231D"></i><b>Ink</b><code>#16231D</code></div></div></section>
+              <section class="component-block type-block"><h2 data-i18n="typography">Typography</h2><p class="type-display" data-i18n="typeSample">See the path clearly.</p><p class="type-body" data-i18n="typeBody">Course planning should make the next step easy to understand.</p><code>Inter / IBM Plex Sans Arabic · 36 / 30 / 24 / 16 / 14</code></section>
+              <section class="component-block"><h2 data-i18n="actions">Actions</h2><div class="button-samples"><button class="button button-primary" type="button" data-i18n="primary">Primary action</button><button class="button button-secondary" type="button" data-i18n="secondary">Secondary</button><button class="button button-quiet" type="button" data-i18n="quiet">Quiet action</button><button class="button button-danger" type="button" data-i18n="danger">Remove</button><button class="button button-secondary focus-sample" type="button" data-i18n="focused">Focus state</button><button class="button button-secondary" type="button" disabled data-i18n="disabled">Unavailable</button></div><p class="component-note" data-i18n="buttonNote">48px primary height · 44px minimum touch target · visible focus ring.</p></section>
+              <section class="component-block"><h2 data-i18n="statuses">Core status display</h2><div class="badge-samples"><span class="status status-eligible" data-i18n="eligible">Eligible for review</span><span class="status status-ineligible" data-i18n="ineligible">Not eligible</span><span class="status status-completed" data-i18n="alreadyCompleted">Already completed</span><span class="status status-review" data-i18n="needsReview">Needs review</span></div><p class="component-note" data-i18n="statusNote">Labels are display-only. No browser-side eligibility logic.</p></section>
+              <section class="component-block"><h2 data-i18n="inputs">Inputs & course rows</h2><label class="field-label" for="component-search" data-i18n="searchLabel">Search courses</label><div class="sample-input"><svg class="icon"><use href="#i-search"/></svg><input id="component-search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Name or seven-digit ID"></div><div class="course-row"><span class="course-row-mark course-row-mark-desired"><svg class="icon"><use href="#i-tree"/></svg></span><span><strong data-i18n="courseThree">Machine learning</strong><bdi dir="ltr">0002001</bdi></span></div></section>
+              <section class="component-block"><h2 data-i18n="states">States & notices</h2><div class="mini-notice"><span class="demo-pill">DEMO</span><span data-i18n="demoExplanation">Synthetic course names, selections and prerequisite links for design review.</span></div><div class="mini-empty"><svg class="icon"><use href="#i-info"/></svg><div><strong data-i18n="noCheckShort">No check yet</strong><p data-i18n="noCheck">No eligibility check has run in this DEMO session.</p></div></div><div class="mini-error"><svg class="icon"><use href="#i-warning"/></svg><span data-i18n="errorCheck">Course paths are unavailable. Your DEMO selections remain visible.</span></div><div class="mini-skeleton" aria-label="Loading preview"><i></i><i></i><i></i></div><button class="button button-secondary" type="button" id="open-dialog" data-i18n="openDialog">Preview dialog</button></section>
+            </div>
+            <p class="component-footer" data-i18n="componentFooter">Shared shell, buttons, fields, notices and status display: Ammar · Tree/detail: Abdullah · Planner/results: Mohammad · Landing/tutorial/advisor: Khaled.</p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary workspace"><a href="?screen=overview" data-screen-link="overview" data-nav="overview"><svg class="icon"><use href="#i-overview"/></svg><span data-i18n="navOverviewShort">Overview</span></a><button type="button" data-scope="tree"><svg class="icon"><use href="#i-tree"/></svg><span data-i18n="navTreeShort">Tree</span></button><button type="button" data-scope="courses"><svg class="icon"><use href="#i-courses"/></svg><span data-i18n="navCoursesShort">Courses</span></button><button type="button" data-scope="eligibility"><svg class="icon"><use href="#i-check"/></svg><span data-i18n="navEligibilityShort">Check</span></button></nav>
+    </div>
+  </div>
+
+  <div class="mobile-more" id="mobile-more" hidden><nav aria-label="More workspace links"><button type="button" data-scope="help"><svg class="icon"><use href="#i-help"/></svg><span data-i18n="navHelp">Ask RegisterGuard</span></button><a href="?screen=about" data-screen-link="about"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="navAbout">About & limitations</span></a><a href="?screen=components" data-screen-link="components"><svg class="icon"><use href="#i-overview"/></svg><span data-i18n="components">Components</span></a></nav></div>
+  <dialog class="scope-dialog" id="scope-dialog" aria-labelledby="scope-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button><p class="eyebrow">FE-AM-02 DESIGN PREVIEW</p><h2 id="scope-title" data-i18n="scopeTitle">Screen handoff</h2><p data-i18n="scopeBody">This navigation destination belongs to another screen owner. This visual study shows Ammar's shared shell, overview, about page and components.</p><button class="button button-primary" type="button" data-close-dialog data-i18n="close">Close</button></dialog>
+  <dialog class="sample-dialog" id="sample-dialog" aria-labelledby="sample-dialog-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button><p class="eyebrow">DEMO</p><h2 id="sample-dialog-title" data-i18n="dialogTitle">Review before clearing</h2><p data-i18n="dialogBody">A consequential action needs a clear title, explanation and a way to cancel.</p><div class="dialog-actions"><button class="button button-secondary" type="button" data-close-dialog data-i18n="cancel">Cancel</button><button class="button button-danger" type="button" data-close-dialog data-i18n="clearSelection">Clear selection</button></div></dialog>
+</body>
+</html>
