@@ -153,3 +153,18 @@
 - Added `docs/README.md` as the navigation map and updated all affected local
   Markdown links. The link check reported zero missing links.
 - No runtime code, contracts, tests, or academic data behavior changed.
+
+## 2026-12-11 — FE-AM-01 — Prepare frontend development
+
+- Refreshed the working tree and remote refs on `feat/ammar-doc-cleanup`; kept
+  its three ahead commits separate from the approved frontend documentation.
+- Moved all six untracked planning files from `docs/FrontEnd/` to
+  `docs/frontend/` through a temporary intermediate folder safe for Windows.
+- Aligned root rules, the official FE-AM backlog, owner handoffs, DTO/mock
+  boundary, and separate mock/live/student-release readiness gates. Updated
+  Ammar project memory and coordination documents; left Abdullah's Agent
+  handoff and Khaled's final handoff for their owners to coordinate.
+- `rtk python -m pytest -q`: PASS, 507 passed in 19.14s.
+- `rtk git diff --check`: PASS (exit 0). Markdown validation: 16 files, 21
+  local links checked, zero missing links, zero trailing-whitespace lines.
+- No Python runtime files, dependencies, branches, commits, or PRs changed.

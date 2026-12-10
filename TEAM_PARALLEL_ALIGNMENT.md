@@ -52,6 +52,13 @@ human evidence review.
 - Team PRs target `integration/Ammar`; only a reviewed release PR may target
   `main`. Ammar approves every merge.
 
+## Frontend direction (verified 2026-12-11)
+
+- React + TypeScript + Vite and React Router are the approved foundation direction. Styling is still open for the FE-AM-02 comparison of CSS Modules with Tailwind and shadcn/ui.
+- Frontend ownership is Ammar shared architecture/design system/router/mock client/S03/S10/integration/approved adapter; Khaled S01/S02/S08; Abdullah S04/S05/S09; Mohammad S06/S07. This does not change Python ownership.
+- All four owners can begin independent design planning from `docs/frontend/`. Mock development uses synthetic DEMO data and in-memory student state without backend calls. It is not blocked on RG08 evidence gates.
+- Live backend integration and student-facing release remain separate gates. The Core alone decides eligibility; raw RG08 evidence and internal Agent state stay host-side.
+
 ## Compatibility findings
 
 - Current Core/Agent boundary tests cover matched, blocked, `needs_review`,
@@ -114,12 +121,13 @@ human evidence review.
   DeepSeek graph smoke also ran after the local key was configured.
 - RG-08 remains an internal engineering integration. Source permissions,
   independent human evidence review and a blind benchmark remain release gates.
-- UI technology and ownership are undecided; no UI implementation is authorized.
+- No frontend code exists. FE-AM-01 is complete; FE-AM-02 design and styling comparison is next. Live transport and adapter decisions remain for FE-AM-08/09.
 - A final release audit and release PR to `main` are still pending.
 
-Next integration task: keep the backend internal-only and begin frontend work
-when Ammar chooses the technology, owner, and transport. Do not expose RG08
-candidate evidence or treat this merge as official registration approval.
+Next integration task: keep the backend internal-only and proceed with the
+approved FE-AM mock/design sequence. Defer live transport until FE-AM-08/09.
+Do not expose RG08 candidate evidence or treat this merge as official
+registration approval.
 Do not expose candidate evidence to students.
 
 ## Verification and workflow assets

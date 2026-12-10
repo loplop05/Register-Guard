@@ -8,6 +8,16 @@ Use this page to find the current documentation quickly.
 - [`integration/KHALED_FINAL_HANDOFF.md`](integration/KHALED_FINAL_HANDOFF.md) — RG08 owner checklist and remaining evidence gates.
 - [`integration/PRE_RAG_INTEGRATION_VALIDATION.md`](integration/PRE_RAG_INTEGRATION_VALIDATION.md) — pre-RAG academic-rule validation.
 
+## Frontend planning
+
+- [`frontend/00_MASTER_PLAN.md`](frontend/00_MASTER_PLAN.md) — approved frontend direction, mock DTO, screen map, and safety boundaries.
+- [`frontend/01_AMMAR_FRONTEND_LEAD.md`](frontend/01_AMMAR_FRONTEND_LEAD.md) — shared architecture, integration, and approved adapter ownership.
+- [`frontend/02_ABDULLAH_CURRICULUM.md`](frontend/02_ABDULLAH_CURRICULUM.md) — S04/S05/S09 planning.
+- [`frontend/03_KHALED_EXPERIENCE.md`](frontend/03_KHALED_EXPERIENCE.md) — S01/S02/S08 planning.
+- [`frontend/04_MOHAMMAD_PLANNER_RESULTS.md`](frontend/04_MOHAMMAD_PLANNER_RESULTS.md) — S06/S07 planning.
+- [`frontend/05_TEAM_CHECKLIST.md`](frontend/05_TEAM_CHECKLIST.md) — shared frontend workflow.
+- The official FE-AM-01 through FE-AM-11 task backlog is in [`../AMMAR_CODEX_ROADMAP.md`](../AMMAR_CODEX_ROADMAP.md).
+
 ## RG08 knowledge and retrieval
 
 - [`rg08/HANDOFF.md`](rg08/HANDOFF.md) — RG08 integration contract and operating boundary.

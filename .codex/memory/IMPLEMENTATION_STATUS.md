@@ -1,12 +1,12 @@
 # Implementation status
 
-Updated: 2026-12-04 (Asia/Amman)
+Updated: 2026-12-11 (Asia/Amman)
 
 ## Current Git state
 
 - Active branch: `feat/ammar-doc-cleanup`.
 - `origin/main` and local `main` contain the merged backend baseline at `209a86f`.
-- `origin/integration/Ammar` remains at `eb65385`; the current cleanup branch is based on `main`.
+- `origin/integration/Ammar` remains at `eb65385`; `feat/ammar-doc-cleanup` is three commits ahead of `origin/main`. Those commits include broader documentation cleanup/RG08 work; do not publish this branch wholesale for frontend alignment.
 
 ## Completed and verified
 
@@ -30,8 +30,12 @@ Updated: 2026-12-04 (Asia/Amman)
 
 ## In progress or pending
 
-- AM-09: choose UI technology, owner, and transport boundary. No frontend is
-  present yet.
+- FE-AM-01: frontend documentation alignment is complete; no frontend code is
+  present. Ownership is Ammar shared/S03/S10, Khaled S01/S02/S08, Abdullah
+  S04/S05/S09, Mohammad S06/S07. React + TypeScript + Vite and React Router
+  are approved directions; styling comparison is FE-AM-02. Mock work uses
+  synthetic data and in-memory state only. Live adapter and student release
+  remain separate gates.
 - Khaled: source authorization, independent human evidence review, blind
   benchmark, and release approval for RG08 remain open.
 - Abdullah: add/verify a real Agent-to-KnowledgeAPI runtime smoke and sync the
@@ -52,12 +56,18 @@ Updated: 2026-12-04 (Asia/Amman)
   `evidence_review_pending`, `0142490` was `profile_only`, and `0142492` was
   `core_only`; all answers stayed empty and non-student-facing.
 
+FE-AM-01 verification on 2026-12-11: full suite passed 507 tests in 19.14s;
+`git diff --check` passed; 16 changed Markdown files had 21 local links checked,
+with no missing targets or trailing whitespace. No Python runtime files changed.
+
 ## Next recommended order
 
 1. Have Khaled sync the published integration baseline and complete K-1 through
    K-4.
 2. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary after Khaled's
    final evidence changes.
-3. Coordinate UI technology, owner, and Python/API transport.
-4. Implement AM-09, then run AM-10 only after the frontend and release gates
-   pass.
+3. Execute FE-AM-02: shared design handoff, CSS Modules versus Tailwind and
+   shadcn/ui comparison, course-tree prototype, and accessibility/responsive
+   review.
+4. Build the mock foundation and screens through FE-AM-07; consider FE-AM-08
+   through FE-AM-10 only as separately approved live integration work.

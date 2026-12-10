@@ -82,11 +82,15 @@ Use [`KHALED_FINAL_HANDOFF.md`](KHALED_FINAL_HANDOFF.md) as the owner checklist.
   raw evidence exposure.
 - [ ] Full natural-language DeepSeek graph smoke passes after final evidence
   changes; it is currently NOT RUN because `DEEPSEEK_API_KEY` is absent.
-- [ ] Ammar/team select frontend technology, owner, and transport.
+- [ ] FE-AM-08 approves the live DTO, transport, and threat model before any backend connection.
 
-**Frontend readiness definition:** only after every Gate 5 item is verified may
-the team call the backend 100% ready to start frontend integration. This does
-not mean student-facing release approval or a release merge into `main`.
+**Frontend readiness definition:** the frontend foundation direction and
+ownership are recorded in `docs/frontend/`; styling is decided at FE-AM-02.
+FE-AM-03 through FE-AM-07 mock development uses synthetic data and no backend
+calls, so it can proceed independently of these backend evidence gates. Only
+after every Gate 5 item is verified may the team call the backend ready for
+live frontend integration (FE-AM-08 onward). This does not mean student-facing
+release approval or a release merge into `main`.
 
 ## Required verification commands
 

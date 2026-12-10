@@ -1,6 +1,6 @@
 # Engineering decisions
 
-Updated: 2026-12-02 (Asia/Amman)
+Updated: 2026-12-11 (Asia/Amman)
 
 ## ED-001 — Deterministic Core is the eligibility authority
 
@@ -78,3 +78,14 @@ unreviewed completed prerequisite keeps the dependent course at `needs_review`.
 
 Reason: an unreviewed course identity must not become evidence for an eligible
 decision.
+
+## ED-011 — Frontend starts with a synthetic, browser-safe mock boundary
+
+The frontend foundation direction is React + TypeScript + Vite with React
+Router. FE-AM-02 compares CSS Modules with Tailwind and shadcn/ui before a
+styling choice is made. Keep the initial architecture light and defer other
+libraries until a concrete need is approved. Mock work uses synthetic DEMO
+fixtures, in-memory student selections, and a shared browser-safe DTO. It makes
+no backend request. Only the deterministic Python Core owns eligibility
+status. Live API work and student-facing release approval are later, separate
+gates.

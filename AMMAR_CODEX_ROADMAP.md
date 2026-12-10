@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-04 (AM-30 documentation cleanup on the backend baseline already merged to `main`)
+**Status baseline:** 2026-12-11 (FE-AM-01 documentation alignment complete; frontend is not scaffolded)
 
 ## 1. Mission
 
@@ -13,25 +13,26 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 
 ## 2. Current baseline — verify, do not assume
 
-| Area                  | Baseline status (2026-11-27)                                                         |
+| Area                  | Baseline status (verified 2026-12-11) |
 | --------------------- | ------------------------------------------------------------------------------------ |
 | Academic catalog      | 61 courses with project-approved complete coverage; 37 prerequisite relations integrated |
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Current backend baseline: **507 passed** on `origin/main` |
+| Tests                 | **507 passed** in the FE-AM-01 checkout on 2026-12-11; rerun before later integration decisions |
 | Agent                 | PR #7, PR #12 RG08 adapter, and the frontend-safe output handoff are present on `main` |
 | Evidence/RAG          | RG08 final delivery is merged for internal engineering; evidence remains non-student-facing and release gates remain documented |
-| UI                    | No web frontend; technology and ownership are not selected. The earlier screen-spec file is not present on current `main`; use the current contracts and frontend handoff as the baseline |
-| Release               | Backend is merged into `main` at the current remote baseline; frontend and student-facing RG08 release remain separate gates |
+| Frontend              | No frontend code exists. React + TypeScript + Vite and React Router are approved directions; CSS Modules versus Tailwind/shadcn is decided in FE-AM-02. Ownership and mock DTO are documented in `docs/frontend/` |
+| Backend/release       | Backend is an internal baseline. Live adapter readiness and student-facing RG08/release approval remain separate, incomplete gates |
 
 Never call a component "done" based only on a commit, file, or this table. Check current code, PRs, and test output first.
 
 ## 3. Ownership — strict
 
-- **Ammar:** `src/contracts.py`, `src/core/**`, root configuration, `AGENTS.md`, this roadmap, integration reviews; future web UI **only after ownership and technology are approved**.
+- **Ammar:** `src/contracts.py`, `src/core/**`, root configuration, `AGENTS.md`, this roadmap, integration reviews; frontend shared architecture/design system/router/mock client, S03, S10, integration, and any approved backend adapter.
 - **Khaled:** `data/plan/**`, `data/knowledge/**`, `src/knowledge/**`.
 - **Abdullah:** `src/agent/**`.
+- **Frontend feature ownership:** Khaled S01/S02/S08; Abdullah S04/S05/S09; Mohammad S06/S07. These assignments do not change Python ownership.
 - **Shared tests:** `tests/**`, `data/demo/**` (coordinate before overlapping edits).
 - **Docs:** `docs/**` requires coordination.
 
@@ -88,8 +89,29 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
 - [X] **AM-25 — Prepare Khaled's final RG08 synchronization handoff.** Added `docs/integration/KHALED_FINAL_HANDOFF.md` and refreshed the integration gate with finite acceptance criteria for source authorization, independent evidence review, blind/held-out evaluation, reproducibility, final tests, Agent runtime smoke, and frontend readiness. No Khaled-owned data/knowledge files were changed.
 - [X] **AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke.** With the exact configured RG08 index and local Ollama `qwen3:4b`, live cases `0114150`, `0142492`, and `0142490` returned `evidence_review_pending`, `core_only`, and `profile_only` with empty public answers and `student_facing: false`. The Agent adapter projected them safely to `review_required`, `delegate_core`, and `limited_profile`. A controlled synthetic DeepSeek graph smoke later ran after the local key was configured; full release evaluation remains separate.
-- [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
-- [ ] **AM-10 — Student-facing release audit.** Verify the complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. The backend merge to `main` is already complete; this gate now covers frontend and student-facing release approval.
+- [ ] **AM-09 — Future UI integration.** Frontend ownership and foundation direction are now recorded. Use FE-AM-01 through FE-AM-11 below. Mock-only work does not wait for backend evidence gates; live integration does.
+- [ ] **AM-10 — Student-facing release audit.** Keep this separate from mock readiness. Verify source authorization, independent evidence review, complete tests, manual UX, warnings/source display, reviewed PRs, and clean diff before any student-facing release decision. No official registration claim is authorized.
+
+### Official frontend execution backlog — FE-AM-01 through FE-AM-11
+
+**Readiness split:** FE-AM-01/02 prepare design; FE-AM-03 through FE-AM-07 build and verify a synthetic, in-memory mock app with no backend calls. FE-AM-08 through FE-AM-10 cover a separately approved live backend. FE-AM-11 is an internal safety/release audit; student-facing release and RG08 evidence still need separate approval.
+
+#### Mock frontend development
+
+- [X] **FE-AM-01 — Align frontend documentation.** **Objective:** establish shared ownership, design/development conventions, and the official task sequence. **Dependencies:** Ammar's approval. **Owned files:** `AGENTS.md`, this roadmap, `docs/README.md`, `docs/frontend/**`, and the relevant Ammar project-memory files. **Approach:** move the six planning documents to lowercase `docs/frontend/`; align the root rules, DTO/safety boundary, mock/live gates, and owner handoffs. **Acceptance:** six files are preserved at the shared path; ownership and backend safety agree; local links resolve. **Tests:** `python -m pytest -q`; `git diff --check`; local Markdown-link and trailing-whitespace checks. **Risks:** preserve the original untracked plans and avoid bundling unrelated branch commits. **Deliverables:** completed alignment and dated roadmap/memory records. DONE 2026-12-11.
+- [ ] **FE-AM-02 — Approve interaction and visual architecture.** **Objective:** give all four owners one reviewed design handoff. **Dependencies:** FE-AM-01. **Owned files:** Figma design file and coordinated `docs/frontend/**` updates. **Approach:** each owner plans assigned screens; compare CSS Modules with Tailwind plus shadcn/ui; prototype the interactive course tree and its keyboard/mobile alternatives; confirm DTO and shared components. **Acceptance:** styling choice, route/component boundaries, Arabic RTL, states, and priority screens are reviewed by the team. **Tests:** no code tests; review desktop/mobile designs, contrast, keyboard paths, and 200% zoom. **Risks:** Figma access and an inaccessible graph interaction. **Deliverables:** wireframes, high-fidelity priority screens, style comparison, and signed-off component/DTO handoff.
+- [ ] **FE-AM-03 — Build shared mock foundation and Ammar screens.** **Objective:** create the frontend app without backend calls. **Dependencies:** FE-AM-02. **Owned files:** `frontend/**`, Ammar-owned `.gitignore` changes, and frontend CI configuration. **Approach:** React + TypeScript + Vite + React Router, chosen styling system, shared shell, browser-safe DTO, synthetic fixtures, in-memory state, and lint/typecheck/unit/browser (`test:e2e`)/build scripts. **Acceptance:** app builds; mock mode makes no network request; fixture output is marked DEMO; S03/S10 work. **Tests:** `npm ci`; `npm run lint`; `npm run typecheck`; `npm run test:unit -- --run`; `npm run test:e2e`; `npm run build`. **Risks:** dependency/lockfile maintenance and public Vite configuration. **Deliverables:** locked frontend foundation, shared components, mock client, S03/S10, CI gates.
+- [ ] **FE-AM-04 — Build Khaled's experience screens.** **Objective:** implement S01 Landing, S02 Tutorial, and S08 Advisor. **Dependencies:** FE-AM-03. **Owned files:** `frontend/src/features/landing/`, `tutorial/`, `advisor/`. **Approach:** use shared components, synthetic DEMO content, and in-memory tutorial state; keep AI advisory and optional. **Acceptance:** keyboard/touch actions work; RTL, unavailable, clarification, empty, and error states are covered. **Tests:** `npm run typecheck`; `npm run test:unit -- --run`; `npm run build`. **Risks:** mock text could look like verified course advice. **Deliverables:** feature exports, owner tests, and screenshots for review.
+- [ ] **FE-AM-05 — Build Abdullah's curriculum screens.** **Objective:** implement S04 Course Tree, S05 Completed Courses, and S09 Course Details. **Dependencies:** FE-AM-03 and FE-AM-02 tree prototype. **Owned files:** `frontend/src/features/course-tree/`, `completed/`, `course-details/`. **Approach:** keep the interactive tree central; use synthetic nodes, exact string IDs, keyboard list, and mobile drill-down; select a graph library only if the prototype shows need. **Acceptance:** student selection is distinct from eligibility; unknown edges are not asserted; list and tree actions stay synchronized. **Tests:** `npm run typecheck`; `npm run test:unit -- --run`; `npm run build`. **Risks:** graph complexity or inaccurate-looking edges. **Deliverables:** three feature exports and interaction tests.
+- [ ] **FE-AM-06 — Build Mohammad's planner and results screens.** **Objective:** implement S06 Planner and S07 Results. **Dependencies:** FE-AM-03 and approved mock DTO. **Owned files:** `frontend/src/features/planner/`, `eligibility/`. **Approach:** use synthetic status fixtures and in-memory selection; preserve unknown versus explicit no/zero; show all four statuses without inference. **Acceptance:** edit/refine works; result states and errors are clear; no client eligibility logic exists. **Tests:** `npm run typecheck`; `npm run test:unit -- --run`; `npm run build`. **Risks:** `AuditRequest.message` mapping remains a later FE-AM-08 decision. **Deliverables:** two feature exports, form/result tests, review screenshots.
+- [ ] **FE-AM-07 — Verify the full mock journey.** **Objective:** integrate screens into a usable synthetic flow. **Dependencies:** FE-AM-03 through FE-AM-06. **Owned files:** `frontend/tests/**`; feature owners fix their own feature files; Ammar owns shared integration. **Approach:** test Landing → Tutorial → Tree → selections → Results → refine, including Arabic/English and failure states. **Acceptance:** no backend required; no horizontal overflow at 320px; keyboard, reduced motion, RTL/LTR IDs, and stale responses are handled. **Tests:** `npm run lint`; `npm run typecheck`; `npm run test:unit -- --run`; `npm run test:e2e`; `npm run build`. **Risks:** automated a11y checks do not replace manual review. **Deliverables:** browser results, screenshots at 320/375/768/1024/1440px and 200% zoom, defect list.
+
+#### Live backend integration — separate gate
+
+- [ ] **FE-AM-08 — Freeze DTO/API contract and threat model.** **Objective:** specify safe transport without implementing an endpoint. **Dependencies:** FE-AM-07 and a team decision on hosting/use cases. **Owned files:** `docs/frontend/**` and Ammar-owned DTO validation. **Approach:** define input validation, required `message` mapping, status allowlist, safe warning/source mapping, session isolation, errors, timeouts, CORS, and auth needs. **Acceptance:** contract excludes raw evidence, Agent state, private diagnostics, and secrets. **Tests:** `npm run typecheck`; `npm run test:unit -- --run`; `git diff --check`; inspect synthetic contract examples. **Risks:** existing Python functions are not a web API; source permissions may limit endpoints. **Deliverables:** versioned DTO/API proposal and threat model.
+- [ ] **FE-AM-09 — Implement the approved server adapter.** **Objective:** add a narrow server route that invokes the existing Python path. **Dependencies:** FE-AM-08, hosting/security approval, and approved public data fields. **Owned files:** proposed `src/api/**`, `requirements.txt`, and `tests/test_frontend_api.py`. **Approach:** validate server-side, call `run_advisor(AuditRequest)`, and project a safe DTO; do not calculate status in the adapter. **Acceptance:** malformed input fails closed; only allowlisted fields leave the host; synthetic tests cover four statuses and failure cases. **Tests:** `python -m pytest -q tests/test_frontend_api.py tests/test_interface_contract.py`; `python -m pytest -q`; `python -m compileall -q src tests`. **Risks:** a web framework adds maintenance and deployment/security work; RG08 stays gated. **Deliverables:** adapter, tests, and deployment notes.
+- [ ] **FE-AM-10 — Connect UI to the approved adapter.** **Objective:** connect the shared frontend client while retaining mock mode. **Dependencies:** FE-AM-09 and approved deployment. **Owned files:** Ammar-owned `frontend/src/lib/apiClient.ts` and integration tests; page owners coordinate any feature changes. **Approach:** validate response JSON at runtime; handle timeout, invalid status, and stale responses; never treat mock data as live. **Acceptance:** server failure shows retry/error; unexpected status never defaults to eligible. **Tests:** `npm run typecheck`; `npm run test:unit -- --run`; `npm run test:e2e`; `npm run build`; `python -m pytest -q tests/test_frontend_api.py`. **Risks:** frontend mode flags cannot enforce server authorization. **Deliverables:** live-client wiring and boundary test evidence.
+- [ ] **FE-AM-11 — Run the internal safety/release audit.** **Objective:** assess the complete app before any release decision. **Dependencies:** FE-AM-10 and applicable source/evidence approvals. **Owned files:** Ammar-owned release docs/tests plus coordinated owner fixes. **Approach:** review synthetic and approved live cases, warnings/sources, Arabic RTL, failures, non-disclosure, CI, and complete PR diff. **Acceptance:** all relevant Python/frontend gates pass; no official enrollment or seat claims; no student-facing RG08 evidence without separate approval. **Tests:** `python -m pytest -q`; `python -m compileall -q src tests`; FE-AM-07 frontend commands; `git diff --check`. **Risks:** test success does not substitute for evidence review or redistribution rights. **Deliverables:** exact audit results and merge/release recommendation; this task alone does not approve student-facing release.
 
 If an item is already supported by fresh evidence, mark it DONE and cite the evidence; don't repeat completed work. If blocked, skip to the next *independent* safe task and state why.
 
@@ -99,7 +121,7 @@ If an item is already supported by fresh evidence, mark it DONE and cite the evi
 | ------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **Khaled**          | Sync from the current `origin/integration/Ammar` baseline and complete K-1 through K-4 in [`docs/integration/KHALED_FINAL_HANDOFF.md`](docs/integration/KHALED_FINAL_HANDOFF.md) | Review source authorization, independent evidence, held-out benchmark, reproducibility, and final handoff without changing Core/Agent/UI |
 | **Abdullah**        | PR #12 and PR #13 are integrated; direct live KnowledgeAPI/adapter smoke passes, but full DeepSeek graph smoke is still NOT RUN because the local key is absent | Keep Agent changes isolated and coordinate any future contract changes |
-| **UI owner / team** | UI technology and ownership decision                                               | Keep Core contracts ready; no UI implementation yet  |
+| **Frontend team**   | FE-AM-02 styling comparison and shared screen/design handoff; owner assignments are set | Follow `docs/frontend/`; keep screen design independent while respecting the shared DTO and FE-AM sequence |
 
 After any teammate PR, compare **branch + target + changed files + contracts + dependencies + tests + source safety**. Never infer "merged" from "pushed".
 
@@ -142,9 +164,15 @@ NEXT: AM-xx — ...
 
 ## 9. Paste this into Codex at the start of a VS Code session
 
-> Read `AGENTS.md` and `AMMAR_CODEX_ROADMAP_SIMPLE.md`. Refresh Git and PR status, inspect the current code, and run the existing test suite. Compare the actual state with the roadmap; never assume historical checkboxes are current. Focus on **Ammar's next uncompleted and unblocked task only**. Do not edit Khaled's or Abdullah's files, do not begin UI work, and do not commit, push, or merge. First show the task, file scope, risks, and test plan, then ask me to approve. After approved changes, run tests and update this roadmap only using evidence.
+> Read `AGENTS.md` and this roadmap. Refresh Git and PR status, inspect relevant code, and run the existing test suite. Compare the actual state with the roadmap; never assume historical checkboxes are current. Work only on Ammar's next approved task, or on an explicitly approved frontend task. Follow the official FE-AM-01 through FE-AM-11 sequence and frontend ownership in `docs/frontend/`. Do not edit another owner's files or commit, push, or merge without approval. Record exact verification results and update this roadmap only using evidence.
+
+## 10. Change log
+
+- **2026-12-11 — FE-AM-01:** Aligned frontend ownership and safety conventions, moved the six planning documents to `docs/frontend/`, recorded the approved React + TypeScript + Vite + React Router direction and FE-AM-01 through FE-AM-11 backlog, and separated mock, live-integration, and student-release gates. No frontend scaffold or Python runtime file changed.
 
 # RegisterGuard - Ammar's Codex Roadmap and Team Integration Guide
+
+> **Historical reference below:** this older guide is retained for its A-series history. Its branch snapshots and UI task list are not current. Use sections 1–10 above for current state, ownership, and the official FE-AM-01 through FE-AM-11 frontend backlog.
 
 **Owner:** Ammar
 **Repository:** `https://github.com/loplop05/Register-Guard`
@@ -168,7 +196,7 @@ Testing is shared by Khaled, Ammar, and Abdullah. Any of the three may add or re
 
 RegisterGuard helps a student understand whether selected courses meet **reviewed prerequisite rules**. It gives `eligible`, `ineligible`, `already_completed`, or `needs_review`, reasons, missing prerequisites, verified evidence, and safe alternative courses when relevant. It **does not** register courses or verify sections/seats. The initial pilot is Al-Zaytoonah University of Jordan, AI specialization, using independently reviewed source information, and **synthetic student histories only**.
 
-Use a **future web client**, **deterministic Python rules**, a small source-backed retrieval module (RAG), and a basic Agent Workflow. The web technology is intentionally deferred. No unnecessary technical tools. The LLM must never decide eligibility by itself.
+Use a **web client**, **deterministic Python rules**, a small source-backed retrieval module (RAG), and a basic Agent Workflow. React + TypeScript + Vite and React Router are the approved frontend foundation direction; styling is decided at FE-AM-02. Keep the initial architecture light. The LLM must never decide eligibility by itself.
 
 ## 2. Current repository snapshot - CHECK AGAIN BEFORE EVERY TASK
 
@@ -213,17 +241,23 @@ Also list current GitHub PRs and their changed files using GitHub access if avai
 | Person                                          | Owned files                                                                                                                                                                                            |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Ammar**                                 | future web entrypoint, `src/contracts.py`, `src/core/**`, root `README.md`, `requirements.txt`, `.gitignore`, `CONTRIBUTING.md`, `.github/**`, `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md` |
-| **Ammar - future UI (pending agreement)** | selected web-interface files after Mohammad agrees to hand over UI ownership                                                                                                                           |
+| **Ammar - frontend**                      | shared architecture, design system, router, mock client, S03, S10, integration, and any approved backend adapter                                                                                     |
+| **Khaled - frontend**                     | S01 Landing, S02 Tutorial, S08 Advisor                                                                                                                                                                 |
+| **Abdullah - frontend**                   | S04 Course Tree, S05 Completed Courses, S09 Course Details                                                                                                                                             |
+| **Mohammad - frontend**                   | S06 Planner, S07 Eligibility Results                                                                                                                                                                    |
 | **Khaled**                                | `data/plan/**`, `data/knowledge/**`, `src/knowledge/**`                                                                                                                                          |
 | **Abdullah**                              | `src/agent/**`                                                                                                                                                                                       |
 | **Shared testing**                        | `data/demo/**`, `tests/**`; Khaled, Ammar, or Abdullah may create and review tests                                                                                                                 |
 | **Documentation**                         | `docs/**` and user documentation; coordinate with Ammar before changing product behavior                                                                                                             |
 
-**Before coding, confirm:** (1) Mohammad agrees to Ammar owning UI; (2) Abdullah stops independently changing root `requirements.txt` and requests dependencies through Ammar; (3) everyone agrees that shared contracts can change only after team coordination. If not confirmed, mark related tasks **BLOCKED**, not done.
+**Frontend ownership is agreed and recorded above.** All four owners may start independent screen design from `docs/frontend/`; implementation follows the official FE-AM dependency order. Root configuration and shared contracts remain Ammar-owned and require coordination before changes.
 
 Never make another contributor's branch your workspace; review it from your branch and through PRs. If another person requests a contract or dependency change, document it and coordinate first.
 
 ## 4. How the pieces connect
+
+This is the backend call order. A future browser integration must wait for the
+FE-AM-08/09 live boundary and receive only the allowlisted browser-safe DTO.
 
 ```text
 Student enters completed and requested courses
@@ -259,7 +293,7 @@ find_alternatives(completed_course_ids, desired_course_ids, courses, prerequisit
 match_course(reference, *, catalog_path=None, aliases_path=None) -> MatchResult  # Khaled
 retrieve_evidence(query, top_k=3) -> list[SearchHit]   # Khaled
 run_advisor(request: AuditRequest) -> AuditReport      # Abdullah
-future web renderer(report: AuditReport) -> None      # Ammar UI (technology TBD)
+future browser renderer(result: BrowserAuditResult) -> None  # Ammar; sanitized DTO boundary, foundation direction approved
 ```
 
 Call order matters. No teammate should replace these functions with invented APIs without agreement.
@@ -317,17 +351,14 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 
 **Merge gate M3:** Core unit tests and review pass; no unverified course marked eligible; no files from another teammate modified. **Merge core PR**, then ask teammates to sync so Abdullah can integrate stable functions.
 
-### Stage 5 - Future web interface; technology deferred (new Ammar ownership; RG-09)
+### Stage 5 - Historical future-web tasks; superseded by FE-AM backlog
 
-- [X] **A18** Confirm UI ownership and design input/output boundaries; do not edit `src/ui` before agreement.
-- [ ] **A19** Create a simple input for completed courses, requested courses, and optional question after the web technology is selected.
-- [ ] **A20** Create a readable `render_report(AuditReport)` view with status, missing IDs, citations, warnings, and alternatives.
-- [ ] **A21** Show Arabic course names and handle RTL layout; include explicit disclaimer about source coverage and seat availability.
-- [ ] **A22** Render a synthetic/sample `AuditReport` without waiting for an LLM or all team modules.
+- [X] **A18** Confirm UI ownership and input/output safety boundaries. Current screen assignments are recorded in the frontend ownership table above.
+- [ ] **A19–A22** Superseded by FE-AM-02 through FE-AM-07. Do not implement this older `AuditReport` rendering plan directly; use the shared browser-safe DTO and synthetic, in-memory mock flow.
 
-**Merge gate M4:** UI works with the agreed contract and a sample report, has no decision logic, and has been reviewed. **Merge UI PR**; teammates sync.
+**Historical merge gate M4:** superseded by FE-AM-07's integrated mock journey and review. It does not permit sending raw `AuditReport` to the browser.
 
-**Direction update:** Streamlit code has been removed. Do not build a replacement web interface until Ammar selects the technology.
+**Direction update:** Streamlit code has been removed. React + TypeScript + Vite and React Router are approved foundation direction; compare CSS Modules with Tailwind and shadcn/ui at FE-AM-02. The frontend mock phase does not require a backend.
 
 ### Stage 6 - Team module review and integration (RG-12)
 

@@ -1,6 +1,6 @@
 # RegisterGuard project context
 
-Updated: 2026-11-26 (Asia/Amman)
+Updated: 2026-12-11 (Asia/Amman)
 
 ## Purpose
 
@@ -19,6 +19,9 @@ official approval, or real student records.
 - LangGraph/LangChain/DeepSeek dependencies for the Agent layer.
 - No database, server, vector database, Docker setup, or web frontend is part
   of the current product.
+- Approved future frontend foundation direction: React + TypeScript + Vite and
+  React Router. Styling is compared at FE-AM-02; no frontend code exists yet.
+  See `docs/frontend/` and the FE-AM backlog in `AMMAR_CODEX_ROADMAP.md`.
 
 ## Repository map
 
@@ -44,7 +47,9 @@ official approval, or real student records.
 - Abdullah: `src/agent/**`.
 - Shared: `tests/**` and `data/demo/**`.
 - Documentation: coordinate before changing `docs/**`.
-- Future web UI: ownership and technology are not approved.
+- Frontend ownership is documented in `docs/frontend/`; it does not change
+  Python module ownership. Live transport and adapter approval remain separate
+  future decisions.
 
 ## Non-negotiable constraints
 

@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-02 (Asia/Amman)
+Updated: 2026-12-11 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -22,12 +22,14 @@ Updated: 2026-12-02 (Asia/Amman)
 - The local rebuild has identical chunks but different embedded provenance
   hashes under CRLF. Do not republish or change pins without Khaled's review.
 
-## KI-004 — Frontend transport and ownership are undecided
+## KI-004 — Live frontend transport remains undecided
 
-- Status: Open AM-09 gate.
+- Status: Open FE-AM-08 gate; mock frontend preparation is approved.
 - The backend is a Python library with `AuditRequest`/`AuditReport`; no HTTP
-  transport or web frontend exists. Choose the UI technology, owner, and
-  process boundary before implementation.
+  transport or web frontend exists. React + TypeScript + Vite and React Router
+  are the approved foundation direction. Styling remains for FE-AM-02. Mock
+  development uses synthetic data without backend requests; decide live
+  transport and process boundary only after the mock journey is reviewed.
 
 ## KI-005 — Real Agent-to-RG08 runtime smoke is still missing
 
