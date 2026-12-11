@@ -1,6 +1,6 @@
 # Abdullah Curriculum Frontend Handoff
 
-Status: ready for Ammar review and route integration.
+Status: follow-up fixes ready for Ammar review and route integration.
 
 ## Scope
 
@@ -40,7 +40,11 @@ The screens follow the approved Hybrid Signature system: Forest Green, Paper, In
 
 S04 uses a horizontal Dagre layout. On the real 61-course catalog, the final layout is approximately `1768 × 5008`; the previous version was approximately `2073 × 5964`. The horizontal layout was selected because the vertical alternative was approximately `9164 × 1473`, which is too wide for desktop exploration.
 
-Implemented states include loading, error/retry, empty, review-needed, selected, completed, desired, exempted, keyboard list navigation, and reduced-motion CSS behavior. Mobile-specific UI remains deferred.
+Implemented states include loading, error/retry, empty, review-needed, selected, completed, desired, exempted, keyboard list navigation, and reduced-motion CSS behavior. Mobile-specific UI is outside this desktop/tablet handoff.
+
+This follow-up is desktop/tablet-only. Mobile implementation and mobile QA are outside Abdullah's assigned scope and are not part of this handoff.
+
+The follow-up also makes prerequisite direction explicit with arrowheads, prevents Undo from overwriting a newer desired selection, waits for the filtered graph to render before Reset fits the viewport, and shares the incomplete-coverage wording across S04 and S09.
 
 Representative screenshots:
 
@@ -60,7 +64,7 @@ The same selection remains visible in S05 and S09. S04 and S05 links pass a retu
 
 - Python pytest: `514 passed`
 - Python compileall: PASS
-- Frontend unit tests: `9 files, 36 tests passed`
+- Frontend unit tests: `9 files, 40 tests passed`
 - `npm run lint`: PASS
 - `npm run typecheck`: PASS
 - `npm run build`: PASS
@@ -93,5 +97,5 @@ The route metadata in `frontend/src/app/router/routes.ts` can then mark S04, S05
 
 - Official production routing is not wired on this branch by ownership agreement.
 - S09 is a route-compatible details page; Ammar's final shell can choose whether to present it as a page or desktop drawer without changing the feature contract.
-- Mobile implementation and mobile QA are intentionally deferred.
+- Mobile implementation and mobile QA are outside this desktop/tablet handoff and remain another owner's scope.
 - No official university policy or eligibility decision is inferred from catalog data.

@@ -64,6 +64,15 @@ it('removes a completed course and offers undo', () => {
   expect(state.addCompletedCourse).toHaveBeenCalledWith('0101201');
 });
 
+it('does not undo over a newer desired selection', () => {
+  mount();
+  fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+  state.selection.desired.push('0101201');
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(state.addCompletedCourse).not.toHaveBeenCalled();
+  expect(screen.getByText('Undo skipped because this desired selection changed.')).toBeTruthy();
+});
+
 it('filters the available catalog by search', () => {
   mount();
   fireEvent.change(screen.getByLabelText('Search'), { target: { value: '0101102' } });

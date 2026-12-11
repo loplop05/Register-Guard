@@ -15,6 +15,7 @@ vi.mock('@xyflow/react', () => ({
   MiniMap: () => null,
   ReactFlow: ({ nodes }: { nodes: Array<{ id: string }> }) => <div>{nodes.map((node) => <span key={node.id}>{node.id}</span>)}</div>,
   Position: { Left: 'left', Right: 'right' },
+  MarkerType: { ArrowClosed: 'arrowclosed' },
 }));
 
 const catalog = vi.hoisted<CatalogResponse>(() => ({

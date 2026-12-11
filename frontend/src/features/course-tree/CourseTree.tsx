@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Background,
@@ -22,6 +22,7 @@ import {
   filterCourses,
   getCourseConnections,
   layoutCourses,
+  prerequisiteCoverageLabel,
 } from './courseTreeModel';
 import styles from './CourseTree.module.css';
 
@@ -75,7 +76,7 @@ function CourseNodeCard({ data, selected }: NodeProps<CourseNode>) {
     </div>
     <div className={styles.nodeStatus}>
       {stateLabel && <span className={styles.selectionState}>{stateLabel}</span>}
-      {!course.prerequisite_coverage_complete && <span className={styles.reviewState}>{locale === 'ar' ? 'تحتاج مراجعة' : 'Needs review'}</span>}
+      {!course.prerequisite_coverage_complete && <span className={styles.reviewState}>{prerequisiteCoverageLabel(locale)}</span>}
     </div>
     <Handle type="source" position={Position.Right} aria-label="Dependent course output" />
   </div>;
@@ -102,6 +103,7 @@ export function CourseTreePage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusMode, setFocusMode] = useState(false);
   const [flow, setFlow] = useState<ReactFlowInstance<CourseNode, Edge> | null>(null);
+  const [fitAfterReset, setFitAfterReset] = useState(false);
 
   const courses = useMemo(() => catalog?.courses ?? [], [catalog]);
   const categories = useMemo(() => [...new Set(courses.map((course) => course.category))].sort(), [courses]);
@@ -142,6 +144,15 @@ export function CourseTreePage() {
       targetPosition: Position.Left,
     };
   }), [layout, visibleCourses, locale, selection, exemptedIds, relatedIds, focusMode, selectedId]);
+
+  useEffect(() => {
+    if (!fitAfterReset || !flow) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      flow.fitView({ padding: 0.15, duration: 220 });
+      setFitAfterReset(false);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [fitAfterReset, flow, layout]);
 
   const relationCount = courses.reduce((sum, course) => sum + course.prerequisite_ids.length, 0);
   const selectedIsCompleted = selectedId ? selection.completed.includes(selectedId) : false;
@@ -184,7 +195,7 @@ export function CourseTreePage() {
       <label className={styles.checkbox}><input type="checkbox" checked={focusMode} onChange={(event) => setFocusMode(event.target.checked)} /> <span>{ar ? 'وضع التركيز' : 'Focus mode'}</span></label>
       <div className={styles.viewActions}>
         <Button variant="secondary" onClick={() => flow?.fitView({ padding: 0.15, duration: 220 })}>{ar ? 'ملاءمة العرض' : 'Fit view'}</Button>
-        <Button variant="quiet" onClick={() => { setQuery(''); setCategory('all'); setSelectedId(null); setFocusMode(false); flow?.fitView({ padding: 0.15, duration: 220 }); }}>{ar ? 'إعادة ضبط' : 'Reset'}</Button>
+        <Button variant="quiet" onClick={() => { setQuery(''); setCategory('all'); setSelectedId(null); setFocusMode(false); setFitAfterReset(true); }}>{ar ? 'إعادة ضبط' : 'Reset'}</Button>
       </div>
     </section>
 
@@ -270,7 +281,7 @@ function CourseDetails({ course, locale, completed, desired, exempted, prerequis
       {completed && <span className={styles.badgeCompleted}>{ar ? 'مكتمل في خطتك' : 'Completed in your plan'}</span>}
       {desired && <span className={styles.badgeDesired}>{ar ? 'مضاف كمقرر مرغوب' : 'Added as desired'}</span>}
       {exempted && <span className={styles.badgeExempted}>{ar ? 'إعفاء مسجل' : 'Exemption recorded'}</span>}
-      {!course.prerequisite_coverage_complete && <span className={styles.badgeReview}>{ar ? 'تغطية المتطلبات تحتاج مراجعة' : 'Prerequisite coverage needs review'}</span>}
+      {!course.prerequisite_coverage_complete && <span className={styles.badgeReview}>{prerequisiteCoverageLabel(locale)}</span>}
     </div>
     <div className={styles.detailActions}>
       <Button onClick={onCompleted}>{completed ? (ar ? 'إزالة من المكتمل' : 'Remove completed') : (ar ? 'تحديد كمكتمل' : 'Mark completed')}</Button>

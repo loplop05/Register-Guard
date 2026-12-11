@@ -24,7 +24,8 @@ export function CompletedCoursesPage() {
   const [category, setCategory] = useState('all');
   const [sortBy, setSortBy] = useState<CompletedSort>('name');
   const [pendingIds, setPendingIds] = useState<string[]>([]);
-  const [undoId, setUndoId] = useState<string | null>(null);
+  const [undo, setUndo] = useState<{ courseId: string; desiredAtRemoval: boolean } | null>(null);
+  const [undoMessage, setUndoMessage] = useState<string | null>(null);
 
   const courses = useMemo(() => catalog?.courses ?? [], [catalog]);
   const categories = useMemo(() => [...new Set(courses.map((course) => course.category))].sort(), [courses]);
@@ -47,8 +48,21 @@ export function CompletedCoursesPage() {
 
   const removeCourse = (courseId: string) => {
     removeCompletedCourse(courseId);
-    setUndoId(courseId);
+    setUndo({ courseId, desiredAtRemoval: selection.desired.includes(courseId) });
+    setUndoMessage(null);
     setPendingIds((current) => current.filter((id) => id !== courseId));
+  };
+
+  const restoreRemovedCourse = () => {
+    if (!undo) return;
+    if (selection.desired.includes(undo.courseId) && !undo.desiredAtRemoval) {
+      setUndo(null);
+      setUndoMessage(ar ? 'لم تتم الاستعادة لأن اختيارك المرغوب تغيّر.' : 'Undo skipped because this desired selection changed.');
+      return;
+    }
+    addCompletedCourse(undo.courseId);
+    setUndo(null);
+    setUndoMessage(null);
   };
 
   if (catalogLoading) return <LoadingState locale={locale} />;
@@ -68,7 +82,8 @@ export function CompletedCoursesPage() {
 
     <div className={styles.notice}><Icon name="info" /><span>{ar ? 'هذه اختياراتك الشخصية فقط؛ لا تعني أهلية التسجيل ولا تستبدل التحقق الرسمي.' : 'These are your personal selections only; they do not confirm eligibility or enrollment.'}</span></div>
 
-    {undoId && <div className={styles.undo} role="status"><span>{ar ? `تمت إزالة ${undoId}` : `Removed ${undoId}`}</span><button type="button" onClick={() => { addCompletedCourse(undoId); setUndoId(null); }}>{ar ? 'تراجع' : 'Undo'}</button></div>}
+    {undo && <div className={styles.undo} role="status"><span>{ar ? `تمت إزالة ${undo.courseId}` : `Removed ${undo.courseId}`}</span><button type="button" onClick={restoreRemovedCourse}>{ar ? 'تراجع' : 'Undo'}</button></div>}
+    {undoMessage && <div className={styles.undo} role="status">{undoMessage}</div>}
 
     <section className={styles.toolbar} aria-label={ar ? 'أدوات المقررات' : 'Course tools'}>
       <label className={styles.search}><span>{ar ? 'بحث' : 'Search'}</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ar ? 'اسم المقرر أو رقمه' : 'Course name or ID'} /></label>
