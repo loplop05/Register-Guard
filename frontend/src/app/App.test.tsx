@@ -38,13 +38,16 @@ describe('shared application foundation', () => {
     expect(screen.getByText(/reserved for Abdullah/)).toBeTruthy();
   });
 
-  it('opens and closes the mobile navigation with the keyboard', () => {
+  it('keeps course details directly addressable without putting it in primary navigation', () => {
+    renderAt('/workspace/course/0420101');
+    expect(screen.getByRole('heading', { name: 'Course details' })).toBeTruthy();
+    expect(screen.getByText('0420101')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /Course details/ })).toBeNull();
+  });
+
+  it('renders the desktop navigation without a mobile menu toggle', () => {
     renderAt('/workspace');
-    const menu = screen.getByRole('button', { name: 'Open navigation' });
-    fireEvent.click(menu);
-    expect(menu.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded')).toBe('false');
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open navigation' }));
+    expect(screen.getByRole('navigation')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Open navigation' })).toBeNull();
   });
 });

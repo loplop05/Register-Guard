@@ -4,8 +4,8 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## Current Git state
 
-- Active task branch: `feat/ammar-s04-s05-s09-shared-contract` at `7326302`, based on refreshed `origin/integration/Ammar` at `2320161`.
-- AM-32 is committed and pushed. PR #18 targets `integration/Ammar` and is open; integration remains at `2320161` until merge.
+- Active task branch: `feat/ammar-abdullah-route-handoff`, based on `integration/Ammar` after AM-32 merge commit `2d53360` and roadmap commit `f795162`.
+- AM-32 PR #18 is merged to `integration/Ammar` at `2d53360`; `main` remains unchanged.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -32,11 +32,16 @@ Updated: 2026-12-12 (Asia/Amman)
   freshness, compatibility for the frontend API request names, nullable
   English catalog names, and a responsive keyboard-operable mobile drawer.
 - Mohammad's agreement to Ammar's shared UI ownership was confirmed for AM-32.
-  Abdullah's S04/S05/S09 feature components are still not present in this branch.
+  Abdullah's S04/S05/S09 feature components are still not present in the
+  refreshed shared branch. A proposed router/state contract is in
+  `docs/frontend/07_ABDULLAH_ROUTE_HANDOFF.md`; direct S09 route is hidden from
+  primary navigation while its placeholder remains.
 
 ## In progress or pending
 
-- FE-AM-09: AM-32 PR #18 is open for integration. Abdullah should sync after it is merged. S04/S05/S09 screens, router integration, the full planner-to-results journey, and integrated accessibility review remain open.
+- FE-AM-09: Abdullah has no visible S04/S05/S09 feature PR or branch in the refreshed remote state. The shared route contract is proposed but awaits Abdullah's confirmation; S04/S05/S09 screens and component hookup, the full planner-to-results journey, and integrated accessibility review remain open.
+- Current route coverage: S03 and S10 render their implemented screens. S01/S02/S08 feature modules exist, but `App.tsx` still renders placeholders for them. S04/S05/S09 and S06/S07 are still placeholders without feature components.
+- Scope decision AM-34: current feature work is desktop/tablet first (768px and wider). Mobile-only AppShell UI has been removed on this branch; mobile layouts, 320px/375px captures, and 200% zoom/reflow are reserved for AM-35, the final UI stage.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
 - FE-AM-02 team design review and accessibility gates remain open.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
@@ -54,6 +59,8 @@ Updated: 2026-12-12 (Asia/Amman)
 - Full `python -m pytest -q`: PASS — 514 tests on AM-32.
 - `python -m compileall -q src tests`: PASS.
 - Frontend lint/typecheck/build: PASS; unit tests: PASS — 18 tests; `npm audit`: PASS — 0 vulnerabilities.
+- AM-33 route follow-up: frontend lint/typecheck/build PASS; frontend unit tests PASS — 19 tests. S09 direct-route behavior and omission from primary navigation are covered by the added app regression.
+- AM-34 desktop-first follow-up: frontend lint/typecheck/build passed; frontend unit tests passed (19); `git diff --check` passed after removing mobile-specific shell behavior and updating project scope docs.
 - Live Vite-to-local-API smoke: PASS — health available, catalog 61 courses, Core returned `needs_review` for the smoke request, 3 alternatives; browser screenshot resources same-origin only, zero horizontal overflow at 1440px.
 - `git diff --check`: PASS.
 - Isolated `.venv` `pip check`: PASS.

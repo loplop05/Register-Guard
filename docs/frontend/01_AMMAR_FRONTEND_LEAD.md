@@ -20,7 +20,7 @@ Foundation branch: `feat/ammar-live-core-workflow`, based on refreshed `integrat
 3. In FE-AM-03, maintain `frontend/` with typecheck, lint, unit tests, browser smoke, and the local API connection.
 4. Maintain the shared shell, DTO, Overview, and About pages against the live project catalog and deterministic Core response.
 5. Compose Abdullah, Khaled, and Mohammad page exports after their feature work; do not rewrite their feature internals.
-6. Run the local data journey, contrast and keyboard checks, and desktop web browser review; review one PR at a time.
+6. Run the local data journey, contrast and keyboard checks, and desktop/tablet browser review; review one PR at a time. Defer mobile layouts and mobile screenshots to the final UI stage after route and API integration.
 
 ## BACKEND CONNECTION
 - `src/api/` owns local API input validation and safe DTO mapping. The endpoints are `/api/v1/health`, `/api/v1/catalog`, and `/api/v1/eligibility/check`.
@@ -31,7 +31,7 @@ Foundation branch: `feat/ammar-live-core-workflow`, based on refreshed `integrat
 - Coordinate pending evidence-source authorization before any student-facing syllabus exposure.
 
 ## ACCEPTANCE
-- Shared UI design tokens documented; overview and about responsive for desktop web.
+- Shared UI design tokens documented; overview and about work at desktop/tablet widths. Mobile-specific UI is the final stage.
 - Local frontend reads the project catalog; Core endpoint returns its unchanged status; teammate screens use the frozen shared browser DTO and state hook.
 - Team design review, accessibility gates, public deployment security, SIS connection, teammate screens, and end-to-end journey remain explicit open gates.
 - All PRs reviewed for UX, accessibility, backend safety and diff overlap; only Ammar approves merges.

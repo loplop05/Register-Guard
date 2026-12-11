@@ -155,3 +155,15 @@
 - Added responsive mobile navigation with Escape/focus handling; documented the shared handoff. No S04/S05/S09 page component or route registration was taken over.
 - Verification: frontend lint/typecheck/build passed; 18 frontend unit tests passed; `npm audit` reported 0 vulnerabilities; full Python suite passed 514; focused web API suite passed 7; compileall and `git diff --check` passed.
 - Committed as `7326302`, pushed the feature branch, and opened PR #18 against `integration/Ammar`; not yet merged or released at this log update. Abdullah should sync only after integration. Browser screenshot and 200% zoom review were NOT RUN because the browser access host was unavailable.
+
+## 2026-12-12 — AM-33 — Prepare Abdullah route integration
+
+- Refreshed `integration/Ammar` at `f795162`; no UI feature branch or open PR for Abdullah's S04/S05/S09 work was present. Existing route paths remain placeholders.
+- Added a proposed named-export/state contract in `docs/frontend/07_ABDULLAH_ROUTE_HANDOFF.md`. Kept `/workspace/course/:courseId` available for S09 deep links and removed it from primary navigation, matching the course-details drawer intent.
+- Added an App integration regression for the S09 route/navigation behavior. Abdullah confirmation, his feature PR, final component hookup, and 200% browser review remain open.
+
+## 2026-12-12 — AM-34 — Defer mobile UI to the final project stage
+
+- Ammar clarified that mobile views are not needed during current UI integration and should be the final project stage. Removed the mobile-only AppShell drawer/menu, overlay/focus behavior, and narrow-screen CSS from this branch; retained desktop/tablet navigation, RTL, and the existing keyboard list requirement for the course tree.
+- Updated the master plan, team checklist, frontend lead guide, Abdullah handoff, README, and roadmap. 320px/375px screenshots and 200% zoom/reflow are final-stage checks, after desktop/tablet routes and the FastAPI journey.
+- Verification: frontend lint/typecheck/build passed; 19 frontend unit tests passed; `git diff --check` passed. Mobile screenshots and zoom were not run because those checks are now deferred by decision.

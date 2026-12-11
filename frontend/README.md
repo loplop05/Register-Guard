@@ -87,6 +87,9 @@ actions, optional academic context, result freshness, and
 `checkEligibility(message?)`. It builds the canonical API request from the
 shared state. The shared route composition is in `src/app/App.tsx`; route
 metadata and temporary owner placeholders are in `src/app/router/`.
+Abdullah's proposed S04/S05/S09 exports and current route contract are recorded
+in `docs/frontend/07_ABDULLAH_ROUTE_HANDOFF.md`; confirm the open S05/S09
+presentation decisions before relying on them.
 
 ### Abdullah and Mohammad shared-state contract
 
@@ -113,8 +116,8 @@ metadata and temporary owner placeholders are in `src/app/router/`.
   catalog. Do not invent translations in frontend screens.
 - S04 can use `@xyflow/react` for the interactive graph and `dagre` for layout;
   import `@xyflow/react/dist/style.css` in its feature entry. Keep a
-  keyboard-accessible list alternative and a mobile detail flow. The shared
-  AppShell provides a responsive, keyboard-operable mobile navigation drawer.
+  keyboard-accessible list alternative. Current UI work targets desktop/tablet;
+  mobile layouts and navigation are deferred to the final UI stage.
 
 Do not change routes, API transport, global tokens, or shared app state without
 coordinating with Ammar. The shared route composition is in `src/app/App.tsx`;

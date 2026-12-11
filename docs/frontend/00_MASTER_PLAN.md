@@ -1,8 +1,8 @@
 # RegisterGuard — Frontend & UI/UX Master Plan
-Version 1.4 | 2026-12-12 | Shared mobile navigation and Abdullah's graph dependencies are ready; team and release gates remain open
+Version 1.5 | 2026-12-12 | Desktop/tablet first; mobile view deferred to the final UI stage
 
 ## Mission
-Build a memorable, calm, accessible, responsive academic planning web app. Not a generic AI dashboard. The signature interaction is a course-tree-driven workflow: understand the plan -> select completed and desired courses -> run a deterministic eligibility audit -> understand the result -> refine the plan.
+Build a memorable, calm, accessible desktop/tablet academic planning web app. Not a generic AI dashboard. The signature interaction is a course-tree-driven workflow: understand the plan -> select completed and desired courses -> run a deterministic eligibility audit -> understand the result -> refine the plan. Mobile-specific layouts are deferred to the final UI stage.
 
 ## Verified source baseline
 - Repo: https://github.com/loplop05/Register-Guard
@@ -16,7 +16,7 @@ Build a memorable, calm, accessible, responsive academic planning web app. Not a
 
 ## Architecture decision (approved direction)
 - Use React + TypeScript + Vite, React Router, CSS Modules, shared CSS variables, and the Forest Green / Paper / Ink design system.
-- Keep the architecture lightweight. S04 uses `@xyflow/react` for graph interaction and `dagre` for layout. The interactive course tree must have a keyboard-accessible list alternative and a mobile detail flow. The shared shell provides a responsive mobile navigation drawer.
+- Keep the architecture lightweight. S04 uses `@xyflow/react` for graph interaction and `dagre` for layout. The interactive course tree must have a keyboard-accessible list alternative. Mobile-only navigation and screen layouts are deferred to the final UI stage.
 - `src/api/` provides a local FastAPI boundary for the project catalog and deterministic Core. The Vite `/api` proxy connects the browser to this service during development. It binds to loopback in the documented startup flow and is not a public deployment configuration.
 - Student-entered course selections remain in memory only. Do not retrieve or persist real student records. Do not represent the project catalog as university-connected data.
 - Keep the shared UI DTO separate from Python `AuditReport`. Do not pass raw `retrieved_evidence`, `AdvisorState`, internal warnings/reasons, fingerprints, diagnostics, or secrets to the browser.
@@ -86,7 +86,10 @@ Spatial system: 8px base grid; 4/8/12/16/24/32/48/64 spacing; section width 1200
 Course journey ribbon (simple green connecting lines + small course nodes) on landing; in the real tree show accurate, inspectable prerequisite connections. Avoid big floating AI blobs, gradient-purple hero, glass stacks, neon, gratuitous charts, confetti, emoji-heavy controls, fake metrics.
 
 ## Layout blueprints
-Desktop >= 1200: left nav 224-248px, content max 1100-1200px, optional right 300px contextual details. Tablet 768-1199: collapsible nav, one/two columns. The approved scope is desktop and tablet web. Respect RTL for Arabic content while isolating numeric IDs. Test width 768, 1024, 1440 and 200% zoom.
+Desktop >= 1200: left nav 224-248px, content max 1100-1200px, optional right 300px contextual details. Tablet 768-1199: 220px nav with one/two-column content. Current scope is desktop and tablet web (768px and wider). Respect RTL for Arabic content while isolating numeric IDs. Test width 768, 1024, and 1440 in the current stage.
+
+### Mobile is the final UI stage
+Do not build mobile-only navigation, page variants, or mobile screenshots during the current feature and API integration stages. Complete the desktop/tablet screens, shared routing, FastAPI journey, and desktop/tablet keyboard/accessibility checks first. As the last UI stage, add the mobile layout and navigation, then verify 320px/375px widths and 200% zoom/reflow. The course-tree keyboard list alternative remains required now because it is an accessibility path, not a mobile-only feature.
 
 ## Component inventory
 Shared (Ammar): AppShell, Nav, Topbar, PageHeader, Button, Tag/StatusBadge, SearchField, EmptyState, ErrorState, LoadingSkeleton, ConfirmDialog, CourseCard, CourseID, Disclaimer, Toast, Stepper, accessible form primitives. Features: TreeNode, TreeLegend, CourseDetailsDrawer (Abdullah); CourseSelector, DesiredTray, ContextQuestions, EligibilityResultCard, MissingPrerequisiteList, AlternativeCard (Mohammad); TutorialPanel, AssistantLauncher, ChatBubble, PromptSuggestion (Khaled).
@@ -101,12 +104,13 @@ For each screen: initial, loaded, loading, empty, error, keyboard-only, tablet, 
 - Prefer CSS for microstates; Motion only for controlled layout transitions.
 
 ## Accessibility gate
-WCAG 2.2 AA target: normal text 4.5:1, large text 3:1, UI boundaries/focus clearly identifiable; visible focus, semantic labels, keyboard tree/list alternative, touch size preferably >=44x44px; field errors announced and near fields; do not rely on colors; accessible alternatives to drag and drop. Screen-reader announcements after async eligibility responses. Never put status only in chart colors.
+WCAG 2.2 AA target: normal text 4.5:1, large text 3:1, UI boundaries/focus clearly identifiable; visible focus, semantic labels, keyboard tree/list alternative; field errors announced and near fields; do not rely on colors; accessible alternatives to drag and drop. Screen-reader announcements after async eligibility responses. Never put status only in chart colors. Apply mobile touch-target sizing during the final mobile stage.
 
 ## Delivery phases / ordered dependencies
 Use the official FE-AM-01 through FE-AM-11 backlog in `AMMAR_CODEX_ROADMAP.md`.
 - **Foundation:** FE-AM-01 planning; FE-AM-02 visual design (team and accessibility gates still open); FE-AM-03 shared desktop foundation and local API completed on Ammar's feature branch; owner screens FE-AM-04/05/06 remain in progress; FE-AM-07 live integrated journey is not complete.
 - **Live data integration:** FE-AM-08 DTO and boundary review is implemented locally but needs team/security review; FE-AM-09 local adapter is implemented for catalog and deterministic Core only; FE-AM-10 screen connection remains open until feature owners connect their screens and end-to-end checks pass.
+- **Final UI stage:** After all desktop/tablet screens are routed, the full FastAPI journey is verified, and desktop/tablet accessibility checks pass, implement mobile layouts/navigation and run 320px, 375px, and 200% zoom/reflow checks.
 - **Release phase:** FE-AM-11 internal release/safety audit. This does not approve student-facing RG08 evidence, official registration claims, or a release merge; those require separate evidence/source approvals.
 
 ## Acceptance criteria
@@ -138,7 +142,7 @@ src/api/                               # Ammar's local catalog/Core API adapter
 3. Feature owners export one page entry from their folder and add route request to Ammar rather than changing router directly.
 4. Open PR into `integration/Ammar`; no commits to `main` and no automatic merges. Ammar reviews each; final PR to main only after approval.
 5. Never change `src/contracts.py`, `src/core`, `src/knowledge`, or `src/agent` from a UI feature branch.
-6. Before changes: git status/branch/fetch/diff. After: lint, typecheck, unit tests, browser tests, build, screenshots at 768/1024/1440px, 200% zoom and accessibility review, PR summary.
+6. Before changes: git status/branch/fetch/diff. During the current desktop/tablet stage run lint, typecheck, unit tests, build, screenshots at 768/1024/1440px, and desktop/tablet accessibility review. Run 320/375px and 200% zoom/reflow checks in the final mobile stage.
 
 ## Local API boundary — development only
 - GET `/api/v1/catalog` -> catalog DTO `{course_id, name, category, prerequisite_ids, review_state, coverage}` after safe source filtering.
