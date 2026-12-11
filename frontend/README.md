@@ -82,11 +82,43 @@ Feature owners should change only their assigned feature folders and export
 page components. Coordinate with Ammar to connect reviewed exports to the
 shared router. The shared browser data boundary is `src/lib/contracts.ts`,
 `src/lib/apiClient.ts`, and `useAppState()` from `src/app/state/useAppState.ts`.
-It exposes the catalog, in-memory selection, `checkEligibility(request)`, and
-request/result/error state. Do not change AppShell, routes, shared contracts,
-API transport, global tokens, or app state without coordinating with Ammar.
-The shared route composition is in `src/app/App.tsx`; route metadata and
-temporary owner placeholders are in `src/app/router/`.
+The provider exposes the catalog, in-memory selection, completed-course
+actions, optional academic context, result freshness, and
+`checkEligibility(message?)`. It builds the canonical API request from the
+shared state. The shared route composition is in `src/app/App.tsx`; route
+metadata and temporary owner placeholders are in `src/app/router/`.
+
+### Abdullah and Mohammad shared-state contract
+
+- `selection.completed` and `selection.desired` are shared course ID lists.
+  Use `addCompletedCourse`, `removeCompletedCourse`, `setCompletedCourses`,
+  and `toggleDesired`. IDs remain seven-character strings with leading zeroes,
+  and a course cannot be in both lists.
+- `academicRecord.status` starts as `unknown`. Missing facts stay unknown. Use
+  `setAcademicContext(context)` for user-entered facts or
+  `setAcademicContext(null)` to mark the record unknown again. This is only
+  in-memory user input; it does not mean a university transcript was verified.
+  Exemptions stay in `academic_context.exempted_course_ids` and do not become
+  completed or passed credit hours.
+- `isAuditResultFresh` is true only while the current selection, academic
+  context, and catalog revision match the inputs used for the last Core check.
+  Input changes mark an existing result stale. Responses that return after an
+  input change are ignored. Never present a stale status as current.
+- `checkEligibility(message?)` sends `completed_course_ids` and
+  `desired_course_ids` to the local API. The API accepts `completed` and
+  `desired` as a compatibility bridge; new feature screens should use the
+  shared provider.
+- `CatalogCourse.name_en` is optional and may be `null`. Show it when supplied;
+  otherwise show `name_ar`. Khaled owns adding reviewed English names to the
+  catalog. Do not invent translations in frontend screens.
+- S04 can use `@xyflow/react` for the interactive graph and `dagre` for layout;
+  import `@xyflow/react/dist/style.css` in its feature entry. Keep a
+  keyboard-accessible list alternative and a mobile detail flow. The shared
+  AppShell provides a responsive, keyboard-operable mobile navigation drawer.
+
+Do not change routes, API transport, global tokens, or shared app state without
+coordinating with Ammar. The shared route composition is in `src/app/App.tsx`;
+route metadata and temporary owner placeholders are in `src/app/router/`.
 
 ## Branch workflow
 

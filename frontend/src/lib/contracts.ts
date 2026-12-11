@@ -8,6 +8,7 @@ export type CourseStatus =
 export interface CatalogCourse {
   course_id: string;
   name_ar: string;
+  name_en?: string | null;
   credits: number | null;
   category: string;
   review_status: 'verified' | 'needs_review';
@@ -57,7 +58,14 @@ export interface AcademicContext {
   exempted_course_ids?: string[];
 }
 
-export interface EligibilityRequest extends CourseSelection {
+export interface AcademicRecordState {
+  status: 'unknown' | 'user_entered';
+  context: AcademicContext;
+}
+
+export interface EligibilityRequest {
+  completed_course_ids: string[];
+  desired_course_ids: string[];
   message: string;
   academic_context?: AcademicContext;
 }

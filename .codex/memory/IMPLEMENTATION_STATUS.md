@@ -1,11 +1,11 @@
 # Implementation status
 
-Updated: 2026-12-11 (Asia/Amman)
+Updated: 2026-12-12 (Asia/Amman)
 
 ## Current Git state
 
-- Active branch: `feat/ammar-repo-organization`, based on `origin/integration/Ammar` at `abccc71`.
-- Shared frontend organization commit `a6e2f52` was pushed to the feature branch and fast-forwarded to `origin/integration/Ammar`.
+- Active task branch: `feat/ammar-s04-s05-s09-shared-contract`, based on refreshed `origin/integration/Ammar` at `2320161`.
+- AM-32 is verified locally but not committed, pushed, or merged. The shared branch remains `integration/Ammar` at `2320161`.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -27,11 +27,17 @@ Updated: 2026-12-11 (Asia/Amman)
   run because no local `DEEPSEEK_API_KEY` is configured.
 - Khaled RG08 exact evaluated index and selector hashes verified locally; the
   internal API returns safe empty-answer projections.
+- AM-32 shared UI handoff: React Flow/Dagre dependencies, completed-course
+  actions, unknown/user-entered academic context state, revision-based result
+  freshness, compatibility for the frontend API request names, nullable
+  English catalog names, and a responsive keyboard-operable mobile drawer.
+- Mohammad's agreement to Ammar's shared UI ownership was confirmed for AM-32.
+  Abdullah's S04/S05/S09 feature components are still not present in this branch.
 
 ## In progress or pending
 
-- FE-AM-08/09: local API serves the project catalog and deterministic Core; team contract/security review and any hosted-service controls remain open.
-- FE-AM-10: shared browser API client and state hook are ready; teammate screens still need to connect their routes and complete the planned journey.
+- FE-AM-09: AM-32 is local only; it needs review/integration before Abdullah syncs. S04/S05/S09 screens, router integration, the full planner-to-results journey, and integrated accessibility review remain open.
+- Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
 - FE-AM-02 team design review and accessibility gates remain open.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
 - Khaled: source authorization, independent human evidence review, blind
@@ -44,10 +50,10 @@ Updated: 2026-12-11 (Asia/Amman)
 ## Latest verified checks
 
 - Focused Core/special/interface/Agent suite: PASS — 122 tests.
-- `python -m pytest tests/test_web_api.py -q`: PASS — 5 tests.
-- Full `python -m pytest -q`: PASS — 512 tests.
+- `python -m pytest tests/test_web_api.py -q`: PASS — 7 tests on AM-32.
+- Full `python -m pytest -q`: PASS — 514 tests on AM-32.
 - `python -m compileall -q src tests`: PASS.
-- Frontend lint/typecheck/build: PASS; unit tests: PASS — 3 tests; `npm audit`: PASS — 0 vulnerabilities.
+- Frontend lint/typecheck/build: PASS; unit tests: PASS — 18 tests; `npm audit`: PASS — 0 vulnerabilities.
 - Live Vite-to-local-API smoke: PASS — health available, catalog 61 courses, Core returned `needs_review` for the smoke request, 3 alternatives; browser screenshot resources same-origin only, zero horizontal overflow at 1440px.
 - `git diff --check`: PASS.
 - Isolated `.venv` `pip check`: PASS.

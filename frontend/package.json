@@ -13,12 +13,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "dagre": "^0.8.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
+    "@types/dagre": "^0.7.54",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

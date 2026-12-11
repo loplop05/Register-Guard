@@ -56,6 +56,11 @@ def get_catalog() -> CatalogResponse:
         CourseRecord(
             course_id=course_id,
             name_ar=course["name_ar"],
+            name_en=(
+                course.get("name_en").strip()
+                if isinstance(course.get("name_en"), str) and course["name_en"].strip()
+                else None
+            ),
             credits=course["credits"],
             category=course["category"],
             review_status=course["review_status"],
