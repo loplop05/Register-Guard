@@ -4,8 +4,8 @@ Updated: 2026-12-11 (Asia/Amman)
 
 ## Current Git state
 
-- Active branch: `feat/ammar-live-core-workflow`, based on `origin/integration/Ammar` at `bc0cabd`.
-- Commit `2bec47a` is published on `origin/feat/ammar-live-core-workflow` and fast-forwarded to `origin/integration/Ammar`.
+- Active branch: `feat/ammar-repo-organization`, based on `origin/integration/Ammar` at `abccc71`.
+- Shared frontend organization commit `a6e2f52` was pushed to the feature branch and fast-forwarded to `origin/integration/Ammar`.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified

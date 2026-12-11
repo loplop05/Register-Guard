@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-11 (FE-AM-03 and the local catalog/Core API are on `origin/integration/Ammar`; shared frontend organization is in progress on `feat/ammar-repo-organization`; release to `main` remains pending)
+**Status baseline:** 2026-12-11 (FE-AM-03, the local catalog/Core API, and shared frontend organization are on `origin/integration/Ammar`; release to `main` remains pending)
 
 ## 1. Mission
 
@@ -76,7 +76,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-27 - Review Khaled PR #14 RG08 final delivery.** Exact PR head `009ac0e` targets `integration/Ammar`; changed files are limited to Khaled-owned Knowledge/docs plus focused tests. Independent human review was skipped as requested and remains a release/frontend gate. Exact-head focused tests: 55 passed; full suite: 507 passed; compile, selector hash, and diff checks passed. PR remains unmerged pending Ammar's explicit merge approval.
 - [X] **AM-28 - Complete post-merge backend and release gate.** PR #14 is merged into `origin/integration/Ammar` at `8a80d1b`; release PR #15 promoted the backend to `origin/main` at `f3ca81e5`. Exact main-tree tests: 507 passed; compilation and diff-check passed. Frontend remains out of scope. RG08 evidence stays internal and non-student-facing.
 - [X] **AM-29 - Verify backend on main.** `origin/main` contains the full integration tree, integration is an ancestor, and the exact main tree passes the full synthetic regression and compilation gates. Remaining evidence limitations are documented and do not expose student-facing RG08 answers.
-- [X] **AM-30 - Organize Ammar's shared frontend files.** Moved app composition and temporary route placeholders into `frontend/src/app/`, removed two empty leftover folders locally, and updated the handoff paths. Preserved all eight teammate-owned feature folders and FE-AM-02 visual artifacts. Frontend checks and 512 Python tests passed; ignored build/cache directories remain after automatic approval review rejected their recursive deletion. Work is local on `feat/ammar-repo-organization` and is not published.
+- [X] **AM-30 - Organize Ammar's shared frontend files.** Moved app composition and temporary route placeholders into `frontend/src/app/`, removed two empty leftover folders locally, and updated the handoff paths. Preserved all eight teammate-owned feature folders and FE-AM-02 visual artifacts. Frontend checks and 512 Python tests passed; ignored build/cache directories remain after automatic approval review rejected their recursive deletion. Commit `a6e2f52` was pushed to the feature branch and fast-forwarded into `origin/integration/Ammar` by Ammar's request.
 
 - [X] **AM-06 — Review Khaled's RG-08 work.** PRs #9 and #10 reviewed and merged into `integration/Ammar` on 2026-11-27. Structural provenance and course isolation tests pass for the internal API; exact evaluated index provisioning and independent semantic review remain later gates.
 - [X] **AM-07 — Review Abdullah's update.** Confirm Matcher resolution, academic-context forwarding, clarification of missing facts, deterministic statuses, and fallback. Review PR and tests before merging to `integration/Ammar`.
@@ -1130,6 +1130,6 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Changes:** Grouped `App.tsx` with its test under `frontend/src/app/` and moved temporary route placeholder files under `frontend/src/app/router/`. Updated imports and the frontend handoff paths. Removed the empty local `src/ui/` and `frontend/src/lib/fixtures/` folders; Git does not track empty directories.
 - **Preserved:** Khaled's, Abdullah's, and Mohammad's eight reserved feature folders, FE-AM-02 visual studies, application screenshots, catalog/Knowledge/Agent files, the older separate worktree, and local dependencies.
 - **Generated folders:** Automatic approval review rejected recursive removal of ignored `frontend/dist/` and `.pytest_cache/`. They remain local and untracked.
-- **Verification:** Frontend lint/typecheck/build passed; unit tests 3 passed; Python regression 512 passed; `python -m compileall -q src tests` and `git diff --check` passed. No commit, push, or merge was performed.
+- **Verification:** Frontend lint/typecheck/build passed; unit tests 3 passed; Python regression 512 passed; `python -m compileall -q src tests` and `git diff --check` passed. Commit `a6e2f52` was pushed and fast-forwarded into `origin/integration/Ammar`; `main` was not changed.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
