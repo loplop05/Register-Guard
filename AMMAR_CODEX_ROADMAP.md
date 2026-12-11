@@ -1098,4 +1098,19 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Disposition:** Backend is merged to `main` as an internal engineering baseline. Human evidence review, full DeepSeek smoke, and source-rights verification remain documented limitations; this merge does not authorize student-facing evidence or official registration claims.
 - **API key location:** `src/agent/llm.py` reads `DEEPSEEK_API_KEY` from the process environment or a local project-root `.env` file via `python-dotenv`. Never commit `.env` or print the key.
 
+## Frontend delivery status
+
+- **FE-AM-02:** Visual direction approved in principle. Team design review, the full course-tree interaction review, and accessibility gates remain open.
+- **FE-AM-03:** Shared web foundation implemented on `feat/fe-am-03-foundation`; desktop web only. The ten routes, shared shell/state/contracts/mock fixtures, S03/S10, owner placeholders, tests, and startup instructions are available under `frontend/`. This does not implement teammate screens or connect a backend.
+- **Integration gate:** Ammar authorized publishing this foundation to `integration/Ammar` so the feature owners can sync and begin independent work. FE-AM-02 team design review and accessibility gates remain open; no merge to `main` is included.
+
+### 2026-12-11 - FE-AM-03 - Build shared web foundation
+
+- **Base and preservation:** Created a separate worktree from refreshed `origin/integration/Ammar` at `eb65385`. Preserved the FE-AM-02 worktree and transferred only approved design references and visual artifacts; inherited cleanup and teammate-owned documentation changes were excluded.
+- **Implementation:** Added React + TypeScript + Vite, React Router, CSS Modules and tokens, desktop AppShell, English/Arabic LTR/RTL, ten screen routes, in-memory selections, browser-safe DTOs, fixed DEMO fixtures/mock client, S03/S10, teammate route placeholders, unit tests, and `frontend/README.md` ownership instructions.
+- **Backend safety:** Browser resources observed during three actual React screenshots were same-origin only (0 external requests). Mock client returns local fixtures. No academic eligibility computation exists in the frontend.
+- **Verification:** `npm run typecheck`, `npm run build`, `npm run test:unit` (5 passed), `npm run lint` (pass with one React Fast Refresh warning), `npm audit` (0 vulnerabilities), and `python -m pytest -q` (507 passed). Desktop screenshots exported at 1440 px in English S03/S10 and Arabic S10. Mobile layout was outside the approved scope. FE-AM-02 accessibility and team review remain open.
+- **Team:** Feature ownership folders and routes are reserved for Khaled (S01/S02/S08), Abdullah (S04/S05/S09), and Mohammad (S06/S07). They must begin from the foundation branch after its reviewed merge into `integration/Ammar`.
+- **Git status:** Ammar authorized a focused commit and fast-forward publish to `origin/integration/Ammar`. No PR is needed for the requested direct integration update; no merge to `main` is included.
+
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

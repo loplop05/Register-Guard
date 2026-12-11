@@ -1,0 +1,6 @@
+.button{min-height:46px;padding:0 17px;border:1px solid transparent;border-radius:8px;font:inherit;font-weight:650;cursor:pointer;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
+.button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.primary{background:var(--forest-700);color:white}.primary:hover{background:var(--forest-900)}
+.secondary{background:white;color:var(--forest-900);border-color:var(--line-strong)}.secondary:hover{background:var(--forest-50)}
+.quiet{background:transparent;color:var(--forest-700)}.quiet:hover{background:var(--forest-50)}
+@media(prefers-reduced-motion:reduce){.button{transition:none}}
