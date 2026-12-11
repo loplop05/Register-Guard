@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
 from src.contracts import DecisionStatus
 
@@ -24,8 +24,16 @@ class AcademicContextInput(BaseModel):
 class EligibilityRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    completed_course_ids: list[str] = Field(default_factory=list, max_length=61)
-    desired_course_ids: list[str] = Field(min_length=1, max_length=61)
+    completed_course_ids: list[str] = Field(
+        default_factory=list,
+        max_length=61,
+        validation_alias=AliasChoices("completed_course_ids", "completed"),
+    )
+    desired_course_ids: list[str] = Field(
+        min_length=1,
+        max_length=61,
+        validation_alias=AliasChoices("desired_course_ids", "desired"),
+    )
     message: str = Field(default="", max_length=500)
     academic_context: AcademicContextInput | None = None
 
@@ -33,6 +41,7 @@ class EligibilityRequest(BaseModel):
 class CourseRecord(BaseModel):
     course_id: str
     name_ar: str
+    name_en: str | None = None
     credits: int | None
     category: str
     review_status: Literal["verified", "needs_review"]

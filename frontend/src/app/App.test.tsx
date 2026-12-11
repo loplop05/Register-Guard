@@ -37,4 +37,14 @@ describe('shared application foundation', () => {
     expect(screen.getByRole('heading', { name: 'Course tree' })).toBeTruthy();
     expect(screen.getByText(/reserved for Abdullah/)).toBeTruthy();
   });
+
+  it('opens and closes the mobile navigation with the keyboard', () => {
+    renderAt('/workspace');
+    const menu = screen.getByRole('button', { name: 'Open navigation' });
+    fireEvent.click(menu);
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open navigation' }));
+  });
 });

@@ -1,5 +1,5 @@
 # RegisterGuard — Frontend & UI/UX Master Plan
-Version 1.3 | 2026-12-11 | Desktop web foundation and local catalog/Core API now implemented; team and release gates remain open
+Version 1.4 | 2026-12-12 | Shared mobile navigation and Abdullah's graph dependencies are ready; team and release gates remain open
 
 ## Mission
 Build a memorable, calm, accessible, responsive academic planning web app. Not a generic AI dashboard. The signature interaction is a course-tree-driven workflow: understand the plan -> select completed and desired courses -> run a deterministic eligibility audit -> understand the result -> refine the plan.
@@ -15,8 +15,8 @@ Build a memorable, calm, accessible, responsive academic planning web app. Not a
 - The project-reviewed pilot catalog is real repository data. It is not a university SIS feed or certified registration policy. A student-record integration, public deployment, and full live Agent/Knowledge graph are not provided by the local API.
 
 ## Architecture decision (approved direction)
-- Use React + TypeScript + Vite, React Router, CSS Modules, shared CSS variables, and the desktop Forest Green / Paper / Ink design system.
-- Keep the initial architecture lightweight. Defer query/cache, animation, icon, and graph-rendering libraries until implementation proves a need. The interactive course tree remains central and must have a keyboard-accessible list alternative. Mobile design is outside the current approved scope.
+- Use React + TypeScript + Vite, React Router, CSS Modules, shared CSS variables, and the Forest Green / Paper / Ink design system.
+- Keep the architecture lightweight. S04 uses `@xyflow/react` for graph interaction and `dagre` for layout. The interactive course tree must have a keyboard-accessible list alternative and a mobile detail flow. The shared shell provides a responsive mobile navigation drawer.
 - `src/api/` provides a local FastAPI boundary for the project catalog and deterministic Core. The Vite `/api` proxy connects the browser to this service during development. It binds to loopback in the documented startup flow and is not a public deployment configuration.
 - Student-entered course selections remain in memory only. Do not retrieve or persist real student records. Do not represent the project catalog as university-connected data.
 - Keep the shared UI DTO separate from Python `AuditReport`. Do not pass raw `retrieved_evidence`, `AdvisorState`, internal warnings/reasons, fingerprints, diagnostics, or secrets to the browser.
@@ -52,6 +52,10 @@ All owners use the Ammar-owned browser-safe DTO and the local API client. The DT
 - `CourseCheck`: `course_id` as a seven-character ASCII digit string; `status` exactly `eligible | ineligible | already_completed | needs_review`; user-safe plain-text `reason`; `missing_prerequisites` as string IDs; and optional safe `unmet_conditions`.
 - `Alternative`: `course_id` as a seven-character ASCII digit string, user-safe plain-text `reason`, and approved public references only when specifically cleared for display.
 - `BrowserAuditResult`: Core `checks`, safe alternatives, an advisory notice, and `data_source: project_reviewed_pilot`.
+- `CatalogCourse.name_en` is optional and nullable. The API does not create translations; Khaled may add reviewed English names to the owned catalog data.
+- Shared selections use `completed` and `desired` in memory. The provider sends canonical `completed_course_ids` and `desired_course_ids`; the API temporarily accepts the shorter names as a compatibility bridge.
+- Academic record inputs start as unknown and remain in memory. Exemptions are passed separately as `exempted_course_ids` and never count as passed hours.
+- A result is fresh only for the selection, academic context, and catalog revision used for its Core request. Changed inputs stale prior results and late responses are ignored.
 - Course and prerequisite content is loaded from repository catalog files. Student selections live in memory only. Synthetic student inputs are restricted to tests.
 - Never include `retrieved_evidence`, raw `source_ref` values, full `warnings`, `AdvisorState`, internal reasons, request/catalog fingerprints, stack traces, credentials, or real student data. Only add public references after approval and mapping to display-safe labels/URLs.
 

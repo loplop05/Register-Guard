@@ -19,7 +19,27 @@ def test_catalog_endpoint_serves_real_project_catalog_without_internal_sources()
     assert payload["catalog_count"] == 61
     assert payload["data_source"] == "project_reviewed_pilot"
     assert any(course["course_id"] == "0420101" for course in payload["courses"])
+    assert all("name_en" in course for course in payload["courses"])
+    assert all(course["name_en"] is None or isinstance(course["name_en"], str) for course in payload["courses"])
     assert "source_ref" not in response.text
+
+
+def test_catalog_endpoint_returns_a_reviewed_english_name_when_available(monkeypatch):
+    course = {
+        "name_ar": "مقرر تجريبي",
+        "name_en": "Synthetic course name",
+        "credits": 3,
+        "category": "university_required",
+        "review_status": "verified",
+        "prerequisite_review_status": "verified",
+        "prerequisite_coverage_complete": True,
+    }
+    monkeypatch.setattr("src.api.app.load_catalog", lambda: ({"0420101": course}, []))
+
+    response = client.get("/api/v1/catalog")
+
+    assert response.status_code == 200
+    assert response.json()["courses"][0]["name_en"] == "Synthetic course name"
 
 
 def test_eligibility_endpoint_returns_exact_core_status_for_a_user_request():
@@ -58,6 +78,16 @@ def test_eligibility_endpoint_returns_exact_core_status_for_a_user_request():
     assert payload["data_source"] == "project_reviewed_pilot"
     assert "retrieved_evidence" not in response.text
     assert "source_refs" not in response.text
+
+
+def test_eligibility_endpoint_accepts_frontend_selection_field_names():
+    response = client.post(
+        "/api/v1/eligibility/check",
+        json={"completed": [], "desired": ["0420101"], "message": "Check this course"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["checks"][0]["course_id"] == "0420101"
 
 
 def test_eligibility_endpoint_rejects_malformed_ids_and_unknown_fields():

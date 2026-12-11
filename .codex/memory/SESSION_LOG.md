@@ -146,3 +146,12 @@
 - Created `feat/ammar-repo-organization` from `origin/integration/Ammar` at `abccc71` and moved App/route placeholders into `frontend/src/app/`.
 - Removed empty local `src/ui/` and `frontend/src/lib/fixtures/`; kept teammate feature folders and review artifacts. Ignored build/cache recursive deletion was rejected by automatic approval review.
 - Frontend lint/typecheck/build passed; 3 unit tests and 512 Python tests passed. Ammar approved publication; commit `a6e2f52` was pushed to the feature branch and fast-forwarded into `origin/integration/Ammar`.
+
+## 2026-12-12 — AM-32 — Prepare Abdullah's shared frontend handoff
+
+- Refreshed Git state and fetched `origin`; started `feat/ammar-s04-s05-s09-shared-contract` from `origin/integration/Ammar` at `2320161`. Worktree was clean before the branch change. Ammar confirmed Mohammad's UI ownership agreement.
+- Added `@xyflow/react` 13.1.0, `dagre` 0.8.5, and `@types/dagre` 0.7.54; added shared completed-course actions, mutually exclusive selections, explicit unknown/user-entered academic context, revision-based result freshness, and stale-response rejection.
+- Aligned the browser request with the API's canonical snake-case fields and added a temporary accepted alias for existing `completed`/`desired` payloads. Added optional nullable `name_en`; current catalog values remain null pending Khaled's reviewed data.
+- Added responsive mobile navigation with Escape/focus handling; documented the shared handoff. No S04/S05/S09 page component or route registration was taken over.
+- Verification: frontend lint/typecheck/build passed; 18 frontend unit tests passed; `npm audit` reported 0 vulnerabilities; full Python suite passed 514; focused web API suite passed 7; compileall and `git diff --check` passed.
+- Committed as `7326302`, pushed the feature branch, and opened PR #18 against `integration/Ammar`; not yet merged or released at this log update. Abdullah should sync only after integration. Browser screenshot and 200% zoom review were NOT RUN because the browser access host was unavailable.
