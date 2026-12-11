@@ -4,7 +4,7 @@ import { useAppState } from '../../app/state/useAppState';
 import { Button } from '../../components/ui/Button';
 import { Icon } from '../../components/ui/Icon';
 import type { CatalogCourse, Locale } from '../../lib/contracts';
-import { courseName, getCourseConnections } from '../course-tree/courseTreeModel';
+import { courseName, getCourseConnections, prerequisiteCoverageLabel } from '../course-tree/courseTreeModel';
 import styles from './CourseDetails.module.css';
 
 export function CourseDetailsPage() {
@@ -59,7 +59,7 @@ export function CourseDetailsPage() {
           {completed && <span className={styles.completed}>{ar ? 'مكتمل في خطتك' : 'Completed in your plan'}</span>}
           {desired && <span className={styles.desired}>{ar ? 'مضاف كمقرر مرغوب' : 'Added as desired'}</span>}
           {exempted && <span className={styles.exempted}>{ar ? 'إعفاء مسجل' : 'Exemption recorded'}</span>}
-          {!course.prerequisite_coverage_complete && <span className={styles.review}>{ar ? 'تغطية المتطلبات تحتاج مراجعة' : 'Prerequisite coverage needs review'}</span>}
+          {!course.prerequisite_coverage_complete && <span className={styles.review}>{prerequisiteCoverageLabel(locale)}</span>}
         </div>
       </div>
       <div className={styles.heroMark}><Icon name="book" /></div>

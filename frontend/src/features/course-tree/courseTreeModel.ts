@@ -1,11 +1,16 @@
 import type { CatalogCourse, Locale } from '../../lib/contracts';
 import * as dagre from 'dagre';
+import { MarkerType } from '@xyflow/react';
 
 export const COURSE_NODE_WIDTH = 228;
 export const COURSE_NODE_HEIGHT = 132;
 
 export function courseName(course: CatalogCourse, locale: Locale) {
   return locale === 'ar' || !course.name_en ? course.name_ar : course.name_en;
+}
+
+export function prerequisiteCoverageLabel(locale: Locale) {
+  return locale === 'ar' ? 'تغطية المتطلبات تحتاج مراجعة' : 'Prerequisite coverage needs review';
 }
 
 export function filterCourses(
@@ -34,6 +39,7 @@ export function buildCourseEdges(courses: CatalogCourse[]) {
       target: course.course_id,
       type: 'smoothstep' as const,
       ariaLabel: `${prerequisiteId} prerequisite for ${course.course_id}`,
+      markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16 },
     })));
 }
 
