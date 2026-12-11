@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-11 (FE-AM-03, the local catalog/Core API, and shared frontend organization are on `origin/integration/Ammar`; release to `main` remains pending)
+**Status baseline:** 2026-12-11 (PRs #13 and #17 are merged to `integration/Ammar` at `d7d8cce`; the local catalog/Core API and shared frontend foundation are present; release to `main` remains pending)
 
 ## 1. Mission
 
@@ -73,6 +73,8 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 
 ### LATER: Only when teammate dependencies are available
 
+- [X] **AM-31 - Integrate Abdullah PR #13, then Khaled PR #17.** Reviewed each PR separately and merged them in order into `integration/Ammar`. The combined Python regression passes. Route registration, public shell, advisor gateway, and integrated accessibility remain open under AM-09.
+
 - [X] **AM-27 - Review Khaled PR #14 RG08 final delivery.** Exact PR head `009ac0e` targets `integration/Ammar`; changed files are limited to Khaled-owned Knowledge/docs plus focused tests. Independent human review was skipped as requested and remains a release/frontend gate. Exact-head focused tests: 55 passed; full suite: 507 passed; compile, selector hash, and diff checks passed. PR remains unmerged pending Ammar's explicit merge approval.
 - [X] **AM-28 - Complete post-merge backend and release gate.** PR #14 is merged into `origin/integration/Ammar` at `8a80d1b`; release PR #15 promoted the backend to `origin/main` at `f3ca81e5`. Exact main-tree tests: 507 passed; compilation and diff-check passed. Frontend remains out of scope. RG08 evidence stays internal and non-student-facing.
 - [X] **AM-29 - Verify backend on main.** `origin/main` contains the full integration tree, integration is an ancestor, and the exact main tree passes the full synthetic regression and compilation gates. Remaining evidence limitations are documented and do not expose student-facing RG08 answers.
@@ -87,7 +89,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
 - [X] **AM-25 — Prepare Khaled's final RG08 synchronization handoff.** Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed the integration gate with finite acceptance criteria for source authorization, independent evidence review, blind/held-out evaluation, reproducibility, final tests, Agent runtime smoke, and frontend readiness. No Khaled-owned data/knowledge files were changed.
 - [X] **AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke.** With the exact configured RG08 index and local Ollama `qwen3:4b`, live cases `0114150`, `0142492`, and `0142490` returned `evidence_review_pending`, `core_only`, and `profile_only` with empty public answers and `student_facing: false`. The Agent adapter projected them safely to `review_required`, `delegate_core`, and `limited_profile`. Full DeepSeek graph smoke is **NOT RUN** because no `DEEPSEEK_API_KEY` is configured.
-- [ ] **AM-09 — UI integration.** **IN PROGRESS:** React/CSS Modules ownership and local catalog/Core API are established. The complete planner-to-results journey remains open until teammate screens connect the shared API state and the team review gates pass.
+- [ ] **AM-09 — UI integration.** **IN PROGRESS:** Shared S01/S02/S08 feature screens are merged to `integration/Ammar`. Route registration, public shell, advisor gateway, other owner screens, complete planner-to-results journey, and integrated accessibility/review gates remain open.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
 If an item is already supported by fresh evidence, mark it DONE and cite the evidence; don't repeat completed work. If blocked, skip to the next *independent* safe task and state why.
@@ -1131,5 +1133,13 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Preserved:** Khaled's, Abdullah's, and Mohammad's eight reserved feature folders, FE-AM-02 visual studies, application screenshots, catalog/Knowledge/Agent files, the older separate worktree, and local dependencies.
 - **Generated folders:** Automatic approval review rejected recursive removal of ignored `frontend/dist/` and `.pytest_cache/`. They remain local and untracked.
 - **Verification:** Frontend lint/typecheck/build passed; unit tests 3 passed; Python regression 512 passed; `python -m compileall -q src tests` and `git diff --check` passed. Commit `a6e2f52` was pushed and fast-forwarded into `origin/integration/Ammar`; `main` was not changed.
+
+### 2026-12-11 - AM-31 - Integrate Abdullah PR #13, then Khaled PR #17
+
+- **Branch/PR state:** Refreshed GitHub and local refs. PR #13 targeted `integration/Ammar`, head `12ff15a`, and changed only Abdullah-owned `src/agent/FRONTEND_OUTPUT_HANDOFF.md`; it was merged first as `c967817`. PR #17 targeted `integration/Ammar`, head `88a14d1`, and changed Khaled-owned frontend feature files plus UI handoff/QA documentation and visual artifacts; it was merged next as `d7d8cce`.
+- **Review:** PR #13's exact one-file diff matches the handoff already present on the target from local commit `1a874a1`; its GitHub state was reconciled by merging the PR. PR #17's 81-file diff had no merge-tree conflict, no backend/contracts/dependency/shared-shell changes, and no route registration. Its Advisor defaults to unavailable and validates an optional gateway response before display.
+- **Verification:** Combined `integration/Ammar` at `d7d8cce`: `python -m pytest -q` - PASS (512); `python -m compileall -q src tests` - PASS; `git diff --check` - PASS. Exact PR #17 head: `npm ci` - PASS (0 vulnerabilities); `npm run typecheck` - PASS; `npm run lint` - PASS; `npm run test:unit` - PASS (14); `npm run build` - PASS. Local post-merge integration branch matches `origin/integration/Ammar` before this roadmap update.
+- **Effect and remaining work:** Core, API contracts, and backend behavior did not change. The new feature screens are not yet mounted in shared routes. AM-09 remains IN PROGRESS for route/public-shell integration, advisor gateway agreement, Khaled/Abdullah/Mohammad screen coordination, and integrated keyboard/accessibility review. The PR's 720px reflow evidence is a proxy, not actual 200% browser zoom. No release to `main` is included.
+- **Next:** Continue AM-09 later from the refreshed `integration/Ammar`; keep live Advisor disabled until the browser-safe gateway contract and backend route are agreed and implemented. AM-10 release audit remains pending.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
