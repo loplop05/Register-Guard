@@ -135,7 +135,7 @@
 
 ## 2026-12-11 — FE-AM-08/09/10 — Connect frontend to repository data and Core
 
-- Started `feat/ammar-live-core-workflow` from refreshed `origin/integration/Ammar` at `bc0cabd`; no commit, push, merge, or teammate feature edits.
+- Started `feat/ammar-live-core-workflow` from refreshed `origin/integration/Ammar` at `bc0cabd`; commit `2bec47a` was pushed to the feature branch and fast-forwarded to `origin/integration/Ammar`. No teammate feature files were edited.
 - Added a loopback FastAPI service for catalog and deterministic Core checks, replaced production demo fixtures with a same-origin API client, and exposed request/result/error state for feature owners.
 - Verified 61 real project catalog records, exact Core result mapping, safe response fields, seven-ASCII-digit validation, and no external browser resources. The pilot catalog is not a university SIS feed.
 - Python suite: 512 passed. Frontend lint/typecheck/unit/build passed (3 unit tests); npm audit found 0 vulnerabilities. Live screenshots captured in English S03/S10 and Arabic S10 at 1440px.

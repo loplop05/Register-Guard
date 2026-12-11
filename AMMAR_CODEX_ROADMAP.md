@@ -1115,12 +1115,12 @@ This is not a record of completed work yet. Each new entry should include date, 
 
 ### 2026-12-11 - FE-AM-08/09/10 - Connect the web foundation to project data and deterministic Core
 
-- **Branch/base:** `feat/ammar-live-core-workflow` was created from refreshed `origin/integration/Ammar` at `bc0cabd`. Work is uncommitted and unpublished. No unrelated or teammate-owned feature files were changed.
+- **Branch/base:** `feat/ammar-live-core-workflow` was created from refreshed `origin/integration/Ammar` at `bc0cabd`. Commit `2bec47a` is pushed to the feature branch and fast-forwarded to `origin/integration/Ammar`. No unrelated or teammate-owned feature files were changed.
 - **Data boundary:** Added a local FastAPI service that reads the repository's reviewed pilot catalog and academic rules. Catalog and eligibility endpoints call Ammar's deterministic Core directly; the browser cannot set statuses and no Agent/RAG answer controls eligibility. The dataset is not a university SIS/student-record connection.
 - **Frontend boundary:** Replaced production demo fixtures/client with same-origin `/api` requests. Shared app state exposes the real catalog, in-memory selections, live check submission, Core results, loading and error state for feature owners. Teammate screens remain placeholders.
 - **Safety:** Course IDs are seven ASCII digits, server DTOs omit raw source refs/evidence, request bodies are validated, no student data is persisted, and documented startup binds API to loopback. Authentication, SIS integration, hosted deployment controls, and FE-AM-02 design/accessibility reviews remain open.
 - **Verification:** `python -m pytest tests/test_web_api.py -q` - PASS (5 passed); `python -m pytest -q` - PASS (512 passed); `python -m compileall -q src tests` - PASS; frontend lint/typecheck/unit/build and `npm audit` - PASS (3 unit tests, 0 vulnerabilities; no lint warnings); current React desktop screenshots captured against the running API with 0 external requests and no horizontal overflow at 1440px English/Arabic views; `git diff --check` - PASS after final documentation updates.
 - **Modern Web Guidance:** Used its current fetch/security guidance; the API stays same-origin through the development proxy, error messages are sanitized, and user data is not inserted as HTML.
-- **Next:** Review exact diff and rerun final gates. Team screens must consume `useAppState()`/`apiClient`; then conduct end-to-end keyboard/accessibility and result safety review. Do not publish without Ammar's separate explicit approval.
+- **Next:** Teammates can sync the updated integration branch. Their screens must consume `useAppState()`/`apiClient`; then conduct end-to-end keyboard/accessibility and result safety review. FE-AM-02 review and accessibility gates remain open.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

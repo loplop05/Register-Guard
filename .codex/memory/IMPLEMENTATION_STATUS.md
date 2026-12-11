@@ -5,7 +5,7 @@ Updated: 2026-12-11 (Asia/Amman)
 ## Current Git state
 
 - Active branch: `feat/ammar-live-core-workflow`, based on `origin/integration/Ammar` at `bc0cabd`.
-- Current work is uncommitted and unpublished. The feature branch has no commits beyond integration yet.
+- Commit `2bec47a` is published on `origin/feat/ammar-live-core-workflow` and fast-forwarded to `origin/integration/Ammar`.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -59,7 +59,7 @@ Updated: 2026-12-11 (Asia/Amman)
 
 ## Next recommended order
 
-1. Publish/review this Ammar branch only after explicit approval; then have Khaled sync the integration baseline and complete K-1 through
+1. Have Khaled sync the published integration baseline and complete K-1 through
    K-4.
 2. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary after Khaled's
    final evidence changes.
