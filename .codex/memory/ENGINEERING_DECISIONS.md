@@ -78,3 +78,14 @@ unreviewed completed prerequisite keeps the dependent course at `needs_review`.
 
 Reason: an unreviewed course identity must not become evidence for an eligible
 decision.
+
+## ED-011 — Serve the project catalog through a local API and preserve Core authority
+
+The local web API reads the repository's project-reviewed pilot catalog and
+academic rules, then calls `check_eligibility()` and `find_alternatives()`
+directly. The browser gets only safe DTO fields and unchanged Core statuses.
+Student input is not persisted. The API is local development infrastructure,
+not a university SIS integration or production-host configuration.
+
+Reason: connect the real repository data without giving the browser, Agent, or
+retrieval layer authority to decide course eligibility.

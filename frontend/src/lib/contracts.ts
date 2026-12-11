@@ -1,15 +1,26 @@
 export type Locale = 'en' | 'ar';
-export type DataMode = 'DEMO' | 'LIVE';
 export type CourseStatus =
   | 'eligible'
   | 'ineligible'
   | 'already_completed'
   | 'needs_review';
 
-export interface CourseSummary {
+export interface CatalogCourse {
   course_id: string;
-  name: Record<Locale, string>;
+  name_ar: string;
+  credits: number | null;
+  category: string;
+  review_status: 'verified' | 'needs_review';
+  prerequisite_review_status: 'verified' | 'needs_review';
+  prerequisite_coverage_complete: boolean;
   prerequisite_ids: string[];
+}
+
+export interface CatalogResponse {
+  courses: CatalogCourse[];
+  catalog_count: number;
+  data_source: 'project_reviewed_pilot';
+  advisory_notice: string;
 }
 
 export interface CourseSelection {
@@ -22,7 +33,7 @@ export interface CourseCheck {
   status: CourseStatus;
   reason: string;
   missing_prerequisites: string[];
-  unmet_conditions?: string[];
+  unmet_conditions?: Array<{ code: string; status: 'failed' | 'unknown'; reason: string }>;
 }
 
 export interface Alternative {
@@ -34,12 +45,19 @@ export interface BrowserAuditResult {
   checks: CourseCheck[];
   alternatives: Alternative[];
   answer?: string;
-  safe_warnings: string[];
-  data_mode: DataMode;
+  advisory_notice: string;
+  data_source: 'project_reviewed_pilot';
 }
 
-export interface DemoData {
-  courses: CourseSummary[];
-  initial_selection: CourseSelection;
-  example_result: BrowserAuditResult;
+export interface AcademicContext {
+  completed_passed_credit_hours?: number;
+  department_approvals?: Record<string, 'yes' | 'no' | 'unknown'>;
+  is_final_semester?: 'yes' | 'no' | 'unknown';
+  placement_exam_scores?: Record<string, number | null>;
+  exempted_course_ids?: string[];
+}
+
+export interface EligibilityRequest extends CourseSelection {
+  message: string;
+  academic_context?: AcademicContext;
 }

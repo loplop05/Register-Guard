@@ -1,11 +1,11 @@
 # Implementation status
 
-Updated: 2026-12-03 (Asia/Amman)
+Updated: 2026-12-11 (Asia/Amman)
 
 ## Current Git state
 
-- Active branch: `integration/Ammar`.
-- Local and remote `integration/Ammar` match at `9b870a2`.
+- Active branch: `feat/ammar-live-core-workflow`, based on `origin/integration/Ammar` at `bc0cabd`.
+- Current work is uncommitted and unpublished. The feature branch has no commits beyond integration yet.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -30,8 +30,10 @@ Updated: 2026-12-03 (Asia/Amman)
 
 ## In progress or pending
 
-- AM-09: choose UI technology, owner, and transport boundary. No frontend is
-  present yet.
+- FE-AM-08/09: local API serves the project catalog and deterministic Core; team contract/security review and any hosted-service controls remain open.
+- FE-AM-10: shared browser API client and state hook are ready; teammate screens still need to connect their routes and complete the planned journey.
+- FE-AM-02 team design review and accessibility gates remain open.
+- No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
 - Khaled: source authorization, independent human evidence review, blind
   benchmark, and release approval for RG08 remain open.
 - Abdullah: add/verify a real Agent-to-KnowledgeAPI runtime smoke and sync the
@@ -42,9 +44,12 @@ Updated: 2026-12-03 (Asia/Amman)
 ## Latest verified checks
 
 - Focused Core/special/interface/Agent suite: PASS — 122 tests.
-- Full `rtk python -m pytest -q`: PASS — 499 tests.
-- `rtk python -m compileall -q src tests`: PASS.
-- `rtk git diff --check`: PASS, including `origin/main...HEAD`.
+- `python -m pytest tests/test_web_api.py -q`: PASS — 5 tests.
+- Full `python -m pytest -q`: PASS — 512 tests.
+- `python -m compileall -q src tests`: PASS.
+- Frontend lint/typecheck/build: PASS; unit tests: PASS — 3 tests; `npm audit`: PASS — 0 vulnerabilities.
+- Live Vite-to-local-API smoke: PASS — health available, catalog 61 courses, Core returned `needs_review` for the smoke request, 3 alternatives; browser screenshot resources same-origin only, zero horizontal overflow at 1440px.
+- `git diff --check`: PASS.
 - Isolated `.venv` `pip check`: PASS.
 - Global `rtk python -m pip check`: FAIL only because unrelated installed
   packages conflict on protobuf, pytest, and Pillow.
@@ -54,10 +59,10 @@ Updated: 2026-12-03 (Asia/Amman)
 
 ## Next recommended order
 
-1. Have Khaled sync the published integration baseline and complete K-1 through
+1. Publish/review this Ammar branch only after explicit approval; then have Khaled sync the integration baseline and complete K-1 through
    K-4.
 2. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary after Khaled's
    final evidence changes.
-3. Coordinate UI technology, owner, and Python/API transport.
-4. Implement AM-09, then run AM-10 only after the frontend and release gates
+3. Have feature owners connect their screens through `useAppState()` and the shared browser-safe contracts.
+4. Complete FE-AM-10 and run AM-10 only after the frontend and release gates
    pass.

@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/gister-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-03 (AM-25 final Khaled RG08 handoff prepared on the synchronized integration baseline; release to `main` remains pending)
+**Status baseline:** 2026-12-11 (FE-AM-03 is on `integration/Ammar`; real catalog/Core web connection is in progress on `feat/ammar-live-core-workflow`; release to `main` remains pending)
 
 ## 1. Mission
 
@@ -19,10 +19,10 @@ Build a **safe academic course eligibility advisor** for Al-Zaytoonah University
 | Course Matcher        | RG-07 merged into `integration/Ammar`                                              |
 | Deterministic Core    | Eligibility, 90-hour/approval/final-semester conditions integrated                   |
 | Additional Core rules | Placement exemptions and major-elective cap integrated (A17B)                        |
-| Tests                 | Current integration baseline: **499 passed** after AM-23 Core input hardening |
+| Tests                 | Latest feature branch verification: **512 passed** (507 baseline + 5 API boundary tests) |
 | Agent                 | PR #7 and PR #12 RG08 adapter are merged; PR #13 frontend handoff is integrated locally into `integration/Ammar` |
 | Evidence/RAG          | PRs #9, #10, and #11 integrated; exact evaluated index/selector verified; PR #12 live adapter returned safe `review_required` after local Ollama startup |
-| UI                    | No web frontend; technology not selected. Document-based screen specification is on Ammar's feature branch |
+| UI                    | Desktop React foundation and S03/S10 are on `integration/Ammar`; this feature branch adds a local real-catalog/Core API connection. Other owner screens and complete end-to-end review remain open. |
 | Release               | Newer integration work is **not merged into `main`**                         |
 
 Never call a component "done" based only on a commit, file, or this table. Check current code, PRs, and test output first.
@@ -86,7 +86,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-24 — Review and integrate Abdullah's PR #13 frontend-safe output handoff.** PR #13 targets `integration/Ammar`, changes only `src/agent/FRONTEND_OUTPUT_HANDOFF.md`, and was cherry-picked locally at `1a874a1` after exact-head review. The handoff matches the current contracts and preserves Core authority, safe RG08 boundaries, seven-digit IDs, and RTL guidance. Full suite: 499 passed; compile and full integration diff checks passed. The source PR remains open/draft with no GitHub Actions run.
 - [X] **AM-25 — Prepare Khaled's final RG08 synchronization handoff.** Added `docs/KHALED_FINAL_HANDOFF.md` and refreshed the integration gate with finite acceptance criteria for source authorization, independent evidence review, blind/held-out evaluation, reproducibility, final tests, Agent runtime smoke, and frontend readiness. No Khaled-owned data/knowledge files were changed.
 - [X] **AM-26 — Complete live KnowledgeAPI and Agent-adapter smoke.** With the exact configured RG08 index and local Ollama `qwen3:4b`, live cases `0114150`, `0142492`, and `0142490` returned `evidence_review_pending`, `core_only`, and `profile_only` with empty public answers and `student_facing: false`. The Agent adapter projected them safely to `review_required`, `delegate_core`, and `limited_profile`. Full DeepSeek graph smoke is **NOT RUN** because no `DEEPSEEK_API_KEY` is configured.
-- [ ] **AM-09 — Future UI integration.** **BLOCKED** until Ammar chooses the web technology and UI ownership is agreed. Only then implement/render sample `AuditReport`, Arabic RTL, warnings, missing requirements, and citations.
+- [ ] **AM-09 — UI integration.** **IN PROGRESS:** React/CSS Modules ownership and local catalog/Core API are established. The complete planner-to-results journey remains open until teammate screens connect the shared API state and the team review gates pass.
 - [ ] **AM-10 — Release audit.** Verify complete test suite, real manual demo, source/warning audit, requirements, reviewed PRs, and clean branch diff. Only then propose a final PR from `integration/Ammar` to `main`; **Ammar must explicitly approve the merge**.
 
 If an item is already supported by fresh evidence, mark it DONE and cite the evidence; don't repeat completed work. If blocked, skip to the next *independent* safe task and state why.
@@ -1112,5 +1112,15 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Verification:** `npm run typecheck`, `npm run build`, `npm run test:unit` (5 passed), `npm run lint` (pass with one React Fast Refresh warning), `npm audit` (0 vulnerabilities), and `python -m pytest -q` (507 passed). Desktop screenshots exported at 1440 px in English S03/S10 and Arabic S10. Mobile layout was outside the approved scope. FE-AM-02 accessibility and team review remain open.
 - **Team:** Feature ownership folders and routes are reserved for Khaled (S01/S02/S08), Abdullah (S04/S05/S09), and Mohammad (S06/S07). They must begin from the foundation branch after its reviewed merge into `integration/Ammar`.
 - **Git status:** Ammar authorized a focused commit and fast-forward publish to `origin/integration/Ammar`. No PR is needed for the requested direct integration update; no merge to `main` is included.
+
+### 2026-12-11 - FE-AM-08/09/10 - Connect the web foundation to project data and deterministic Core
+
+- **Branch/base:** `feat/ammar-live-core-workflow` was created from refreshed `origin/integration/Ammar` at `bc0cabd`. Work is uncommitted and unpublished. No unrelated or teammate-owned feature files were changed.
+- **Data boundary:** Added a local FastAPI service that reads the repository's reviewed pilot catalog and academic rules. Catalog and eligibility endpoints call Ammar's deterministic Core directly; the browser cannot set statuses and no Agent/RAG answer controls eligibility. The dataset is not a university SIS/student-record connection.
+- **Frontend boundary:** Replaced production demo fixtures/client with same-origin `/api` requests. Shared app state exposes the real catalog, in-memory selections, live check submission, Core results, loading and error state for feature owners. Teammate screens remain placeholders.
+- **Safety:** Course IDs are seven ASCII digits, server DTOs omit raw source refs/evidence, request bodies are validated, no student data is persisted, and documented startup binds API to loopback. Authentication, SIS integration, hosted deployment controls, and FE-AM-02 design/accessibility reviews remain open.
+- **Verification:** `python -m pytest tests/test_web_api.py -q` - PASS (5 passed); `python -m pytest -q` - PASS (512 passed); `python -m compileall -q src tests` - PASS; frontend lint/typecheck/unit/build and `npm audit` - PASS (3 unit tests, 0 vulnerabilities; no lint warnings); current React desktop screenshots captured against the running API with 0 external requests and no horizontal overflow at 1440px English/Arabic views; `git diff --check` - PASS after final documentation updates.
+- **Modern Web Guidance:** Used its current fetch/security guidance; the API stays same-origin through the development proxy, error messages are sanitized, and user data is not inserted as HTML.
+- **Next:** Review exact diff and rerun final gates. Team screens must consume `useAppState()`/`apiClient`; then conduct end-to-end keyboard/accessibility and result safety review. Do not publish without Ammar's separate explicit approval.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

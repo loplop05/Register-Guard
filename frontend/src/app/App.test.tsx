@@ -1,22 +1,27 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppStateProvider } from './state/AppState';
 import { App } from '../App';
 
-afterEach(cleanup);
+const catalog = { catalog_count: 1, data_source: 'project_reviewed_pilot', advisory_notice: 'Advisory only.', courses: [{ course_id: '0420101', name_ar: 'العلوم العسكرية', credits: 3, category: 'university_required', review_status: 'verified', prerequisite_review_status: 'verified', prerequisite_coverage_complete: true, prerequisite_ids: [] }] };
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }));
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 function renderAt(path: string) {
   return render(<MemoryRouter initialEntries={[path]}><AppStateProvider><App/></AppStateProvider></MemoryRouter>);
 }
 
 describe('shared application foundation', () => {
-  it('renders the overview with DEMO labels and a fixed synthetic path', () => {
+  it('renders catalog data returned by the service', async () => {
     renderAt('/workspace');
     expect(screen.getByRole('heading', { name: 'Planning workspace' })).toBeTruthy();
-    expect(screen.getAllByText('0001001')).toHaveLength(2);
-    expect(screen.getAllByText('DEMO').length).toBeGreaterThan(0);
-    expect(screen.getByText(/No eligibility check has run/)).toBeTruthy();
+    expect(await screen.findByText('العلوم العسكرية')).toBeTruthy();
+    expect(screen.getByText('0420101')).toBeTruthy();
+    expect(screen.getByText('1')).toBeTruthy();
   });
 
   it('switches language and document direction without changing the route', async () => {

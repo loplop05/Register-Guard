@@ -1,8 +1,23 @@
-# RegisterGuard frontend foundation
+# RegisterGuard web frontend
 
-Desktop web foundation for FE-AM-03. It uses React, TypeScript, Vite, React Router, and CSS Modules. The interface is English/Arabic with LTR/RTL switching. This delivery does not define a mobile layout.
+The browser reads the project-reviewed pilot catalog through the Python API and
+sends eligibility requests to the deterministic Core. It does not calculate
+eligibility. The pilot catalog is project data, not a university SIS feed or
+official registration policy. User-entered course selections remain in memory
+and are not persisted by this API.
 
-## Start
+## Run locally
+
+Use two terminals from the repository root.
+
+Terminal 1 starts the API from the real project catalog and rules:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+Terminal 2 starts the web client and its same-origin `/api` proxy:
 
 ```powershell
 cd frontend
@@ -10,7 +25,28 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. The default page is `/workspace`. Use the language button in the top bar to switch between English and Arabic.
+Open the URL printed by Vite. The application needs both processes. If the API
+is unavailable, catalog loading and checks show an error with a retry path.
+Run the API on loopback only; this local service does not provide sign-in or
+production deployment controls.
+
+## API and shared state
+
+- `GET /api/v1/health` confirms that the project catalog loads.
+- `GET /api/v1/catalog` returns browser-safe course data from `data/plan/`.
+- `POST /api/v1/eligibility/check` calls the deterministic Core and returns
+  its exact course status values plus safe alternatives.
+- `src/lib/apiClient.ts` is the browser transport boundary.
+- `AppStateProvider` shares the loaded catalog, in-memory course selection,
+  request state, and Core result across feature screens.
+- Browser response types are in `src/lib/contracts.ts`. IDs remain seven
+  ASCII digits represented as strings. No internal evidence or source refs are
+  sent to the browser.
+
+Do not add browser-side eligibility rules. Do not route eligibility decisions
+through an LLM. The four Core status strings must stay exact. This service does
+not access university student records, seats, timetable data, or official
+registration systems.
 
 ## Checks
 
@@ -22,31 +58,41 @@ npm run build
 npm audit
 ```
 
-All sample content carries a DEMO label. The mock client returns local, fixed fixtures only. The browser makes no backend calls and does not calculate eligibility. The four status strings in `src/lib/contracts.ts` must remain exact. IDs remain seven-character strings.
+Python API and Core checks run from the repository root:
+
+```powershell
+python -m pytest -q
+python -m compileall -q src tests
+```
+
+The frontend unit suite stubs the HTTP boundary to test rendering in isolation.
+API tests load the repository's actual catalog and call the real deterministic
+Core; test student inputs are synthetic.
 
 ## Ownership and routes
 
-| Owner | Routes | Folder |
+| Owner | Routes | Feature folder |
 | --- | --- | --- |
 | Khaled | S01 `/`, S02 `/how-it-works`, S08 `/workspace/advisor` | `src/features/landing/`, `tutorial/`, `advisor/` |
-| Ammar | S03 `/workspace`, S10 `/about`, shared app | `src/features/overview/`, `about/`, `src/app/`, `src/components/`, `src/lib/`, `src/styles/` |
+| Ammar | S03 `/workspace`, S10 `/about`, shared shell/state/API/router | `src/features/overview/`, `about/`, `src/app/`, `src/components/`, `src/lib/`, `src/styles/` |
 | Abdullah | S04 `/workspace/tree`, S05 `/workspace/completed`, S09 `/workspace/course/:courseId` | `src/features/course-tree/`, `completed/`, `course-details/` |
 | Mohammad | S06 `/workspace/planner`, S07 `/workspace/results` | `src/features/planner/`, `eligibility/` |
 
-Teammates should implement only their feature folders and export a page component. Coordinate the route export with Ammar; do not edit `App.tsx`, `routes.ts`, AppShell, shared contracts, mock fixtures/client, global tokens or shared styles. The current routes are placeholders. Ammar composes the page exports into the shared router after review.
-
-## Shared component inventory
-
-- Layout: `AppShell`, sidebar, topbar, language switch, skip link.
-- UI: `Button` variants, `Icon`, `StatusBadge` for the exact four Core statuses.
-- Shared state: `AppStateProvider` owns in-memory language and synthetic course selections.
-- Contracts and data: browser-safe types in `src/lib/contracts.ts`; fixed synthetic fixtures and asynchronous local mock client in `src/lib/fixtures/` and `src/lib/mockClient.ts`.
-- Ammar screens: planning overview and About & Limitations.
+Feature owners should change only their assigned feature folders and export
+page components. Coordinate with Ammar to connect reviewed exports to the
+shared router. The shared browser data boundary is `src/lib/contracts.ts`,
+`src/lib/apiClient.ts`, and `useAppState()` from `src/app/state/AppState.tsx`.
+It exposes the catalog, in-memory selection, `checkEligibility(request)`, and
+request/result/error state. Do not change AppShell, routes, shared contracts,
+API transport, global tokens, or app state without coordinating with Ammar.
 
 ## Branch workflow
 
-This foundation starts from `integration/Ammar`. After Ammar publishes and the foundation PR is merged into that integration branch, each owner creates their own branch from refreshed `origin/integration/Ammar`, works only in their assigned feature folder, and opens a PR back to `integration/Ammar`. Do not push or merge directly to `main`. Ask Ammar to register any new route before implementation so the shared router remains a single-owner file.
+Team feature branches start from refreshed `origin/integration/Ammar` and open
+PRs back to `integration/Ammar`. Do not push or merge to `main`. Before syncing,
+commit or preserve personal work; then fetch and create the feature branch from
+the current integration tip. Ask Ammar to register a new route before adding
+one so routing remains a shared responsibility.
 
-## Design reference
-
-The FE-AM-02 handoff and its actual HTML/CSS study are in `../docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md` and `../docs/frontend/visuals/`. FE-AM-02 team design review and accessibility gates remain open. This foundation keeps those decisions reviewable; it does not mark them complete.
+FE-AM-02 team design review and accessibility gates remain open. This foundation
+does not mark those gates complete.

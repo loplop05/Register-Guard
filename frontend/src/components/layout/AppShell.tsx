@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { useAppState } from '../../app/state/AppState';
+import { useAppState } from '../../app/state/useAppState';
 import { screenRoutes } from '../../app/router/routes';
 import { Icon } from '../ui/Icon';
 import styles from './AppShell.module.css';
@@ -23,10 +23,10 @@ export function AppShell() {
           <Icon name={icons[index]}/><span>{labels[locale][index]}</span><small>{route.id}</small>
         </NavLink>)}
       </nav>
-      <div className={styles.sidebarFooter}><span className={styles.demoDot}/><span>DEMO</span><span>{rtl ? 'بيانات اصطناعية' : 'Synthetic data'}</span></div>
+      <div className={styles.sidebarFooter}><span className={styles.catalogDot}/><span>{rtl ? 'فهرس المشروع المراجع' : 'Project-reviewed catalog'}</span></div>
     </aside>
     <div className={styles.column}>
-      <header className={styles.topbar}><div className={styles.context}>{rtl?'مساعد تخطيط المقررات':'Academic planning aid'}<span className={styles.demoTag}>DEMO</span></div>
+      <header className={styles.topbar}><div className={styles.context}>{rtl?'مساعد تخطيط المقررات':'Academic planning aid'}</div>
         <button type="button" className={styles.language} onClick={()=>setLocale(rtl?'en':'ar')} lang={rtl?'en':'ar'}>{rtl?'English':'العربية'}</button>
       </header>
       <main id="main" className={styles.main}><Outlet/></main>

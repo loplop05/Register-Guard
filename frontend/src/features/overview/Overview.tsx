@@ -1,32 +1,27 @@
 import { Link } from 'react-router-dom';
-import { useAppState } from '../../app/state/AppState';
-import { demoData } from '../../lib/fixtures/demo';
+import { useAppState } from '../../app/state/useAppState';
 import { Button } from '../../components/ui/Button';
 import { Icon } from '../../components/ui/Icon';
 import styles from './Overview.module.css';
 
 export function Overview() {
-  const { locale, selection, toggleDesired } = useAppState();
+  const { locale, selection, catalog, catalogError, catalogLoading, reloadCatalog } = useAppState();
   const ar = locale === 'ar';
-  const completed = demoData.courses.find(course => selection.completed.includes(course.course_id));
-  const desired = demoData.courses.find(course => selection.desired.includes(course.course_id));
+  const courses = catalog?.courses ?? [];
   return <div className={styles.page}>
     <div className={styles.breadcrumb}>{ar?'مساحة العمل':'WORKSPACE'} <span>/</span> {ar?'نظرة عامة':'OVERVIEW'}</div>
-    <div className={styles.heading}><div><p className={styles.kicker}>{ar?'تخطيطك الأكاديمي':'YOUR PLANNING DESK'}</p><h1>{ar?'مساحة التخطيط':'Planning workspace'}</h1><p className={styles.intro}>{ar?'راجع مسار المقررات قبل أن تختار ما تريد التحقق منه.':'Review the course path before choosing what to check.'}</p></div><Link to="/workspace/tree"><Button>{ar?'استكشف شجرة المقررات':'Explore course tree'} <Icon name="arrow"/></Button></Link></div>
-    <div className={styles.demoNotice}><span>DEMO</span>{ar?'أسماء المقررات والاختيارات وروابط المتطلبات بيانات اصطناعية لمراجعة التصميم.':'Synthetic course names, selections and prerequisite links for design review.'}</div>
-    <section className={styles.pathPanel} aria-labelledby="path-title">
-      <div className={styles.panelHeading}><div><p className={styles.kicker}>{ar?'مسار المقررات':'COURSE PATH'}</p><h2 id="path-title">{ar?'اعرف ما يسبق المقرر':'Understand what comes first'}</h2><p>{ar?'مسار تجريبي صغير يوضح طريقة قراءة المتطلبات السابقة.':'A small DEMO path shows how prerequisite links are read.'}</p></div><Link to="/workspace/tree" className={styles.textLink}>{ar?'عرض الشجرة الكاملة':'Open full tree'} <Icon name="arrow"/></Link></div>
-      <ol className={styles.path} aria-label={ar?'مسار مقررات تجريبي':'Synthetic course path'}>
-        {demoData.courses.slice(0,3).map((course,index)=><li key={course.course_id} className={styles.pathNode}><span className={styles.step}>{String(index+1).padStart(2,'0')}</span><span className={`${styles.node} ${index===0?styles.completed:index===2?styles.selected:''}`} aria-hidden="true">{index===0?<Icon name="check"/>:null}</span><strong>{course.name[locale]}</strong><bdi dir="ltr">{course.course_id}</bdi><small>{index===0?(ar?'محدد كمكتمل':'Selected as completed'):index===1?(ar?'خطوة متطلب سابقة':'Prerequisite step'):(ar?'محدد كمرغوب':'Selected as desired')}</small></li>)}
-      </ol>
-      <div className={styles.pathFooter}><span>{ar?'تظهر الشجرة التفاعلية الكاملة في شاشة شجرة المقررات.':'The full interactive tree lives in Course Tree.'}</span><Link to="/workspace/tree">{ar?'افتح الشجرة':'Open tree'} <Icon name="arrow"/></Link></div>
+    <div className={styles.heading}><div><p className={styles.kicker}>{ar?'تخطيطك الأكاديمي':'ACADEMIC PLANNING'}</p><h1>{ar?'مساحة التخطيط':'Planning workspace'}</h1><p className={styles.intro}>{ar?'استكشف مقررات الخطة ثم اختر ما تريد مراجعته.':'Explore the study plan, then choose courses to review.'}</p></div><Link to="/workspace/tree"><Button>{ar?'استكشف شجرة المقررات':'Explore course tree'} <Icon name="arrow"/></Button></Link></div>
+    <div className={styles.notice}><Icon name="info"/><span>{catalog?.advisory_notice ?? (ar?'الفهرس الأكاديمي قيد التحميل.':'Loading the academic catalog.')}</span></div>
+    <section className={styles.catalogPanel} aria-labelledby="catalog-title">
+      <div className={styles.panelHeading}><div><p className={styles.kicker}>{ar?'فهرس الخطة':'STUDY PLAN CATALOG'}</p><h2 id="catalog-title">{ar?'المقررات المتاحة في الفهرس':'Courses in the catalog'}</h2><p>{ar?'الأسماء أدناه من الخطة التجريبية المراجعة للمشروع.':'Course records are loaded from the project-reviewed pilot catalog.'}</p></div><span className={styles.count}>{catalogLoading?'…':catalogError?'—':catalog?.catalog_count ?? 0}<small>{ar?'مقررًا':'courses'}</small></span></div>
+      {catalogLoading&&<div className={styles.state} role="status">{ar?'جارٍ تحميل الفهرس…':'Loading the catalog…'}</div>}
+      {catalogError&&<div className={styles.error} role="alert"><strong>{ar?'تعذر تحميل فهرس المقررات':'Could not load the course catalog'}</strong><p>{catalogError}</p><button onClick={()=>void reloadCatalog()}>{ar?'إعادة المحاولة':'Retry'}</button></div>}
+      {catalog&&!catalogLoading&&<div className={styles.courseList}>
+        {courses.slice(0,6).map(course=><div className={styles.courseRow} key={course.course_id}><span className={styles.courseMark}><Icon name="book"/></span><div className={styles.courseCopy}><strong lang="ar" dir="rtl">{course.name_ar}</strong><div><bdi dir="ltr">{course.course_id}</bdi><span>{course.credits===null?(ar?'الساعات غير محددة':'Credits unavailable'):`${course.credits} ${ar?'ساعات':'credits'}`}</span><span className={course.prerequisite_coverage_complete?styles.reviewed:styles.needsReview}>{course.prerequisite_coverage_complete?(ar?'تغطية المتطلبات مكتملة':'Prerequisite coverage reviewed'):(ar?'تغطية المتطلبات تحتاج مراجعة':'Prerequisite coverage needs review')}</span></div></div><span className={styles.courseArrow} aria-hidden="true">{course.prerequisite_ids.length?course.prerequisite_ids.length:0}</span></div>)}
+      </div>}
+      {catalog&&<div className={styles.panelFooter}><span>{ar?'عدد العلاقات المسجلة في الفهرس: ':'Recorded prerequisite links: '}{courses.reduce((sum,course)=>sum+course.prerequisite_ids.length,0)}</span><Link to="/workspace/tree">{ar?'عرض المقررات والعلاقات':'Open course tree'} <Icon name="arrow"/></Link></div>}
     </section>
-    <section className={styles.selectionPanel} aria-labelledby="selection-title">
-      <div className={styles.selectionHeading}><div><p className={styles.kicker}>{ar?'اختياراتك الحالية':'CURRENT SELECTIONS'}</p><h2 id="selection-title">{ar?'مقرراتك':'Your courses'}</h2></div><Link to="/workspace/planner">{ar?'تعديل المقررات':'Edit courses'}</Link></div>
-      <div className={styles.groups}><div><div className={styles.groupTitle}><h3>{ar?'مكتملة':'Completed'}</h3><span>{ar?'حسب إدخالك':'Declared by you'}</span></div>{completed&&<CourseRow name={completed.name[locale]} id={completed.course_id} icon="check"/>}</div><div><div className={styles.groupTitle}><h3>{ar?'مرغوبة':'Desired'}</h3><span>{ar?'للتحقق لاحقًا':'To check later'}</span></div>{desired&&<CourseRow name={desired.name[locale]} id={desired.course_id} icon="tree"/>}{!desired&&<p className={styles.empty}>{ar?'لم تختر مقررًا بعد.':'No desired course selected.'}</p>}</div></div>
-      <div className={styles.checkState}><Icon name="info"/><span>{ar?'لم يُجرَ فحص أهلية في هذه الجلسة التجريبية.':'No eligibility check has run in this DEMO session.'}</span><button type="button" onClick={()=>toggleDesired('0002001')}>{desired?(ar?'إزالة المقرر المرغوب':'Remove desired course'):(ar?'إضافة مقرر تجريبي':'Add a DEMO course')}</button></div>
-    </section>
-    <aside className={styles.advisory}><Icon name="info"/><span>{ar?'للإرشاد فقط. لا يتحقق RegisterGuard من المقاعد أو ملاءمة الجدول أو التسجيل الرسمي.':'Advisory only. RegisterGuard does not verify seats, timetable fit or official registration.'}</span><Link to="/about">{ar?'اقرأ الحدود':'Read limitations'}</Link></aside>
+    <section className={styles.selectionPanel} aria-labelledby="selection-title"><div><p className={styles.kicker}>{ar?'اختياراتك':'YOUR PLAN'}</p><h2 id="selection-title">{ar?'مقرراتك':'Your courses'}</h2></div>{selection.completed.length===0&&selection.desired.length===0?<p className={styles.empty}>{ar?'لم تضف مقررات إلى خطتك بعد. ابدأ من شجرة المقررات أو المخطط.':'You have not added courses to your plan yet. Start from Course Tree or Planner.'}</p>:<div className={styles.selectionCounts}><span>{ar?'مكتملة':'Completed'} · {selection.completed.length}</span><span>{ar?'مرغوبة':'Desired'} · {selection.desired.length}</span></div>}<div className={styles.selectionLinks}><Link to="/workspace/completed">{ar?'المقررات المكتملة':'Completed courses'}</Link><Link to="/workspace/planner">{ar?'مخطط المقررات':'Course planner'}</Link></div></section>
+    <aside className={styles.advisory}><Icon name="info"/><span>{ar?'النتائج استشارية وتعتمد على بيانات القواعد المتاحة. لا يتم التحقق من المقاعد أو الجدول أو التسجيل الرسمي.':'Results are advisory and depend on available rule data. Seat availability, timetable fit, and official registration are not checked.'}</span><Link to="/about">{ar?'حدود الأداة':'About & limitations'}</Link></aside>
   </div>;
 }
-function CourseRow({name,id,icon}:{name:string;id:string;icon:'check'|'tree'}) { return <div className={styles.courseRow}><span><Icon name={icon}/></span><div><strong>{name}</strong><bdi dir="ltr">{id}</bdi></div></div>; }
