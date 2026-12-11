@@ -4,8 +4,8 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## Current Git state
 
-- Active task branch: `feat/ammar-s04-s05-s09-shared-contract`, based on refreshed `origin/integration/Ammar` at `2320161`.
-- AM-32 is verified locally but not committed, pushed, or merged. The shared branch remains `integration/Ammar` at `2320161`.
+- Active task branch: `feat/ammar-s04-s05-s09-shared-contract` at `7326302`, based on refreshed `origin/integration/Ammar` at `2320161`.
+- AM-32 is committed and pushed. PR #18 targets `integration/Ammar` and is open; integration remains at `2320161` until merge.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -36,7 +36,7 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## In progress or pending
 
-- FE-AM-09: AM-32 is local only; it needs review/integration before Abdullah syncs. S04/S05/S09 screens, router integration, the full planner-to-results journey, and integrated accessibility review remain open.
+- FE-AM-09: AM-32 PR #18 is open for integration. Abdullah should sync after it is merged. S04/S05/S09 screens, router integration, the full planner-to-results journey, and integrated accessibility review remain open.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
 - FE-AM-02 team design review and accessibility gates remain open.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
