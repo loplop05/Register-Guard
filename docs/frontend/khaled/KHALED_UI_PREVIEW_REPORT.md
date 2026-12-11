@@ -1,0 +1,3 @@
+# Standalone design preview checks
+
+Chromium via Playwright set_content; system font fallback in standalone container (repository font files not bundled). 30 viewport/language/screen combinations at 320/375/768/1024/1440 widths. Horizontal overflow: 0; page errors: 0 (font resource loading not counted as JS errors). Tutorial next/back/finish/restart/skip assertions passed; advisor composer/send disabled assertions passed. 24 screenshot files generated (18 high fidelity and 6 grayscale wireframes). No production React, live API, screen-reader or WCAG certification, 200% zoom or actual shell tests performed. Preview navigation to workspace/about deliberately shows an unavailable destination, not an implemented route.
