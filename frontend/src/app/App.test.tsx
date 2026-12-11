@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppStateProvider } from './state/AppState';
-import { App } from '../App';
+import { App } from './App';
 
 const catalog = { catalog_count: 1, data_source: 'project_reviewed_pilot', advisory_notice: 'Advisory only.', courses: [{ course_id: '0420101', name_ar: 'العلوم العسكرية', credits: 3, category: 'university_required', review_status: 'verified', prerequisite_review_status: 'verified', prerequisite_coverage_complete: true, prerequisite_ids: [] }] };
 

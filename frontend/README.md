@@ -81,10 +81,12 @@ Core; test student inputs are synthetic.
 Feature owners should change only their assigned feature folders and export
 page components. Coordinate with Ammar to connect reviewed exports to the
 shared router. The shared browser data boundary is `src/lib/contracts.ts`,
-`src/lib/apiClient.ts`, and `useAppState()` from `src/app/state/AppState.tsx`.
+`src/lib/apiClient.ts`, and `useAppState()` from `src/app/state/useAppState.ts`.
 It exposes the catalog, in-memory selection, `checkEligibility(request)`, and
 request/result/error state. Do not change AppShell, routes, shared contracts,
 API transport, global tokens, or app state without coordinating with Ammar.
+The shared route composition is in `src/app/App.tsx`; route metadata and
+temporary owner placeholders are in `src/app/router/`.
 
 ## Branch workflow
 

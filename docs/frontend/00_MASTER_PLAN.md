@@ -114,26 +114,22 @@ Use the official FE-AM-01 through FE-AM-11 backlog in `AMMAR_CODEX_ROADMAP.md`.
 - No raw `retrieved_evidence`, AgentState, stack traces, keys, personal student information in client bundles/logs.
 - Each PR owns a defined feature folder, screenshots, test evidence, clean diff, rollback notes.
 
-## Repo layout (proposed, not currently present)
-docs/frontend/                  # master plan, four owner handoffs, team checklist
-frontend/src/app/{router,providers,layout}/
-frontend/src/components/ui/        # Ammar shared primitives only
-frontend/src/features/landing/      # Khaled
-frontend/src/features/tutorial/     # Khaled
-frontend/src/features/advisor/      # Khaled
-frontend/src/features/course-tree/  # Abdullah
-frontend/src/features/completed/    # Abdullah
-frontend/src/features/course-details/ # Abdullah
-frontend/src/features/planner/      # Mohammad
-frontend/src/features/eligibility/  # Mohammad
-frontend/src/features/overview/     # Ammar
-frontend/src/features/about/        # Ammar
-frontend/src/lib/{contracts,apiClient}/            # Ammar-owned browser boundary
-frontend/tests/                    # split by feature; shared E2E coordination Ammar
-src/api/                            # Ammar-owned local catalog/Core API adapter
+## Repository layout
+docs/frontend/                         # design plan, handoff, and visual evidence
+frontend/src/app/App.tsx               # Ammar's route composition
+frontend/src/app/router/               # route metadata and temporary placeholders
+frontend/src/app/state/                # shared in-memory state and hooks
+frontend/src/components/{layout,ui}/   # shared shell and primitives
+frontend/src/features/{overview,about}/ # Ammar's screens
+frontend/src/features/{landing,tutorial,advisor}/ # Khaled's screens
+frontend/src/features/{course-tree,completed,course-details}/ # Abdullah's screens
+frontend/src/features/{planner,eligibility}/ # Mohammad's screens
+frontend/src/lib/{contracts.ts,apiClient.ts} # browser-safe contract and transport
+frontend/src/styles/                   # shared CSS tokens and global styles
+src/api/                               # Ammar's local catalog/Core API adapter
 
 ## Integration rules
-1. Design planning can start independently from these shared docs. Implementation branches start from refreshed `integration/Ammar` after FE-AM-03 foundation is reviewed and merged. Proposed branch names: feat/ui-ammar-foundation, feat/ui-khaled-experience, feat/ui-abdullah-curriculum, feat/ui-mohammad-planner-results.
+1. Feature owners start implementation branches from refreshed `origin/integration/Ammar`. Suggested branch names: `feat/ui-khaled-experience`, `feat/ui-abdullah-curriculum`, and `feat/ui-mohammad-planner-results`.
 2. Avoid four people editing `App.tsx`, `package.json`, shared CSS, tokens, routes, API adapters. Ammar owns these; feature owners own their respective modules.
 3. Feature owners export one page entry from their folder and add route request to Ammar rather than changing router directly.
 4. Open PR into `integration/Ammar`; no commits to `main` and no automatic merges. Ammar reviews each; final PR to main only after approval.

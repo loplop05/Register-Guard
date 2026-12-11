@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { screenRoutes } from '../../app/router/routes';
+import { screenRoutes } from './routes';
 import styles from './ScreenPlaceholder.module.css';
 
 export function ScreenPlaceholder({ path }: { path: string }) {

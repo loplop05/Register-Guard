@@ -140,3 +140,9 @@
 - Verified 61 real project catalog records, exact Core result mapping, safe response fields, seven-ASCII-digit validation, and no external browser resources. The pilot catalog is not a university SIS feed.
 - Python suite: 512 passed. Frontend lint/typecheck/unit/build passed (3 unit tests); npm audit found 0 vulnerabilities. Live screenshots captured in English S03/S10 and Arabic S10 at 1440px.
 - Team route screens, hosted API security, SIS integration, FE-AM-02 design review, accessibility review, and final end-to-end flow remain open.
+
+## 2026-12-11 — AM-30 — Organize shared frontend source folders
+
+- Created `feat/ammar-repo-organization` from `origin/integration/Ammar` at `abccc71` and moved App/route placeholders into `frontend/src/app/`.
+- Removed empty local `src/ui/` and `frontend/src/lib/fixtures/`; kept teammate feature folders and review artifacts. Ignored build/cache recursive deletion was rejected by automatic approval review.
+- Frontend lint/typecheck/build passed; 3 unit tests and 512 Python tests passed. No publication was performed.

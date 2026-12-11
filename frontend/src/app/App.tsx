@@ -1,8 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { AppShell } from './components/layout/AppShell';
-import { About } from './features/about/About';
-import { Overview } from './features/overview/Overview';
-import { ScreenPlaceholder } from './features/placeholders/ScreenPlaceholder';
+import { AppShell } from '../components/layout/AppShell';
+import { About } from '../features/about/About';
+import { Overview } from '../features/overview/Overview';
+import { ScreenPlaceholder } from './router/ScreenPlaceholder';
 
 export function App() {
   return <Routes><Route element={<AppShell/>}>
