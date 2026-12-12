@@ -1,5 +1,9 @@
 """HTTP boundary tests against the project catalog and deterministic Core."""
 
+import csv
+from collections import Counter
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from src.api.app import app
@@ -21,11 +25,59 @@ def test_catalog_endpoint_serves_real_project_catalog_without_internal_sources()
     assert payload["data_source"] == "project_reviewed_pilot"
     assert any(course["course_id"] == "0420101" for course in payload["courses"])
     assert all("name_en" in course for course in payload["courses"])
-    assert all(course["name_en"] is None or isinstance(course["name_en"], str) for course in payload["courses"])
+    assert all(isinstance(course["name_en"], str) and course["name_en"].strip() for course in payload["courses"])
     assert "source_ref" not in response.text
 
 
-def test_catalog_endpoint_returns_a_reviewed_english_name_when_available(monkeypatch):
+def test_catalog_endpoint_preserves_english_and_arabic_names_by_course_id():
+    courses_path = Path(__file__).resolve().parents[1] / "data" / "plan" / "courses.csv"
+    names_path = Path(__file__).resolve().parents[1] / "data" / "plan" / "course_names_en.csv"
+    with courses_path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        assert tuple(reader.fieldnames or ()) == (
+            "course_id",
+            "name_ar",
+            "credits",
+            "category",
+            "review_status",
+            "source_ref",
+            "prerequisite_review_status",
+            "prerequisite_coverage_complete",
+        )
+        catalog_rows = {row["course_id"]: row for row in reader}
+    with names_path.open(encoding="utf-8-sig", newline="") as handle:
+        name_rows = {row["course_id"]: row for row in csv.DictReader(handle)}
+
+    response = client.get("/api/v1/catalog")
+
+    assert response.status_code == 200
+    api_courses = {course["course_id"]: course for course in response.json()["courses"]}
+    assert set(api_courses) == set(catalog_rows) == set(name_rows)
+    assert len(api_courses) == 61
+    allowed_name_classes = {
+        "source_english_title_unverified",
+        "project_translation",
+        "project_descriptor",
+        "project_reviewed_label",
+    }
+    assert Counter(row["name_en_classification"] for row in name_rows.values()) == {
+        "source_english_title_unverified": 5,
+        "project_translation": 21,
+        "project_descriptor": 6,
+        "project_reviewed_label": 29,
+    }
+    for course_id, row in catalog_rows.items():
+        assert name_rows[course_id]["name_en"].strip()
+        assert name_rows[course_id]["name_en_classification"] in allowed_name_classes
+        assert api_courses[course_id]["name_en"] == name_rows[course_id]["name_en"]
+        assert api_courses[course_id]["name_ar"] == row["name_ar"]
+
+    assert api_courses["0420101"]["course_id"] == "0420101"
+    assert api_courses["0142436"]["name_en"] == "Machine Learning Applications"
+    assert api_courses["0142490"]["name_en"] == "Field Training"
+
+
+def test_catalog_endpoint_returns_english_name_when_available(monkeypatch):
     course = {
         "name_ar": "مقرر تجريبي",
         "name_en": "Synthetic course name",
@@ -41,6 +93,21 @@ def test_catalog_endpoint_returns_a_reviewed_english_name_when_available(monkeyp
 
     assert response.status_code == 200
     assert response.json()["courses"][0]["name_en"] == "Synthetic course name"
+
+
+def test_invalid_english_name_sidecar_does_not_block_core_catalog(tmp_path, monkeypatch):
+    sidecar = tmp_path / "course_names_en.csv"
+    sidecar.write_text(
+        "course_id,name_en,name_en_classification\n"
+        "0420101,Incomplete mapping,project_reviewed_label\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("src.core.catalog._ENGLISH_NAMES_PATH", sidecar)
+
+    courses, _ = load_catalog()
+
+    assert len(courses) == 61
+    assert all("name_en" not in course for course in courses.values())
 
 
 def test_eligibility_endpoint_returns_exact_core_status_for_a_user_request():

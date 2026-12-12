@@ -1,0 +1,830 @@
+{
+  "schema_version": "am51_rg08_source_review_v1",
+  "scope": "internal technical source audit; no academic/source-use/release approval",
+  "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+  "index_course_count": 61,
+  "index_chunk_count": 486,
+  "catalog_course_count": 61,
+  "english_title_count": 61,
+  "english_title_classification_counts": {
+    "project_reviewed_label": 29,
+    "project_translation": 21,
+    "source_english_title_unverified": 5,
+    "project_descriptor": 6
+  },
+  "official_2024_25_crosscheck_counts": {
+    "not_checked_against_official_2024_25_plan": 13,
+    "different_plan_version_and_technical_course_ids_changed": 30,
+    "not_listed_in_official_2024_25_ai_plan": 2,
+    "exact_id_and_arabic_title_match_2024_25": 15,
+    "same_id_arabic_orthographic_variant_review": 1
+  },
+  "active_pdf_integrity_counts": {
+    "match": 51,
+    "recorded_mismatch": 6,
+    "unrecorded_legacy_or_missing": 4
+  },
+  "source_course_identity_counts": {
+    "matched_course_id": 32,
+    "unverified_or_missing": 29
+  },
+  "source_authorization": "unverified_for_public_release",
+  "academic_release_approval": "none_claimed",
+  "candidate_chunks": 486,
+  "chunk_source_class_counts": {
+    "university_source_adaptation": 413,
+    "related_course_adaptation_unverified": 1,
+    "project_authored_supplementary": 31,
+    "supplied_course_information": 41
+  },
+  "chunks_claiming_official_university_document": 0,
+  "original_source_page_mapping_verified": 0,
+  "original_source_page_mapping_unverified": 486,
+  "index_active_pdfs_hash_and_page_count_match": 61,
+  "structural_index_check": {
+    "courses": 61,
+    "educational_courses": 56,
+    "limited_profiles": 5,
+    "chunks": 486,
+    "student_facing": false
+  },
+  "active_page_locators_in_range": 486,
+  "full_chunk_text_found_on_active_page": 486,
+  "duplicate_original_source_hash_groups": [],
+  "duplicate_original_source_filename_groups": [],
+  "duplicate_active_pdf_hash_groups": [],
+  "candidate_chunks_technically_verified": 133,
+  "candidate_chunks_blocked": 353,
+  "candidate_blocker_counts": {
+    "content_scope_not_independently_mappable": 152,
+    "metadata_active_pdf_hash_mismatch": 68,
+    "metadata_content_hash_mismatch": 22,
+    "metadata_root_pdf_hash_mismatch": 32,
+    "metadata_section_not_allowed": 272,
+    "recorded_original_course_mismatch": 15,
+    "source_course_identity_unverified": 206
+  },
+  "audit_corpus_counts": {
+    "catalog_total": 61,
+    "metadata_records": 61,
+    "active_pdf_hashes_match": 51,
+    "approved_for_index": 1,
+    "blocked": 60
+  },
+  "courses": [
+    {
+      "course_id": "0101101",
+      "active_pdf_integrity": "match",
+      "chunk_count": 6,
+      "verified_chunk_count": 6,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0101140",
+      "active_pdf_integrity": "match",
+      "chunk_count": 6,
+      "verified_chunk_count": 6,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "source_english_title_unverified",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0101221",
+      "active_pdf_integrity": "match",
+      "chunk_count": 12,
+      "verified_chunk_count": 12,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0101272",
+      "active_pdf_integrity": "match",
+      "chunk_count": 14,
+      "verified_chunk_count": 14,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0112110",
+      "active_pdf_integrity": "recorded_mismatch",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_root_pdf_hash_mismatch",
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0112120",
+      "active_pdf_integrity": "recorded_mismatch",
+      "chunk_count": 9,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_root_pdf_hash_mismatch"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "source_english_title_unverified",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0112212",
+      "active_pdf_integrity": "unrecorded_legacy_or_missing",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_section_not_allowed",
+        "recorded_original_course_mismatch",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0112220",
+      "active_pdf_integrity": "recorded_mismatch",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_root_pdf_hash_mismatch"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "source_english_title_unverified",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0112313",
+      "active_pdf_integrity": "unrecorded_legacy_or_missing",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_section_not_allowed",
+        "recorded_original_course_mismatch",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0114150",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 7,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0120001",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 9,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0125130",
+      "active_pdf_integrity": "recorded_mismatch",
+      "chunk_count": 6,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_root_pdf_hash_mismatch"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0125220",
+      "active_pdf_integrity": "recorded_mismatch",
+      "chunk_count": 1,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_root_pdf_hash_mismatch",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142210",
+      "active_pdf_integrity": "unrecorded_legacy_or_missing",
+      "chunk_count": 13,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142211",
+      "active_pdf_integrity": "unrecorded_legacy_or_missing",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_active_pdf_hash_mismatch",
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "source_english_title_unverified",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142220",
+      "active_pdf_integrity": "match",
+      "chunk_count": 6,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142230",
+      "active_pdf_integrity": "match",
+      "chunk_count": 6,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142231",
+      "active_pdf_integrity": "match",
+      "chunk_count": 6,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142232",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142251",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142314",
+      "active_pdf_integrity": "match",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "source_english_title_unverified",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142321",
+      "active_pdf_integrity": "match",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142334",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 8,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142335",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 6,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142337",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142338",
+      "active_pdf_integrity": "match",
+      "chunk_count": 10,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142339",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142340",
+      "active_pdf_integrity": "match",
+      "chunk_count": 11,
+      "verified_chunk_count": 10,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142351",
+      "active_pdf_integrity": "match",
+      "chunk_count": 11,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142410",
+      "active_pdf_integrity": "match",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_descriptor",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142411",
+      "active_pdf_integrity": "match",
+      "chunk_count": 17,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_descriptor",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142431",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_descriptor",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142433",
+      "active_pdf_integrity": "match",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142436",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_descriptor",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142441",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142442",
+      "active_pdf_integrity": "match",
+      "chunk_count": 10,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142443",
+      "active_pdf_integrity": "match",
+      "chunk_count": 10,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142450",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142451",
+      "active_pdf_integrity": "match",
+      "chunk_count": 0,
+      "verified_chunk_count": 0,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_descriptor",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142453",
+      "active_pdf_integrity": "match",
+      "chunk_count": 0,
+      "verified_chunk_count": 0,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_descriptor",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142490",
+      "active_pdf_integrity": "match",
+      "chunk_count": 0,
+      "verified_chunk_count": 0,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142491",
+      "active_pdf_integrity": "match",
+      "chunk_count": 0,
+      "verified_chunk_count": 0,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0142492",
+      "active_pdf_integrity": "recorded_mismatch",
+      "chunk_count": 0,
+      "verified_chunk_count": 0,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420001",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 7,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420002",
+      "active_pdf_integrity": "match",
+      "chunk_count": 12,
+      "verified_chunk_count": 12,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420101",
+      "active_pdf_integrity": "match",
+      "chunk_count": 2,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420112",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420115",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 9,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_reviewed_label",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420123",
+      "active_pdf_integrity": "match",
+      "chunk_count": 5,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420134",
+      "active_pdf_integrity": "match",
+      "chunk_count": 22,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_content_hash_mismatch",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420142",
+      "active_pdf_integrity": "match",
+      "chunk_count": 8,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420151",
+      "active_pdf_integrity": "match",
+      "chunk_count": 8,
+      "verified_chunk_count": 8,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420155",
+      "active_pdf_integrity": "match",
+      "chunk_count": 6,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "content_scope_not_independently_mappable",
+        "metadata_section_not_allowed",
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420171",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "source_course_identity_unverified"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420172",
+      "active_pdf_integrity": "match",
+      "chunk_count": 16,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420201",
+      "active_pdf_integrity": "match",
+      "chunk_count": 11,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420241",
+      "active_pdf_integrity": "match",
+      "chunk_count": 10,
+      "verified_chunk_count": 10,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420253",
+      "active_pdf_integrity": "match",
+      "chunk_count": 10,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420261",
+      "active_pdf_integrity": "match",
+      "chunk_count": 9,
+      "verified_chunk_count": 9,
+      "blockers": [],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420341",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    },
+    {
+      "course_id": "0420392",
+      "active_pdf_integrity": "match",
+      "chunk_count": 7,
+      "verified_chunk_count": 0,
+      "blockers": [
+        "metadata_section_not_allowed"
+      ],
+      "source_authorization": "unverified",
+      "english_title_classification": "project_translation",
+      "english_title_review": "pending"
+    }
+  ]
+}

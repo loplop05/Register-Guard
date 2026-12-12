@@ -16,6 +16,7 @@ from src.contracts import Course, Prerequisite
 
 _ROOT = Path(__file__).resolve().parents[2]
 _COURSES_PATH = _ROOT / "data" / "plan" / "courses.csv"
+_ENGLISH_NAMES_PATH = _ROOT / "data" / "plan" / "course_names_en.csv"
 _PREREQUISITES_PATH = _ROOT / "data" / "plan" / "prerequisites.csv"
 
 _COURSE_COLUMNS = (
@@ -30,6 +31,13 @@ _OPTIONAL_COURSE_COLUMNS = (
     "prerequisite_review_status",
     "prerequisite_coverage_complete",
 )
+_ENGLISH_NAME_COLUMNS = ("course_id", "name_en", "name_en_classification")
+_VALID_ENGLISH_NAME_CLASSIFICATIONS = {
+    "source_english_title_unverified",
+    "project_translation",
+    "project_descriptor",
+    "project_reviewed_label",
+}
 _PREREQUISITE_COLUMNS = (
     "course_id",
     "required_course_id",
@@ -48,6 +56,44 @@ def _is_course_id(value: object) -> bool:
 
 def _has_text(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def _load_english_names(path: Path, course_ids: set[str]) -> dict[str, str]:
+    """Load display-only English names as a complete, validated sidecar.
+
+    A bad display file must not make the deterministic catalog unavailable.
+    Returning no names also avoids exposing a partial or ambiguous mapping.
+    """
+
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            if tuple(reader.fieldnames or ()) != _ENGLISH_NAME_COLUMNS:
+                return {}
+
+            names: dict[str, str] = {}
+            for row in reader:
+                if None in row or any(
+                    row.get(column) is None for column in _ENGLISH_NAME_COLUMNS
+                ):
+                    return {}
+                course_id = (row.get("course_id") or "").strip()
+                name_en = (row.get("name_en") or "").strip()
+                classification = (row.get("name_en_classification") or "").strip()
+                if (
+                    not _is_course_id(course_id)
+                    or course_id in names
+                    or not name_en
+                    or classification not in _VALID_ENGLISH_NAME_CLASSIFICATIONS
+                ):
+                    return {}
+                names[course_id] = name_en
+    except (OSError, UnicodeError, csv.Error):
+        return {}
+
+    if set(names) != course_ids:
+        return {}
+    return names
 
 
 class CatalogValidationError(ValueError):
@@ -371,4 +417,7 @@ def load_catalog() -> tuple[dict[str, Course], list[Prerequisite]]:
     fatal_errors = [error for error in all_errors if not error.startswith("warning:")]
     if fatal_errors:
         raise CatalogValidationError(fatal_errors)
+    english_names = _load_english_names(_ENGLISH_NAMES_PATH, set(courses))
+    for course_id, name_en in english_names.items():
+        courses[course_id]["name_en"] = name_en
     return courses, rules

@@ -37,6 +37,8 @@ ConditionStatus = Literal["failed", "unknown"]
 class Course(TypedDict):
     course_id: str
     name_ar: str
+    # Optional display metadata; the deterministic Core never uses it for rules.
+    name_en: NotRequired[str]
     credits: int | None
     category: str
     review_status: ReviewStatus
