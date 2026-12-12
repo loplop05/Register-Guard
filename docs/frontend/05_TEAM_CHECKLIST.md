@@ -1,6 +1,6 @@
 # Team daily workflow — short checklist
 
-**Frontend ownership:** Ammar — shared architecture/design system/router/mock client, S03/S10, integration, and approved adapter; Khaled — S01/S02/S08; Abdullah — S04/S05/S09; Mohammad — S06/S07. Python module ownership is unchanged.
+**Frontend ownership:** Ammar — shared architecture/design system/router/mock client, S03/S06/S07/S10, integration, and approved adapter (S06/S07 taken over on 2026-12-13); Khaled — S01/S02/S08; Abdullah — S04/S05/S09. Python module ownership is unchanged.
 
 ## Before work
 - [ ] Confirm task/owner/approved integration base (`git status --short --branch`; `git fetch origin --prune`).

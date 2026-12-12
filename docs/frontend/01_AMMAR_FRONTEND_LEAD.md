@@ -19,7 +19,7 @@ Foundation branch: `feat/ammar-live-core-workflow`, based on refreshed `integrat
 2. Lead FE-AM-02 design planning and compare styling options before freezing the component conventions.
 3. In FE-AM-03, maintain `frontend/` with typecheck, lint, unit tests, browser smoke, and the local API connection.
 4. Maintain the shared shell, DTO, Overview, and About pages against the live project catalog and deterministic Core response.
-5. Compose Abdullah, Khaled, and Mohammad page exports after their feature work; do not rewrite their feature internals.
+5. Compose Abdullah and Khaled page exports after their feature work; maintain Ammar's S06/S07 pages in the shared app.
 6. Run the local data journey, contrast and keyboard checks, and desktop/tablet browser review; review one PR at a time. Defer mobile layouts and mobile screenshots to the final UI stage after route and API integration.
 
 ## BACKEND CONNECTION

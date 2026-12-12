@@ -15,6 +15,7 @@ import type {
   Locale,
 } from '../../lib/contracts';
 import { apiClient } from '../../lib/apiClient';
+import { validateAuditResult } from '../../lib/validateAuditResult';
 import { AppStateContext, type AppStateValue } from './AppStateContext';
 
 const COURSE_ID_PATTERN = /^[0-9]{7}$/;
@@ -137,6 +138,8 @@ export function AppStateProvider({ children }: PropsWithChildren) {
     const requestId = ++requestIdRef.current;
     setEligibilityLoading(true);
     setEligibilityError(null);
+    setAuditResult(null);
+    setAuditResultRevision(null);
     try {
       const result = await apiClient.checkEligibility({
         completed_course_ids: selection.completed,
@@ -147,6 +150,9 @@ export function AppStateProvider({ children }: PropsWithChildren) {
           : {}),
       });
       if (revisionRef.current !== requestRevision || requestIdRef.current !== requestId) return null;
+      if (!validateAuditResult(result, selection.desired)) {
+        throw new Error('The eligibility service returned an incomplete result. Please retry.');
+      }
       setAuditResult(result);
       setAuditResultRevision(requestRevision);
       return result;
