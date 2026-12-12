@@ -42,6 +42,15 @@ The current policy also remains `content_release=review_pending`. The API return
 
 The local S08 browser smoke used the integrated Vite proxy and FastAPI app without a DeepSeek key. English and Arabic submissions both showed the generic retryable error for the API's `503`; the page exposed no evidence or source list and made no external requests. The Arabic route remained RTL. This verifies the unavailable-state fallback, not successful answer generation.
 
+## Remaining blockers, attempts, owners, and next steps
+
+| Blocker | Attempt and observed result | Responsible owner | Remaining step |
+| --- | --- | --- | --- |
+| Successful DeepSeek/LangGraph/Advisor/S08 runtime smoke | Verified the pinned index hash, ran KnowledgeAPI with local Ollama, and tested the no-key Advisor HTTP and S08 fallback. The Advisor returned 503 without `DEEPSEEK_API_KEY`; no secret was committed or displayed. | Abdullah (runtime owner) | Configure the credential locally, then run English and Arabic requests through LangGraph → Advisor API → S08 and record redacted status/grounding outcomes. |
+| Source-use authorization and independent semantic review | Checked source metadata and the exact index; local model results stayed `evidence_review_pending` with an empty answer. This is not human approval. | Academic reviewer and release owner, with Khaled supplying source artifacts | Record permission, active source/version and course identity; review claim-by-claim support and page locators; run an independently authored held-out set; record release approval. |
+| Public citations in the Advisor | Confirmed the current adapter drops evidence and the HTTP/UI boundary does not expose source fields. No projection was added while source approval is pending. | Abdullah (Agent owner), coordinated with Ammar | Define an allowlisted citation contract from approved evidence, add adapter/API/UI tests for grounded citations and internal-field rejection, then rerun the full runtime smoke. |
+| Selected-course handoff from Curriculum Map V2 | PR #24 compatibility passes; its selected-course Advisor action remains disabled because the Advisor Course Context contract is not agreed. | Abdullah and Ammar | Agree the minimal course-context request/response fields, wire the action, and add an integration test without changing Core eligibility authority. |
+
 ## Evidence review and future public source projection
 
 Exact quotes, source hashes, and model judgments do not independently establish semantic support or source-use permission. The existing RG08 delivery records that independent semantic review and explicit student-facing release approval are incomplete. No reviewer or approval is claimed here.
