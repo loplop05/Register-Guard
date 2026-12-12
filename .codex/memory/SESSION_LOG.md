@@ -212,3 +212,4 @@
 - Built the navigation-pack direction on `feat/ammar-top-navigation` from integration `88a5f6c`. Scope stayed in Ammar-owned shell, router placeholders, Overview, tests, captures and docs. Planner/Results remain placeholders.
 - Baseline: 42 frontend and 519 Python tests passed. Final: 49 frontend and 519 Python tests passed, plus lint, typecheck, build and compileall. Headless Edge: 82 EN/AR cases, zero horizontal overflow and interaction failures. Live API: 61 courses, synthetic Core `needs_review`, safe Advisor `review`, reset 204.
 - Native zoom and screen-reader checks remain unverified after Windows Computer Use was blocked; 720px reflow proxy passed. No integration/main merge was made. See `docs/frontend/TOP_NAVIGATION_REDESIGN.md` for measurements and screenshots.
+- Published the feature branch and opened draft PR #22 to `integration/Ammar`. The integration and main branches remain unchanged.

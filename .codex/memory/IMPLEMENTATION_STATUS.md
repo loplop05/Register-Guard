@@ -6,6 +6,7 @@ Updated: 2026-12-12 (Asia/Amman)
 
 - Active checkout: `feat/ammar-top-navigation` from refreshed `origin/integration/Ammar` at `88a5f6c`.
 - `origin/integration/Ammar` resolves to `88a5f6c`; PR #21 head remains `159b723` and targets `main`; `origin/main` is `209a86f`.
+- Draft PR #22 proposes AM-49 from `feat/ammar-top-navigation` to `integration/Ammar`. It is not merged; native zoom and S06/S07 journey gates remain open.
 - PR #21 is still open from the older `159b723` head to `main`. Its AM-47 review is historical; refresh the diff and checks before any merge. AM-09/AM-10 and RG08 acceptance gates remain open.
 
 ## Completed and verified

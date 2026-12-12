@@ -2,6 +2,8 @@
 
 **Task:** AM-49, shared navigation and responsive shell. **Base:** `origin/integration/Ammar` at `88a5f6c` (refreshed 2026-12-12). **Branch:** `feat/ammar-top-navigation`.
 
+**Review:** [Draft PR #22](https://github.com/loplop05/Register-Guard/pull/22) targets `integration/Ammar`; no merge has occurred.
+
 ## Baseline and design decision
 
 The running frontend has a 248px workspace sidebar (220px below 1120px), a separate 72px topbar, and a 1024px document minimum. The public routes use a separate horizontal header. `AppStateProvider` wraps the router. Planner S06 and Results S07 are still honest placeholders; the other eight screens are mounted. The live local API returned health `ok` and 61 project-reviewed courses. Before-edit checks passed: frontend lint, typecheck, 42 unit tests and build; Python 519 tests and compileall. Baseline captures are under `frontend/artifacts/screenshots/navigation/before/`.
