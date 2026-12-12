@@ -194,3 +194,15 @@
 - Ammar authorized publication. Refreshed remote integration at `1a9c100`, found no open PR targeting it, and reviewed the 17-file staged change set. No secret, `.env`, dependency, contract, or Khaled-owned source/data edit was staged.
 - Re-ran Python pytest (519), frontend tests (42), lint, typecheck, build, compileall, and diff check: all passed. Committed `1f8e6d1` and pushed it fast-forward to `origin/integration/Ammar`. `main` remains unchanged.
 - Remaining: Abdullah review of the Agent diff and broader grounding, Khaled RG08 content gates, Mohammad S06/S07, and integrated browser accessibility checks.
+
+## 2026-12-12 — AM-47 — Review PR #21 release gate
+
+- Refreshed `origin`; PR #21 head, `origin/integration/Ammar`, and the local integration baseline match at `159b723`. PR #21 targets `main` at `209a86f`, includes 214 files, and has no GitHub reviews, Actions runs, or status checks.
+- Exact-head checks passed: Python pytest 519, frontend unit tests 42, frontend lint/typecheck/build, Python compileall, `npm audit` (0 vulnerabilities), and `git diff --check`. Build warning: 680.99 kB JavaScript chunk.
+- Screen progress by implemented route count: Ammar 2/2, Khaled 3/3, Abdullah 3/3, Mohammad 0/2; total 8/10 (80%). This does not represent release readiness.
+- PR remains unmerged. AM-09 and AM-10 are open; S06/S07, planner-to-results, accessibility, and Khaled's K-1–K-4 evidence acceptance remain blockers. Created local `feat/ammar-pr21-review` for this record only; no push or source-owner changes.
+
+## 2026-12-12 — AM-48 — Confirm PR #21 is already on Ammar integration
+
+- Refreshed `origin`; the PR #21 head, `origin/integration/Ammar`, and local `integration/Ammar` all equal `159b723b5e022bef4e381d4c9a8005ed2147743b`. The ahead/behind count is `0/0` and the PR-head-to-integration diff is empty.
+- No merge was needed for the integration target. PR #21 remains open against `main`; no ref or PR metadata was changed.

@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-02 (Asia/Amman)
+Updated: 2026-12-12 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -22,16 +22,18 @@ Updated: 2026-12-02 (Asia/Amman)
 - The local rebuild has identical chunks but different embedded provenance
   hashes under CRLF. Do not republish or change pins without Khaled's review.
 
-## KI-004 — Frontend transport and ownership are undecided
+## KI-004 — Planner and results screens are not integrated
 
 - Status: Open AM-09 gate.
-- The backend is a Python library with `AuditRequest`/`AuditReport`; no HTTP
-  transport or web frontend exists. Choose the UI technology, owner, and
-  process boundary before implementation.
+- The React frontend, local FastAPI API, and browser Advisor gateway are on
+  `integration/Ammar`. S06/S07 remain placeholders, and the complete
+  planner-to-results journey plus integrated desktop/tablet accessibility
+  review have not passed. Do not treat the current branch as release-complete.
 
-## KI-005 — Real Agent-to-RG08 runtime smoke is still missing
+## KI-005 — Bilingual Agent-to-RG08 acceptance is incomplete
 
 - Status: Open coordination item.
-- The Agent adapter has synthetic coverage and the KnowledgeAPI has a live
-  status-only smoke, but the assembled Agent graph has not yet been verified
-  with the real pinned RG08 runtime.
+- The assembled English DeepSeek → Agent → KnowledgeAPI smoke safely returned
+  a fixed blocked/review response without evidence or eligibility. The Arabic
+  fixture stopped at `needs_clarification` before retrieval, so bilingual
+  request understanding and live retrieval acceptance remain incomplete.

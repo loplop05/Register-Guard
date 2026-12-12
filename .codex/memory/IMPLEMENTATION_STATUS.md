@@ -4,9 +4,9 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: local `integration/Ammar` and `origin/integration/Ammar` are synced at `9a85dde` after Ammar authorized publication of the reviewed route/design changes. `main` is unchanged.
-- PR #20's exact head `f913b9c` was reviewed and merged to `integration/Ammar`; `main` remains unchanged.
-- `origin/main` remains the older release base; no release merge is approved.
+- Active checkout: local review branch `feat/ammar-pr21-review` was created from `integration/Ammar` at `159b723`; the working tree was clean before this documentation update.
+- `origin/integration/Ammar` and PR #21 head `feat/UI-and-documentation-Mohamed` both resolve to `159b723`; `origin/main` is `209a86f`.
+- PR #21 is an open 214-file promotion from that integration head to `main`. It has no review submissions, Actions runs, or status checks. It was reviewed under AM-47 and is **DO NOT MERGE YET** while AM-09/AM-10 and RG08 acceptance gates remain open.
 
 ## Completed and verified
 
@@ -39,7 +39,7 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## In progress or pending
 
-- FE-AM-09: AM-41 route hookup is on integration. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
+- FE-AM-09: route hookup and the Advisor API/gateway are on integration. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
 - Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. The Advisor gateway and API were published to `origin/integration/Ammar` as `1f8e6d1` under AM-46.
 - Scope decision AM-34: current feature work is desktop/tablet first (768px and wider). Mobile-only AppShell UI has been removed on this branch; mobile layouts, 320px/375px captures, and 200% zoom/reflow are reserved for AM-35, the final UI stage.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
@@ -50,6 +50,25 @@ Updated: 2026-12-12 (Asia/Amman)
 - Abdullah approved the AM-45 edit for one explicit Arabic syllabus form. It now reaches Matcher and KnowledgeAPI; he should review that diff and broader Arabic phrasings. English DeepSeek → Agent → KnowledgeAPI returned the fixed blocked response safely.
 - Khaled: complete K-1 through K-4 in `docs/KHALED_FINAL_HANDOFF.md`.
 - AM-10: final release audit to `main` is not ready.
+
+## Team screen progress (2026-12-12)
+
+Count implemented routes where `screenRoutes.placeholder` is `false`, divided
+by each owner's assigned screens in `docs/frontend/00_MASTER_PLAN.md`. This is
+screen implementation progress, not total task or release completion.
+
+| Owner | Implemented screens | Progress |
+| --- | ---: | ---: |
+| Ammar | 2 / 2 | 100% |
+| Khaled | 3 / 3 | 100% |
+| Abdullah | 3 / 3 | 100% |
+| Mohammad | 0 / 2 | 0% |
+| **Total** | **8 / 10** | **80%** |
+
+Remaining work outside that screen count: Mohammad's S06/S07, end-to-end
+planner-to-results and integrated accessibility review, Abdullah's bilingual
+live graph acceptance, Khaled's RG08 acceptance (K-1/K-4 partial; K-2/K-3
+incomplete), and the AM-10 release audit.
 
 ## Latest verified checks
 
@@ -81,6 +100,14 @@ Updated: 2026-12-12 (Asia/Amman)
   A live negative final-semester turn exposed an Agent grounding error; it was
   fixed and rerun with Core `ineligible`. The HTTP boundary suppresses positive
   conversational claims pending broader grounding review.
+
+## AM-47 exact PR-head verification (2026-12-12)
+
+- Python pytest: PASS — 519 tests.
+- Frontend unit tests: PASS — 42 tests; lint and typecheck passed.
+- Production build passed with a non-blocking 680.99 kB JavaScript chunk-size warning.
+- Python compileall and `git diff --check` passed; `npm audit` found 0 vulnerabilities.
+- PR #21 has no registered review, GitHub Actions run, or status check.
 
 ## Next recommended order
 
