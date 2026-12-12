@@ -59,7 +59,8 @@ describe('shared application foundation', () => {
     fireEvent.click(await screen.findByRole('option', { name: /0420101/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Mark completed' }));
 
-    fireEvent.click(screen.getByRole('link', { name: /Completed courses/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Planning' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Completed courses' }));
     expect(await screen.findByRole('heading', { name: 'Completed courses' })).toBeTruthy();
     fireEvent.click(screen.getAllByRole('link', { name: 'Details' })[0]);
     expect(await screen.findByText('Completed in your plan')).toBeTruthy();
@@ -82,9 +83,9 @@ describe('shared application foundation', () => {
     expect(screen.queryByText(/RegisterGuard:/)).toBeNull();
   });
 
-  it('renders the desktop navigation without a mobile menu toggle', () => {
+  it('keeps the mobile menu closed until requested', () => {
     renderAt('/workspace');
-    expect(screen.getByRole('navigation')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Open navigation' })).toBeNull();
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Menu' }).getAttribute('aria-expanded')).toBe('false');
   });
 });

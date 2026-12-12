@@ -206,3 +206,9 @@
 
 - Refreshed `origin`; the PR #21 head, `origin/integration/Ammar`, and local `integration/Ammar` all equal `159b723b5e022bef4e381d4c9a8005ed2147743b`. The ahead/behind count is `0/0` and the PR-head-to-integration diff is empty.
 - No merge was needed for the integration target. PR #21 remains open against `main`; no ref or PR metadata was changed.
+
+## 2026-12-12 — AM-49 — Shared navigation redesign
+
+- Built the navigation-pack direction on `feat/ammar-top-navigation` from integration `88a5f6c`. Scope stayed in Ammar-owned shell, router placeholders, Overview, tests, captures and docs. Planner/Results remain placeholders.
+- Baseline: 42 frontend and 519 Python tests passed. Final: 49 frontend and 519 Python tests passed, plus lint, typecheck, build and compileall. Headless Edge: 82 EN/AR cases, zero horizontal overflow and interaction failures. Live API: 61 courses, synthetic Core `needs_review`, safe Advisor `review`, reset 204.
+- Native zoom and screen-reader checks remain unverified after Windows Computer Use was blocked; 720px reflow proxy passed. No integration/main merge was made. See `docs/frontend/TOP_NAVIGATION_REDESIGN.md` for measurements and screenshots.

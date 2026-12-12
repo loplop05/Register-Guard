@@ -1,10 +1,21 @@
-import { useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useAppState } from '../state/useAppState';
 import { screenRoutes } from './routes';
 import styles from './ScreenPlaceholder.module.css';
 
 export function ScreenPlaceholder({ path }: { path: string }) {
-  const { courseId } = useParams();
+  const { locale } = useAppState();
   const route = screenRoutes.find(item => item.path === path);
   if (!route) return null;
-  return <section className={styles.page}><p className={styles.id}>{route.id} · {route.owner}</p><h1>{route.title}</h1><p>This route is reserved for {route.owner}'s screen. Its feature implementation belongs in the assigned feature folder.</p>{route.id==='S09'&&<p>Course reference: <bdi dir="ltr">{courseId ?? ':courseId'}</bdi></p>}<p className={styles.reserved}>Shared shell and reserved route.</p></section>;
+  const planner = route.id === 'S06';
+  return <section className={styles.page}>
+    <h1>{planner ? (locale === 'ar' ? 'مخطط الفصل' : 'Semester planner') : (locale === 'ar' ? 'النتائج' : 'Results')}</h1>
+    <p>{locale === 'ar'
+      ? 'هذه الصفحة قيد الإعداد. يمكنك استكشاف شجرة المقررات ومقرراتك المكتملة الآن.'
+      : 'This page is being prepared. You can explore the course tree and your completed courses now.'}</p>
+    <div className={styles.links}>
+      <Link to="/workspace/tree">{locale === 'ar' ? 'شجرة المقررات' : 'Course tree'}</Link>
+      <Link to="/workspace/completed">{locale === 'ar' ? 'المقررات المكتملة' : 'Completed courses'}</Link>
+    </div>
+  </section>;
 }
