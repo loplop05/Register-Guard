@@ -1,8 +1,8 @@
-# FE-AM-02 design handoff — visual review draft
+# FE-AM-02 design handoff — completed package
 
 **Owner:** Ammar
 **Date:** 2026-12-11
-**Status:** Ammar approved the visual direction in principle. Rendered wireframes and high-fidelity proposals exist; team review, the complete tree interaction prototype, and Ammar's final design approval remain open. No frontend implementation or Figma file has been created.
+**Status:** FE-AM-02 design handoff completed on 2026-12-12 at Ammar's request. The rendered S03/S10 and shared-component proposals were reviewed; decisions and remaining integration gates are recorded in section 11. The local HTML/CSS prototype is the review artifact; an editable Figma file is not required because the connected seat is view-only. This closes the design specification package, not integrated accessibility acceptance.
 **Scope:** Shared visual system and shell; detailed low-fidelity and high-fidelity S03 and S10 proposals. Other owners retain their screen designs.
 
 ## 1. Product direction and boundaries
@@ -300,19 +300,19 @@ Use reusable components and variable modes for LTR/RTL examples, with meaningful
 | Anti-slop | No fake progress, empty dashboard cards, stock AI art or heavy shadows. | No marketing metrics, hidden caveats or ornamental motion. | Inspect actual mock copy and screens. |
 | Backend safety | Stale/unavailable check cannot appear current or eligible. | Explains Core authority and pilot limits without exposing internal evidence. | DTO tests in FE-AM-03 and adapter review in FE-AM-08. |
 
-The rendered proposals pass a visual self-review: the path-first S03 composition keeps the course tree prominent, the paper/ink contrast and restrained rules support reading, and RTL layout mirrors navigation while course IDs remain LTR. Calculated contrast for key text pairs is 15.48:1 (ink/paper), 7.13:1 (white/action), 4.80:1 (muted/paper), and at least 4.67:1 across the three status tint pairs; these checks do not cover every rendered state. The split-layout alternative compresses the tree and is not recommended. Browser screenshots are not a screen-reader, keyboard, or actual 200% zoom audit. Abdullah's full tree prototype, team review, and Ammar's final sign-off remain required to close FE-AM-02.
+The rendered proposals pass a visual self-review: the path-first S03 composition keeps the course tree prominent, the paper/ink contrast and restrained rules support reading, and RTL layout mirrors navigation while course IDs remain LTR. Calculated contrast for key text pairs is 15.48:1 (ink/paper), 7.13:1 (white/action), 4.80:1 (muted/paper), and at least 4.67:1 across the three status tint pairs; these checks do not cover every rendered state. The split-layout alternative compresses the tree and is not recommended. Browser screenshots are not a screen-reader, keyboard, or actual 200% zoom audit. Abdullah's desktop tree and accessible list prototype are present; Ammar's final design sign-off is recorded in section 11. Integrated accessibility checks remain required.
 
 ## 9. Styling decision and team handoff
 
 | Choice | Fit for this project | Cost / risk | Decision |
 | --- | --- | --- | --- |
-| CSS Modules + CSS custom properties | Vite supports `.module.css` directly; component styles stay close to owner code; logical properties make RTL explicit; plain CSS preserves this restrained identity. | Team must maintain a small token and component convention. | **Approved in principle** by Ammar for FE-AM-03, subject to final design sign-off. |
+| CSS Modules + CSS custom properties | Vite supports `.module.css` directly; component styles stay close to owner code; logical properties make RTL explicit; plain CSS preserves this restrained identity. | Team must maintain a small token and component convention. | **Approved by Ammar** for FE-AM-03; integration and accessibility gates remain separate. |
 | Tailwind | Fast responsive utilities with theme variables and consistent scales. | Another styling dependency/configuration layer and long class strings across four owners; custom graph/RTL states still need review. | Defer. |
 | Tailwind + shadcn/ui | Gives editable component source and useful primitive patterns. | Adds Tailwind and copied component source to maintain; default kit styling risks generic product identity; integration work is larger than current shared component need. | Defer; reconsider only for a proven complex primitive need. |
 
 The comparison uses [Vite CSS Modules](https://vite.dev/guide/features.html#css-modules), [Tailwind theme/responsive documentation](https://tailwindcss.com/docs/theme), and [shadcn/ui introduction](https://ui.shadcn.com/docs). No package was installed. The disposable prototype uses plain CSS to show the design; it is not production CSS Modules architecture.
 
-**Ammar to FE-AM-03, after final approval:** Publish the approved tokens and shared component contracts first. Own shell/router, mock DTO/client/fixtures, and S03/S10. Preserve synthetic state in memory and use exact status strings. Keep route names and responsive rules in one shared contract. Treat the disposable visual study as a reference, not code to copy into production.
+**Ammar to FE-AM-03:** Publish the approved tokens and shared component contracts first. Own shell/router, mock DTO/client/fixtures, and S03/S10. Preserve synthetic state in memory and use exact status strings. Keep route names and responsive rules in one shared contract. Treat the disposable visual study as a reference, not code to copy into production.
 
 **Abdullah:** Design the complete S04 tree with keyboard list and mobile dependency drill-down, and S09 details surface. Confirm tree/list parity and seven-digit IDs. Return component interface needs to Ammar; do not alter shared shell/router.
 
@@ -320,7 +320,7 @@ The comparison uses [Vite CSS Modules](https://vite.dev/guide/features.html#css-
 
 **Mohammad:** Design S06/S07 with explicit unknown fields and all four exact status labels. Distinguish selections from checks, show stale/error states, and use the advisory/DEMO boundary. Return route/export and shared-component needs.
 
-**Open decisions for Ammar/team review:** confirm public Arabic copy and status translations; agree S05/S06 `My Courses` subnavigation; choose a writable Figma destination if editable design is desired; have Abdullah validate the full tree's keyboard/mobile prototype; review these rendered priority screens and shared components; complete keyboard, screen-reader, contrast, and actual 200% zoom checks; obtain Ammar's final design approval. These decisions do not authorize FE-AM-03 implementation yet.
+**Remaining integration checks:** run desktop/tablet keyboard and screen-reader review, inspect rendered contrast and focus states, and test actual 200% zoom. Abdullah's desktop tree and accessible list prototype are present in PR #19; mobile dependency drill-down remains deferred to AM-35. Mohammad's Planner/Results screens require their own design review when delivered.
 
 ## 10. Rendered visual artifacts
 
@@ -334,3 +334,27 @@ Open [the disposable visual prototype](visuals/fe-am-02.html) locally in a brows
 | Responsive and states | — | Tablet 1024 and 768 px EN/AR for both screens; mobile 320 px; [S03 empty](visuals/previews/overview-empty-mobile.png), [error](visuals/previews/overview-error-desktop.png), and [split alternative](visuals/previews/overview-layout-alternative.png). |
 
 The prototype uses only synthetic course names and seven-character IDs, visibly labels examples **DEMO**, and makes no backend request or eligibility decision. It includes a focusable native dialog, a mobile More sheet, a list alternative to the small path preview, and a reduced-motion rule. `capture.py` reproduces previews with local Edge and the already available Python `websocket-client` module; no production dependencies were installed. The font files are local copies of Inter and IBM Plex Sans Arabic with their OFL licenses in `visuals/assets/`.
+
+## 11. Completion review — 2026-12-12 (AM-43)
+
+### Ammar's FE-AM-02 package
+
+- S03 and S10 low- and high-fidelity English/Arabic proposals, shared components, RTL behavior, and shell direction are documented and rendered in section 10.
+- The visual choice is fixed to the existing academic-planning identity: light paper-like canvas, forest green, clear rules, and bilingual humanist sans typography.
+- S05 Completed Courses stays at `/workspace/completed`; S06 Planner stays at `/workspace/planner`. They are separate tasks with separate navigation labels, not tabs inside a shared “My Courses” page.
+- The four Arabic status labels follow the shared display mapping: `eligible` = `مؤهل للمراجعة` (eligible for review), `ineligible` = `غير مؤهل`, `already_completed` = `مكتمل مسبقًا`, and `needs_review` = `يحتاج إلى مراجعة`. The `eligible` wording remains advisory and does not imply registration approval.
+- The provided local prototypes and screenshots are the handoff format. No editable Figma file was supplied, and the connected seat is view-only, so Figma editing is not an acceptance requirement.
+- Ammar's instruction to complete this package is recorded as final approval of the documented design direction. Team-specific component and accessibility gates remain part of integration, not FE-AM-02 design authorship.
+
+### Khaled's S01/S02/S08 requirements
+
+- S01 Landing and S02 Tutorial use the public header; S08 Advisor uses the workspace shell. They are mounted at `/`, `/how-it-works`, and `/workspace/advisor` and marked non-placeholder in route metadata on the local AM-41 branch.
+- Khaled's feature components remain unchanged and use the shared locale state, Button component, and established type/color tokens.
+- The Advisor separates guidance from eligibility. Its no-gateway state explains that live service is unavailable, disables sending, and presents no fabricated answer. A live gateway remains unconnected until a safe transport is agreed.
+- Khaled's screen-level QA and browser screenshots remain his evidence. AM-41 adds route coverage and the public shell; it does not claim live gateway or full integrated screen-reader/zoom approval.
+
+### Remaining product integration gates
+
+- Abdullah's S04/S05/S09 components and desktop/Arabic artifacts are present in merged PR #19; PR #20 was merged into `integration/Ammar` at `6d63c70`. AM-41 connects these pages on a local, unpublished branch.
+- Mohammad's S06/S07 screens and owner review remain outstanding.
+- Integrated desktop/tablet browser review, keyboard/screen-reader checks, and actual 200% zoom remain under AM-09. The FastAPI planner-to-results journey is also open. Mobile remains deferred to AM-35.

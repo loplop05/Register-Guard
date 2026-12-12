@@ -1,6 +1,10 @@
 # RegisterGuard — Frontend & UI/UX Master Plan
 Version 1.5 | 2026-12-12 | Desktop/tablet first; mobile view deferred to the final UI stage
 
+## After-MVP visual source
+
+The [After-MVP Figma screen design](08_AFTER_MVP_DESIGN.md) is the visual reference for planning the After-MVP screens. Its mobile RTL frames are design concepts only; implementation stays deferred to the final mobile stage.
+
 ## Mission
 Build a memorable, calm, accessible desktop/tablet academic planning web app. Not a generic AI dashboard. The signature interaction is a course-tree-driven workflow: understand the plan -> select completed and desired courses -> run a deterministic eligibility audit -> understand the result -> refine the plan. Mobile-specific layouts are deferred to the final UI stage.
 

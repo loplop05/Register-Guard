@@ -4,8 +4,8 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## Current Git state
 
-- Active task branch: `feat/ammar-abdullah-route-handoff`, based on `integration/Ammar` after AM-32 merge commit `2d53360` and roadmap commit `f795162`.
-- AM-32 PR #18 is merged to `integration/Ammar` at `2d53360`; `main` remains unchanged.
+- Active checkout: `feat/ammar-connected-routes` is based on `origin/integration/Ammar` at `6d63c70`. Ammar has authorized publishing the reviewed route/design changes to `integration/Ammar` in this task.
+- PR #20's exact head `f913b9c` was reviewed and merged to `integration/Ammar`; `main` remains unchanged.
 - `origin/main` remains the older release base; no release merge is approved.
 
 ## Completed and verified
@@ -32,23 +32,21 @@ Updated: 2026-12-12 (Asia/Amman)
   freshness, compatibility for the frontend API request names, nullable
   English catalog names, and a responsive keyboard-operable mobile drawer.
 - Mohammad's agreement to Ammar's shared UI ownership was confirmed for AM-32.
-  Abdullah's S04/S05/S09 feature components are still not present in the
-  refreshed shared branch. A proposed router/state contract is in
-  `docs/frontend/07_ABDULLAH_ROUTE_HANDOFF.md`; direct S09 route is hidden from
-  primary navigation while its placeholder remains.
+  Khaled's S01/S02/S08 screens (PR #17) and Abdullah's S04/S05/S09 screens
+  (PRs #19/#20) are merged. AM-41 connects those routes on Ammar's local
+  feature branch; S08 remains safely unavailable until a gateway is agreed.
 
 ## In progress or pending
 
-- FE-AM-09: Abdullah has no visible S04/S05/S09 feature PR or branch in the refreshed remote state. The shared route contract is proposed but awaits Abdullah's confirmation; S04/S05/S09 screens and component hookup, the full planner-to-results journey, and integrated accessibility review remain open.
-- Current route coverage: S03 and S10 render their implemented screens. S01/S02/S08 feature modules exist, but `App.tsx` still renders placeholders for them. S04/S05/S09 and S06/S07 are still placeholders without feature components.
+- FE-AM-09: AM-41 route hookup is implemented locally and is being published by Ammar's request. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
+- Before the authorized push, `origin/integration/Ammar` is at `6d63c70`; S03/S10 render real pages there, while the new S01/S02/S04/S05/S08/S09 routes are only in the local AM-41 working tree. S06/S07 remain placeholders.
 - Scope decision AM-34: current feature work is desktop/tablet first (768px and wider). Mobile-only AppShell UI has been removed on this branch; mobile layouts, 320px/375px captures, and 200% zoom/reflow are reserved for AM-35, the final UI stage.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
-- FE-AM-02 team design review and accessibility gates remain open.
+- FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
 - Khaled: source authorization, independent human evidence review, blind
   benchmark, and release approval for RG08 remain open.
-- Abdullah: add/verify a real Agent-to-KnowledgeAPI runtime smoke and sync the
-  feature branch before more Agent changes.
+- Abdullah: review the live Arabic request-understanding result (`needs_clarification`) and coordinate a safe rerun; the English DeepSeek → Agent → KnowledgeAPI path returned the fixed blocked response safely.
 - Khaled: complete K-1 through K-4 in `docs/KHALED_FINAL_HANDOFF.md`.
 - AM-10: final release audit to `main` is not ready.
 
@@ -61,6 +59,7 @@ Updated: 2026-12-12 (Asia/Amman)
 - Frontend lint/typecheck/build: PASS; unit tests: PASS — 18 tests; `npm audit`: PASS — 0 vulnerabilities.
 - AM-33 route follow-up: frontend lint/typecheck/build PASS; frontend unit tests PASS — 19 tests. S09 direct-route behavior and omission from primary navigation are covered by the added app regression.
 - AM-34 desktop-first follow-up: frontend lint/typecheck/build passed; frontend unit tests passed (19); `git diff --check` passed after removing mobile-specific shell behavior and updating project scope docs.
+- PR #20 exact head: frontend lint/typecheck/build passed; 40 frontend tests across 9 files, 514 Python tests, compileall, and `git diff --check` passed; `npm ci` found 0 vulnerabilities. No GitHub Actions/status checks were registered.
 - Live Vite-to-local-API smoke: PASS — health available, catalog 61 courses, Core returned `needs_review` for the smoke request, 3 alternatives; browser screenshot resources same-origin only, zero horizontal overflow at 1440px.
 - `git diff --check`: PASS.
 - Isolated `.venv` `pip check`: PASS.
@@ -69,13 +68,20 @@ Updated: 2026-12-12 (Asia/Amman)
 - Live RG08 status-only smoke: PASS — pinned hashes matched; `0114150` was
   `evidence_review_pending`, `0142490` was `profile_only`, and `0142492` was
   `core_only`; all answers stayed empty and non-student-facing.
+- AM-41 route integration: frontend lint/typecheck/build PASS, 41 frontend
+  tests PASS, full Python suite PASS (514), compileall and diff checks PASS.
+- AM-42 live graph: synthetic English request safely reached KnowledgeAPI and
+  returned `blocked/review_required`; Arabic returned `needs_clarification`
+  before retrieval. Focused Agent tests: 146 passed.
 
 ## Next recommended order
 
-1. Have Khaled sync the published integration baseline and complete K-1 through
-   K-4.
-2. Have Abdullah verify the real Agent-to-KnowledgeAPI boundary after Khaled's
-   final evidence changes.
-3. Have feature owners connect their screens through `useAppState()` and the shared browser-safe contracts.
-4. Complete FE-AM-10 and run AM-10 only after the frontend and release gates
-   pass.
+1. Publish the reviewed AM-41 route integration to `integration/Ammar` as
+   Ammar requested; continue to label AM-09 in progress.
+2. Complete the FastAPI planner-to-results journey and coordinate Mohammad's
+   S06/S07 screens.
+3. Run integrated desktop/tablet keyboard, screen-reader, contrast, and zoom
+   review; keep mobile deferred to AM-35.
+4. Have Abdullah review and rerun the Arabic DeepSeek graph path, and have
+   Khaled/authorized reviewers close RG08 K-1 through K-4 evidence gates.
+5. Run the AM-10 release audit only after its product and evidence gates pass.

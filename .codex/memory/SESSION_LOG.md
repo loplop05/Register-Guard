@@ -167,3 +167,10 @@
 - Ammar clarified that mobile views are not needed during current UI integration and should be the final project stage. Removed the mobile-only AppShell drawer/menu, overlay/focus behavior, and narrow-screen CSS from this branch; retained desktop/tablet navigation, RTL, and the existing keyboard list requirement for the course tree.
 - Updated the master plan, team checklist, frontend lead guide, Abdullah handoff, README, and roadmap. 320px/375px screenshots and 200% zoom/reflow are final-stage checks, after desktop/tablet routes and the FastAPI journey.
 - Verification: frontend lint/typecheck/build passed; 19 frontend unit tests passed; `git diff --check` passed. Mobile screenshots and zoom were not run because those checks are now deferred by decision.
+
+## 2026-12-12 - AM-39 - Review and merge Abdullah PR #20
+
+- Refreshed `origin/integration/Ammar`; PR #20 targeted base `299564a` with exact head `f913b9c`, 8 files in Abdullah's curriculum feature/tests and handoff. No dependencies, contracts, or shared app files changed.
+- Exact-head verification passed: frontend lint, typecheck, build, 40 unit tests, full Python suite (514), compileall, and diff check. `npm ci` found 0 vulnerabilities. GitHub had no registered workflow runs or status checks.
+- After Ammar's request, merged PR #20 to `integration/Ammar` as `6d63c7026f6e6b7224a9e463f7139a68e29537ed`; `main` was not changed. Then fast-forwarded the local integration branch from `2d49e11` to `6d63c70` while preserving the pre-existing dirty roadmap/design files.
+- Remaining: shared route wiring for Khaled and Abdullah is local/unpublished; Mohammad S06/S07, the FastAPI journey, integrated accessibility review, and AM-35 mobile remain open.
