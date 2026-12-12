@@ -38,7 +38,9 @@ it('keeps one completed selection synchronized from S04 to S05 and S09', async (
   </Routes></MemoryRouter></AppStateProvider>);
 
   await screen.findByText('Course tree');
-  fireEvent.click(screen.getByRole('option', { name: /0101102/ }));
+  const search = screen.getByRole('textbox', { name: 'Search all courses' });
+  fireEvent.change(search, { target: { value: '0101102' } });
+  fireEvent.keyDown(search, { key: 'Enter' });
   fireEvent.click(screen.getByRole('button', { name: 'Mark completed' }));
   fireEvent.click(screen.getByRole('link', { name: 'Go completed' }));
   await screen.findByText('Completed courses');
