@@ -86,3 +86,7 @@ Against the exact PR #24 combined worktree (PR head `0518d60ed933d5947a4e5015106
 - Focused API/interface tests after the sidecar change — **PASS, 15 passed**.
 
 The live KnowledgeAPI smoke used the local Ollama model and the exact pinned index, but the full DeepSeek LangGraph-to-Advisor successful-answer path was **NOT RUN** because `DEEPSEEK_API_KEY` is unavailable. Independent academic review, source-use authorization, held-out review, and release approval also remain **NOT COMPLETE**. Passing software tests establish integration behavior only; they do not satisfy those human release requirements.
+
+## AM-51 Task 03 source verification update
+
+The follow-up implementation and fresh RG08 corpus evaluation are recorded in [AM-51 Task 03 completion](AM51_RG08_TASK03_COMPLETION.md). It adds a full index-to-metadata/PDF verification workflow, exact active-page evidence checks, conservative claim assessment, gated grounded-answer/citation preparation, and an isolated S08 source-card component. The component is not mounted in production. Source authorization, independent title and claim review, and public release remain pending.

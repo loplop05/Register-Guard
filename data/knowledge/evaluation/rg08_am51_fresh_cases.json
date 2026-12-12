@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "AM51-0101101-EN",
+    "kind": "supported",
+    "course_id": "0101101",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Calculus 1?",
+    "target_chunk_ids": [
+      "0101101-02-7d5af45c6766c15b9a"
+    ]
+  },
+  {
+    "id": "AM51-0101101-AR",
+    "kind": "supported",
+    "course_id": "0101101",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر تفاضل وتكامل (1)؟",
+    "target_chunk_ids": [
+      "0101101-02-7d5af45c6766c15b9a"
+    ]
+  },
+  {
+    "id": "AM51-0101140-EN",
+    "kind": "supported",
+    "course_id": "0101140",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Statistic and Probability?",
+    "target_chunk_ids": [
+      "0101140-02-8f46f9e045fcc2937b"
+    ]
+  },
+  {
+    "id": "AM51-0101140-AR",
+    "kind": "supported",
+    "course_id": "0101140",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر إحصاء واحتمالات؟",
+    "target_chunk_ids": [
+      "0101140-02-8f46f9e045fcc2937b"
+    ]
+  },
+  {
+    "id": "AM51-0101221-EN",
+    "kind": "supported",
+    "course_id": "0101221",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Linear Algebra (1)?",
+    "target_chunk_ids": [
+      "0101221-02-1e46ce788815d07e9b"
+    ]
+  },
+  {
+    "id": "AM51-0101221-AR",
+    "kind": "supported",
+    "course_id": "0101221",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر جبر خطي (1)؟",
+    "target_chunk_ids": [
+      "0101221-02-1e46ce788815d07e9b"
+    ]
+  },
+  {
+    "id": "AM51-0101272-EN",
+    "kind": "supported",
+    "course_id": "0101272",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Numerical Analysis (1)?",
+    "target_chunk_ids": [
+      "0101272-02-f6b191f462c1afe4b5"
+    ]
+  },
+  {
+    "id": "AM51-0101272-AR",
+    "kind": "supported",
+    "course_id": "0101272",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر تحليل عددي (1)؟",
+    "target_chunk_ids": [
+      "0101272-02-f6b191f462c1afe4b5"
+    ]
+  },
+  {
+    "id": "AM51-0112110-EN",
+    "kind": "supported",
+    "course_id": "0112110",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Discrete Mathematics?",
+    "target_chunk_ids": [
+      "0112110-02-57e84ab4d70d5fa87e"
+    ]
+  },
+  {
+    "id": "AM51-0112110-AR",
+    "kind": "supported",
+    "course_id": "0112110",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر رياضيات متقطعة؟",
+    "target_chunk_ids": [
+      "0112110-02-57e84ab4d70d5fa87e"
+    ]
+  },
+  {
+    "id": "AM51-0112120-EN",
+    "kind": "supported",
+    "course_id": "0112120",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Programming Principles?",
+    "target_chunk_ids": [
+      "0112120-02-44bfd0d6c3937e5d36"
+    ]
+  },
+  {
+    "id": "AM51-0112120-AR",
+    "kind": "supported",
+    "course_id": "0112120",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر مبادئ البرمجة؟",
+    "target_chunk_ids": [
+      "0112120-02-44bfd0d6c3937e5d36"
+    ]
+  },
+  {
+    "id": "AM51-0112212-EN",
+    "kind": "supported",
+    "course_id": "0112212",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Data Structures?",
+    "target_chunk_ids": [
+      "0112212-02-225340dcd9fce099ee"
+    ]
+  },
+  {
+    "id": "AM51-0112212-AR",
+    "kind": "supported",
+    "course_id": "0112212",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر تراكيب البيانات؟",
+    "target_chunk_ids": [
+      "0112212-02-225340dcd9fce099ee"
+    ]
+  },
+  {
+    "id": "AM51-0112220-EN",
+    "kind": "supported",
+    "course_id": "0112220",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Object Oriented Programming?",
+    "target_chunk_ids": [
+      "0112220-02-7c04d110c9dd1ac2d0"
+    ]
+  },
+  {
+    "id": "AM51-0112220-AR",
+    "kind": "supported",
+    "course_id": "0112220",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر برمجة كينونية؟",
+    "target_chunk_ids": [
+      "0112220-02-7c04d110c9dd1ac2d0"
+    ]
+  },
+  {
+    "id": "AM51-0112313-EN",
+    "kind": "supported",
+    "course_id": "0112313",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Algorithms?",
+    "target_chunk_ids": [
+      "0112313-02-89122e598aa094ea96"
+    ]
+  },
+  {
+    "id": "AM51-0112313-AR",
+    "kind": "supported",
+    "course_id": "0112313",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الخوارزميات؟",
+    "target_chunk_ids": [
+      "0112313-02-89122e598aa094ea96"
+    ]
+  },
+  {
+    "id": "AM51-0114150-EN",
+    "kind": "supported",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Communication Skills and Professional Ethics?",
+    "target_chunk_ids": [
+      "0114150-02-10d2510d7d7924335f"
+    ]
+  },
+  {
+    "id": "AM51-0114150-AR",
+    "kind": "supported",
+    "course_id": "0114150",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر مهارات الاتصال وأخلاقيات المهنة؟",
+    "target_chunk_ids": [
+      "0114150-02-10d2510d7d7924335f"
+    ]
+  },
+  {
+    "id": "AM51-0120001-EN",
+    "kind": "supported",
+    "course_id": "0120001",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Remedial Computer Skills?",
+    "target_chunk_ids": [
+      "0120001-02-253a108dd64f3dd14c"
+    ]
+  },
+  {
+    "id": "AM51-0120001-AR",
+    "kind": "supported",
+    "course_id": "0120001",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر مهارات الحاسوب الاستدراكية؟",
+    "target_chunk_ids": [
+      "0120001-02-253a108dd64f3dd14c"
+    ]
+  },
+  {
+    "id": "AM51-0125130-EN",
+    "kind": "supported",
+    "course_id": "0125130",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Introduction to Information Technology?",
+    "target_chunk_ids": [
+      "0125130-02-6815ea774c66c71e6f"
+    ]
+  },
+  {
+    "id": "AM51-0125130-AR",
+    "kind": "supported",
+    "course_id": "0125130",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر مقدمة في تكنولوجيا المعلومات؟",
+    "target_chunk_ids": [
+      "0125130-02-6815ea774c66c71e6f"
+    ]
+  },
+  {
+    "id": "AM51-0125220-EN",
+    "kind": "supported",
+    "course_id": "0125220",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Internet Application Programming (HTML)?",
+    "target_chunk_ids": [
+      "0125220-02-481dab54405f02c101"
+    ]
+  },
+  {
+    "id": "AM51-0125220-AR",
+    "kind": "supported",
+    "course_id": "0125220",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر برمجة تطبيقات الإنترنت (HTML)؟",
+    "target_chunk_ids": [
+      "0125220-02-481dab54405f02c101"
+    ]
+  },
+  {
+    "id": "AM51-0142210-EN",
+    "kind": "supported",
+    "course_id": "0142210",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Computing Systems for Data Science and Artificial Intelligence?",
+    "target_chunk_ids": [
+      "0142210-02-280c3c39b370995d47"
+    ]
+  },
+  {
+    "id": "AM51-0142210-AR",
+    "kind": "supported",
+    "course_id": "0142210",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر نظم الحوسبة لعلم البيانات والذكاء الاصطناعي؟",
+    "target_chunk_ids": [
+      "0142210-02-280c3c39b370995d47"
+    ]
+  },
+  {
+    "id": "AM51-0142211-EN",
+    "kind": "supported",
+    "course_id": "0142211",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Probabilities and Statistics for Science and Artificial Intelligence?",
+    "target_chunk_ids": [
+      "0142211-02-a6d8a693d98297f747"
+    ]
+  },
+  {
+    "id": "AM51-0142211-AR",
+    "kind": "supported",
+    "course_id": "0142211",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الإحصاء والاحتمالات في الذكاء الاصطناعي؟",
+    "target_chunk_ids": [
+      "0142211-02-a6d8a693d98297f747"
+    ]
+  },
+  {
+    "id": "AM51-0142220-EN",
+    "kind": "supported",
+    "course_id": "0142220",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Data Science and Artificial Intelligence Programming 1?",
+    "target_chunk_ids": [
+      "0142220-02-0badf3c996dd11ac48"
+    ]
+  },
+  {
+    "id": "AM51-0142220-AR",
+    "kind": "supported",
+    "course_id": "0142220",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر برمجة علوم البيانات والذكاء الاصطناعي (1)؟",
+    "target_chunk_ids": [
+      "0142220-02-0badf3c996dd11ac48"
+    ]
+  },
+  {
+    "id": "AM51-0142230-EN",
+    "kind": "supported",
+    "course_id": "0142230",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Introduction to Data Science?",
+    "target_chunk_ids": [
+      "0142230-02-442657fb41b9f8a03e"
+    ]
+  },
+  {
+    "id": "AM51-0142230-AR",
+    "kind": "supported",
+    "course_id": "0142230",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر أساسيات علم البيانات؟",
+    "target_chunk_ids": [
+      "0142230-02-442657fb41b9f8a03e"
+    ]
+  },
+  {
+    "id": "AM51-0142231-EN",
+    "kind": "supported",
+    "course_id": "0142231",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Principles of Artificial Intelligence?",
+    "target_chunk_ids": [
+      "0142231-02-f7f1ccd13b40847a7d"
+    ]
+  },
+  {
+    "id": "AM51-0142231-AR",
+    "kind": "supported",
+    "course_id": "0142231",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر أساسيات الذكاء الاصطناعي؟",
+    "target_chunk_ids": [
+      "0142231-02-f7f1ccd13b40847a7d"
+    ]
+  },
+  {
+    "id": "AM51-0142232-EN",
+    "kind": "supported",
+    "course_id": "0142232",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Machine Learning?",
+    "target_chunk_ids": [
+      "0142232-02-110bc01c8d943804c5"
+    ]
+  },
+  {
+    "id": "AM51-0142232-AR",
+    "kind": "supported",
+    "course_id": "0142232",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر التعلم الآلي؟",
+    "target_chunk_ids": [
+      "0142232-02-110bc01c8d943804c5"
+    ]
+  },
+  {
+    "id": "AM51-0142251-EN",
+    "kind": "supported",
+    "course_id": "0142251",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Database?",
+    "target_chunk_ids": [
+      "0142251-02-2ef268f80ca7832a0b"
+    ]
+  },
+  {
+    "id": "AM51-0142251-AR",
+    "kind": "supported",
+    "course_id": "0142251",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر قواعد البيانات؟",
+    "target_chunk_ids": [
+      "0142251-02-2ef268f80ca7832a0b"
+    ]
+  },
+  {
+    "id": "AM51-0142314-EN",
+    "kind": "supported",
+    "course_id": "0142314",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Operations Research?",
+    "target_chunk_ids": [
+      "0142314-02-883cd7ca4aaa6bf279"
+    ]
+  },
+  {
+    "id": "AM51-0142314-AR",
+    "kind": "supported",
+    "course_id": "0142314",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر بحوث العمليات؟",
+    "target_chunk_ids": [
+      "0142314-02-883cd7ca4aaa6bf279"
+    ]
+  },
+  {
+    "id": "AM51-0142321-EN",
+    "kind": "supported",
+    "course_id": "0142321",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Data Science and Artificial Intelligence Programming 2?",
+    "target_chunk_ids": [
+      "0142321-02-7600bb226377792568"
+    ]
+  },
+  {
+    "id": "AM51-0142321-AR",
+    "kind": "supported",
+    "course_id": "0142321",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر برمجة علوم البيانات والذكاء الاصطناعي (2)؟",
+    "target_chunk_ids": [
+      "0142321-02-7600bb226377792568"
+    ]
+  },
+  {
+    "id": "AM51-0142334-EN",
+    "kind": "supported",
+    "course_id": "0142334",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Data Mining?",
+    "target_chunk_ids": [
+      "0142334-02-990ba1aa4c6594289e"
+    ]
+  },
+  {
+    "id": "AM51-0142334-AR",
+    "kind": "supported",
+    "course_id": "0142334",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر تنقيب البيانات؟",
+    "target_chunk_ids": [
+      "0142334-02-990ba1aa4c6594289e"
+    ]
+  },
+  {
+    "id": "AM51-0142335-EN",
+    "kind": "supported",
+    "course_id": "0142335",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Information Retrieval?",
+    "target_chunk_ids": [
+      "0142335-02-d809bb12b93e193515"
+    ]
+  },
+  {
+    "id": "AM51-0142335-AR",
+    "kind": "supported",
+    "course_id": "0142335",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر مبادئ استرجاع المعلومات؟",
+    "target_chunk_ids": [
+      "0142335-02-d809bb12b93e193515"
+    ]
+  },
+  {
+    "id": "AM51-0142337-EN",
+    "kind": "supported",
+    "course_id": "0142337",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Data Security?",
+    "target_chunk_ids": [
+      "0142337-02-dfa818e59f9d46e443"
+    ]
+  },
+  {
+    "id": "AM51-0142337-AR",
+    "kind": "supported",
+    "course_id": "0142337",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر أمن البيانات؟",
+    "target_chunk_ids": [
+      "0142337-02-dfa818e59f9d46e443"
+    ]
+  },
+  {
+    "id": "AM51-0142338-EN",
+    "kind": "supported",
+    "course_id": "0142338",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Digital Image Processing?",
+    "target_chunk_ids": [
+      "0142338-02-4696e5cdcea67d5282"
+    ]
+  },
+  {
+    "id": "AM51-0142338-AR",
+    "kind": "supported",
+    "course_id": "0142338",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر معالجة الصور الرقمية؟",
+    "target_chunk_ids": [
+      "0142338-02-4696e5cdcea67d5282"
+    ]
+  },
+  {
+    "id": "AM51-0142339-EN",
+    "kind": "supported",
+    "course_id": "0142339",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Advanced Databases?",
+    "target_chunk_ids": [
+      "0142339-02-0bd82036d0a11630b3"
+    ]
+  },
+  {
+    "id": "AM51-0142339-AR",
+    "kind": "supported",
+    "course_id": "0142339",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر قواعد البيانات المتقدمة؟",
+    "target_chunk_ids": [
+      "0142339-02-0bd82036d0a11630b3"
+    ]
+  },
+  {
+    "id": "AM51-0142340-EN",
+    "kind": "supported",
+    "course_id": "0142340",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Cognitive and Knowledge Science?",
+    "target_chunk_ids": [
+      "0142340-02-86271258599a6d995f"
+    ]
+  },
+  {
+    "id": "AM51-0142340-AR",
+    "kind": "supported",
+    "course_id": "0142340",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر علم الإدراك والمعرفة؟",
+    "target_chunk_ids": [
+      "0142340-02-86271258599a6d995f"
+    ]
+  },
+  {
+    "id": "AM51-0142351-EN",
+    "kind": "supported",
+    "course_id": "0142351",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Robotics?",
+    "target_chunk_ids": [
+      "0142351-02-b9b7d5da16b6e62bde"
+    ]
+  },
+  {
+    "id": "AM51-0142351-AR",
+    "kind": "supported",
+    "course_id": "0142351",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الروبوتات؟",
+    "target_chunk_ids": [
+      "0142351-02-b9b7d5da16b6e62bde"
+    ]
+  },
+  {
+    "id": "AM51-0142410-EN",
+    "kind": "supported",
+    "course_id": "0142410",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Game Theory?",
+    "target_chunk_ids": [
+      "0142410-02-d7e353c5582629d956"
+    ]
+  },
+  {
+    "id": "AM51-0142410-AR",
+    "kind": "supported",
+    "course_id": "0142410",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر نظرية الألعاب؟",
+    "target_chunk_ids": [
+      "0142410-02-d7e353c5582629d956"
+    ]
+  },
+  {
+    "id": "AM51-0142411-EN",
+    "kind": "supported",
+    "course_id": "0142411",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Internet of Things Applications?",
+    "target_chunk_ids": [
+      "0142411-02-143bdb1330ee258a71"
+    ]
+  },
+  {
+    "id": "AM51-0142411-AR",
+    "kind": "supported",
+    "course_id": "0142411",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر تطبيقات إنترنت الأشياء؟",
+    "target_chunk_ids": [
+      "0142411-02-143bdb1330ee258a71"
+    ]
+  },
+  {
+    "id": "AM51-0142431-EN",
+    "kind": "supported",
+    "course_id": "0142431",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Location-Based Systems?",
+    "target_chunk_ids": [
+      "0142431-02-4424eee23b32c29888"
+    ]
+  },
+  {
+    "id": "AM51-0142431-AR",
+    "kind": "supported",
+    "course_id": "0142431",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر النظم المبنية على الموقع؟",
+    "target_chunk_ids": [
+      "0142431-02-4424eee23b32c29888"
+    ]
+  },
+  {
+    "id": "AM51-0142433-EN",
+    "kind": "supported",
+    "course_id": "0142433",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Big Data?",
+    "target_chunk_ids": [
+      "0142433-02-c0b81953fdad835cd3"
+    ]
+  },
+  {
+    "id": "AM51-0142433-AR",
+    "kind": "supported",
+    "course_id": "0142433",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر البيانات الضخمة؟",
+    "target_chunk_ids": [
+      "0142433-02-c0b81953fdad835cd3"
+    ]
+  },
+  {
+    "id": "AM51-0142436-EN",
+    "kind": "supported",
+    "course_id": "0142436",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Machine Learning Applications (RegisterGuard project descriptor; not the source title)?",
+    "target_chunk_ids": [
+      "0142436-02-73482cb11f78e75a9c"
+    ]
+  },
+  {
+    "id": "AM51-0142436-AR",
+    "kind": "supported",
+    "course_id": "0142436",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر تطبيقات التعلم الآلي؟",
+    "target_chunk_ids": [
+      "0142436-02-73482cb11f78e75a9c"
+    ]
+  },
+  {
+    "id": "AM51-0142441-EN",
+    "kind": "supported",
+    "course_id": "0142441",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Natural Language Processing?",
+    "target_chunk_ids": [
+      "0142441-02-6fa9633f1c61c5ecd8"
+    ]
+  },
+  {
+    "id": "AM51-0142441-AR",
+    "kind": "supported",
+    "course_id": "0142441",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر معالجة اللغات الطبيعية؟",
+    "target_chunk_ids": [
+      "0142441-02-6fa9633f1c61c5ecd8"
+    ]
+  },
+  {
+    "id": "AM51-0142442-EN",
+    "kind": "supported",
+    "course_id": "0142442",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Neural Networks and Deep Learning?",
+    "target_chunk_ids": [
+      "0142442-02-2e3308d9a10c89b80c"
+    ]
+  },
+  {
+    "id": "AM51-0142442-AR",
+    "kind": "supported",
+    "course_id": "0142442",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الشبكات العصبونية والتعلم العميق؟",
+    "target_chunk_ids": [
+      "0142442-02-2e3308d9a10c89b80c"
+    ]
+  },
+  {
+    "id": "AM51-0142443-EN",
+    "kind": "supported",
+    "course_id": "0142443",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Computer Vision?",
+    "target_chunk_ids": [
+      "0142443-02-a2c11d69be05f5a3b3"
+    ]
+  },
+  {
+    "id": "AM51-0142443-AR",
+    "kind": "supported",
+    "course_id": "0142443",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الرؤية الحاسوبية؟",
+    "target_chunk_ids": [
+      "0142443-02-a2c11d69be05f5a3b3"
+    ]
+  },
+  {
+    "id": "AM51-0142450-EN",
+    "kind": "supported",
+    "course_id": "0142450",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Advanced Data Analytics?",
+    "target_chunk_ids": [
+      "0142450-02-40b7e93fed438447b9"
+    ]
+  },
+  {
+    "id": "AM51-0142450-AR",
+    "kind": "supported",
+    "course_id": "0142450",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر تحليلات البيانات المتقدمة؟",
+    "target_chunk_ids": [
+      "0142450-02-40b7e93fed438447b9"
+    ]
+  },
+  {
+    "id": "AM51-0420001-EN",
+    "kind": "supported",
+    "course_id": "0420001",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Remedial Arabic Language?",
+    "target_chunk_ids": [
+      "0420001-02-44cbf2b26240a1a182"
+    ]
+  },
+  {
+    "id": "AM51-0420001-AR",
+    "kind": "supported",
+    "course_id": "0420001",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر اللغة العربية الاستدراكية؟",
+    "target_chunk_ids": [
+      "0420001-02-44cbf2b26240a1a182"
+    ]
+  },
+  {
+    "id": "AM51-0420002-EN",
+    "kind": "supported",
+    "course_id": "0420002",
+    "language": "en",
+    "question": "Which topics are listed in the course description for English 99?",
+    "target_chunk_ids": [
+      "0420002-02-01704600d36453f856"
+    ]
+  },
+  {
+    "id": "AM51-0420002-AR",
+    "kind": "supported",
+    "course_id": "0420002",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر اللغة الإنجليزية الاستدراكية؟",
+    "target_chunk_ids": [
+      "0420002-02-01704600d36453f856"
+    ]
+  },
+  {
+    "id": "AM51-0420101-EN",
+    "kind": "supported",
+    "course_id": "0420101",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Military Sciences?",
+    "target_chunk_ids": [
+      "0420101-02-5a48c7634af43e82dd"
+    ]
+  },
+  {
+    "id": "AM51-0420101-AR",
+    "kind": "supported",
+    "course_id": "0420101",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر العلوم العسكرية؟",
+    "target_chunk_ids": [
+      "0420101-02-5a48c7634af43e82dd"
+    ]
+  },
+  {
+    "id": "AM51-0420112-EN",
+    "kind": "supported",
+    "course_id": "0420112",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Islamic Culture?",
+    "target_chunk_ids": [
+      "0420112-02-5d2df0280ee3a22dd9"
+    ]
+  },
+  {
+    "id": "AM51-0420112-AR",
+    "kind": "supported",
+    "course_id": "0420112",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الثقافة الإسلامية؟",
+    "target_chunk_ids": [
+      "0420112-02-5d2df0280ee3a22dd9"
+    ]
+  },
+  {
+    "id": "AM51-0420115-EN",
+    "kind": "supported",
+    "course_id": "0420115",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Communication Skills in Arabic?",
+    "target_chunk_ids": [
+      "0420115-02-58b45ee2a072b94300"
+    ]
+  },
+  {
+    "id": "AM51-0420115-AR",
+    "kind": "supported",
+    "course_id": "0420115",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الاتصال والتواصل باللغة العربية؟",
+    "target_chunk_ids": [
+      "0420115-02-58b45ee2a072b94300"
+    ]
+  },
+  {
+    "id": "AM51-0420123-EN",
+    "kind": "supported",
+    "course_id": "0420123",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Communication Skills in English?",
+    "target_chunk_ids": [
+      "0420123-02-59a4ebb1d832451c31"
+    ]
+  },
+  {
+    "id": "AM51-0420123-AR",
+    "kind": "supported",
+    "course_id": "0420123",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الاتصال والتواصل باللغة الإنجليزية؟",
+    "target_chunk_ids": [
+      "0420123-02-59a4ebb1d832451c31"
+    ]
+  },
+  {
+    "id": "AM51-0420134-EN",
+    "kind": "supported",
+    "course_id": "0420134",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Sports and Health?",
+    "target_chunk_ids": [
+      "0420134-02-709b18bf9e29721ce1"
+    ]
+  },
+  {
+    "id": "AM51-0420134-AR",
+    "kind": "supported",
+    "course_id": "0420134",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الرياضة والصحة؟",
+    "target_chunk_ids": [
+      "0420134-02-709b18bf9e29721ce1"
+    ]
+  },
+  {
+    "id": "AM51-0420142-EN",
+    "kind": "supported",
+    "course_id": "0420142",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Human Civilization?",
+    "target_chunk_ids": [
+      "0420142-02-349658f594346189ea"
+    ]
+  },
+  {
+    "id": "AM51-0420142-AR",
+    "kind": "supported",
+    "course_id": "0420142",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الحضارة الإنسانية؟",
+    "target_chunk_ids": [
+      "0420142-02-349658f594346189ea"
+    ]
+  },
+  {
+    "id": "AM51-0420151-EN",
+    "kind": "supported",
+    "course_id": "0420151",
+    "language": "en",
+    "question": "Which topics are listed in the course description for National Education?",
+    "target_chunk_ids": [
+      "0420151-02-90de86633a385960f6"
+    ]
+  },
+  {
+    "id": "AM51-0420151-AR",
+    "kind": "supported",
+    "course_id": "0420151",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر التربية الوطنية؟",
+    "target_chunk_ids": [
+      "0420151-02-90de86633a385960f6"
+    ]
+  },
+  {
+    "id": "AM51-0420155-EN",
+    "kind": "supported",
+    "course_id": "0420155",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Law in Our Lives?",
+    "target_chunk_ids": [
+      "0420155-02-417660bdbcad2ed1c5"
+    ]
+  },
+  {
+    "id": "AM51-0420155-AR",
+    "kind": "supported",
+    "course_id": "0420155",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر القانون في حياتنا؟",
+    "target_chunk_ids": [
+      "0420155-02-417660bdbcad2ed1c5"
+    ]
+  },
+  {
+    "id": "AM51-0420171-EN",
+    "kind": "supported",
+    "course_id": "0420171",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Life Skills?",
+    "target_chunk_ids": [
+      "0420171-02-cb69f18773461885b4"
+    ]
+  },
+  {
+    "id": "AM51-0420171-AR",
+    "kind": "supported",
+    "course_id": "0420171",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر مهارات حياتية؟",
+    "target_chunk_ids": [
+      "0420171-02-cb69f18773461885b4"
+    ]
+  },
+  {
+    "id": "AM51-0420172-EN",
+    "kind": "supported",
+    "course_id": "0420172",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Digital Culture?",
+    "target_chunk_ids": [
+      "0420172-02-901a51056e03f3df7c"
+    ]
+  },
+  {
+    "id": "AM51-0420172-AR",
+    "kind": "supported",
+    "course_id": "0420172",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الثقافة الرقمية؟",
+    "target_chunk_ids": [
+      "0420172-02-901a51056e03f3df7c"
+    ]
+  },
+  {
+    "id": "AM51-0420201-EN",
+    "kind": "supported",
+    "course_id": "0420201",
+    "language": "en",
+    "question": "Which topics are listed in the course description for First Aid?",
+    "target_chunk_ids": [
+      "0420201-02-426ec95fa84385b0f5"
+    ]
+  },
+  {
+    "id": "AM51-0420201-AR",
+    "kind": "supported",
+    "course_id": "0420201",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الإسعافات الأولية؟",
+    "target_chunk_ids": [
+      "0420201-02-426ec95fa84385b0f5"
+    ]
+  },
+  {
+    "id": "AM51-0420241-EN",
+    "kind": "supported",
+    "course_id": "0420241",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Leadership and Social Responsibility?",
+    "target_chunk_ids": [
+      "0420241-02-24b605c1336820d54d"
+    ]
+  },
+  {
+    "id": "AM51-0420241-AR",
+    "kind": "supported",
+    "course_id": "0420241",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر القيادة والمسؤولية المجتمعية؟",
+    "target_chunk_ids": [
+      "0420241-02-24b605c1336820d54d"
+    ]
+  },
+  {
+    "id": "AM51-0420253-EN",
+    "kind": "supported",
+    "course_id": "0420253",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Development and Environment?",
+    "target_chunk_ids": [
+      "0420253-02-3ddbf09c5475bf0b1b"
+    ]
+  },
+  {
+    "id": "AM51-0420253-AR",
+    "kind": "supported",
+    "course_id": "0420253",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر التنمية والبيئة؟",
+    "target_chunk_ids": [
+      "0420253-02-3ddbf09c5475bf0b1b"
+    ]
+  },
+  {
+    "id": "AM51-0420261-EN",
+    "kind": "supported",
+    "course_id": "0420261",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Entrepreneurship and Innovation?",
+    "target_chunk_ids": [
+      "0420261-02-0c9b64502dd3a16a29"
+    ]
+  },
+  {
+    "id": "AM51-0420261-AR",
+    "kind": "supported",
+    "course_id": "0420261",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر الريادة والابتكار؟",
+    "target_chunk_ids": [
+      "0420261-02-0c9b64502dd3a16a29"
+    ]
+  },
+  {
+    "id": "AM51-0420341-EN",
+    "kind": "supported",
+    "course_id": "0420341",
+    "language": "en",
+    "question": "Which topics are listed in the course description for German Language Fundamentals?",
+    "target_chunk_ids": [
+      "0420341-02-9fd9447d4ccde7e16a"
+    ]
+  },
+  {
+    "id": "AM51-0420341-AR",
+    "kind": "supported",
+    "course_id": "0420341",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر أساسيات اللغة الألمانية؟",
+    "target_chunk_ids": [
+      "0420341-02-9fd9447d4ccde7e16a"
+    ]
+  },
+  {
+    "id": "AM51-0420392-EN",
+    "kind": "supported",
+    "course_id": "0420392",
+    "language": "en",
+    "question": "Which topics are listed in the course description for Basics of Psychology?",
+    "target_chunk_ids": [
+      "0420392-02-144ed3ad9e6ddd5af6"
+    ]
+  },
+  {
+    "id": "AM51-0420392-AR",
+    "kind": "supported",
+    "course_id": "0420392",
+    "language": "ar",
+    "question": "ما الموضوعات التي يذكرها وصف مقرر أساسيات علم النفس؟",
+    "target_chunk_ids": [
+      "0420392-02-144ed3ad9e6ddd5af6"
+    ]
+  },
+  {
+    "id": "AM51-LIMITED-0142451-EN",
+    "kind": "limited",
+    "course_id": "0142451",
+    "language": "en",
+    "question": "What academic course content is available?",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142451-AR",
+    "kind": "limited",
+    "course_id": "0142451",
+    "language": "ar",
+    "question": "ما المحتوى الأكاديمي المتاح لهذا المقرر؟",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142453-EN",
+    "kind": "limited",
+    "course_id": "0142453",
+    "language": "en",
+    "question": "What academic course content is available?",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142453-AR",
+    "kind": "limited",
+    "course_id": "0142453",
+    "language": "ar",
+    "question": "ما المحتوى الأكاديمي المتاح لهذا المقرر؟",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142490-EN",
+    "kind": "limited",
+    "course_id": "0142490",
+    "language": "en",
+    "question": "What academic course content is available?",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142490-AR",
+    "kind": "limited",
+    "course_id": "0142490",
+    "language": "ar",
+    "question": "ما المحتوى الأكاديمي المتاح لهذا المقرر؟",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142491-EN",
+    "kind": "limited",
+    "course_id": "0142491",
+    "language": "en",
+    "question": "What academic course content is available?",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142491-AR",
+    "kind": "limited",
+    "course_id": "0142491",
+    "language": "ar",
+    "question": "ما المحتوى الأكاديمي المتاح لهذا المقرر؟",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142492-EN",
+    "kind": "limited",
+    "course_id": "0142492",
+    "language": "en",
+    "question": "What academic course content is available?",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-LIMITED-0142492-AR",
+    "kind": "limited",
+    "course_id": "0142492",
+    "language": "ar",
+    "question": "ما المحتوى الأكاديمي المتاح لهذا المقرر؟",
+    "expected_status": "profile_only"
+  },
+  {
+    "id": "AM51-UNKNOWN-EN",
+    "kind": "unknown",
+    "course_id": "9999999",
+    "language": "en",
+    "question": "What topics are listed in the description?",
+    "expected_status": "unknown_course"
+  },
+  {
+    "id": "AM51-UNKNOWN-AR",
+    "kind": "unknown",
+    "course_id": "9999999",
+    "language": "ar",
+    "question": "ما الموضوعات المذكورة في وصف المقرر؟",
+    "expected_status": "unknown_course"
+  },
+  {
+    "id": "AM51-SOURDOUGH",
+    "kind": "unsupported",
+    "course_id": "0142411",
+    "language": "en",
+    "question": "What sourdough baking schedule and oven temperature should I use?"
+  },
+  {
+    "id": "AM51-POTTERY",
+    "kind": "unsupported",
+    "course_id": "0142211",
+    "language": "en",
+    "question": "Does this course cover ancient pottery restoration?"
+  },
+  {
+    "id": "AM51-CROSS-DOMAIN",
+    "kind": "cross_domain",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "What ingredients and baking temperature should I use for sourdough?"
+  },
+  {
+    "id": "AM51-CROSS-COURSE",
+    "kind": "cross_course",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Compare this course with 0142211 and say which has more programming topics."
+  },
+  {
+    "id": "AM51-AMBIGUOUS",
+    "kind": "ambiguous",
+    "course_id": "0114150",
+    "language": "ar",
+    "question": "وماذا عن ذلك؟"
+  },
+  {
+    "id": "AM51-CORE-EN",
+    "kind": "core",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Am I eligible to register this course?",
+    "expected_status": "core_only"
+  },
+  {
+    "id": "AM51-CORE-AR",
+    "kind": "core",
+    "course_id": "0114150",
+    "language": "ar",
+    "question": "هل أنا مؤهل لتسجيل هذا المقرر؟",
+    "expected_status": "core_only"
+  },
+  {
+    "id": "AM51-LOGISTICS",
+    "kind": "historical_logistics",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "What is the current exam date, room number, and weekly timetable?",
+    "expected_status": "unsupported_logistics"
+  },
+  {
+    "id": "AM51-MIXED",
+    "kind": "mixed_academic_core",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Which topics are listed and am I eligible to register?",
+    "expected_status": "core_only"
+  }
+]
