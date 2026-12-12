@@ -6,6 +6,9 @@ import re
 from fastapi import FastAPI, HTTPException
 
 from src.api.schemas import (
+    AdvisorMessageRequest,
+    AdvisorMessageResponse,
+    AdvisorResetRequest,
     AlternativeRecord,
     CatalogResponse,
     CourseCheckRecord,
@@ -13,6 +16,7 @@ from src.api.schemas import (
     EligibilityRequest,
     EligibilityResponse,
 )
+from src.api import advisor_runtime
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
 from src.core.alternatives import find_alternatives
 from src.core.catalog import CatalogValidationError, load_catalog
@@ -30,6 +34,34 @@ app = FastAPI(
     docs_url=None,
     redoc_url=None,
 )
+
+
+@app.get("/api/v1/advisor/readiness")
+def advisor_readiness() -> dict[str, str]:
+    return advisor_runtime.runtime_readiness()
+
+
+@app.post("/api/v1/advisor/message", response_model=AdvisorMessageResponse)
+def advisor_message(request: AdvisorMessageRequest) -> AdvisorMessageResponse:
+    message = request.message.strip()
+    if not message:
+        raise HTTPException(status_code=422, detail="Enter a question.")
+    if advisor_runtime.runtime_readiness()["status"] != "configured":
+        raise HTTPException(status_code=503, detail="The advisor is unavailable.")
+    try:
+        conversation_id, kind, answer = advisor_runtime.ask(message, request.conversation_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=410, detail=str(exc)) from exc
+    except OverflowError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="The advisor could not respond safely.") from exc
+    return AdvisorMessageResponse(conversation_id=conversation_id, kind=kind, text=answer)
+
+
+@app.post("/api/v1/advisor/reset", status_code=204)
+def advisor_reset(request: AdvisorResetRequest) -> None:
+    advisor_runtime.conversations.reset(request.conversation_id)
 
 
 @app.get("/api/v1/health")

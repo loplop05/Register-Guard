@@ -3,6 +3,7 @@
 from fastapi.testclient import TestClient
 
 from src.api.app import app
+from src.api import advisor_runtime
 from src.core.academic_rules import load_academic_rules
 from src.core.alternatives import find_alternatives
 from src.core.catalog import load_catalog
@@ -122,3 +123,65 @@ def test_health_endpoint_requires_a_loadable_catalog():
     response = client.get("/api/v1/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "catalog": "available"}
+
+
+def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversation(monkeypatch):
+    class FakeGraph:
+        calls = []
+
+        def invoke(self, payload, config):
+            self.calls.append((payload, config))
+            return {
+                "course_operation_outcomes": [{"status": "blocked"}],
+                "answer": "PRIVATE_RG08_SENTINEL",
+                "retrieved_evidence": [{"quote": "PRIVATE_RG08_SENTINEL"}],
+            }
+
+    graph = FakeGraph()
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: graph)
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: object())
+    monkeypatch.setattr(
+        advisor_runtime,
+        "runtime_readiness",
+        lambda: {"status": "configured", "catalog": "available", "deepseek": "configured", "knowledge": "verified", "content_release": "review_pending"},
+    )
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+
+    first = client.post("/api/v1/advisor/message", json={"message": "What topics does 0114150 cover?"})
+    assert first.status_code == 200
+    payload = first.json()
+    assert set(payload) == {"conversation_id", "kind", "text"}
+    assert payload["kind"] == "review"
+    assert "PRIVATE_RG08_SENTINEL" not in first.text
+    identifier = payload["conversation_id"]
+
+    second = client.post("/api/v1/advisor/message", json={"message": "And this course?", "conversation_id": identifier})
+    assert second.status_code == 200
+    assert second.json()["conversation_id"] == identifier
+    assert len(graph.calls) == 2
+    assert all(call[1]["configurable"]["thread_id"] == identifier for call in graph.calls)
+
+    assert client.post("/api/v1/advisor/reset", json={"conversation_id": identifier}).status_code == 204
+    expired = client.post("/api/v1/advisor/message", json={"message": "Hello", "conversation_id": identifier})
+    assert expired.status_code == 410
+
+
+def test_advisor_readiness_reports_configuration_without_secrets():
+    response = client.get("/api/v1/advisor/readiness")
+    assert response.status_code == 200
+    assert set(response.json()) == {"status", "catalog", "deepseek", "knowledge", "content_release"}
+    assert "DEEPSEEK_API_KEY" not in response.text
+    assert "RG08_INDEX" not in response.text
+
+
+def test_advisor_reply_does_not_publish_positive_status_from_unverified_agent_facts():
+    kind, text = advisor_runtime._reply(
+        {
+            "advisor_status": "ready",
+            "answer": "You are eligible.",
+            "checks": [{"course_id": "0420101", "status": "eligible"}],
+        },
+        "Can I take 0420101? I am not in my final semester.",
+    )
+    assert kind == "review"
+    assert "eligible" not in text.lower()

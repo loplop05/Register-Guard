@@ -181,3 +181,10 @@
 - The change connects Khaled S01/S02/S08 and Abdullah S04/S05/S09 through Ammar's router and shell. S06/S07 remain placeholders; live Advisor sending remains disabled. The FE-AM-02 handoff and After-MVP Figma source handoff are recorded.
 - Verification: frontend lint/typecheck/build passed; 41 frontend tests passed; 514 Python tests passed; compileall and `git diff --check` passed. Build has a non-blocking 680.31 kB chunk warning. No GitHub Actions push run was returned.
 - Remaining: FastAPI planner-to-results, Mohammad's S06/S07, desktop/tablet keyboard/screen-reader/200% zoom review, Arabic live graph follow-up, and Khaled's RG08 evidence acceptance gates.
+
+## 2026-12-12 - AM-45 - Connect Advisor API and gateway
+
+- Created local `feat/ammar-advisor-api` from clean `integration/Ammar` at `1a9c100`. Added safe Advisor message/reset/readiness endpoints, a React gateway, and bounded in-memory conversations. Abdullah approved a narrow Arabic syllabus route in his Agent module.
+- Live English content returned a fixed review reply; live Arabic reached the RG08 pipeline and returned a safe review outcome. HTTP readiness and 61-course catalog succeeded. Candidate evidence stayed internal. RG08 release acceptance remains open.
+- A live negative final-semester turn initially misgrounded `yes`; fixed Agent English negation grounding and added an HTTP guard against positive conversational claims. Live rerun used `no` and Core returned `ineligible`.
+- Focused Python 112 passed; full Python 519 passed; frontend 42 passed; lint, typecheck, build, compileall, and diff check passed. No commit, push, or merge. Next: Abdullah review, S06/S07, and integrated UI checks.

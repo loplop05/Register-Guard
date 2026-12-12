@@ -83,7 +83,10 @@ the combined completed and newly requested major electives to three.
 - `src/agent/**`: Abdullah; Intake, workflow, and explanations.
 - `tests/**`: shared synthetic regression tests.
 
-There is no web frontend yet. The RG-08 evidence retrieval path is integrated
+The local React frontend and FastAPI service now include a conversational Advisor
+gateway. Start them with the commands in `frontend/README.md`. Advisor sessions
+are bounded, in memory, and use synthetic inputs for tests. The RG-08 evidence
+retrieval path is integrated
 as an internal, fail-closed path: it never decides eligibility and it never
 returns raw candidate evidence to students. Abdullah's Agent integration and
 the RG-08 adapter are covered by synthetic boundary and full-graph tests.

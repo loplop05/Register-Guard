@@ -9,6 +9,9 @@ import { Landing } from '../features/landing/Landing';
 import { Overview } from '../features/overview/Overview';
 import { Tutorial } from '../features/tutorial/Tutorial';
 import { ScreenPlaceholder } from './router/ScreenPlaceholder';
+import { createAdvisorGateway } from '../lib/advisorGateway';
+
+const advisorGateway = createAdvisorGateway();
 
 export function App() {
   return <Routes><Route element={<AppShell/>}>
@@ -19,7 +22,7 @@ export function App() {
     <Route path="/workspace/completed" element={<CompletedCoursesPage/>}/>
     <Route path="/workspace/planner" element={<ScreenPlaceholder path="/workspace/planner"/>}/>
     <Route path="/workspace/results" element={<ScreenPlaceholder path="/workspace/results"/>}/>
-    <Route path="/workspace/advisor" element={<Advisor/>}/>
+    <Route path="/workspace/advisor" element={<Advisor gateway={advisorGateway}/>}/>
     <Route path="/workspace/course/:courseId" element={<CourseDetailsPage/>}/>
     <Route path="/about" element={<About/>}/>
     <Route path="*" element={<Navigate to="/workspace" replace/>}/>

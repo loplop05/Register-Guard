@@ -75,3 +75,22 @@ class EligibilityResponse(BaseModel):
     alternatives: list[AlternativeRecord]
     data_source: Literal["project_reviewed_pilot"] = "project_reviewed_pilot"
     advisory_notice: str
+
+
+class AdvisorMessageRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message: str = Field(min_length=1, max_length=2000)
+    conversation_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
+
+
+class AdvisorMessageResponse(BaseModel):
+    conversation_id: str
+    kind: Literal["answer", "clarification", "review"]
+    text: str
+
+
+class AdvisorResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    conversation_id: str = Field(pattern=r"^[0-9a-f]{32}$")

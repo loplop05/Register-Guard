@@ -681,6 +681,39 @@ def _syllabus_clarification_question(
     return None
 
 
+_EXPLICIT_ARABIC_SYLLABUS = re.compile(
+    r"^(?:شو|ما|ايش|إيش)\s+(?:هي\s+)?(?:مواضيع|محتوى)\s+"
+    r"(?:مادة|مساق)\s+([0-9]{7})\s*[؟?]?$"
+)
+
+
+def _literal_arabic_syllabus_request(text: str) -> RequestUnderstanding | None:
+    """Route one unambiguous syllabus form without model classification drift.
+
+    The course code is still an untrusted reference until Matcher resolves it.
+    This narrow form cannot include other requested work or student facts.
+    """
+    match = _EXPLICIT_ARABIC_SYLLABUS.fullmatch(text)
+    if match is None:
+        return None
+    course_reference = match.group(1)
+    return RequestUnderstanding(
+        relation_suggestion="new_request",
+        scope="in_scope",
+        requested_operations=[
+            RequestedCourseOperation(
+                operation="course_information", course_reference=course_reference
+            )
+        ],
+        syllabus_request=SyllabusRequest(
+            question=text,
+            course_reference=course_reference,
+            language="ar",
+            scope="standalone",
+        ),
+    )
+
+
 def understand_student_request(state: object) -> dict[str, object]:
     """Run one untrusted understanding call, then apply safe state boundaries.
 
@@ -693,17 +726,19 @@ def understand_student_request(state: object) -> dict[str, object]:
 
         latest_text = _latest_student_text(state)
         state_mapping = state if isinstance(state, dict) else {}
-        candidate = call_request_understanding_model(
-            latest_text,
-            active_request_messages=tuple(
-                state_mapping.get("active_request_messages") or []
-            ),
-            pending_clarification_question=state_mapping.get(
-                "clarification_question"
-            ),
-            previous_intake_status=state_mapping.get("intake_status"),
-            llm=get_intake_llm(),
-        )
+        candidate = _literal_arabic_syllabus_request(latest_text)
+        if candidate is None:
+            candidate = call_request_understanding_model(
+                latest_text,
+                active_request_messages=tuple(
+                    state_mapping.get("active_request_messages") or []
+                ),
+                pending_clarification_question=state_mapping.get(
+                    "clarification_question"
+                ),
+                previous_intake_status=state_mapping.get("intake_status"),
+                llm=get_intake_llm(),
+            )
         relation = validate_understood_request_relation(
             candidate,
             has_active_request=bool(

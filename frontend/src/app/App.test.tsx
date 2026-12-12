@@ -67,7 +67,7 @@ describe('shared application foundation', () => {
     expect(await screen.findByRole('heading', { name: 'Completed courses' })).toBeTruthy();
   });
 
-  it('keeps course details directly addressable and the advisor safely unavailable', async () => {
+  it('keeps course details directly addressable and connects the advisor composer', async () => {
     renderAt('/workspace/course/0420101');
     expect(await screen.findByText('COURSE DETAILS')).toBeTruthy();
     expect(screen.getByText('0420101')).toBeTruthy();
@@ -76,8 +76,9 @@ describe('shared application foundation', () => {
     cleanup();
     renderAt('/workspace/advisor');
     expect(screen.getByRole('heading', { name: 'Ask RegisterGuard' })).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toMatch(/Live advisor is not available yet/);
-    expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
+    expect(screen.queryByText(/Live advisor is not available yet/)).toBeNull();
+    fireEvent.change(screen.getByLabelText('Your question'), { target: { value: 'What topics does 0114150 cover?' } });
+    expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', false);
     expect(screen.queryByText(/RegisterGuard:/)).toBeNull();
   });
 

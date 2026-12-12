@@ -40,14 +40,14 @@ Updated: 2026-12-12 (Asia/Amman)
 ## In progress or pending
 
 - FE-AM-09: AM-41 route hookup is on integration. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
-- Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. Advisor sending stays disabled until a safe gateway is agreed.
+- Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. The Advisor gateway is implemented only on local `feat/ammar-advisor-api`; it is not yet on integration.
 - Scope decision AM-34: current feature work is desktop/tablet first (768px and wider). Mobile-only AppShell UI has been removed on this branch; mobile layouts, 320px/375px captures, and 200% zoom/reflow are reserved for AM-35, the final UI stage.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
 - Khaled: source authorization, independent human evidence review, blind
   benchmark, and release approval for RG08 remain open.
-- Abdullah: review the live Arabic request-understanding result (`needs_clarification`) and coordinate a safe rerun; the English DeepSeek → Agent → KnowledgeAPI path returned the fixed blocked response safely.
+- Abdullah approved the AM-45 edit for one explicit Arabic syllabus form. It now reaches Matcher and KnowledgeAPI; he should review that diff and broader Arabic phrasings. English DeepSeek → Agent → KnowledgeAPI returned the fixed blocked response safely.
 - Khaled: complete K-1 through K-4 in `docs/KHALED_FINAL_HANDOFF.md`.
 - AM-10: final release audit to `main` is not ready.
 
@@ -74,6 +74,13 @@ Updated: 2026-12-12 (Asia/Amman)
 - AM-42 live graph: synthetic English request safely reached KnowledgeAPI and
   returned `blocked/review_required`; Arabic returned `needs_clarification`
   before retrieval. Focused Agent tests: 146 passed.
+- AM-45 local feature: focused Python 112 passed; full Python 519 passed;
+  frontend 42 passed; lint, typecheck, build, and compileall passed. Live HTTP
+  readiness and catalog succeeded; Arabic Advisor POST returned 200/review.
+  Exact index and pipeline pins matched. RG08 content release is still pending.
+  A live negative final-semester turn exposed an Agent grounding error; it was
+  fixed and rerun with Core `ineligible`. The HTTP boundary suppresses positive
+  conversational claims pending broader grounding review.
 
 ## Next recommended order
 

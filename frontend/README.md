@@ -27,6 +27,14 @@ npm run dev
 
 Open the URL printed by Vite. The application needs both processes. If the API
 is unavailable, catalog loading and checks show an error with a retry path.
+For Advisor questions, set `DEEPSEEK_API_KEY` in the process environment or a
+local root `.env`. Set `RG08_INDEX` to the exact evaluated index. Local course
+content retrieval also needs Ollama serving `qwen3:4b`. The Advisor can return
+safe review or clarification messages when content is unavailable; RG08
+candidate evidence is not approved for student display.
+Conversational positive eligibility claims are held for review while Agent
+fact grounding receives broader validation. Use the structured Core check for
+course status based on explicitly entered facts.
 Run the API on loopback only; this local service does not provide sign-in or
 production deployment controls.
 
@@ -36,6 +44,12 @@ production deployment controls.
 - `GET /api/v1/catalog` returns browser-safe course data from `data/plan/`.
 - `POST /api/v1/eligibility/check` calls the deterministic Core and returns
   its exact course status values plus safe alternatives.
+- `GET /api/v1/advisor/readiness` reports local configuration, not an external
+  model ping or content release approval.
+- `POST /api/v1/advisor/message` accepts a question and optional conversation
+  ID; it returns only a reply kind, text, and opaque conversation ID.
+- `POST /api/v1/advisor/reset` clears a conversation. Sessions expire after 30
+  minutes, are capped at 20 turns, and stay in process memory.
 - `src/lib/apiClient.ts` is the browser transport boundary.
 - `AppStateProvider` shares the loaded catalog, in-memory course selection,
   request state, and Core result across feature screens.
