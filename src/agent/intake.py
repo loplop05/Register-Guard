@@ -504,11 +504,17 @@ def _explicit_tri_state(text: str, topic: str) -> Literal["yes", "no", "unknown"
         mentions_final = any(word in normalized for word in final_words)
         unknown = mentions_final and (
             "ما بعرف" in normalized or "غير متأكد" in normalized
+            or bool(re.search(r"\b(?:not sure|unsure|do not know|don't know)\b", normalized))
         )
-        negative = mentions_final and any(
-            marker in normalized
-            for marker in ("مش", "مو", "ليس", "لست", "لا")
-        )
+        negative = (
+            mentions_final and any(
+                marker in normalized
+                for marker in ("مش", "مو", "ليس", "لست", "لا")
+            )
+        ) or bool(re.search(
+            r"\b(?:not|never|isn't|aren't)\s+(?:(?:in|my|the|a)\s+){0,3}final semester\b",
+            normalized,
+        ))
         positive = mentions_final and not unknown and not negative
     else:
         raise ValueError(f"Unsupported TriState topic: {topic}")

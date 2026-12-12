@@ -1,0 +1,149 @@
+# RegisterGuard web frontend
+
+The browser reads the project-reviewed pilot catalog through the Python API and
+sends eligibility requests to the deterministic Core. It does not calculate
+eligibility. The pilot catalog is project data, not a university SIS feed or
+official registration policy. User-entered course selections remain in memory
+and are not persisted by this API.
+
+## Run locally
+
+Use two terminals from the repository root.
+
+Terminal 1 starts the API from the real project catalog and rules:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+Terminal 2 starts the web client and its same-origin `/api` proxy:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. The application needs both processes. If the API
+is unavailable, catalog loading and checks show an error with a retry path.
+For Advisor questions, set `DEEPSEEK_API_KEY` in the process environment or a
+local root `.env`. Set `RG08_INDEX` to the exact evaluated index. Local course
+content retrieval also needs Ollama serving `qwen3:4b`. The Advisor can return
+safe review or clarification messages when content is unavailable; RG08
+candidate evidence is not approved for student display.
+Conversational positive eligibility claims are held for review while Agent
+fact grounding receives broader validation. Use the structured Core check for
+course status based on explicitly entered facts.
+Run the API on loopback only; this local service does not provide sign-in or
+production deployment controls.
+
+## API and shared state
+
+- `GET /api/v1/health` confirms that the project catalog loads.
+- `GET /api/v1/catalog` returns browser-safe course data from `data/plan/`.
+- `POST /api/v1/eligibility/check` calls the deterministic Core and returns
+  its exact course status values plus safe alternatives.
+- `GET /api/v1/advisor/readiness` reports local configuration, not an external
+  model ping or content release approval.
+- `POST /api/v1/advisor/message` accepts a question and optional conversation
+  ID; it returns only a reply kind, text, and opaque conversation ID.
+- `POST /api/v1/advisor/reset` clears a conversation. Sessions expire after 30
+  minutes, are capped at 20 turns, and stay in process memory.
+- `src/lib/apiClient.ts` is the browser transport boundary.
+- `AppStateProvider` shares the loaded catalog, in-memory course selection,
+  request state, and Core result across feature screens.
+- Browser response types are in `src/lib/contracts.ts`. IDs remain seven
+  ASCII digits represented as strings. No internal evidence or source refs are
+  sent to the browser.
+
+Do not add browser-side eligibility rules. Do not route eligibility decisions
+through an LLM. The four Core status strings must stay exact. This service does
+not access university student records, seats, timetable data, or official
+registration systems.
+
+## Checks
+
+```powershell
+npm run lint
+npm run typecheck
+npm run test:unit
+npm run build
+npm audit
+```
+
+Python API and Core checks run from the repository root:
+
+```powershell
+python -m pytest -q
+python -m compileall -q src tests
+```
+
+The frontend unit suite stubs the HTTP boundary to test rendering in isolation.
+API tests load the repository's actual catalog and call the real deterministic
+Core; test student inputs are synthetic.
+
+## Ownership and routes
+
+| Owner | Routes | Feature folder |
+| --- | --- | --- |
+| Khaled | S01 `/`, S02 `/how-it-works`, S08 `/workspace/advisor` | `src/features/landing/`, `tutorial/`, `advisor/` |
+| Ammar | S03 `/workspace`, S10 `/about`, shared shell/state/API/router | `src/features/overview/`, `about/`, `src/app/`, `src/components/`, `src/lib/`, `src/styles/` |
+| Abdullah | S04 `/workspace/tree`, S05 `/workspace/completed`, S09 `/workspace/course/:courseId` | `src/features/course-tree/`, `completed/`, `course-details/` |
+| Mohammad | S06 `/workspace/planner`, S07 `/workspace/results` | `src/features/planner/`, `eligibility/` |
+
+Feature owners should change only their assigned feature folders and export
+page components. Coordinate with Ammar to connect reviewed exports to the
+shared router. The shared browser data boundary is `src/lib/contracts.ts`,
+`src/lib/apiClient.ts`, and `useAppState()` from `src/app/state/useAppState.ts`.
+The provider exposes the catalog, in-memory selection, completed-course
+actions, optional academic context, result freshness, and
+`checkEligibility(message?)`. It builds the canonical API request from the
+shared state. The shared route composition is in `src/app/App.tsx`; route
+metadata and temporary owner placeholders are in `src/app/router/`.
+Abdullah's proposed S04/S05/S09 exports and current route contract are recorded
+in `docs/frontend/07_ABDULLAH_ROUTE_HANDOFF.md`; confirm the open S05/S09
+presentation decisions before relying on them.
+
+### Abdullah and Mohammad shared-state contract
+
+- `selection.completed` and `selection.desired` are shared course ID lists.
+  Use `addCompletedCourse`, `removeCompletedCourse`, `setCompletedCourses`,
+  and `toggleDesired`. IDs remain seven-character strings with leading zeroes,
+  and a course cannot be in both lists.
+- `academicRecord.status` starts as `unknown`. Missing facts stay unknown. Use
+  `setAcademicContext(context)` for user-entered facts or
+  `setAcademicContext(null)` to mark the record unknown again. This is only
+  in-memory user input; it does not mean a university transcript was verified.
+  Exemptions stay in `academic_context.exempted_course_ids` and do not become
+  completed or passed credit hours.
+- `isAuditResultFresh` is true only while the current selection, academic
+  context, and catalog revision match the inputs used for the last Core check.
+  Input changes mark an existing result stale. Responses that return after an
+  input change are ignored. Never present a stale status as current.
+- `checkEligibility(message?)` sends `completed_course_ids` and
+  `desired_course_ids` to the local API. The API accepts `completed` and
+  `desired` as a compatibility bridge; new feature screens should use the
+  shared provider.
+- `CatalogCourse.name_en` is optional and may be `null`. Show it when supplied;
+  otherwise show `name_ar`. Khaled owns adding reviewed English names to the
+  catalog. Do not invent translations in frontend screens.
+- S04 can use `@xyflow/react` for the interactive graph and `dagre` for layout;
+  import `@xyflow/react/dist/style.css` in its feature entry. Keep a
+  keyboard-accessible list alternative. Current UI work targets desktop/tablet;
+  mobile layouts and navigation are deferred to the final UI stage.
+
+Do not change routes, API transport, global tokens, or shared app state without
+coordinating with Ammar. The shared route composition is in `src/app/App.tsx`;
+route metadata and temporary owner placeholders are in `src/app/router/`.
+
+## Branch workflow
+
+Team feature branches start from refreshed `origin/integration/Ammar` and open
+PRs back to `integration/Ammar`. Do not push or merge to `main`. Before syncing,
+commit or preserve personal work; then fetch and create the feature branch from
+the current integration tip. Ask Ammar to register a new route before adding
+one so routing remains a shared responsibility.
+
+FE-AM-02 team design review and accessibility gates remain open. This foundation
+does not mark those gates complete.

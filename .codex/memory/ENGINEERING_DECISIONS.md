@@ -1,6 +1,6 @@
 # Engineering decisions
 
-Updated: 2026-12-02 (Asia/Amman)
+Updated: 2026-12-12 (Asia/Amman)
 
 ## ED-001 — Deterministic Core is the eligibility authority
 
@@ -78,3 +78,29 @@ unreviewed completed prerequisite keeps the dependent course at `needs_review`.
 
 Reason: an unreviewed course identity must not become evidence for an eligible
 decision.
+
+## ED-011 — Serve the project catalog through a local API and preserve Core authority
+
+The local web API reads the repository's project-reviewed pilot catalog and
+academic rules, then calls `check_eligibility()` and `find_alternatives()`
+directly. The browser gets only safe DTO fields and unchanged Core statuses.
+Student input is not persisted. The API is local development infrastructure,
+not a university SIS integration or production-host configuration.
+
+Reason: connect the real repository data without giving the browser, Agent, or
+retrieval layer authority to decide course eligibility.
+
+## ED-012 — Share inputs and freshness in the browser; keep the API contract canonical
+
+The browser keeps `completed` and `desired` as in-memory selection state, then
+submits `completed_course_ids` and `desired_course_ids` to the local API. The
+API temporarily accepts the shorter field names as a compatibility bridge.
+Academic facts start unknown, exemptions remain a separate context field, and
+no browser field asserts that a transcript was verified. A result is current
+only for the selection, academic context, and catalog revision that produced
+it; changes stale old results and late responses are ignored.
+
+`CatalogCourse.name_en` is optional and nullable. The API returns no English
+name until Khaled supplies a reviewed catalog value; the UI falls back to the
+Arabic name rather than inventing a translation. S04 uses `@xyflow/react` and
+`dagre`, with a keyboard-accessible non-graph path required by the handoff.

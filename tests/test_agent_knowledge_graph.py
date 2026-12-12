@@ -7,6 +7,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from src.agent import workflow
+from src.agent.intake import _ground_academic_context, _explicit_tri_state
 from src.agent.request_understanding import RequestUnderstanding
 from src.agent.state import AdvisorState
 from src.core.catalog import load_catalog
@@ -99,6 +100,30 @@ def make_graph(monkeypatch, candidates, *, knowledge=None, advisor_responses=(),
 
 def turn(text):
     return {"messages": [HumanMessage(content=text)]}
+
+
+def test_explicit_arabic_syllabus_code_reaches_knowledge_without_model_drift(monkeypatch):
+    api = FakeKnowledgeAPI("evidence_review_pending")
+    monkeypatch.setattr(
+        "src.agent.intake.get_llm",
+        lambda: (_ for _ in ()).throw(AssertionError("Model classification was unnecessary")),
+    )
+    graph = workflow.build_advisor_graph(knowledge=api)
+
+    result = graph.invoke(turn("شو مواضيع مادة 0114150؟"), THREAD)
+
+    assert api.calls == [("0114150", "شو مواضيع مادة 0114150؟", "ar")]
+    assert result["course_operation_outcomes"][0]["status"] == "blocked"
+    assert result["checks"] == result["retrieved_evidence"] == []
+
+
+def test_final_semester_negation_is_grounded_before_core():
+    assert _explicit_tri_state("This is not my final semester.", "final_semester") == "no"
+    assert _explicit_tri_state("I am not sure if this is my final semester.", "final_semester") == "unknown"
+    assert _explicit_tri_state("This is my final semester.", "final_semester") == "yes"
+    assert _ground_academic_context(
+        None, "I completed no courses and this is not my final semester.", ["0420101"]
+    ) == {"is_final_semester": "no"}
 
 
 @pytest.mark.parametrize(

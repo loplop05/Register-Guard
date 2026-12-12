@@ -80,13 +80,20 @@ Use [`KHALED_FINAL_HANDOFF.md`](KHALED_FINAL_HANDOFF.md) as the owner checklist.
 - [X] Direct live KnowledgeAPI and Agent-adapter smoke passes for reviewed,
   Core-delegated, and limited-profile cases with empty public answers and no
   raw evidence exposure.
-- [ ] Full natural-language DeepSeek graph smoke passes after final evidence
-  changes; it is currently NOT RUN because `DEEPSEEK_API_KEY` is absent.
-- [ ] Ammar/team select frontend technology, owner, and transport.
+- [X] Local DeepSeek graph and FastAPI Advisor smoke ran with synthetic English
+  and Arabic questions. English reached KnowledgeAPI and returned a fixed
+  review reply. Arabic now routes through Matcher and KnowledgeAPI; a live
+  relevance rejection remained a safe review reply. This is runtime evidence,
+  not content release approval.
+- [ ] Repeat the full bilingual graph and browser journey after final RG08
+  evidence review and any Agent grounding changes; record the final results.
+- [X] React, FastAPI, and the Advisor gateway are selected and connected on a
+  local feature branch. Release and integrated UI acceptance remain open.
 
-**Frontend readiness definition:** only after every Gate 5 item is verified may
-the team call the backend 100% ready to start frontend integration. This does
-not mean student-facing release approval or a release merge into `main`.
+**Frontend readiness definition:** the local transport is implemented, while
+Gate 5 content acceptance remains open. Do not call the backend 100% ready or
+release RG08 content until every Gate 5 item is verified. This does not approve
+a release merge into `main`.
 
 ## Required verification commands
 
