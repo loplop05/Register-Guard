@@ -348,13 +348,13 @@ The prototype uses only synthetic course names and seven-character IDs, visibly 
 
 ### Khaled's S01/S02/S08 requirements
 
-- S01 Landing and S02 Tutorial use the public header; S08 Advisor uses the workspace shell. They are mounted at `/`, `/how-it-works`, and `/workspace/advisor` and marked non-placeholder in route metadata on the local AM-41 branch.
+- S01 Landing and S02 Tutorial use the public header; S08 Advisor uses the workspace shell. They are mounted at `/`, `/how-it-works`, and `/workspace/advisor` and marked non-placeholder in route metadata on `integration/Ammar` at `9a85dde`.
 - Khaled's feature components remain unchanged and use the shared locale state, Button component, and established type/color tokens.
 - The Advisor separates guidance from eligibility. Its no-gateway state explains that live service is unavailable, disables sending, and presents no fabricated answer. A live gateway remains unconnected until a safe transport is agreed.
 - Khaled's screen-level QA and browser screenshots remain his evidence. AM-41 adds route coverage and the public shell; it does not claim live gateway or full integrated screen-reader/zoom approval.
 
 ### Remaining product integration gates
 
-- Abdullah's S04/S05/S09 components and desktop/Arabic artifacts are present in merged PR #19; PR #20 was merged into `integration/Ammar` at `6d63c70`. AM-41 connects these pages on a local, unpublished branch.
+- Abdullah's S04/S05/S09 components and desktop/Arabic artifacts are present in merged PR #19; PR #20 was merged into `integration/Ammar` at `6d63c70`. AM-41 connects these pages on `integration/Ammar` at `9a85dde`.
 - Mohammad's S06/S07 screens and owner review remain outstanding.
 - Integrated desktop/tablet browser review, keyboard/screen-reader checks, and actual 200% zoom remain under AM-09. The FastAPI planner-to-results journey is also open. Mobile remains deferred to AM-35.

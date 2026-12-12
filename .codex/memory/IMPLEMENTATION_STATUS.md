@@ -4,7 +4,7 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `feat/ammar-connected-routes` is based on `origin/integration/Ammar` at `6d63c70`. Ammar has authorized publishing the reviewed route/design changes to `integration/Ammar` in this task.
+- Active checkout: local `integration/Ammar` and `origin/integration/Ammar` are synced at `9a85dde` after Ammar authorized publication of the reviewed route/design changes. `main` is unchanged.
 - PR #20's exact head `f913b9c` was reviewed and merged to `integration/Ammar`; `main` remains unchanged.
 - `origin/main` remains the older release base; no release merge is approved.
 
@@ -23,8 +23,9 @@ Updated: 2026-12-12 (Asia/Amman)
 - AM-25 final Khaled handoff is prepared in `docs/KHALED_FINAL_HANDOFF.md` and
   `docs/INTEGRATION_GATE_CHECKLIST.md`; no Khaled-owned source/data changed.
 - Direct live KnowledgeAPI and Agent-adapter smoke passes for reviewed,
-  Core-delegated, and limited-profile cases. Full DeepSeek graph smoke is not
-  run because no local `DEEPSEEK_API_KEY` is configured.
+  Core-delegated, and limited-profile cases. AM-42 also ran the DeepSeek graph:
+  English reached KnowledgeAPI and safely returned `blocked/review_required`;
+  Arabic stopped at `needs_clarification`, so bilingual acceptance remains open.
 - Khaled RG08 exact evaluated index and selector hashes verified locally; the
   internal API returns safe empty-answer projections.
 - AM-32 shared UI handoff: React Flow/Dagre dependencies, completed-course
@@ -33,13 +34,13 @@ Updated: 2026-12-12 (Asia/Amman)
   English catalog names, and a responsive keyboard-operable mobile drawer.
 - Mohammad's agreement to Ammar's shared UI ownership was confirmed for AM-32.
   Khaled's S01/S02/S08 screens (PR #17) and Abdullah's S04/S05/S09 screens
-  (PRs #19/#20) are merged. AM-41 connects those routes on Ammar's local
-  feature branch; S08 remains safely unavailable until a gateway is agreed.
+  (PRs #19/#20) are merged. AM-41 connects those routes on `integration/Ammar`;
+  S08 remains safely unavailable until a gateway is agreed.
 
 ## In progress or pending
 
-- FE-AM-09: AM-41 route hookup is implemented locally and is being published by Ammar's request. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
-- Before the authorized push, `origin/integration/Ammar` is at `6d63c70`; S03/S10 render real pages there, while the new S01/S02/S04/S05/S08/S09 routes are only in the local AM-41 working tree. S06/S07 remain placeholders.
+- FE-AM-09: AM-41 route hookup is on integration. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
+- Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. Advisor sending stays disabled until a safe gateway is agreed.
 - Scope decision AM-34: current feature work is desktop/tablet first (768px and wider). Mobile-only AppShell UI has been removed on this branch; mobile layouts, 320px/375px captures, and 200% zoom/reflow are reserved for AM-35, the final UI stage.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
@@ -76,12 +77,10 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## Next recommended order
 
-1. Publish the reviewed AM-41 route integration to `integration/Ammar` as
-   Ammar requested; continue to label AM-09 in progress.
-2. Complete the FastAPI planner-to-results journey and coordinate Mohammad's
+1. Complete the FastAPI planner-to-results journey and coordinate Mohammad's
    S06/S07 screens.
-3. Run integrated desktop/tablet keyboard, screen-reader, contrast, and zoom
+2. Run integrated desktop/tablet keyboard, screen-reader, contrast, and zoom
    review; keep mobile deferred to AM-35.
-4. Have Abdullah review and rerun the Arabic DeepSeek graph path, and have
+3. Have Abdullah review and rerun the Arabic DeepSeek graph path, and have
    Khaled/authorized reviewers close RG08 K-1 through K-4 evidence gates.
-5. Run the AM-10 release audit only after its product and evidence gates pass.
+4. Run the AM-10 release audit only after its product and evidence gates pass.

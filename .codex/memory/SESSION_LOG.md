@@ -174,3 +174,10 @@
 - Exact-head verification passed: frontend lint, typecheck, build, 40 unit tests, full Python suite (514), compileall, and diff check. `npm ci` found 0 vulnerabilities. GitHub had no registered workflow runs or status checks.
 - After Ammar's request, merged PR #20 to `integration/Ammar` as `6d63c7026f6e6b7224a9e463f7139a68e29537ed`; `main` was not changed. Then fast-forwarded the local integration branch from `2d49e11` to `6d63c70` while preserving the pre-existing dirty roadmap/design files.
 - Remaining: shared route wiring for Khaled and Abdullah is local/unpublished; Mohammad S06/S07, the FastAPI journey, integrated accessibility review, and AM-35 mobile remain open.
+
+## 2026-12-12 - AM-44 - Publish connected routes to Ammar integration
+
+- Ammar authorized publication of the reviewed connected-route and design changes. Refreshed `origin/integration/Ammar` at `6d63c70`; committed the 11-file change set as `9a85dde` and pushed it fast-forward to `origin/integration/Ammar`. Fast-forwarded local `integration/Ammar` to the same commit; `main` was not changed.
+- The change connects Khaled S01/S02/S08 and Abdullah S04/S05/S09 through Ammar's router and shell. S06/S07 remain placeholders; live Advisor sending remains disabled. The FE-AM-02 handoff and After-MVP Figma source handoff are recorded.
+- Verification: frontend lint/typecheck/build passed; 41 frontend tests passed; 514 Python tests passed; compileall and `git diff --check` passed. Build has a non-blocking 680.31 kB chunk warning. No GitHub Actions push run was returned.
+- Remaining: FastAPI planner-to-results, Mohammad's S06/S07, desktop/tablet keyboard/screen-reader/200% zoom review, Arabic live graph follow-up, and Khaled's RG08 evidence acceptance gates.
