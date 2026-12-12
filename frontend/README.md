@@ -27,6 +27,13 @@ npm run dev
 
 Open the URL printed by Vite. The application needs both processes. If the API
 is unavailable, catalog loading and checks show an error with a retry path.
+The shared header has desktop, compact and mobile navigation in English and
+Arabic. Planning and More are disclosure buttons; Course details remains a
+contextual route. Planner and Results are still preparation pages until
+Mohammad's feature screens are integrated. The navigation implementation plan,
+browser measurements and before/after captures are in
+`docs/frontend/TOP_NAVIGATION_REDESIGN.md` and
+`frontend/artifacts/screenshots/navigation/`.
 For Advisor questions, set `DEEPSEEK_API_KEY` in the process environment or a
 local root `.env`. Set `RG08_INDEX` to the exact evaluated index. Local course
 content retrieval also needs Ollama serving `qwen3:4b`. The Advisor can return
@@ -130,8 +137,9 @@ presentation decisions before relying on them.
   catalog. Do not invent translations in frontend screens.
 - S04 can use `@xyflow/react` for the interactive graph and `dagre` for layout;
   import `@xyflow/react/dist/style.css` in its feature entry. Keep a
-  keyboard-accessible list alternative. Current UI work targets desktop/tablet;
-  mobile layouts and navigation are deferred to the final UI stage.
+  keyboard-accessible list alternative. Shared mobile navigation and reflow
+  have browser coverage; native zoom and full feature-screen mobile acceptance
+  remain open.
 
 Do not change routes, API transport, global tokens, or shared app state without
 coordinating with Ammar. The shared route composition is in `src/app/App.tsx`;

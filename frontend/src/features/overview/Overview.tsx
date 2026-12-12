@@ -8,10 +8,14 @@ export function Overview() {
   const { locale, selection, catalog, catalogError, catalogLoading, reloadCatalog } = useAppState();
   const ar = locale === 'ar';
   const courses = catalog?.courses ?? [];
+  const advisoryNotice = catalog?.advisory_notice;
+  const displayedNotice = ar && advisoryNotice === 'Advisory only. This project-reviewed pilot catalog is not official registration policy and does not check seats or timetable fit.'
+    ? 'للإرشاد فقط. فهرس المشروع التجريبي المراجع ليس سياسة تسجيل رسمية، ولا يتحقق من توفر المقاعد أو ملاءمة الجدول.'
+    : advisoryNotice ?? (ar ? 'الفهرس الأكاديمي قيد التحميل.' : 'Loading the academic catalog.');
   return <div className={styles.page}>
     <div className={styles.breadcrumb}>{ar?'مساحة العمل':'WORKSPACE'} <span>/</span> {ar?'نظرة عامة':'OVERVIEW'}</div>
     <div className={styles.heading}><div><p className={styles.kicker}>{ar?'تخطيطك الأكاديمي':'ACADEMIC PLANNING'}</p><h1>{ar?'مساحة التخطيط':'Planning workspace'}</h1><p className={styles.intro}>{ar?'استكشف مقررات الخطة ثم اختر ما تريد مراجعته.':'Explore the study plan, then choose courses to review.'}</p></div><Link to="/workspace/tree"><Button>{ar?'استكشف شجرة المقررات':'Explore course tree'} <Icon name="arrow"/></Button></Link></div>
-    <div className={styles.notice}><Icon name="info"/><span>{catalog?.advisory_notice ?? (ar?'الفهرس الأكاديمي قيد التحميل.':'Loading the academic catalog.')}</span></div>
+    <div className={styles.notice}><Icon name="info"/><span>{displayedNotice}</span></div>
     <section className={styles.catalogPanel} aria-labelledby="catalog-title">
       <div className={styles.panelHeading}><div><p className={styles.kicker}>{ar?'فهرس الخطة':'STUDY PLAN CATALOG'}</p><h2 id="catalog-title">{ar?'المقررات المتاحة في الفهرس':'Courses in the catalog'}</h2><p>{ar?'الأسماء أدناه من الخطة التجريبية المراجعة للمشروع.':'Course records are loaded from the project-reviewed pilot catalog.'}</p></div><span className={styles.count}>{catalogLoading?'…':catalogError?'—':catalog?.catalog_count ?? 0}<small>{ar?'مقررًا':'courses'}</small></span></div>
       {catalogLoading&&<div className={styles.state} role="status">{ar?'جارٍ تحميل الفهرس…':'Loading the catalog…'}</div>}

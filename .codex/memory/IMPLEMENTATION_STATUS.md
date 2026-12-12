@@ -4,9 +4,10 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: local review branch `feat/ammar-pr21-review` was created from `integration/Ammar` at `159b723`; the working tree was clean before this documentation update.
-- `origin/integration/Ammar` and PR #21 head `feat/UI-and-documentation-Mohamed` both resolve to `159b723`; `origin/main` is `209a86f`.
-- PR #21 is an open 214-file promotion from that integration head to `main`. It has no review submissions, Actions runs, or status checks. It was reviewed under AM-47 and is **DO NOT MERGE YET** while AM-09/AM-10 and RG08 acceptance gates remain open.
+- Active checkout: `feat/ammar-top-navigation` from refreshed `origin/integration/Ammar` at `88a5f6c`.
+- `origin/integration/Ammar` resolves to `88a5f6c`; PR #21 head remains `159b723` and targets `main`; `origin/main` is `209a86f`.
+- Draft PR #22 proposes AM-49 from `feat/ammar-top-navigation` to `integration/Ammar`. It is not merged; native zoom and S06/S07 journey gates remain open.
+- PR #21 is still open from the older `159b723` head to `main`. Its AM-47 review is historical; refresh the diff and checks before any merge. AM-09/AM-10 and RG08 acceptance gates remain open.
 
 ## Completed and verified
 
@@ -35,13 +36,13 @@ Updated: 2026-12-12 (Asia/Amman)
 - Mohammad's agreement to Ammar's shared UI ownership was confirmed for AM-32.
   Khaled's S01/S02/S08 screens (PR #17) and Abdullah's S04/S05/S09 screens
   (PRs #19/#20) are merged. AM-41 connects those routes on `integration/Ammar`;
-  S08 remains safely unavailable until a gateway is agreed.
+  AM-45/46 later added the safe Advisor gateway.
 
 ## In progress or pending
 
 - FE-AM-09: route hookup and the Advisor API/gateway are on integration. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
 - Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. The Advisor gateway and API were published to `origin/integration/Ammar` as `1f8e6d1` under AM-46.
-- Scope decision AM-34: current feature work is desktop/tablet first (768px and wider). Mobile-only AppShell UI has been removed on this branch; mobile layouts, 320px/375px captures, and 200% zoom/reflow are reserved for AM-35, the final UI stage.
+- AM-49 adds a responsive mobile AppShell on its feature branch after Ammar's navigation-pack request. EN/AR browser reflow at 360/390/720px passed; native 200% zoom and complete mobile feature acceptance remain open.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
@@ -71,6 +72,8 @@ live graph acceptance, Khaled's RG08 acceptance (K-1/K-4 partial; K-2/K-3
 incomplete), and the AM-10 release audit.
 
 ## Latest verified checks
+
+- AM-49 feature branch: frontend lint/typecheck/build PASS, 49 frontend tests PASS, 519 Python tests PASS, compileall PASS; 82 headless Edge cases had zero overflow or interaction failures. Native zoom and screen-reader checks remain open.
 
 - Focused Core/special/interface/Agent suite: PASS — 122 tests.
 - `python -m pytest tests/test_web_api.py -q`: PASS — 7 tests on AM-32.

@@ -6,3 +6,17 @@
 .panelFooter{border-top:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:13px;color:var(--muted)}.panelFooter a{display:flex;align-items:center;gap:7px;color:var(--forest-700);font-weight:650;text-decoration:none}.state{padding:26px 0;color:var(--muted)}.error{margin:20px 0;padding:15px;border:1px solid #e5bcb7;background:#fff3f1;border-radius:7px;color:#742018}.error p{margin:6px 0 12px}.error button{border:0;background:none;color:#742018;text-decoration:underline;font-weight:650}
 .selectionPanel{padding:23px 29px}.selectionPanel h2{margin-bottom:12px}.empty{margin:0;color:var(--muted);font-size:14px}.selectionCounts{display:flex;gap:24px;color:#53675b;font-size:14px}.selectionLinks{display:flex;gap:19px;margin-top:18px}.selectionLinks a,.advisory a{color:var(--forest-700);font-weight:650;white-space:nowrap}.advisory{display:flex;align-items:center;gap:11px;border-inline-start:3px solid #95b59d;margin-top:25px;padding:8px 13px;color:#53675b;font-size:13px}.advisory svg{width:17px;height:17px;flex:none}.advisory a{margin-inline-start:auto}
 @media(max-width:1120px){.heading h1{font-size:34px}.catalogPanel,.selectionPanel{padding-inline:22px}.courseCopy>div{gap:10px}}
+@media(max-width:600px){
+  .breadcrumb{flex-wrap:wrap;margin-bottom:20px}
+  .heading{display:grid;gap:16px}
+  .heading h1{font-size:clamp(28px,8vw,34px)}
+  .heading a{justify-self:start;max-inline-size:100%}
+  .heading button{max-inline-size:100%;white-space:normal;text-align:start}
+  .catalogPanel,.selectionPanel{padding-inline:16px}
+  .panelHeading{gap:10px}
+  .panelHeading>div{min-inline-size:0}
+  .courseRow{gap:8px}
+  .courseCopy>div{flex-wrap:wrap;gap:6px 10px}
+  .panelFooter,.selectionLinks,.selectionCounts,.advisory{flex-wrap:wrap}
+  .selectionLinks a,.advisory a{white-space:normal}
+}
