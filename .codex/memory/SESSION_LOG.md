@@ -187,4 +187,10 @@
 - Created local `feat/ammar-advisor-api` from clean `integration/Ammar` at `1a9c100`. Added safe Advisor message/reset/readiness endpoints, a React gateway, and bounded in-memory conversations. Abdullah approved a narrow Arabic syllabus route in his Agent module.
 - Live English content returned a fixed review reply; live Arabic reached the RG08 pipeline and returned a safe review outcome. HTTP readiness and 61-course catalog succeeded. Candidate evidence stayed internal. RG08 release acceptance remains open.
 - A live negative final-semester turn initially misgrounded `yes`; fixed Agent English negation grounding and added an HTTP guard against positive conversational claims. Live rerun used `no` and Core returned `ineligible`.
-- Focused Python 112 passed; full Python 519 passed; frontend 42 passed; lint, typecheck, build, compileall, and diff check passed. No commit, push, or merge. Next: Abdullah review, S06/S07, and integrated UI checks.
+- Focused Python 112 passed; full Python 519 passed; frontend 42 passed; lint, typecheck, build, compileall, and diff check passed. The work was later published under AM-46. Next: Abdullah review, S06/S07, and integrated UI checks.
+
+## 2026-12-12 - AM-46 - Publish Advisor integration
+
+- Ammar authorized publication. Refreshed remote integration at `1a9c100`, found no open PR targeting it, and reviewed the 17-file staged change set. No secret, `.env`, dependency, contract, or Khaled-owned source/data edit was staged.
+- Re-ran Python pytest (519), frontend tests (42), lint, typecheck, build, compileall, and diff check: all passed. Committed `1f8e6d1` and pushed it fast-forward to `origin/integration/Ammar`. `main` remains unchanged.
+- Remaining: Abdullah review of the Agent diff and broader grounding, Khaled RG08 content gates, Mohammad S06/S07, and integrated browser accessibility checks.

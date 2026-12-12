@@ -40,7 +40,7 @@ Updated: 2026-12-12 (Asia/Amman)
 ## In progress or pending
 
 - FE-AM-09: AM-41 route hookup is on integration. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
-- Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. The Advisor gateway is implemented only on local `feat/ammar-advisor-api`; it is not yet on integration.
+- Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. The Advisor gateway and API were published to `origin/integration/Ammar` as `1f8e6d1` under AM-46.
 - Scope decision AM-34: current feature work is desktop/tablet first (768px and wider). Mobile-only AppShell UI has been removed on this branch; mobile layouts, 320px/375px captures, and 200% zoom/reflow are reserved for AM-35, the final UI stage.
 - Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
