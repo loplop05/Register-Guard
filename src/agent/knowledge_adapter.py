@@ -4,7 +4,8 @@ import re
 
 
 def query_course_content(
-    knowledge, course_id: str, question: str, language: str = "ar"
+    knowledge, course_id: str, question: str, language: str = "ar", *,
+    review_candidate=None,
 ) -> dict[str, str | None]:
     """Query an injected KnowledgeAPI for an already-resolved course ID."""
     english = isinstance(language, str) and language == "en"
@@ -54,6 +55,12 @@ def query_course_content(
             case "core_only":
                 return {"action": "delegate_core", "message": None}
             case "evidence_review_pending":
+                if review_candidate is not None:
+                    try:
+                        review_candidate(course_id, question, response)
+                    except Exception:
+                        # Internal preparation must not change the public fallback.
+                        pass
                 return {"action": "review_required", "message": unavailable["message"]}
             case "profile_only":
                 return {
