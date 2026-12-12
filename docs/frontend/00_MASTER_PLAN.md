@@ -30,7 +30,7 @@ Build a memorable, calm, accessible desktop/tablet academic planning web app. No
 - **Ammar:** shared architecture, design system, router, API client and local API adapter, S03 Overview, S10 About, integration.
 - **Khaled:** S01 Landing, S02 Tutorial, S08 Advisor.
 - **Abdullah:** S04 Course Tree, S05 Completed Courses, S09 Course Details.
-- **Mohammad:** S06 Planner, S07 Eligibility Results.
+- **Ammar:** S06 Planner and S07 Eligibility Results, taken over from Mohammad on 2026-12-13.
 
 This ownership applies only to frontend work. Python ownership is unchanged: Ammar owns contracts/Core/shared root configuration; Khaled owns Knowledge and academic data; Abdullah owns Agent; tests remain shared.
 
@@ -42,8 +42,8 @@ This ownership applies only to frontend work. Python ownership is unchanged: Amm
 | S03 | Planning Workspace / Overview | Orient to the reviewed catalog and next actions, not decorative metrics | Open tree, continue to planner, read scope | Ammar | Live project catalog API |
 | S04 | Course Tree | Explore curriculum groups and prerequisites, check completed course on nodes | Search, section filter, zoom, select node, mark completed, add desired | Abdullah | Live project catalog API |
 | S05 | Completed Courses | Explicit declaration of completed courses, sortable/searchable groups | Add/remove completed, undo, bulk select carefully | Abdullah | In-memory selection state |
-| S06 | Desired Courses / Planner | Assemble requested courses and optional academic facts | Add/remove, see selected, enter facts, run check | Mohammad | Shared EligibilityRequest + deterministic Core API |
-| S07 | Eligibility Results | Transparent four-status outcomes, rule scope, alternatives | Inspect reason/conditions, missing prereqs, back to plan, retry | Mohammad | Browser-safe deterministic Core response |
+| S06 | Desired Courses / Planner | Assemble requested courses and optional academic facts | Add/remove, see selected, enter facts, run check | Ammar | Shared EligibilityRequest + deterministic Core API |
+| S07 | Eligibility Results | Transparent four-status outcomes, rule scope, alternatives | Inspect reason/conditions, missing prereqs, back to plan, retry | Ammar | Browser-safe deterministic Core response |
 | S08 | Advisor / Help | Educational explanations and guidance, separate from core decisions | Ask, suggested question, retry, clear conversation | Khaled | Sanitized Agent gateway later |
 | S09 | Course Details | Course drawer from tree/search/results, avoid a page explosion | View dependency path, mark completed, add desired | Abdullah | Catalog facts only |
 | S10 | About & Limitations | State pilot coverage and constraints | Read methodology, return to workspace | Ammar | None |
@@ -96,7 +96,7 @@ Desktop >= 1200: left nav 224-248px, content max 1100-1200px, optional right 300
 Do not build mobile-only navigation, page variants, or mobile screenshots during the current feature and API integration stages. Complete the desktop/tablet screens, shared routing, FastAPI journey, and desktop/tablet keyboard/accessibility checks first. As the last UI stage, add the mobile layout and navigation, then verify 320px/375px widths and 200% zoom/reflow. The course-tree keyboard list alternative remains required now because it is an accessibility path, not a mobile-only feature.
 
 ## Component inventory
-Shared (Ammar): AppShell, Nav, Topbar, PageHeader, Button, Tag/StatusBadge, SearchField, EmptyState, ErrorState, LoadingSkeleton, ConfirmDialog, CourseCard, CourseID, Disclaimer, Toast, Stepper, accessible form primitives. Features: TreeNode, TreeLegend, CourseDetailsDrawer (Abdullah); CourseSelector, DesiredTray, ContextQuestions, EligibilityResultCard, MissingPrerequisiteList, AlternativeCard (Mohammad); TutorialPanel, AssistantLauncher, ChatBubble, PromptSuggestion (Khaled).
+Shared (Ammar): AppShell, Nav, Topbar, PageHeader, Button, Tag/StatusBadge, SearchField, EmptyState, ErrorState, LoadingSkeleton, ConfirmDialog, CourseCard, CourseID, Disclaimer, Toast, Stepper, accessible form primitives. Features: TreeNode, TreeLegend, CourseDetailsDrawer (Abdullah); CourseSelector, DesiredTray, ContextQuestions, EligibilityResultCard, MissingPrerequisiteList, AlternativeCard (Ammar); TutorialPanel, AssistantLauncher, ChatBubble, PromptSuggestion (Khaled).
 
 ## UI interaction states
 For each screen: initial, loaded, loading, empty, error, keyboard-only, tablet, Arabic RTL, English LTR; for S07: eligible/ineligible/already_completed/needs_review/mixed, stale response rejected, malformed response, no answer, unavailable backend. For S04: missing/ambiguous course, no results, many nodes, disconnected group. For S08: unavailable model, safe fallback, clarification, long text.
@@ -135,7 +135,7 @@ frontend/src/components/{layout,ui}/   # shared shell and primitives
 frontend/src/features/{overview,about}/ # Ammar's screens
 frontend/src/features/{landing,tutorial,advisor}/ # Khaled's screens
 frontend/src/features/{course-tree,completed,course-details}/ # Abdullah's screens
-frontend/src/features/{planner,eligibility}/ # Mohammad's screens
+frontend/src/features/{planner,results}/ # Ammar's screens
 frontend/src/lib/{contracts.ts,apiClient.ts} # browser-safe contract and transport
 frontend/src/styles/                   # shared CSS tokens and global styles
 src/api/                               # Ammar's local catalog/Core API adapter

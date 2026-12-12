@@ -20,7 +20,7 @@ const catalog: CatalogResponse = {
 };
 
 const result: BrowserAuditResult = {
-  checks: [],
+  checks: [{ course_id: '0420101', status: 'needs_review', reason: 'Rule review is pending.', missing_prerequisites: [], unmet_conditions: [] }],
   alternatives: [],
   advisory_notice: 'Advisory only.',
   data_source: 'project_reviewed_pilot',
