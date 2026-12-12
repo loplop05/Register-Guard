@@ -752,3 +752,66 @@ def test_ainvoke_keeps_event_loop_available_during_sync_knowledge_call(monkeypat
     assert waited == [True]
     assert result["course_operation_outcomes"][0]["reason_code"] == "limited_profile"
     assert advisor.calls == core_calls == []
+
+
+@pytest.mark.parametrize(("question", "language"), [
+    ("What topics does this course cover?", "en"),
+    ("شو مواضيع هالمادة؟", "ar"),
+])
+def test_selected_syllabus_context_is_current_turn_only(monkeypatch, question, language):
+    api = FakeKnowledgeAPI("evidence_review_pending")
+    fallback = candidate(
+        ("course_information", COURSE_ID),
+        syllabus=syllabus(question, COURSE_ID, language=language),
+    )
+    monkeypatch.setattr("src.agent.intake.get_llm", lambda: FakeModel([fallback]))
+    review_calls = []
+
+    def review(course_id, question, response):
+        review_calls.append((course_id, question))
+        assert response["evidence"][0]["quote"] == PRIVATE_TEXT
+        return {"answer_draft": PRIVATE_TEXT, "citations": [PRIVATE_TEXT]}
+
+    graph = workflow.build_advisor_graph(knowledge=api, review_candidate=review)
+    result = graph.invoke({**turn(question), "selected_course_id": COURSE_ID}, THREAD)
+    assert api.calls == [(COURSE_ID, question, language)]
+    assert review_calls == [(COURSE_ID, question)]
+    assert result["course_operation_outcomes"][0]["status"] == "blocked"
+    assert result["checks"] == result["retrieved_evidence"] == []
+    assert "selected_course_id" not in result
+    assert PRIVATE_TEXT not in repr(result)
+    assert PRIVATE_TEXT not in repr(graph.get_state(THREAD).values)
+
+    followup = graph.invoke(turn(question), THREAD)
+    assert followup["needs_clarification"]
+    assert len(api.calls) == 1
+
+
+@pytest.mark.parametrize(("selected", "question"), [
+    ("9999999", "What topics does this course cover?"),
+    (114150, "What topics does this course cover?"),
+    ("0114150", "Compare this course with 0142211."),
+    ("0114150", "Does this course cover topics and can I register?"),
+    ("0114150", "ما محتوى هذه المادة و0142211؟"),
+])
+def test_selected_context_fails_closed_for_unknown_or_ambiguous_reference(selected, question):
+    api = FakeKnowledgeAPI()
+    graph = workflow.build_advisor_graph(knowledge=api)
+    result = graph.invoke({**turn(question), "selected_course_id": selected}, THREAD)
+    assert result["needs_clarification"]
+    assert not result["checks"]
+    assert not api.calls
+
+
+def test_explicit_course_takes_precedence_and_review_hook_failure_is_safe():
+    api = FakeKnowledgeAPI("evidence_review_pending")
+
+    def review(*args):
+        raise RuntimeError(PRIVATE_TEXT)
+
+    graph = workflow.build_advisor_graph(knowledge=api, review_candidate=review)
+    question = "شو مواضيع مادة 0114150؟"
+    result = graph.invoke({**turn(question), "selected_course_id": "0142211"}, THREAD)
+    assert api.calls == [(COURSE_ID, question, "ar")]
+    assert result["course_operation_outcomes"][0]["reason_code"] == "review_required"
+    assert PRIVATE_TEXT not in repr(result)

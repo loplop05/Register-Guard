@@ -51,6 +51,7 @@ MAX_ADVISOR_GRAPH_STEPS = 30
 
 class _AdvisorGraphInput(AdvisorState, total=False):
     submitted_student_message_id: Annotated[str | None, EphemeralValue]
+    selected_course_id: Annotated[str | None, EphemeralValue]
 
 
 class _AdvisorGraphState(_AdvisorGraphInput, total=False):
@@ -131,12 +132,13 @@ def route_after_core(state: AdvisorState) -> str:
     return "advisor_fallback"
 
 
-def _answer_knowledge_content(state: AdvisorState, knowledge) -> dict[str, object]:
+def _answer_knowledge_content(state: AdvisorState, knowledge, review_candidate=None) -> dict[str, object]:
     """Finish a resolved syllabus request using only the safe adapter projection."""
     operation = state["resolved_course_operations"][0]
     query = operation["syllabus_query"]
     result = query_course_content(
-        knowledge, operation["canonical_course_id"], query["question"], query["language"]
+        knowledge, operation["canonical_course_id"], query["question"], query["language"],
+        review_candidate=review_candidate,
     )
     action = result["action"]
     answer = result["message"]
@@ -173,7 +175,7 @@ def _answer_knowledge_content(state: AdvisorState, knowledge) -> dict[str, objec
     return update
 
 
-def build_advisor_graph(*, checkpointer=None, knowledge=None):
+def build_advisor_graph(*, checkpointer=None, knowledge=None, review_candidate=None):
     """Compile the full Intake → Core → Advisor workflow."""
 
     builder = StateGraph(
@@ -184,7 +186,8 @@ def build_advisor_graph(*, checkpointer=None, knowledge=None):
     builder.add_node("understand_request", _understand_current_turn)
     builder.add_node("resolve_request", resolve_understood_request)
     builder.add_node(
-        "knowledge_content", lambda state: _answer_knowledge_content(state, knowledge)
+        "knowledge_content",
+        lambda state: _answer_knowledge_content(state, knowledge, review_candidate),
     )
     builder.add_node("catalog_operations", execute_catalog_operations)
     builder.add_node("intake_agent", call_intake_model)

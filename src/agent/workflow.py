@@ -21,9 +21,11 @@ def route_after_intake_extraction(state) -> str:
     return "stop"
 
 
-def build_advisor_graph(*, checkpointer=None, knowledge=None):
+def build_advisor_graph(*, checkpointer=None, knowledge=None, review_candidate=None):
     """Compatibility facade for the full Graph assembly."""
 
     from src.agent.graph import build_advisor_graph as _build_advisor_graph
 
-    return _build_advisor_graph(checkpointer=checkpointer, knowledge=knowledge)
+    return _build_advisor_graph(
+        checkpointer=checkpointer, knowledge=knowledge, review_candidate=review_candidate
+    )
