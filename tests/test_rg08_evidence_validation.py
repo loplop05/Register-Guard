@@ -5,12 +5,15 @@ import json
 from pathlib import Path
 
 import pymupdf
+import pytest
 
 from src.knowledge.rg08_evidence_validation import validate_evidence
 from src.knowledge.rg08_release_preparation import (
     claim_bundle_sha256,
     prepare_grounded_answer,
     project_citations,
+    source_projection_sha256,
+    verify_source_binding,
 )
 
 
@@ -185,3 +188,115 @@ def test_stale_release_or_unapproved_url_rejects_all_citations():
                      "section": "Course description", "public_url": "javascript:alert(1)"},
     })
     assert unsafe["status"] == "rejected" and not unsafe["citations"]
+
+
+@pytest.mark.parametrize("bad", [None, "x", 7, [], True, {}, {"unexpected": 1}])
+def test_mixed_claims_fail_closed_without_partial_hash(bad):
+    claims, approvals, digest = reviewed_bundle()
+    for bundle in ([bad], [*claims, bad]):
+        result = prepare_grounded_answer("1234567", bundle, approvals, digest)
+        assert result["status"] == "disabled"
+        assert result["claim_bundle_sha256"] is None
+        assert result["answer_draft"] == "" and result["citations"] == []
+        assert result["student_facing"] is False
+        assert project_citations("1234567", bundle, approvals, digest, {})["status"] == "rejected"
+
+
+@pytest.mark.parametrize("field,value", [
+    ("claim_id", []), ("claim_id", ""), ("claim_id", "   "),
+    ("text", object()), ("text", chr(0xD800)), ("course_id", "١٢٣٤٥٦٧"),
+    ("evidence", [None]), ("evidence", True), ("evidence", {}),
+    ("evidence_id", []), ("source_id", {}), ("source_id", ""), ("section_id", None),
+    ("page", True), ("page", 0), ("page", 2**53), ("quote", object()),
+])
+def test_invalid_claim_or_evidence_scalars(field, value):
+    claims, approvals, digest = reviewed_bundle()
+    target = claims[0] if field in claims[0] else claims[0]["evidence"][0]
+    target[field] = value
+    result = prepare_grounded_answer("1234567", claims, approvals, digest)
+    assert result["status"] == "disabled" and result["claim_bundle_sha256"] is None
+
+
+@pytest.mark.parametrize("record,field,value", [
+    ("academic_review", "claim_ids", [["claim-1"]]),
+    ("academic_review", "evidence_ids", "chunk-1"),
+    ("source_use", "source_ids", {"source-1": True}),
+    ("source_use", "index_sha256", "c" * 64),
+    ("release", "approved_at", "9999-01-01T00:00:00+00:00"),
+    ("release", "approved_at", "bad"),
+    ("release", "expires_at", "2099-01-01"),
+    ("release", "expires_at", "2000-01-01T00:00:00+00:00"),
+    ("release", "claim_bundle_sha256", "b" * 64),
+])
+def test_invalid_approval_scalar_or_scope(record, field, value):
+    claims, approvals, digest = reviewed_bundle()
+    approvals[record][field] = value
+    result = prepare_grounded_answer("1234567", claims, approvals, digest)
+    assert result["status"] == "disabled" and result["answer_draft"] == ""
+
+
+def test_duplicate_claim_id_is_rejected():
+    claims, approvals, digest = reviewed_bundle()
+    assert prepare_grounded_answer("1234567", claims * 2, approvals, digest)["claim_bundle_sha256"] is None
+
+
+def _display_record():
+    return {"approved": True, "source_id": "source-1", "display_title": "Reviewed syllabus",
+            "source_classification": "project adaptation", "document_version": "v1", "section": "Description"}
+
+
+@pytest.mark.parametrize("url", ["https://[broken", "https://@example.org", "https://example.org:bad",
+                                "https://example.org/a\\b", "https://example.org/a b", object()])
+def test_malformed_urls_reject_entire_projection(url):
+    claims, approvals, digest = reviewed_bundle()
+    source = {**_display_record(), "public_url": url}
+    assert project_citations("1234567", claims, approvals, digest, {"source-1": source})["citations"] == []
+
+
+def test_exact_source_projection_is_bound_to_all_three_approvals():
+    claims, approvals, digest = reviewed_bundle()
+    source = _display_record()
+    records = {"source-1": source}
+    preview = project_citations("1234567", claims, approvals, digest, records)["citations"]
+    assert len(preview) == 1
+    evidence = claims[0]["evidence"][0]
+    source["evidence_bindings"] = {evidence["evidence_id"]: {
+        "index_sha256": digest, "course_id": "1234567", "section_id": evidence["section_id"],
+        "active_project_page": evidence["page"], "excerpt": evidence["quote"],
+    }}
+    assert not project_citations("1234567", claims, approvals, digest, records)["citations"]
+    for record in approvals.values():
+        record["source_projection_sha256"] = source_projection_sha256(preview)
+    assert project_citations("1234567", claims, approvals, digest, records)["citations"] == preview
+    for field, bad in (("index_sha256", "c" * 64), ("course_id", "0123456"),
+                       ("section_id", "03"), ("active_project_page", True), ("excerpt", "Changed")):
+        locator = source["evidence_bindings"][evidence["evidence_id"]]
+        good = locator[field]
+        locator[field] = bad
+        assert not project_citations("1234567", claims, approvals, digest, records)["citations"]
+        locator[field] = good
+    source["document_version"] = "v2"
+    assert not project_citations("1234567", claims, approvals, digest, records)["citations"]
+    del source["evidence_bindings"]
+    assert not project_citations("1234567", claims, approvals, digest, records)["citations"]
+
+
+def test_source_binding_rechecks_exact_pdf_and_pinned_index(tmp_path):
+    course_id, _, index, chunk, quote = make_case(tmp_path)
+    raw_index = json.dumps(index).encode()
+    digest = hashlib.sha256(raw_index).hexdigest()
+    candidate = {**chunk, "quote": quote, "source_context": quote}
+    reviewed = {
+        "index_sha256": digest, "course_id": course_id, "chunk_id": chunk["chunk_id"],
+        "source_id": "source-1", "section_id": "02", "active_project_page": 1,
+        "excerpt": quote, "active_pdf_sha256": chunk["active_pdf_sha256"],
+        "source_class": chunk["source_class"],
+    }
+    result = verify_source_binding(tmp_path, raw_index, digest, candidate, reviewed)
+    assert result and result["source_id"] == "source-1"
+    assert result["evidence_binding"]["excerpt"] == quote
+    assert verify_source_binding(tmp_path, raw_index + b" ", digest, candidate, reviewed) is None
+    assert verify_source_binding(tmp_path, raw_index, digest, candidate,
+                                 {**reviewed, "active_pdf_sha256": "a" * 64}) is None
+    assert verify_source_binding(tmp_path, raw_index, digest, candidate,
+                                 {**reviewed, "source_id": chunk["chunk_id"]}) is None

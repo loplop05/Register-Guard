@@ -24,8 +24,21 @@ it('renders only an approved citation bundle with accessible source details', ()
   expect(screen.getByRole('heading', { name: 'Approved sources' })).toBeTruthy();
   expect(screen.getByText('Students compare classification methods.')).toBeTruthy();
   expect(screen.getByText(/1234567/)).toBeTruthy();
+  expect(screen.getByText(/Project document page/)).toBeTruthy();
   expect(screen.getByRole('link', { name: 'Open authorized source' }).getAttribute('href')).toBe('https://university.example/course');
   expect(container.querySelector('[dir="ltr"]')).toBeTruthy();
+});
+
+it('hides a whole bundle when a citation has a credential marker, private path, or cross-course ID', () => {
+  const citation = approved.citations[0];
+  const { rerender } = render(<ApprovedSources value={{ ...approved, citations: [
+    citation, { ...citation, url: 'https://@university.example/course' },
+  ] }}/>);
+  expect(screen.getByRole('status')).toBeTruthy();
+  rerender(<ApprovedSources value={{ ...approved, citations: [{ ...citation, excerpt: 'C:/private/source.pdf' }] }}/>);
+  expect(screen.getByRole('status')).toBeTruthy();
+  rerender(<ApprovedSources value={{ ...approved, citations: [{ ...citation, course_id: '7654321' }] }}/>);
+  expect(screen.getByRole('status')).toBeTruthy();
 });
 
 it('hides citations unless all release gates are true and the schema is exact', () => {

@@ -90,3 +90,7 @@ The live KnowledgeAPI smoke used the local Ollama model and the exact pinned ind
 ## AM-51 Task 03 source verification update
 
 The follow-up implementation and fresh RG08 corpus evaluation are recorded in [AM-51 Task 03 completion](AM51_RG08_TASK03_COMPLETION.md). It adds a full index-to-metadata/PDF verification workflow, exact active-page evidence checks, conservative claim assessment, gated grounded-answer/citation preparation, and an isolated S08 source-card component. The component is not mounted in production. Source authorization, independent title and claim review, and public release remain pending.
+
+### 2026-12-13 review update
+
+PR #25 incorporates the current integration branch with Curriculum Map V2, Abdullah's Agent preparation and Ammar's Planner/Results. The malformed bundle and roadmap findings are fixed. Catalog provenance is complete in the sidecar and matrix, with the shared projection pending Ammar and the UI owner. The [remediation record](AM51_RG08_TASK03_COMPLETION.md#2026-12-13--pr-25-review-remediation) contains source decisions, live runtime evidence and final tests.

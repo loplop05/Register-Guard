@@ -123,3 +123,59 @@ The sanitized baseline summary is [rg08_am51_evaluation_summary.json](../data/kn
 | Ammar | Review the existing catalog sidecar/API changes and proposed citation handoff; approve any shared response contract and Advisor mapping; update the Ammar-owned roadmap after review. |
 
 DeepSeek/LangGraph/Advisor/S08 success-path smoke is **NOT RUN** because the private runtime credential and approved citation contract are unavailable. The existing safe unavailable/review behavior remains. No merge was made. The After-MVP redesign was not started.
+
+## 2026-12-13 · PR #25 review remediation
+
+The feature branch incorporates integration commit `0760c613980e5630f09512e5d9f2cd58221e7d94` (PRs #24, #26, #27 and #28). The roadmap matches that integration commit. This handoff tracks Khaled's changes.
+
+| GitHub finding | Root cause and disposition | Verification or owner |
+| --- | --- | --- |
+| [Malformed claims](https://github.com/loplop05/Register-Guard/pull/25#discussion_r4900653047) | Fixed. Reproduced `AttributeError` with `[None]`. Release preparation now validates the whole bundle before computing a fingerprint or checking approval. Invalid or mixed bundles return a blank draft and no citations. Valid fingerprints keep their previous canonical serialization. | `rg08_release_preparation.py` and parameterized rejection/projection tests in `test_rg08_evidence_validation.py`. |
+| [Roadmap ownership](https://github.com/loplop05/Register-Guard/pull/25#discussion_r4900653050) | Fixed. The synchronization merge uses the complete integration-owned roadmap. | The file is byte-identical to the base version and absent from the PR diff. |
+| [English title provenance](https://github.com/loplop05/Register-Guard/pull/25#discussion_r4900653042) | Knowledge dataset verified. The sidecar and review matrix agree on all 61 canonical IDs, English labels and classifications. The matrix also stores Arabic titles, source identity/year, discrepancy notes and independent decision fields. Current loader and API carry only the English label. | Ammar and the UI owner must coordinate the additive projection below. The finding is open. |
+
+For the Catalog handoff, in `src/core/catalog.py` keep the validated sidecar classification paired with the English label and attach both in the same pass. In `src/contracts.py` add optional `name_en_classification` using the existing four-value vocabulary. In `src/api/schemas.py` add the nullable enum to `CourseRecord` and populate it in `src/api/app.py:get_catalog` only when the paired label is present. Extend `frontend/src/lib/contracts.ts` and coordinate the shared name display with the UI owner. English labels should visibly identify their provenance, or fall back to Arabic when the paired classification is absent. Even `project_reviewed_label` indicates project review. Acceptance should check all 61 ID/title/classification tuples, all four classes, an invalid/missing sidecar, Arabic fallback, leading zeros, and unchanged Core eligibility. The original eight-column catalog and the previously proposed shared-file changes remain intact.
+
+### Discrepancy decisions
+
+Checked the current bytes with the same pin and audited metadata at the synchronized base. The local active project PDF matches the evaluated index in every row. Field names below refer to the local metadata unless prefixed with “index”.
+
+| Course | Exact field discrepancy | Decision |
+| --- | --- | --- |
+| 0112110 | `pdf_sha256` and `project_adaptation.active_pdf_sha256` conflict with the active PDF. | Await owner-verified prior/replacement version and source identity. |
+| 0112120 | Same two recorded hash conflicts. | Await owner-verified prior/replacement version and source identity. |
+| 0112220 | Same two recorded hash conflicts. | Await owner-verified prior/replacement version and source identity. |
+| 0125130 | Same two recorded hash conflicts. | Await owner-verified prior/replacement version and source identity. |
+| 0125220 | Same two recorded hash conflicts. | Await owner-verified prior/replacement version and canonical course/scope decision. |
+| 0142492 | Same two recorded hash conflicts. | Await owner-verified version and limited-profile scope decision. |
+| 0112212 | Both active hash fields absent. | Await original version record and resolve original-course mismatch. |
+| 0112313 | Both active hash fields absent. | Await original version record and resolve original-course mismatch. |
+| 0142210 | Both active hash fields absent. | Await original version record and authorized section scope. |
+| 0142211 | Both active hash fields absent. | Await original version record and authorized section scope. |
+| 0420134 | Evaluated index `metadata_sha256` differs from normalized current metadata. Both active PDF fields match. | Await the exact evaluated metadata bytes or an approved superseding version record, with a separate candidate index if authorized. |
+
+The existing archive and Git investigation covers each conflicting or incomplete version. The synchronized tree supplies no new source artifacts. The technical conflicts remain recorded without replacing fingerprints or substituting a newer study plan. Before and after, the audit reports 61 matching active PDFs, 486 matching active pages and texts, 133 technically accepted chunks, and 353 blocked chunks. Metadata hash status remains 51 matches, six conflicts and four incomplete records. Academic identity, section authorization and redistribution require an authorized owner decision. There are zero verified original-source page mappings.
+
+### Owner review records and Agent handoff
+
+Use the 61-row matrix for title decisions and the source integrity summary plus the table above for version and scope decisions. An independent reviewer should verify course identity, source year, cited page and exact excerpt, judge each claim against the full question, and record a result from an independently authored Arabic/English evaluation. The rights owner should decide excerpt display and public redistribution separately for the exact version. The release owner should record the release scope and expiry. All decisions remain pending.
+
+The private mapping starts with an owner-assigned source ID and a reviewed row containing `course_id`, `chunk_id`, `source_id`, `index_sha256`, `active_pdf_sha256`, `source_class`, `section_id`, `active_project_page` and `excerpt`. Use `verify_source_binding` with the actual index bytes and candidate to recheck the PDF, quote and locator. Pass the resulting chunk-to-source ID to Abdullah's `source_id_by_chunk`. Attach the returned binding under `source_records[source_id]["evidence_bindings"][chunk_id]`. The display record supplies the approved title, classification, document version, section label and optional authorized HTTPS link. Page labels refer to the active project document.
+
+For each of `academic_review`, `source_use` and `release`, collect `reviewer_id`, `decision_id`, timezone-aware `approved_at` and `expires_at`, `approved`, `index_sha256` and `source_projection_sha256`. The academic and release records also require their respective reviewer roles, the canonical `claim_bundle_sha256`, `claim_ids` and `evidence_ids`. The rights record requires `source_ids` and an explicit `public_redistribution` decision. Fingerprint the ordered allowlisted reviewer display records with `source_projection_sha256`, then record the digest only for the exact version each owner approves. Projection rejects wrong section/page/excerpt, stale or mixed bindings, changed display versions or links, and missing scoped approval. The preexisting internal-only projection remains compatible with the merged Agent fixtures. A real release must require the bound route. No production records are populated.
+
+The S08 component expects the proposed `approved_sources` object with `status: "approved"`, course ID, all three gate booleans and 1–10 citations. It checks all citation course IDs, text, pages and links. React renders excerpts as text in Arabic RTL or English LTR. Ammar owns the shared gateway and mounting decision. The proposed request still uses `message`, `conversation_id` and an optional `course_context: {course_id}` that maps to Abdullah's ephemeral hint. The current public schema rejects that field.
+
+### Runtime evidence
+
+Ammar's review initially recorded bilingual `generation_unavailable` and zero evidence with a valid pin and DeepSeek configured. His [follow-up smoke](https://github.com/loplop05/Register-Guard/pull/25#issuecomment-7659951969) identified stopped Ollama. After starting it, both calls produced three pending evidence items, HTTP remained fixed `200/review`, and public `course_context` returned 422. The direct Agent hint reached KnowledgeAPI.
+
+This synchronized worktree used Python 3.11.15, the evaluated index and selector bytes, E5 model load, and real loopback Ollama with `qwen3:4b`. Arabic yielded three pending items in 5.22 s. English first returned unavailable after 87.55 s, then two English requests yielded three pending items each in 40.12 s and 4.81 s. The initial local failure did not recur under diagnostic capture, so its cause is undetermined. Sourdough and cross-course questions returned no evidence. Both eligibility probes returned `core_only`, and the limited profile returned `profile_only`. A process-local closed loopback port produced `generation_unavailable` and zero evidence. No answers or references left the public review boundary. This work exercised local KnowledgeAPI and merged Agent tests. The successful real DeepSeek/Advisor path belongs to Ammar's separate smoke above.
+
+To reproduce, use the runtime checklist in the [RG08 API handoff](../data/knowledge/RG08_API_HANDOFF.md). Check the index and selector first, then confirm Ollama's local model list and embedding load. Compare a supported Arabic/English query, a Core question and a limited profile. For a persistent generation failure, record HTTP status, elapsed time, completion reason and exception class from the local generator. Keep prompt, response body and evidence out of shared logs. Use the exact evaluated selector and index.
+
+### Verification on the synchronized tree
+
+Python 3.11 `python -m pytest -q` passed 601 tests with no failures or skips. That includes the merged Agent's real preparation and publication test modules, Core, Catalog API, Knowledge and semantic regressions. The first full run caught two incorrect test inputs that used the fixture's actual index digest as the supposed wrong digest. After correcting those inputs, the full suite passed.
+
+Frontend `npm run test:unit` passed 69 tests. `npm run typecheck`, `npm run lint`, `npm run build`, Python compileall and pip check passed. Vite reported a nonblocking minified chunk size advisory (721.91 kB). The 61 label tuples agree across the two review artifacts and the existing Catalog integration test exercises complete coverage. The Catalog provenance projection and academic release remain open.
