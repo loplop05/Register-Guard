@@ -56,7 +56,9 @@ describe('shared application foundation', () => {
   it('connects the course tree, completed courses, and course details through shared state', async () => {
     renderAt('/workspace/tree');
     expect(await screen.findByRole('heading', { name: 'Course tree' })).toBeTruthy();
-    fireEvent.click(await screen.findByRole('option', { name: /0420101/ }));
+    const search = screen.getByRole('textbox', { name: 'Search all courses' });
+    fireEvent.change(search, { target: { value: '0420101' } });
+    fireEvent.keyDown(search, { key: 'Enter' });
     fireEvent.click(screen.getByRole('button', { name: 'Mark completed' }));
 
     fireEvent.click(screen.getByRole('button', { name: 'Planning' }));

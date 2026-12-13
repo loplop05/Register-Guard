@@ -656,6 +656,12 @@ def _syllabus_clarification_question(
     ):
         return "اذكر اسم المادة أو رمزها وسؤال المحتوى بنفس الرسالة."
 
+    if (
+        _selected_syllabus_language(syllabus.question) == syllabus.language
+        and state.get("selected_course_id") == syllabus.course_reference
+    ):
+        return None
+
     # Course names may themselves contain words such as "and".
     reference = re.compile(
         rf"(?<!\w){re.escape(syllabus.course_reference)}(?!\w)", re.IGNORECASE
@@ -686,6 +692,43 @@ _EXPLICIT_ARABIC_SYLLABUS = re.compile(
     r"(?:مادة|مساق)\s+([0-9]{7})\s*[؟?]?$"
 )
 
+_SELECTED_COURSE = re.compile(
+    r"\bthis\s+course\b|(?<!\w)(?:هذا\s+(?:المقرر|المساق)|هذه\s+المادة|هالمادة)(?!\w)",
+    re.IGNORECASE,
+)
+_SELECTED_SYLLABUS = {
+    "en": re.compile(
+        r"(?:what topics does this course cover|what is (?:the content|the syllabus) of this course)",
+        re.IGNORECASE,
+    ),
+    "ar": re.compile(
+        r"(?:شو|ما|ايش|إيش)\s+(?:هي\s+)?(?:مواضيع|محتوى)\s+"
+        r"(?:هذا\s+(?:المقرر|المساق)|هذه\s+المادة|هالمادة)"
+    ),
+}
+
+
+def _selected_syllabus_language(text: str) -> Literal["en", "ar"] | None:
+    text = text.rstrip(" \t?؟")
+    if _SELECTED_SYLLABUS["en"].fullmatch(text):
+        return "en"
+    if _SELECTED_SYLLABUS["ar"].fullmatch(text):
+        return "ar"
+    return None
+
+
+def _standalone_syllabus(text: str, course_id: str, language: Literal["ar", "en"]):
+    return RequestUnderstanding(
+        relation_suggestion="new_request",
+        scope="in_scope",
+        requested_operations=[
+            RequestedCourseOperation(operation="course_information", course_reference=course_id)
+        ],
+        syllabus_request=SyllabusRequest(
+            question=text, course_reference=course_id, language=language, scope="standalone"
+        ),
+    )
+
 
 def _literal_arabic_syllabus_request(text: str) -> RequestUnderstanding | None:
     """Route one unambiguous syllabus form without model classification drift.
@@ -696,22 +739,7 @@ def _literal_arabic_syllabus_request(text: str) -> RequestUnderstanding | None:
     match = _EXPLICIT_ARABIC_SYLLABUS.fullmatch(text)
     if match is None:
         return None
-    course_reference = match.group(1)
-    return RequestUnderstanding(
-        relation_suggestion="new_request",
-        scope="in_scope",
-        requested_operations=[
-            RequestedCourseOperation(
-                operation="course_information", course_reference=course_reference
-            )
-        ],
-        syllabus_request=SyllabusRequest(
-            question=text,
-            course_reference=course_reference,
-            language="ar",
-            scope="standalone",
-        ),
-    )
+    return _standalone_syllabus(text, match.group(1), "ar")
 
 
 def understand_student_request(state: object) -> dict[str, object]:
@@ -726,7 +754,32 @@ def understand_student_request(state: object) -> dict[str, object]:
 
         latest_text = _latest_student_text(state)
         state_mapping = state if isinstance(state, dict) else {}
-        candidate = _literal_arabic_syllabus_request(latest_text)
+        selected = state_mapping.get("selected_course_id")
+        contextual_course = None
+        if selected is not None and _SELECTED_COURSE.search(latest_text):
+            from src.core.catalog import load_catalog
+
+            language = _selected_syllabus_language(latest_text)
+            if (
+                language is None or not isinstance(selected, str)
+                or not re.fullmatch(r"[0-9]{7}", selected)
+                or selected not in load_catalog()[0]
+            ):
+                return {
+                    **_reset_request_results(state_mapping),
+                    **_clarify_course_operations([], (
+                        "Which single course do you mean? Please include its name or ID."
+                        if latest_text.isascii()
+                        else "أي مادة تقصد؟ اذكر اسم أو رمز مادة واحدة."
+                    )),
+                    "request_understanding_candidate": None,
+                    "requested_course_operations": [],
+                    "active_request_messages": [],
+                }
+            contextual_course = selected
+            candidate = _standalone_syllabus(latest_text, selected, language)
+        else:
+            candidate = _literal_arabic_syllabus_request(latest_text)
         if candidate is None:
             candidate = call_request_understanding_model(
                 latest_text,
@@ -852,6 +905,9 @@ def understand_student_request(state: object) -> dict[str, object]:
             ],
             "request_understanding_candidate": candidate.model_dump(mode="json"),
         })
+        if contextual_course is not None:
+            # Carry the validated reference through only the next graph step.
+            update["selected_course_id"] = contextual_course
         return update
     except RequestUnderstandingError as exc:
         state_mapping = state if isinstance(state, dict) else {}

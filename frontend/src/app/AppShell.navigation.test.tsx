@@ -98,7 +98,7 @@ describe('shared navigation', () => {
     expect(document.documentElement.lang).toBe('ar');
     expect(screen.getByRole('button', { name: 'التخطيط' }).getAttribute('aria-expanded')).toBe('false');
     expect(screen.getByRole('button', { name: 'التخطيط' }).className).toContain('active');
-    expect(screen.getByRole('heading', { name: 'مخطط الفصل' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'مخطط المقررات' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'التخطيط' }));
     expect(screen.getByRole('link', { name: 'مخطط الفصل' }).getAttribute('aria-current')).toBe('page');
   });

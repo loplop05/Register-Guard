@@ -7,8 +7,9 @@ import { CourseDetailsPage } from '../features/course-details/CourseDetails';
 import { CourseTreePage } from '../features/course-tree/CourseTree';
 import { Landing } from '../features/landing/Landing';
 import { Overview } from '../features/overview/Overview';
+import { PlannerPage } from '../features/planner/Planner';
+import { ResultsPage } from '../features/results/Results';
 import { Tutorial } from '../features/tutorial/Tutorial';
-import { ScreenPlaceholder } from './router/ScreenPlaceholder';
 import { createAdvisorGateway } from '../lib/advisorGateway';
 
 const advisorGateway = createAdvisorGateway();
@@ -20,8 +21,8 @@ export function App() {
     <Route path="/workspace" element={<Overview/>}/>
     <Route path="/workspace/tree" element={<CourseTreePage/>}/>
     <Route path="/workspace/completed" element={<CompletedCoursesPage/>}/>
-    <Route path="/workspace/planner" element={<ScreenPlaceholder path="/workspace/planner"/>}/>
-    <Route path="/workspace/results" element={<ScreenPlaceholder path="/workspace/results"/>}/>
+    <Route path="/workspace/planner" element={<PlannerPage/>}/>
+    <Route path="/workspace/results" element={<ResultsPage/>}/>
     <Route path="/workspace/advisor" element={<Advisor gateway={advisorGateway}/>}/>
     <Route path="/workspace/course/:courseId" element={<CourseDetailsPage/>}/>
     <Route path="/about" element={<About/>}/>
