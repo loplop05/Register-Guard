@@ -176,7 +176,8 @@
 .coreConditions ul{margin:0;padding-inline-start:16px}
 .coreConditions li,.coreConditions p{margin:0;color:#536257;font-size:9px;line-height:1.4}
 .advisorHandoff{grid-column:3}
-.advisorHandoff button{align-self:flex-start;min-height:26px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:#eef1ee;color:#69756c;font-size:9px}
+.advisorHandoff a{align-self:flex-start;min-height:26px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:#eef1ee;color:var(--forest-700);font-size:9px;text-decoration:none}
+.advisorHandoff a:focus-visible{outline:2px solid var(--forest-700);outline-offset:2px}
 .tile:focus-within{outline:2px solid #6b9674;outline-offset:1px}
 .tileSelect:focus-visible,.completeControl input:focus-visible,.desiredControl:focus-visible,.treeHeader button:focus-visible,.filterChip:focus-visible,.plannerLink:focus-visible{outline:2px solid var(--forest-700);outline-offset:2px}
 .tileActions{min-height:24px}
