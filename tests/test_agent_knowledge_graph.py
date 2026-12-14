@@ -117,6 +117,94 @@ def test_explicit_arabic_syllabus_code_reaches_knowledge_without_model_drift(mon
     assert result["checks"] == result["retrieved_evidence"] == []
 
 
+@pytest.mark.parametrize("question", [
+    "Does course 0114150 cover intellectual property and professional ethics?",
+    "What topics does course 0114150 cover?",
+    "Which sourdough baking temperatures does course 0114150 teach?",
+])
+def test_explicit_english_content_routes_to_knowledge_without_model_drift(monkeypatch, question):
+    from src.api.advisor_runtime import _reply
+
+    api = FakeKnowledgeAPI("evidence_review_pending")
+    monkeypatch.setattr(
+        "src.agent.intake.get_llm",
+        lambda: (_ for _ in ()).throw(AssertionError("Model classification was unnecessary")),
+    )
+    graph = workflow.build_advisor_graph(knowledge=api)
+
+    result = graph.invoke(turn(question), THREAD)
+
+    assert api.calls == [(COURSE_ID, question, "en")]
+    assert result["course_operation_outcomes"][0]["reason_code"] == "review_required"
+    assert _reply(result, question)[0] == "review"
+    assert result["checks"] == result["retrieved_evidence"] == []
+
+
+@pytest.mark.parametrize("question", [
+    "What topics does this course cover?",
+    "شو مواضيع هالمادة؟",
+    "وما محتوى تلك المادة؟",
+])
+def test_unbound_content_reference_clarifies_without_knowledge_or_model(monkeypatch, question):
+    from src.api.advisor_runtime import _reply
+
+    api = FakeKnowledgeAPI()
+    monkeypatch.setattr(
+        "src.agent.intake.get_llm",
+        lambda: (_ for _ in ()).throw(AssertionError("Model must not guess the course")),
+    )
+    graph = workflow.build_advisor_graph(knowledge=api)
+
+    result = graph.invoke(turn(question), THREAD)
+
+    assert result["needs_clarification"] is True
+    assert result["resolved_course_operations"] == []
+    assert api.calls == []
+    assert _reply(result, question)[0] == "clarification"
+
+
+def test_explicit_followup_and_new_conversation_are_independently_scoped(monkeypatch):
+    api = FakeKnowledgeAPI("evidence_review_pending", "evidence_review_pending", "evidence_review_pending")
+    monkeypatch.setattr(
+        "src.agent.intake.get_llm",
+        lambda: (_ for _ in ()).throw(AssertionError("Model classification was unnecessary")),
+    )
+    graph = workflow.build_advisor_graph(knowledge=api, checkpointer=InMemorySaver())
+    first_question = "Does course 0114150 cover intellectual property and professional ethics?"
+    second_question = "What topics does course 0114150 cover?"
+    selected_question = "What topics does this course cover?"
+    other = {"configurable": {"thread_id": "separate-acceptance-conversation"}}
+
+    first = graph.invoke(turn(first_question), THREAD)
+    second = graph.invoke(turn(second_question), THREAD)
+    contextual = graph.invoke({**turn(selected_question), "selected_course_id": COURSE_ID}, other)
+    isolated = graph.invoke(turn(selected_question), {"configurable": {"thread_id": "third-conversation"}})
+
+    assert [item[0] for item in api.calls] == [COURSE_ID] * 3
+    assert [item[1] for item in api.calls] == [first_question, second_question, selected_question]
+    assert all(result["course_operation_outcomes"][0]["status"] == "blocked"
+               for result in (first, second, contextual))
+    assert isolated["needs_clarification"] is True
+    assert len(api.calls) == 3
+
+
+def test_selected_arabic_content_hint_expires_on_same_conversation(monkeypatch):
+    api = FakeKnowledgeAPI("evidence_review_pending")
+    monkeypatch.setattr(
+        "src.agent.intake.get_llm",
+        lambda: (_ for _ in ()).throw(AssertionError("Model must not supply stale context")),
+    )
+    graph = workflow.build_advisor_graph(knowledge=api, checkpointer=InMemorySaver())
+    question = "شو مواضيع هالمادة؟"
+
+    first = graph.invoke({**turn(question), "selected_course_id": COURSE_ID}, THREAD)
+    followup = graph.invoke(turn(question), THREAD)
+
+    assert first["course_operation_outcomes"][0]["status"] == "blocked"
+    assert followup["needs_clarification"] is True
+    assert api.calls == [(COURSE_ID, question, "ar")]
+
+
 def test_final_semester_negation_is_grounded_before_core():
     assert _explicit_tri_state("This is not my final semester.", "final_semester") == "no"
     assert _explicit_tri_state("I am not sure if this is my final semester.", "final_semester") == "unknown"
