@@ -283,6 +283,7 @@
   CourseTree selector is stale. Its overflow matrix passed; a current-DOM live
   synthetic planner-to-results flow passed separately. Do not report the old
   harness's interaction suite as fully passing.
-- Committed and merged locally into `integration/Ammar` after syncing with
-  `33946ab`; no push or PR was made. AM-35 accessibility/zoom, AM-58 citation,
+- Feature commit `d93d663` was synced with `origin/integration/Ammar` at
+  `33946ab`; the local Integration branch was fast-forwarded to merge commit
+  `25588da`. No push or PR was made. AM-35 accessibility/zoom, AM-58 citation,
   and AM-60 acceptance evidence/release gates remain separate and open.
