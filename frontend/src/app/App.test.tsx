@@ -55,7 +55,7 @@ describe('shared application foundation', () => {
 
   it('renders Khaled public screens in the public shell', () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { name: 'Your next semester starts with a clearer plan.' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Your next semester, without the guesswork.' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'Public navigation' })).toBeTruthy();
     expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).toBeNull();
 

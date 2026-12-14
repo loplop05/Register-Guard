@@ -262,3 +262,27 @@
 - Pushed commit `c06d049` to existing `integration/Ammar`, no new branch or
   Desktop folder. Frontend tests: 73 passed; lint, typecheck, build, and diff
   check passed. Build reported the existing large-chunk warning.
+
+## 2026-12-15 — AM-63 — Implement the animated Landing page and interactive guide
+
+- Started `feat/ammar-animated-landing-user-guide` from `integration/Ammar` at
+  `0a38a8a`. Refreshed `origin/integration/Ammar` to `33946ab`, seven commits
+  ahead. The changes were limited to the roadmap and Abdullah's three
+  CourseTree files; no Landing, Tutorial, shell, or app-test source overlapped.
+  PR #31 had already merged at `a1f24b5`.
+- Implemented the bilingual S01 Landing and six-step S02 guide, with local-only
+  guide interactions, reduced-motion support, responsive layouts, tests, and
+  EN/AR screenshots. Fixed a measured 320px Arabic header overflow. No other
+  feature ownership, API, Core, or academic data changed.
+- Verification: focused tests 12 passed; frontend 83 passed across 13 files;
+  lint, typecheck, production build, Python 613 passed, and `git diff --check`
+  passed. Custom Edge QA measured 28 EN/AR viewports from 320–1920px with zero
+  overflow and verified keyboard focus, progression, reset, skip, finish,
+  reduced motion, and that guide practice made no eligibility/Advisor calls.
+- The older navigation QA script has one shared-state failure because its
+  CourseTree selector is stale. Its overflow matrix passed; a current-DOM live
+  synthetic planner-to-results flow passed separately. Do not report the old
+  harness's interaction suite as fully passing.
+- Committed and merged locally into `integration/Ammar` after syncing with
+  `33946ab`; no push or PR was made. AM-35 accessibility/zoom, AM-58 citation,
+  and AM-60 acceptance evidence/release gates remain separate and open.

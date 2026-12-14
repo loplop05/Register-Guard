@@ -2,40 +2,173 @@ import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppState } from '../../app/state/useAppState';
 import { Button } from '../../components/ui/Button';
+import { Icon } from '../../components/ui/Icon';
 import styles from './Tutorial.module.css';
 
-type Step = [string, string, string[]];
-type TutorialCopy = { title: string; intro: string; step: string; of: string; back: string; next: string; finish: string; skip: string; restart: string; done: string; continue: string; example: string; help: string; steps: Step[] };
-const copy: Record<'en' | 'ar', TutorialCopy> = {
-  en: { title: 'Learn to plan your semester', intro: 'An optional four-step guide. Your actual course selections will not change.', step: 'Step', of: 'of', back: 'Back', next: 'Next', finish: 'Finish', skip: 'Skip tutorial', restart: 'Restart tutorial', done: 'You are ready to start planning.', continue: 'Continue to workspace', example: 'Instructional example — not an eligibility result', help: 'Help & limitations', steps: [ ['Explore the course tree', 'Follow the course connections to understand how your study plan is organized.', ['Study plan', 'Course connections', 'Course details']], ['Mark completed courses', 'Select only courses you have successfully completed. You can change your choices later.', ['Completed course', 'Select completed', 'Review selection']], ['Choose desired courses', 'Add the courses you want to study next. Selection is not registration or eligibility.', ['Desired course', 'Add to planner', 'Review choices']], ['Review your results', 'Run the eligibility check in the planner and read the reasons and missing requirements.', ['Run check', 'Read reasons', 'Refine your plan']] ] },
-  ar: { title: 'تعلّم التخطيط لفصلك الدراسي', intro: 'دليل اختياري من أربع خطوات. لن تتغير اختيارات مقرراتك الفعلية.', step: 'الخطوة', of: 'من', back: 'السابق', next: 'التالي', finish: 'إنهاء', skip: 'تخطي الدليل', restart: 'إعادة الدليل', done: 'أنت جاهز لبدء التخطيط.', continue: 'انتقل إلى مساحة العمل', example: 'مثال تعليمي — ليس نتيجة أهلية', help: 'المساعدة وحدود الأداة', steps: [ ['استكشف شجرة المقررات', 'تابع الروابط بين المقررات لفهم تنظيم خطتك الدراسية.', ['الخطة الدراسية', 'روابط المقررات', 'تفاصيل المقرر']], ['حدد المقررات المكتملة', 'اختر المقررات التي أنهيتها بنجاح فقط. يمكنك تعديل اختياراتك لاحقًا.', ['مقرر مكتمل', 'تحديد المكتمل', 'مراجعة الاختيارات']], ['اختر المقررات المطلوبة', 'أضف المقررات التي ترغب بدراستها لاحقًا. الاختيار لا يعني الأهلية أو التسجيل.', ['مقرر مطلوب', 'إضافة للمخطط', 'مراجعة الاختيارات']], ['راجع النتائج', 'نفّذ فحص الأهلية في المخطط واقرأ الأسباب والمتطلبات الناقصة.', ['تنفيذ الفحص', 'قراءة الأسباب', 'تعديل الخطة']] ] },
+type TutorialStep = {
+  title: string;
+  description: string;
+  href: string;
+  link: string;
+  practice: string[];
+  note?: string;
 };
 
-// Only tutorial progress is retained while this module is loaded; never student selections.
-let progress = { index: 0, finished: false };
+type TutorialCopy = {
+  title: string;
+  intro: string;
+  progress: string;
+  step: string;
+  of: string;
+  back: string;
+  next: string;
+  finish: string;
+  skip: string;
+  restart: string;
+  done: string;
+  doneDetail: string;
+  continue: string;
+  example: string;
+  practiceHint: string;
+  practiceFeedback: string;
+  help: string;
+  steps: TutorialStep[];
+};
+
+const copy: Record<'en' | 'ar', TutorialCopy> = {
+  en: {
+    title: 'Learn to plan your semester',
+    intro: 'A short, optional guide to the RegisterGuard workspace. Your academic selections stay as they are.',
+    progress: 'Tutorial progress',
+    step: 'Step',
+    of: 'of',
+    back: 'Back',
+    next: 'Next',
+    finish: 'Finish tutorial',
+    skip: 'Skip to workspace',
+    restart: 'Restart tutorial',
+    done: 'You are ready to start planning.',
+    doneDetail: 'Your tutorial choices were only practice. Open the workspace whenever you are ready.',
+    continue: 'Open workspace',
+    example: 'Practice preview · not student data or an eligibility result',
+    practiceHint: 'Select a tile to highlight it. This practice does not change your plan or send a request.',
+    practiceFeedback: 'Practice item highlighted. Your workspace selections are unchanged.',
+    help: 'Help and limitations',
+    steps: [
+      { title: 'Explore the course tree', description: 'Browse the supported study plan and follow reviewed prerequisite relationships to understand how courses connect.', href: '/workspace/tree', link: 'Open the course tree', practice: ['Curriculum overview', 'Course details', 'Prerequisite path'] },
+      { title: 'Mark completed courses', description: 'In the workspace, mark only the courses you have successfully completed. You can review and change these choices later.', href: '/workspace/completed', link: 'Open completed courses', practice: ['Completed course', 'Review selections', 'Change a selection'] },
+      { title: 'Build a semester plan', description: 'Add courses you want to consider for a future semester. Choosing a course is not an eligibility decision or university registration.', href: '/workspace/planner', link: 'Open the semester planner', practice: ['Course to consider', 'Review plan', 'Academic context'] },
+      { title: 'Run and understand the check', description: 'Request an eligibility check from the planner. Read the Core status and its reasons; the browser and Advisor do not decide eligibility.', href: '/workspace/planner', link: 'Open the planner', practice: ['Run the Core check', 'Read the reason', 'Review requirements'] },
+      { title: 'Understand the AI Advisor', description: 'The Advisor is a separate explanation tool. It can explain supported information when approved, but it cannot override Core results.', href: '/workspace/advisor', link: 'View the Advisor area', practice: ['Ask for an explanation', 'Check approved information', 'Compare with the Core result'], note: 'Advisor messaging is unavailable until its content release is approved.' },
+      { title: 'Finish and enter the workspace', description: 'You can return to this guide whenever you need it. Your real course choices are made in the workspace and remain under your control.', href: '/workspace', link: 'Preview the workspace link', practice: ['Explore when ready', 'Return to this guide', 'Read scope and limitations'] },
+    ],
+  },
+  ar: {
+    title: 'تعلّم التخطيط لفصلك الدراسي',
+    intro: 'دليل قصير واختياري للتعرّف إلى مساحة عمل RegisterGuard. تبقى اختياراتك الأكاديمية كما هي.',
+    progress: 'تقدّم الدليل',
+    step: 'الخطوة',
+    of: 'من',
+    back: 'السابق',
+    next: 'التالي',
+    finish: 'إنهاء الدليل',
+    skip: 'تخطّي إلى مساحة العمل',
+    restart: 'إعادة الدليل',
+    done: 'أنت مستعد لبدء التخطيط.',
+    doneDetail: 'كانت اختياراتك في الدليل للتدريب فقط. افتح مساحة العمل عندما تكون مستعدًا.',
+    continue: 'افتح مساحة العمل',
+    example: 'معاينة تدريبية · ليست بيانات طالب أو نتيجة أهلية',
+    practiceHint: 'اختر عنصرًا لإبرازه. لا يغيّر هذا التدريب خطتك ولا يرسل أي طلب.',
+    practiceFeedback: 'تم إبراز عنصر التدريب. لم تتغير اختياراتك في مساحة العمل.',
+    help: 'المساعدة والحدود',
+    steps: [
+      { title: 'استكشف شجرة المقررات', description: 'تصفّح الخطة الدراسية المدعومة وتتبّع علاقات المتطلبات السابقة التي راجعها المشروع لفهم ترابط المقررات.', href: '/workspace/tree', link: 'افتح شجرة المقررات', practice: ['نظرة عامة على الخطة', 'تفاصيل المقرر', 'مسار المتطلبات السابقة'] },
+      { title: 'حدّد المقررات المكتملة', description: 'حدّد في مساحة العمل المقررات التي أنهيتها بنجاح فقط. يمكنك مراجعة هذه الاختيارات وتعديلها لاحقًا.', href: '/workspace/completed', link: 'افتح المقررات المكتملة', practice: ['مقرر مكتمل', 'مراجعة الاختيارات', 'تغيير اختيار'] },
+      { title: 'أنشئ خطة فصلية', description: 'أضف المقررات التي ترغب في دراستها ضمن فصل قادم. اختيار المقرر ليس قرار أهلية ولا تسجيلًا جامعيًا.', href: '/workspace/planner', link: 'افتح مخطط الفصل', practice: ['مقرر قيد الاختيار', 'مراجعة الخطة', 'السياق الأكاديمي'] },
+      { title: 'أجرِ الفحص وافهمه', description: 'اطلب فحص الأهلية من المخطط. اقرأ حالة Core وأسبابها؛ فالمتصفح والمستشار لا يحددان الأهلية.', href: '/workspace/planner', link: 'افتح المخطط', practice: ['إجراء فحص Core', 'قراءة السبب', 'مراجعة المتطلبات'] },
+      { title: 'افهم دور المستشار الذكي', description: 'المستشار أداة منفصلة للتفسير. يمكنه شرح المعلومات المدعومة بعد اعتمادها، لكنه لا يتجاوز نتائج Core.', href: '/workspace/advisor', link: 'اعرض قسم المستشار', practice: ['طلب تفسير', 'التحقق من المعلومات المعتمدة', 'مقارنة نتيجة Core'], note: 'مراسلة المستشار غير متاحة حتى اعتماد إصدار محتواه.' },
+      { title: 'أنهِ الدليل وانتقل لمساحة العمل', description: 'يمكنك العودة إلى هذا الدليل متى احتجت إليه. تُجرى اختيارات المقررات الفعلية في مساحة العمل وتبقى تحت تحكمك.', href: '/workspace', link: 'معاينة رابط مساحة العمل', practice: ['استكشف عند الاستعداد', 'عُد إلى هذا الدليل', 'اقرأ النطاق والحدود'] },
+    ],
+  },
+};
+
 export function Tutorial() {
   const { locale } = useAppState();
   const navigate = useNavigate();
   const t = copy[locale];
-  const [state, setState] = useState(() => ({ ...progress }));
+  const [stepIndex, setStepIndex] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [practiceIndex, setPracticeIndex] = useState<number | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const [practice, setPractice] = useState<number | null>(null);
-  function change(index: number, finished = false) {
-    setPractice(null);
-    progress = { index, finished };
-    setState(progress);
+  const activeStep = t.steps[stepIndex];
+
+  function changeStep(index: number) {
+    setStepIndex(index);
+    setFinished(false);
+    setPracticeIndex(null);
     requestAnimationFrame(() => heading.current?.focus());
   }
-  const [title, detail, labels] = t.steps[state.index];
-  return <div className={styles.page} lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-    <header><h1>{t.title}</h1><p>{t.intro}</p><Button variant="quiet" onClick={() => navigate('/workspace')}>{t.skip}</Button></header>
-    <ol className={styles.progress} aria-label={t.title}>{t.steps.map(([label], i) => <li key={i} aria-current={!state.finished && i === state.index ? 'step' : undefined} className={i <= state.index ? styles.active : ''}><span>{i + 1}</span><span>{label}</span></li>)}</ol>
-    <section className={styles.lesson}>
-      <div><p role="status" className={styles.count}>{t.step} {state.index + 1} {t.of} 4</p><h2 ref={heading} tabIndex={-1}>{state.finished ? t.done : title}</h2>{!state.finished && <p>{detail}</p>}
-        <div className={styles.actions}>{state.finished ? <Button onClick={() => navigate('/workspace')}>{t.continue}</Button> : <><Button variant="secondary" disabled={state.index === 0} onClick={() => change(state.index - 1)}>{t.back}</Button><Button onClick={() => state.index === 3 ? change(3, true) : change(state.index + 1)}>{state.index === 3 ? t.finish : t.next}</Button></>}<Button variant="quiet" onClick={() => change(0)}>{t.restart}</Button></div>
-      </div>
-      {!state.finished && <figure className={styles.example}><figcaption>{t.example}</figcaption><div className={styles.practiceHint}>{locale === 'ar' ? 'جرّب اختيار عنصر في المثال فقط.' : 'Try selecting an item in this example only.'}</div><ol data-step={state.index}>{labels.map((label, i) => <li key={label}><button type="button" aria-pressed={practice === i} onClick={() => setPractice(practice === i ? null : i)}><span className={styles.practiceMark} aria-hidden="true">{practice === i ? '✓' : state.index === 0 ? '○' : state.index === 1 ? '□' : state.index === 2 ? '+' : '→'}</span>{label}</button></li>)}</ol><p className={styles.practiceFeedback} role="status">{practice !== null ? (locale === 'ar' ? 'تم اختيار عنصر للتدريب فقط.' : 'Example selected — practice only.') : ''}</p></figure>}
-    </section>
-    <Link className={styles.help} to="/about">{t.help}</Link>
-  </div>;
+
+  function finishTutorial() {
+    setFinished(true);
+    setPracticeIndex(null);
+    requestAnimationFrame(() => heading.current?.focus());
+  }
+
+  function restartTutorial() {
+    setStepIndex(0);
+    setFinished(false);
+    setPracticeIndex(null);
+    requestAnimationFrame(() => heading.current?.focus());
+  }
+
+  return (
+    <div className={styles.page} lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+      <header className={styles.header}>
+        <div><p className={styles.kicker}>{locale === 'ar' ? 'دليل تفاعلي' : 'INTERACTIVE GUIDE'}</p><h1>{t.title}</h1><p>{t.intro}</p></div>
+        <Button variant="quiet" onClick={restartTutorial}>{t.restart}</Button>
+      </header>
+
+      <ol className={styles.progress} aria-label={t.progress}>
+        {t.steps.map((item, index) => <li aria-label={`${locale === 'ar' ? ['١', '٢', '٣', '٤', '٥', '٦'][index] : index + 1}: ${item.title}`} aria-current={!finished && index === stepIndex ? 'step' : undefined} className={index <= stepIndex ? styles.active : ''} key={item.title}>
+          <span>{locale === 'ar' ? ['١', '٢', '٣', '٤', '٥', '٦'][index] : index + 1}</span><span>{item.title}</span>
+        </li>)}
+      </ol>
+
+      <section className={`${styles.lesson} ${finished ? styles.finished : ''}`} aria-labelledby="tutorial-step-title">
+        <div className={styles.lessonCopy}>
+          <p className={styles.count} role="status">{finished ? `${t.step} ${locale === 'ar' ? '٦' : '6'} ${t.of} ${locale === 'ar' ? '٦' : '6'}` : `${t.step} ${locale === 'ar' ? ['١', '٢', '٣', '٤', '٥', '٦'][stepIndex] : stepIndex + 1} ${t.of} ${locale === 'ar' ? '٦' : '6'}`}</p>
+          <h2 id="tutorial-step-title" ref={heading} tabIndex={-1}>{finished ? t.done : activeStep.title}</h2>
+          <p>{finished ? t.doneDetail : activeStep.description}</p>
+          {!finished && activeStep.note && <aside className={styles.note}><Icon name="info" />{activeStep.note}</aside>}
+          {!finished && <Link className={styles.featureLink} to={activeStep.href}>{activeStep.link}<Icon name="arrow" /></Link>}
+          {finished && <div className={styles.completion}><span><Icon name="check" /></span><p>{locale === 'ar' ? 'لم تُحفَظ بيانات التدريب ولم تُرسل إلى الخدمة.' : 'Practice choices were not saved or sent to a service.'}</p></div>}
+          <div className={styles.actions}>
+            {finished ? <Button onClick={() => navigate('/workspace')}>{t.continue}</Button> : <>
+              <Button variant="secondary" disabled={stepIndex === 0} onClick={() => changeStep(stepIndex - 1)}>{t.back}</Button>
+              {stepIndex < t.steps.length - 1
+                ? <Button onClick={() => changeStep(stepIndex + 1)}>{t.next}</Button>
+                : <Button onClick={finishTutorial}>{t.finish}</Button>}
+              <Button variant="quiet" onClick={() => navigate('/workspace')}>{t.skip}</Button>
+            </>}
+          </div>
+        </div>
+
+        {!finished && <figure className={styles.preview}>
+          <figcaption>{t.example}</figcaption>
+          <p className={styles.practiceHint}>{t.practiceHint}</p>
+          <ol className={styles.practiceList}>
+            {activeStep.practice.map((label, index) => <li key={label}>
+              <button type="button" aria-pressed={practiceIndex === index} onClick={() => setPracticeIndex(practiceIndex === index ? null : index)}>
+                <span className={styles.practiceMark} aria-hidden="true">{practiceIndex === index ? <Icon name="check" /> : <span />}</span>{label}
+              </button>
+            </li>)}
+          </ol>
+          <p className={styles.feedback} role="status">{practiceIndex === null ? '' : t.practiceFeedback}</p>
+        </figure>}
+      </section>
+
+      <Link className={styles.help} to="/about">{t.help}<Icon name="arrow" /></Link>
+    </div>
+  );
 }

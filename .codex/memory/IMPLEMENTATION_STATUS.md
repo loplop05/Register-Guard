@@ -4,14 +4,14 @@ Updated: 2026-12-15 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar`; AM-55 release gating and AM-56 approved-source rendering are integrated on the existing branch. Student release remains blocked by `review_pending` and external evidence approvals.
+- Active checkout: `integration/Ammar`, locally synced from refreshed `origin/integration/Ammar` at `33946ab` and containing the AM-63 Landing/Tutorial integration. `origin/main` remains `209a86f`; no push was made. AM-55 release gating and AM-56 approved-source rendering remain in integration. Student release remains blocked by `review_pending` and external evidence approvals.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`; its source and release approvals are still pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
 - PR #29 is merged into `integration/Ammar` at `4e5c810`.
 - PR #30 is merged into `integration/Ammar` at `e6674c3`. It adds the private held-out reviewer workflow, stricter evidence page/quote checks, LF/CRLF metadata fingerprint compatibility, and the final Knowledge acceptance handoff. GitHub reports no CI runs or status checks for its head.
 - AM-55 keeps the Advisor disabled unless readiness is `configured` and `content_release: approved`; the current runtime reports `review_pending`.
-- PR #31 is open Draft at `a226e888579cb756956278450a32e754794ad76a`, targeting `integration/Ammar` and opened against initial base `41b10e4`. It changes only the three CourseTree files. Exact-head frontend tests (74), lint, typecheck, build, and diff checks passed; owner confirmation and the 24 shared scenarios remain pending.
+- PR #31 was merged into `integration/Ammar` at `a1f24b5`; its three CourseTree files are integrated. This does not clear the 10 joint acceptance failures recorded under AM-60.
 - AM-56 connects the Gateway's optional `approved_sources` field to S08. The frontend validates the exact approval flags/citation schema and requires citations to match the selected S04 course. The backend runtime does not populate `approved_sources`, so the UI currently shows no citations and student messaging stays disabled.
 - AM-09 and AM-10 remain open. S06/S07 are implemented in integration; final joint journey, accessibility, source acceptance, and release gates remain.
 
@@ -57,6 +57,15 @@ Updated: 2026-12-15 (Asia/Amman)
   only the strict approved bundle and rejects mismatches with the selected
   course. The API currently returns safe text only and does not populate the
   optional citation bundle.
+- AM-59 ran the authorized AM-51 acceptance API checks: focused Python tests
+  passed (197), but the combined disposition was 14 PASS and 10 FAIL. Failures
+  include Agent routing cases and J02 retrieval; public answers/citations stay
+  gated and AM-60 remediation is pending.
+- AM-63 adds the bilingual animated Landing and six-step interactive guide.
+  The guide's sample interactions use component-local state only and never
+  submit eligibility or Advisor requests. Responsive Edge captures cover
+  320–1920px in both locales; reduced motion and keyboard step navigation were
+  checked. The feature is integrated locally; no push was made.
 - AM-52 wires the backend `course_context` request through per-invocation
   Catalog validation to the ephemeral Agent input. The response schema defines
   optional approved citations, but the runtime does not emit them.
@@ -72,10 +81,11 @@ Updated: 2026-12-15 (Asia/Amman)
 ## In progress or pending
 
 - AM-09: routes S01-S10 are present, with S06/S07 merged through PR #27. The full planner-to-results and integrated desktop/tablet accessibility checks remain open. The current Advisor API/gateway still returns fixed safe review/unavailable output.
-- PR #31 carries Abdullah's S04 caller but remains Draft and unmerged. The UI owner confirmation and the 24 bilingual shared scenarios are still pending.
+- PR #31's S04 Advisor caller is integrated. AM-60 acceptance still has ten failures; remediate and rerun those scenarios before release review.
 - S08 can render a valid approved citation bundle, but the runtime has no citation projection yet. A live Arabic and English API smoke returned `200/review` with only `conversation_id`, `kind`, and `text`; content release remains `review_pending`.
 - PR #25/#30 integration is complete, but source-use rights, independent academic review, six PDF hash discrepancies, four legacy records, held-out reviewer evaluation, and release approval remain open. The `0420134` LF/CRLF fingerprint issue is fixed; altered metadata content is rejected. Do not enable student-facing messages/sources or promote integration to `main` before the remaining gates pass.
 - Mobile remains deferred to AM-35; native zoom and integrated screen-reader checks remain open.
+- AM-63's source files did not overlap the seven commits on `origin/integration/Ammar`; its roadmap update was reconciled with the latest AM-59 through AM-62 records. The older navigation QA script has one stale CourseTree selector failure; current-DOM synthetic journey and public-page smoke checks passed.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
 - Khaled: source authorization, independent human evidence review, blind
@@ -104,6 +114,13 @@ accessibility review remain. Abdullah's bilingual live graph acceptance,
 Khaled's RG08 approval gates, and the AM-10 release audit are also open.
 
 ## Latest verified checks
+
+- AM-63: focused Landing/Tutorial tests 12 passed; full frontend
+  suite 83 passed across 13 files; lint, typecheck, and production build passed;
+  full Python suite 613 passed; `git diff --check` passed. Custom EN/AR browser
+  QA measured 28 viewports from 320–1920px with zero overflow and passed the
+  guide's keyboard, reset, finish, and API-isolation checks. The production
+  build retains the existing >500 kB chunk warning.
 
 - AM-51 local `integration/Ammar`: focused Catalog/API tests 14 passed; full
   Python suite 532 passed, 15 skipped (all skipped Agent tests depend on
