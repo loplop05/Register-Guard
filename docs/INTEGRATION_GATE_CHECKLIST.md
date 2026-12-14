@@ -7,12 +7,13 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - Checked: 2026-12-14 (Asia/Amman)
-- AM-51/AM-52 implementations: English-name provenance and Advisor API contracts are on `integration/Ammar`
+- AM-51/AM-52/AM-54 implementations: English-name provenance, Advisor API contracts, and Khaled's final Knowledge acceptance handoff are on `integration/Ammar`
 - `origin/main`: `209a86f`; integration is not a release to `main`
 - PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
 - PR #26: merged into integration at `9cd6991`
 - PR #29: reviewed and merged into integration at `4e5c810`; its only changed file was Abdullah's Agent handoff
-- Integration verification after PR #25: Python 607 passed, 0 skipped; frontend 69 passed; typecheck, lint, build, compileall, and Git whitespace checks passed
+- PR #30: reviewed and merged into integration at `e6674c3`; nine Knowledge, evidence-validation, test, and handoff files, with no Core, Agent, frontend, or dependency changes
+- Integration verification after PR #30: Python 613 passed, 0 skipped; compileall and Git whitespace checks passed. Frontend 69, typecheck, lint, build, and dependency checks were reported by Khaled and not rerun because their files were unchanged.
 - PR #25 had no GitHub Actions runs or commit status checks at its head; the integration suite was run after conflict resolution
 
 PR #25 initially conflicted with the shared `src/contracts.py`,
@@ -50,13 +51,16 @@ frontend suites were run against the reconciled result.
   the existing review/unavailable response and omits the citation bundle. No
   paths, hashes, scores, prompts, raw evidence, or approval records cross the
   API boundary. The Core remains the only eligibility authority.
-- PR #25 code and data are integrated into `integration/Ammar`. This is not
-  source or release approval: source-use authorization, independent academic
-  evidence review, held-out evaluation, six hash discrepancies, four legacy
-  source records, and the stale `0420134` metadata fingerprint remain
-  unresolved. The runtime keeps unapproved sources blocked and S08's
-  `ApprovedSources` view remains disconnected. **DO NOT MERGE integration to
-  `main` or enable student-facing sources yet.**
+- PR #25 and PR #30 code/data are integrated into `integration/Ammar`. PR #30
+  fixes the `0420134` LF/CRLF metadata fingerprint check while still rejecting
+  content drift. This is not source or release approval: source-use
+  authorization, independent academic evidence review, held-out reviewer
+  evaluation, six PDF hash discrepancies, and four incomplete legacy records
+  remain unresolved. Khaled's report records 133 technically verified chunks
+  and 353 blocked chunks; no public source is approved. The runtime keeps
+  unapproved sources blocked and S08's `ApprovedSources` view remains
+  disconnected. **DO NOT MERGE integration to `main` or enable student-facing
+  sources yet.**
 
 ## Gate 1 - Basic review
 

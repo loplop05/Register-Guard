@@ -4,11 +4,12 @@ Updated: 2026-12-14 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar`, with AM-51/52 and PR #25 integration published there.
+- Active checkout: `integration/Ammar` at PR #30 merge `e6674c3`, synchronized with `origin/integration/Ammar` before this task's status-documentation commit.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`; its source and release approvals are still pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
 - PR #29 is merged into `integration/Ammar` at `4e5c810`.
+- PR #30 is merged into `integration/Ammar` at `e6674c3`. It adds the private held-out reviewer workflow, stricter evidence page/quote checks, LF/CRLF metadata fingerprint compatibility, and the final Knowledge acceptance handoff. GitHub reports no CI runs or status checks for its head.
 - AM-09 and AM-10 remain open. S06/S07 are implemented in integration; final joint journey, accessibility, source acceptance, and release gates remain.
 
 ## Completed and verified
@@ -39,6 +40,12 @@ Updated: 2026-12-14 (Asia/Amman)
   strict shared contract/catalog loader preserves the title/classification
   pair; synthetic and real-data API tests cover malformed, incomplete, and
   complete sidecars.
+- AM-54 integrated Khaled's final source acceptance work. The `0420134`
+  metadata fingerprint comparison now accepts line-ending-only differences
+  and still rejects content drift. Khaled's handoff records 61/61 PDFs and
+  486/486 evidence associations checked, with 133 technically verified chunks
+  and 353 blocked. The held-out runner is prepared for private reviewer use;
+  the reviewer evaluation and approval are not complete.
 - AM-52 wires the backend `course_context` request through per-invocation
   Catalog validation to the ephemeral Agent input. The response schema defines
   optional approved citations, but the runtime does not emit them and the S08
@@ -56,7 +63,7 @@ Updated: 2026-12-14 (Asia/Amman)
 
 - AM-09: routes S01-S10 are present, with S06/S07 merged through PR #27. The full planner-to-results and integrated desktop/tablet accessibility checks remain open. The current Advisor API/gateway still returns fixed safe review/unavailable output.
 - AM-52 backend context support is active; the browser gateway/S04 caller and frontend title-classification display still need coordinated UI-owner review.
-- PR #25 source-use rights, independent academic review, six hash discrepancies, four legacy records, the stale `0420134` fingerprint, and held-out evaluation remain open. Do not enable student-facing sources or promote integration to `main` before those gates pass.
+- PR #25/#30 integration is complete, but source-use rights, independent academic review, six PDF hash discrepancies, four legacy records, held-out reviewer evaluation, and release approval remain open. The `0420134` LF/CRLF fingerprint issue is fixed; altered metadata content is rejected. Do not enable student-facing sources or promote integration to `main` before the remaining gates pass.
 - Mobile remains deferred to AM-35; native zoom and integrated screen-reader checks remain open.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.

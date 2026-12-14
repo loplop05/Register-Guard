@@ -38,16 +38,16 @@ Updated: 2026-12-14 (Asia/Amman)
   fixture stopped at `needs_clarification` before retrieval, so bilingual
   request understanding and live retrieval acceptance remain incomplete.
 
-## KI-006 — Catalog provenance display and PR #25 synchronization remain open
+## KI-006 — Catalog provenance display and source acceptance gates remain open
 
-- Status: Backend pair projection is implemented on Ammar integration; PR #25
-  remains Draft and still drops `name_en_classification` in its own Core
-  loader. After AM-51, its branch was 1 commit behind the integration target
-  and GitHub reported `mergeable: false`; three shared files need Khaled to
-  sync. The 61-row sidecar is not yet on integration.
-- Frontend contract/display coordination is pending. Until the UI can identify
-  a label's classification, it must not imply that an unverified source title
+- Status: PR #25 and PR #30 are integrated. The 61-row sidecar and backend
+  name/classification pair are on Ammar integration. Frontend
+  contract/display coordination remains pending. Until the UI can identify a
+  label's classification, it must not imply that an unverified source title
   has project or university approval.
-- PR #25 also retains unresolved source rights, independent review, held-out
-  evaluation, six hash conflicts, four incomplete legacy records, and stale
-  `0420134` metadata fingerprint blockers.
+- Source-use rights, independent academic review, held-out reviewer evaluation,
+  six PDF hash discrepancies, four incomplete legacy records, and release
+  approval remain unresolved. PR #30 fixes the `0420134` line-ending-only
+  metadata fingerprint mismatch; changed metadata content still fails closed.
+- Student-facing answers and citations remain disabled until all source,
+  academic, and release gates are approved.

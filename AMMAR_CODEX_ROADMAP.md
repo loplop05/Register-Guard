@@ -376,18 +376,19 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 
 - [X] **AM-52 - Merge Abdullah's API contract handoff and wire safe Advisor context.** PR #29 merged to `integration/Ammar` at `4e5c810`. The API validates optional selected-course context, forwards it only ephemerally, and clarifies invalid or unknown references. The approved-source response schema is strict but remains unpopulated until source and release gates pass. Full Python: 534 passed, 15 PR #25-dependent skips; compileall and diff checks passed.
 - [X] **AM-53 - Merge Khaled's PR #25 into Ammar integration.** Integrated exact head `1df6d2f` into the existing branch and resolved overlap in the shared Course contract, catalog loader, and API tests while preserving name classification and context/citation coverage. Full Python: 607 passed, 0 skipped; frontend: 69 passed; lint, typecheck, build, compileall, and Git whitespace checks passed. PR #25 source and release gates remain closed; integration is not a student-facing release.
+- [X] **AM-54 - Merge Khaled's PR #30 into Ammar integration.** Reviewed and merged exact head `7e93cb0` to `integration/Ammar` as `e6674c3`; no conflicts or new branch. Python: 613 passed, 0 skipped; compileall and Git whitespace checks passed. PR #30 has no GitHub Actions runs or status checks. Its source and release gates remain closed; integration is not a student-facing release.
 
 Update this table after every approved task. Do not claim a task is done based on intention alone.
 
 | Field                     | Current value                                                                                                                           |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Current task | AM-53 - Merge PR #25 into Ammar integration |
-| State | PR #25 head 1df6d2f integrated on integration/Ammar; source and release gates remain closed |
+| Current task | AM-54 - Merge PR #30 into Ammar integration |
+| State | PR #30 head 7e93cb0 merged as e6674c3 on integration/Ammar; source and release gates remain closed |
 | Active working branch     | `integration/Ammar`                                                                                                  |
-| Last passing test command | rtk python -m pytest -q -rs - PASS (607 passed, 0 skipped) |
-| Last PR checked | PR #25 head 1df6d2f integrated; PR #29 merged at 4e5c810 |
-| Next merge gate | Authorized source/academic review and final bilingual live API/Agent/UI checks before any main promotion |
-| Current blockers          | PR #25 source rights, independent academic review, held-out benchmark, six hash discrepancies, four legacy records, and stale `0420134` fingerprint remain open |
+| Last passing test command | `rtk python -m pytest -q -rs` - PASS (613 passed, 0 skipped); compileall and diff check passed |
+| Last PR checked | PR #30 head 7e93cb0 merged as e6674c3; PR #29 merged at 4e5c810 |
+| Next merge gate | Authorized source/academic review, held-out reviewer evaluation, and final bilingual live API/Agent/Gateway/UI checks before any main promotion |
+| Current blockers          | Six PDF hash discrepancies, four incomplete legacy records, source authentication/rights, independent academic review, held-out reviewer evaluation, and Gateway/S04 live integration remain open. The `0420134` line-ending fingerprint issue is fixed; changed metadata content still fails validation. |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -1365,5 +1366,13 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Safety and release status:** The new Evidence, Semantic, and Release Preparation modules keep technical evidence, model support, academic approval, public source-use authorization, and release approval as separate gates. The `ApprovedSources` view remains disconnected; the API never publishes candidate evidence or prepared drafts. Six source-hash conflicts, four legacy records, stale `0420134` fingerprint, public redistribution approval, independent academic review, and held-out evaluation remain unresolved. This merge is to integration only, not `main` or student enablement.
 - **Verification:** `rtk python -m pytest -q -rs` — PASS (607 passed, 0 skipped). `rtk npm --prefix frontend run test:unit` — PASS (69). `rtk npm --prefix frontend run lint` and `typecheck` — PASS. `rtk npm --prefix frontend run build` — PASS with existing large-bundle warning. `rtk python -m compileall -q src tests` and Git whitespace checks — PASS. `rtk python -m pip check` reports environment conflicts in unrelated installed packages (`protobuf`, `pytest`, `pillow`); this PR changes no dependency files.
 - **Next:** Obtain authorized source/academic approvals and run the final bilingual DeepSeek/Agent/KnowledgeAPI/UI smoke. Keep citations disabled and do not promote the integration branch to `main` yet.
+
+### 2026-12-14 - AM-54 - Merge PR #30 into Ammar integration
+
+- **Branch and review:** Refreshed `origin`; PR #30 targeted `integration/Ammar` at `730151e` from exact head `7e93cb0`, one commit ahead with no conflict. Reviewed all nine changed files: evidence validation, the reviewer-controlled private held-out workflow, bound citation projection, the integrity report, tests, and handoff docs. No review threads, submitted reviews, GitHub status checks, or Actions runs were present.
+- **Merge and files:** Ammar explicitly requested direct integration. GitHub merged PR #30 as `e6674c3`; the existing local `integration/Ammar` branch fast-forwarded to the remote. Files: `data/knowledge/RG08_API_HANDOFF.md`, `data/knowledge/review/rg08_source_integrity_summary.json`, `docs/AM51_RG08_TASK03_COMPLETION.md`, `src/knowledge/rg08_evidence_validation.py`, `src/knowledge/rg08_heldout.py`, `src/knowledge/rg08_release_preparation.py`, `src/knowledge/rg08_source_verification.py`, `tests/test_rg08_evidence_validation.py`, and `tests/test_rg08_heldout.py`. No new branch or Desktop folder was created.
+- **Verification:** `rtk python -m pytest -q -rs` — PASS (613 passed, 0 skipped); `rtk python -m compileall -q src tests` — PASS; `rtk git diff --check` — PASS. The PR reports frontend 69 passed and typecheck/lint/build/dependency checks passed; these were not rerun because PR #30 changes no frontend or dependency files. GitHub had no CI checks to verify.
+- **Effect and limits:** The `0420134` metadata pin now accepts equivalent LF/CRLF encodings while the regression rejects content drift. Khaled's report records 61/61 PDFs and 486/486 evidence associations checked, with 133 technically verified chunks and 353 blocked. Six PDF hash discrepancies and four incomplete legacy records remain unresolved; no public source is approved. Independent academic/source-use/release decisions and the private held-out reviewer evaluation remain pending. Answers and citations stay disabled; live Advisor/Gateway/S04 acceptance remains for the joint test. `origin/main` remains unchanged; this is integration only.
+- **Next:** Run the 24 bilingual joint scenarios after Gateway/S04 and live Advisor configuration are available, complete the authorized source/academic and held-out review, and keep student publication and `main` promotion gated until those checks pass.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.

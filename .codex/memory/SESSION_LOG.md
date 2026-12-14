@@ -235,3 +235,16 @@
   folder was created.
 - See the roadmap AM-51 entry and current integration gate for source blockers,
   scope, contract fields, and the branch publication outcome.
+
+## 2026-12-14 — AM-54 — Merge PR #30 into Ammar integration
+
+- Reviewed all nine PR files and merged exact head `7e93cb0` to the existing
+  `integration/Ammar` branch as `e6674c3`; no new branch or Desktop folder.
+- Python suite: 613 passed, 0 skipped. Compileall and `git diff --check`
+  passed. Frontend and dependency checks were not rerun because PR #30 did not
+  change frontend or dependency files; GitHub had no CI checks for this PR.
+- Student-facing answers/citations remain disabled. Six PDF hash discrepancies,
+  four incomplete legacy records, source rights, independent academic review,
+  held-out reviewer evaluation, and release approval remain pending. The
+  `0420134` LF/CRLF metadata fingerprint issue is fixed and content drift is
+  still rejected.
