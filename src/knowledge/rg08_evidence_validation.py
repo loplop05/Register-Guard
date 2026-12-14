@@ -50,9 +50,11 @@ def _load_metadata(root: Path, course_id: str, expected_hash: str) -> tuple[dict
         metadata = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         return None, ["metadata_invalid_json"]
-    # Git's Windows checkout converts LF to CRLF. Compare canonical line endings
-    # so this check reports content drift, not the platform's checkout setting.
-    if hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() != expected_hash:
+    # The evaluated index includes both LF and CRLF metadata fingerprints. A
+    # checkout can change line endings without changing the evaluated content.
+    lf = raw.replace(b"\r\n", b"\n")
+    if not any(hashlib.sha256(value).hexdigest() == expected_hash
+               for value in (raw, lf, lf.replace(b"\n", b"\r\n"))):
         return metadata, ["metadata_content_hash_mismatch"]
     return metadata, []
 
@@ -172,26 +174,27 @@ def validate_evidence(root: Path, index: dict[str, Any], requested_course_id: st
     if recorded_path and recorded_path.replace("\\", "/") != expected_pdf:
         reject("metadata_active_source_path_mismatch")
     pdf_path = (root / expected_pdf).resolve()
-    if not _inside(root, pdf_path):
-        reject("active_source_path_escape")
     actual_pdf_sha256 = None
     page_count = 0
     page_text = ""
-    if not pdf_path.is_file():
+    page_read = False
+    if not _inside(root, pdf_path):
+        reject("active_source_path_escape")
+    elif not pdf_path.is_file():
         reject("active_source_missing")
     else:
-        pdf_bytes = pdf_path.read_bytes()
-        actual_pdf_sha256 = hashlib.sha256(pdf_bytes).hexdigest()
         try:
-            document = pymupdf.open(stream=pdf_bytes, filetype="pdf")
-            page_count = document.page_count
-            page_number = chunk.get("active_pdf_page")
-            if not isinstance(page_number, int) or isinstance(page_number, bool) or not 1 <= page_number <= page_count:
-                reject("active_pdf_page_out_of_range")
-            else:
-                page_text = document[page_number - 1].get_text()
-            document.close()
-        except Exception:
+            pdf_bytes = pdf_path.read_bytes()
+            actual_pdf_sha256 = hashlib.sha256(pdf_bytes).hexdigest()
+            with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
+                page_count = document.page_count
+                page_number = chunk.get("active_pdf_page")
+                if type(page_number) is not int or not 1 <= page_number <= page_count:
+                    reject("active_pdf_page_out_of_range")
+                else:
+                    page_text = document[page_number - 1].get_text()
+                    page_read = True
+        except (OSError, RuntimeError, ValueError):
             reject("active_source_pdf_unreadable")
     if actual_pdf_sha256 != profile.get("actual_active_pdf_sha256"):
         reject("index_active_pdf_hash_mismatch")
@@ -274,13 +277,16 @@ def validate_evidence(root: Path, index: dict[str, Any], requested_course_id: st
 
     text = chunk.get("text")
     quote = candidate.get("quote")
+    chunk_on_page = False
     if not isinstance(text, str) or not text.strip():
         reject("chunk_text_missing")
-    elif _normalise_text(text) not in _normalise_text(page_text):
+    elif not page_read or _normalise_text(text) not in _normalise_text(page_text):
         reject("chunk_text_not_on_active_page")
+    else:
+        chunk_on_page = True
     if not isinstance(quote, str) or not quote.strip():
         reject("quote_missing")
-    elif not isinstance(text, str) or _normalise_text(quote) not in _normalise_text(text):
+    elif not isinstance(text, str) or quote not in text:
         reject("quote_not_exact_chunk_text")
     if candidate.get("text") not in (None, quote):
         reject("candidate_text_quote_mismatch")
@@ -312,6 +318,8 @@ def validate_evidence(root: Path, index: dict[str, Any], requested_course_id: st
         "chunk_id": str(chunk_id or ""),
         "section_id": str(chunk.get("section_id") or ""),
         "active_pdf_page": chunk.get("active_pdf_page"),
+        "active_page_read": page_read,
+        "full_chunk_on_active_page": chunk_on_page,
         "original_page_mapping": original_page_status,
         "reasons": reasons,
     }
