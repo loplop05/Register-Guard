@@ -386,18 +386,19 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 - [X] **AM-61 - Close Mohammad's obsolete PR and recheck Abdullah's PR.** Closed PR #21 (`Mohamad-Emad`, base `main`, 214 files) without merging or changing its branch. Rechecked PR #31: open Draft, three CourseTree files, 2 ahead / 4 behind at Integration `05cf173`, GitHub mergeable=true, no reviews or status checks. Acceptance remains 14 PASS / 10 FAIL; do not merge.
 - [X] **AM-62 - Merge Abdullah's S04 Advisor handoff into `integration/Ammar`.** At Ammar's explicit request, marked PR #31 ready from Draft and merged it with a merge commit. PR #31 closed as merged at `a1f24b5f61719506effe6df91900c8a5cc13fd74`; the Integration ref matches that merge commit. The merge is limited to the three CourseTree files. Acceptance failures remain open; this is not release approval.
 - [X] **AM-63 - Implement the animated S01 landing page and interactive S02 guide.** Added bilingual responsive Landing/Tutorial routes, reduced-motion-safe transitions, six local-only guide steps, and screenshot/browser QA artifacts. Frontend: 83 passed; lint, typecheck, build, Python 613 passed, and `git diff --check` passed. Integrated locally after syncing the feature branch with `integration/Ammar` at `33946ab`; no product source overlap with the seven intervening integration commits.
+- [X] **AM-64 - Merge Abdullah's AM60 Agent remediation into `integration/Ammar`.** Merged PR #32 as `c18d373`. Focused Agent/API: 138 passed; full Python: 623 passed; `git diff --check`: passed. PR scope is request understanding and Agent/API tests only. Live 24-case acceptance remains pending.
 
 Update this table after every approved task. Do not claim a task is done based on intention alone.
 
 | Field                     | Current value                                                                                                                           |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Current task | AM-60 - Remediate joint acceptance failures before final review |
-| State | AM-63 is implemented and locally integrated into `integration/Ammar` through merge commit `25588da`, after syncing with refreshed `origin/integration/Ammar` at `33946ab`. A docs-only follow-up records the final state; no push was made. PR #31 is merged, but AM-60 still has 10 failing acceptance scenarios. Keep the student release gate closed. |
+| Current task | AM-60 - run live joint acceptance after Agent remediation |
+| State | PR #32 is merged into `integration/Ammar` as `c18d373`. The merged Integration passes 138 focused Agent/API tests and 623 Python tests. Live 24-case acceptance has not been rerun after this merge; keep student release gated. |
 | Active working branch     | `integration/Ammar` (contains AM-63 merge commit `25588da`; `origin/integration/Ammar` remains `33946ab`) |
-| Last passing test command | AM-63: frontend 83 passed across 13 files; lint, typecheck, production build, Python 613 passed, `git diff --check`, and custom EN/AR route and viewport QA passed. AM-59 focused Python regression: 197 passed. |
-| Last PR checked | PR #31 merged into `integration/Ammar` at `a1f24b5f61719506effe6df91900c8a5cc13fd74`; its three CourseTree files are integrated. GitHub reported no CI checks; 10 joint acceptance failures remain. |
-| Next merge gate | Complete AM-60 remediation and rerun the acceptance set. Keep student-facing answers and citations disabled until the source and release approvals pass; separately complete AM-35 zoom/reflow and accessibility review. |
-| Current blockers          | AM-60 acceptance has 10 failures: J01, J02, J05, J06, J11, J12, J13, J14, J18, and J23; J14 varied between runs. PR #31 is merged but this does not clear acceptance failures. The API does not populate `approved_sources`; release is `review_pending`. Source rights/authorization, independent academic review, held-out evaluation, unresolved source hashes/legacy records, and release approval remain open. |
+| Last passing test command | `rtk python -B -m pytest -p no:cacheprovider tests/test_agent_knowledge_graph.py tests/test_web_api.py` — 138 passed; `rtk python -B -m pytest -p no:cacheprovider -q` — 623 passed; `rtk git diff --check` — passed. No frontend or live RAG suite was rerun for this backend PR. |
+| Last PR checked | PR #32 merged into `integration/Ammar` at `c18d37312bef92a52c6333ccafee17dff4cdc52f`; changed only `src/agent/request_understanding.py`, `tests/test_agent_knowledge_graph.py`, and `tests/test_web_api.py`. GitHub reports no CI statuses. |
+| Next merge gate | Rerun the authorized live bilingual 24-case acceptance on the pinned environment after PR #32. Khaled owns J02 selector investigation; Abdullah addresses any live Agent/API regression. Keep citations gated until trusted source mapping and approvals are complete. |
+| Current blockers | Live acceptance has not been rerun after PR #32. The prior live run had 10 failures, including J02 and Agent routing cases; local tests now pass, but J18/J23 live correlation is still unverified. The API does not populate `approved_sources`; release is `review_pending`. Source rights/authorization, independent academic review, held-out evaluation, unresolved source hashes/legacy records, and release approval remain open. |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -1464,5 +1465,14 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Status and merge:** DONE and merged locally into `integration/Ammar`. Feature commit `d93d663` was synced with the latest integration commit `33946ab`; local integration includes merge commit `25588da` and a docs-only status follow-up. No push or PR was created for AM-63. `main` remains unchanged.
 - **What Ammar learned:** The guide's practice state exists only while its component is open, so it cannot alter a student's saved plan or eligibility result. Reduced-motion users get the same content without animated movement.
 - **Next:** Complete AM-60 acceptance remediation and AM-35 integrated accessibility/zoom review. Keep AM-58 citations gated on trusted evidence approvals.
+### 2026-12-15 - AM-64 - Merge Abdullah's AM60 remediation and run regressions
+
+- **Branch and PR:** Refreshed GitHub before merge. PR #32 was open Draft, targeting `integration/Ammar`, head `53205b275bc9957f91c309874e66342cbec11537`, and 1 commit ahead / 4 behind. Integration additions since the PR base were Ammar's Landing/Tutorial and documentation/artifacts, with no overlapping PR files. At Ammar's explicit request, marked the PR ready and merged using a merge commit.
+- **Merge result:** PR #32 closed as merged at `c18d37312bef92a52c6333ccafee17dff4cdc52f`. Fast-forwarded the clean local `integration/Ammar` checkout to the merged remote commit; no local feature branch or folder was created.
+- **Files:** `src/agent/request_understanding.py`, `tests/test_agent_knowledge_graph.py`, and `tests/test_web_api.py`.
+- **Verification on merged Integration:** Focused Agent/API command — 138 passed; full Python suite — 623 passed; `rtk git diff --check` — passed. GitHub has no CI statuses on the merge commit. Frontend tests and live RAG acceptance were not rerun for this backend merge.
+- **Acceptance and release:** The previous live acceptance baseline was 14 PASS / 10 FAIL. PR #32 addresses local Agent/API cases, but J18/J23 live Knowledge correlation and J02 selector behavior remain unverified after merge. `content_release` stays `review_pending`; student answers and citations stay gated.
+- **Next:** Run the authorized live bilingual 24-case acceptance with the pinned environment. Khaled owns J02; Abdullah fixes any live Agent regressions; Ammar records the results and keeps release disabled until source, academic, and rights approvals are complete.
+
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
