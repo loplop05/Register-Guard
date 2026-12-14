@@ -340,6 +340,114 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
     assert expired.status_code == 410
 
 
+def test_am51_public_review_correlates_with_actual_knowledge_routing(monkeypatch):
+    class RecordingKnowledge:
+        calls = []
+
+        def query(self, course_id, question, language):
+            self.calls.append((course_id, question, language))
+            unsupported = "sourdough" in question
+            return {
+                "api_version": "rg08_internal_v1",
+                "course_id": course_id,
+                "student_facing": False,
+                "answer": "",
+                "status": "no_supported_evidence" if unsupported else "evidence_review_pending",
+                "evidence": [] if unsupported else [{"quote": "PRIVATE_RG08_SENTINEL"}],
+            }
+
+    knowledge = RecordingKnowledge()
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: knowledge)
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    monkeypatch.setattr(
+        advisor_runtime,
+        "runtime_readiness",
+        lambda: {"status": "configured"},
+    )
+    monkeypatch.setattr(
+        "src.agent.intake.get_llm",
+        lambda: (_ for _ in ()).throw(AssertionError("Explicit content should not call the model")),
+    )
+    questions = [
+        ("Does course 0114150 cover intellectual property and professional ethics?", "en", None),
+        ("شو مواضيع مادة 0114150؟", "ar", None),
+        ("What topics does this course cover?", "en", {"course_id": "0114150"}),
+        ("شو مواضيع هالمادة؟", "ar", {"course_id": "0114150"}),
+        ("Which sourdough baking temperatures does course 0114150 teach?", "en", None),
+    ]
+    for question, language, context in questions:
+        request = {"message": question}
+        if context is not None:
+            request["course_context"] = context
+        response = client.post("/api/v1/advisor/message", json=request)
+        assert response.status_code == 200
+        assert set(response.json()) == {"conversation_id", "kind", "text"}
+        assert response.json()["kind"] == "review"
+        assert "PRIVATE_RG08_SENTINEL" not in response.text
+    assert knowledge.calls == [
+        ("0114150", question, language) for question, language, _ in questions
+    ]
+
+
+def test_am51_ambiguous_and_followup_conversations_keep_course_context_ephemeral(monkeypatch):
+    class RecordingKnowledge:
+        calls = []
+
+        def query(self, course_id, question, language):
+            self.calls.append((course_id, question, language))
+            return {
+                "api_version": "rg08_internal_v1",
+                "course_id": course_id,
+                "student_facing": False,
+                "answer": "",
+                "status": "evidence_review_pending",
+            }
+
+    knowledge = RecordingKnowledge()
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: knowledge)
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(
+        "src.agent.intake.get_llm",
+        lambda: (_ for _ in ()).throw(AssertionError("These references need no model")),
+    )
+
+    def send(message, **fields):
+        response = client.post("/api/v1/advisor/message", json={"message": message, **fields})
+        assert response.status_code == 200
+        assert set(response.json()) == {"conversation_id", "kind", "text"}
+        return response.json()
+
+    english = "What topics does this course cover?"
+    arabic = "شو مواضيع هالمادة؟"
+    for question in (english, arabic, "وما محتوى تلك المادة؟"):
+        assert send(question, course_context=None)["kind"] == "clarification"
+    assert knowledge.calls == []
+
+    selected = send(english, course_context={"course_id": "0114150"})
+    isolated = send(english, conversation_id=None)
+    assert selected["kind"] == "review"
+    assert isolated["kind"] == "clarification"
+    assert isolated["conversation_id"] != selected["conversation_id"]
+
+    explicit = send("Does course 0114150 cover intellectual property and professional ethics?")
+    followup = send("What topics does course 0114150 cover?", conversation_id=explicit["conversation_id"])
+    assert explicit["kind"] == followup["kind"] == "review"
+    assert explicit["conversation_id"] == followup["conversation_id"]
+
+    selected_arabic = send(arabic, course_context={"course_id": "0114150"})
+    stale_arabic = send(arabic, conversation_id=selected_arabic["conversation_id"])
+    assert selected_arabic["kind"] == "review"
+    assert stale_arabic["kind"] == "clarification"
+    assert selected_arabic["conversation_id"] == stale_arabic["conversation_id"]
+    assert [item[1] for item in knowledge.calls] == [
+        english,
+        "Does course 0114150 cover intellectual property and professional ethics?",
+        "What topics does course 0114150 cover?",
+        arabic,
+    ]
+
+
 def test_advisor_context_clarifies_unknown_or_malformed_course_without_graph_call(monkeypatch):
     class FakeGraph:
         calls = []
