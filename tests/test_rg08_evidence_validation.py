@@ -300,3 +300,32 @@ def test_source_binding_rechecks_exact_pdf_and_pinned_index(tmp_path):
                                  {**reviewed, "active_pdf_sha256": "a" * 64}) is None
     assert verify_source_binding(tmp_path, raw_index, digest, candidate,
                                  {**reviewed, "source_id": chunk["chunk_id"]}) is None
+
+
+def test_evaluated_crlf_metadata_pin_accepts_lf_checkout_but_rejects_content_drift(tmp_path):
+    course_id, _, index, chunk, quote = make_case(tmp_path)
+    path = tmp_path / "data/knowledge/metadata/1234567.json"
+    lf = path.read_bytes()
+    index["course_profiles"][course_id]["metadata_sha256"] = hashlib.sha256(
+        lf.replace(b"\n", b"\r\n")
+    ).hexdigest()
+    result = validate_evidence(tmp_path, index, course_id, {"chunk_id": chunk["chunk_id"], "quote": quote})
+    assert result["technical_integrity"] == "verified"
+    path.write_bytes(lf.replace(b"1234567.pdf", b"changed.pdf"))
+    result = validate_evidence(tmp_path, index, course_id, {"chunk_id": chunk["chunk_id"], "quote": quote})
+    assert "metadata_content_hash_mismatch" in result["reasons"]
+
+
+def test_missing_pdf_does_not_count_as_a_verified_page(tmp_path):
+    course_id, _, index, chunk, quote = make_case(tmp_path)
+    (tmp_path / chunk["source_file"]).unlink()
+    result = validate_evidence(tmp_path, index, course_id, {"chunk_id": chunk["chunk_id"], "quote": quote})
+    assert result["technical_integrity"] == "rejected"
+    assert not result["active_page_read"] and not result["full_chunk_on_active_page"]
+
+
+def test_release_projection_requires_binding_even_with_current_legacy_approvals():
+    claims, approvals, digest = reviewed_bundle()
+    result = project_citations("1234567", claims, approvals, digest,
+                               {"source-1": _display_record()}, require_bound=True)
+    assert result["status"] == "rejected" and result["citations"] == []

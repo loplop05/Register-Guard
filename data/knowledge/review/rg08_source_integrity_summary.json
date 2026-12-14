@@ -58,7 +58,6 @@
   "candidate_blocker_counts": {
     "content_scope_not_independently_mappable": 152,
     "metadata_active_pdf_hash_mismatch": 68,
-    "metadata_content_hash_mismatch": 22,
     "metadata_root_pdf_hash_mismatch": 32,
     "metadata_section_not_allowed": 272,
     "recorded_original_course_mismatch": 15,
@@ -80,7 +79,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0101140",
@@ -90,7 +93,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0101221",
@@ -100,7 +107,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0101272",
@@ -110,7 +121,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0112110",
@@ -124,7 +139,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0112120",
@@ -137,7 +156,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0112212",
@@ -152,7 +175,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0112220",
@@ -165,7 +192,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0112313",
@@ -180,7 +211,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0114150",
@@ -190,7 +225,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0120001",
@@ -200,7 +239,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0125130",
@@ -213,7 +256,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0125220",
@@ -229,7 +276,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142210",
@@ -242,7 +293,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142211",
@@ -255,7 +310,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142220",
@@ -267,7 +326,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142230",
@@ -279,7 +342,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142231",
@@ -291,7 +358,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142232",
@@ -305,7 +376,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142251",
@@ -317,7 +392,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142314",
@@ -330,7 +409,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142321",
@@ -342,7 +425,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142334",
@@ -354,7 +441,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142335",
@@ -366,7 +457,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142337",
@@ -380,7 +475,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142338",
@@ -394,7 +493,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142339",
@@ -408,7 +511,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142340",
@@ -420,7 +527,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142351",
@@ -434,7 +545,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142410",
@@ -448,7 +563,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142411",
@@ -462,7 +581,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142431",
@@ -476,7 +599,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142433",
@@ -490,7 +617,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142436",
@@ -504,7 +635,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142441",
@@ -518,7 +653,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142442",
@@ -532,7 +671,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142443",
@@ -546,7 +689,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142450",
@@ -560,7 +707,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142451",
@@ -570,7 +721,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142453",
@@ -580,7 +735,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142490",
@@ -590,7 +749,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142491",
@@ -600,7 +763,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0142492",
@@ -610,7 +777,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420001",
@@ -620,7 +791,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420002",
@@ -630,7 +805,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420101",
@@ -644,7 +823,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420112",
@@ -658,7 +841,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420115",
@@ -668,7 +855,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420123",
@@ -682,7 +873,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420134",
@@ -690,13 +885,16 @@
       "chunk_count": 22,
       "verified_chunk_count": 0,
       "blockers": [
-        "metadata_content_hash_mismatch",
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420142",
@@ -708,7 +906,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420151",
@@ -718,7 +920,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420155",
@@ -732,7 +938,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420171",
@@ -744,7 +954,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420172",
@@ -756,7 +970,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420201",
@@ -768,7 +986,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420241",
@@ -778,7 +1000,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420253",
@@ -790,7 +1016,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420261",
@@ -800,7 +1030,11 @@
       "blockers": [],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420341",
@@ -812,7 +1046,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     },
     {
       "course_id": "0420392",
@@ -824,7 +1062,11 @@
       ],
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
-      "english_title_review": "pending"
+      "english_title_review": "pending",
+      "independent_academic_review": "pending",
+      "source_authentication": "unverified_university_authorship_or_original_not_independently_authenticated",
+      "release_approval": "pending",
+      "student_publication": "excluded"
     }
   ]
 }

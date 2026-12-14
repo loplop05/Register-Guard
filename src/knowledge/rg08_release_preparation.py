@@ -264,7 +264,8 @@ def verify_source_binding(root: Path, index_bytes: bytes, index_sha256: str,
 
 
 def project_citations(course_id: str, claims: list[dict[str, Any]], approvals: Any,
-                      index_sha256: str, source_records: Any) -> dict[str, Any]:
+                      index_sha256: str, source_records: Any, *,
+                      require_bound: bool = False) -> dict[str, Any]:
     """Project only reviewed fields into an allowlisted internal citation list."""
     prepared = prepare_grounded_answer(course_id, claims, approvals, index_sha256)
     if prepared["status"] != "prepared_for_owner_integration":
@@ -315,7 +316,7 @@ def project_citations(course_id: str, claims: list[dict[str, Any]], approvals: A
             projected.append(citation)
     # The older Agent fixtures can still rehearse the internal projection. A
     # real binding also needs approval of the exact title, version and link.
-    bound_projection = any(binding_flags) or any(
+    bound_projection = require_bound or any(binding_flags) or any(
         "source_projection_sha256" in record for record in approvals.values()
     )
     if bound_projection:

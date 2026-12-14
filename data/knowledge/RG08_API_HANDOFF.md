@@ -144,3 +144,7 @@ The selector pin above identifies the exact targeted candidate tested on 51 deve
 ## 2026-12-13 · AM-51 remediation
 
 The synchronized [AM-51 completion report](../../docs/AM51_RG08_TASK03_COMPLETION.md#2026-12-13--pr-25-review-remediation) records Ammar's runtime follow-up, bilingual local smoke, review dispositions, version reconciliation, catalog provenance mapping and the owner review record fields. PR #26's internal consumer can use the checked source binding and projection shape described there. Public responses remain gated.
+
+## 2026-12-14 · Integrated runtime and final acceptance
+
+Use the [final Knowledge acceptance handoff](../../docs/AM51_RG08_TASK03_COMPLETION.md#2026-12-14--final-knowledge-acceptance) for the restricted inventory command, source dispositions, held-out workflow and joint scenarios. The integrated backend accepts nullable course context. Public publication and S04/frontend gateway integration remain gated. No public source IDs are approved.

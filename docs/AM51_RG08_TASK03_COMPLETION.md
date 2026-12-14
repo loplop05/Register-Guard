@@ -179,3 +179,84 @@ To reproduce, use the runtime checklist in the [RG08 API handoff](../data/knowle
 Python 3.11 `python -m pytest -q` passed 601 tests with no failures or skips. That includes the merged Agent's real preparation and publication test modules, Core, Catalog API, Knowledge and semantic regressions. The first full run caught two incorrect test inputs that used the fixture's actual index digest as the supposed wrong digest. After correcting those inputs, the full suite passed.
 
 Frontend `npm run test:unit` passed 69 tests. `npm run typecheck`, `npm run lint`, `npm run build`, Python compileall and pip check passed. Vite reported a nonblocking minified chunk size advisory (721.91 kB). The 61 label tuples agree across the two review artifacts and the existing Catalog integration test exercises complete coverage. The Catalog provenance projection and academic release remain open.
+
+## 2026-12-14 · Final Knowledge acceptance
+
+The follow-up starts at integration 730151e98d2dad8a6aeae91b61abc9ff6295bd05. PRs #25 and #29 are merged. The real Catalog pairs all 61 English labels with provenance. The backend now accepts nullable course_context, maps it to the ephemeral Agent hint, and defines an optional approved_sources schema. The live Advisor output remains gated. This supersedes the earlier pre-merge contract notes.
+
+### Source dispositions
+
+For all rows the active project PDF matches the evaluated index. The recorded year and identity describe the local record. All rows lack authorized original-page scope and public release approval.
+
+| Course | Indexed items | Recorded year / original ID | Disposition and missing evidence |
+|---|---:|---|---|
+| 0112110 | 8 | 2021/2022 / 0112110 | Excluded. Both active hash fields conflict. Obtain the mapped syllabus, verified adaptation version and section authorization. |
+| 0112120 | 9 | 2021-2020 as printed / 0112120 | Excluded. Both active hash fields conflict. Obtain the verified original and applicable adaptation version. |
+| 0112220 | 8 | 2021-2020 as printed / 0112220 | Excluded. Both active hash fields conflict. Obtain the verified original and applicable adaptation version. |
+| 0125130 | 6 | 2021-2022 / 0125130 | Excluded. Both active hash fields conflict. Obtain the verified syllabus and adaptation lineage. |
+| 0125220 | 1 | 2024/2025 / 0133232 | Excluded. Both active hash fields conflict, and the record points to a different course. Obtain the canonical 0125220 syllabus and scope decision. |
+| 0142492 | 0 | Unrecorded / unrecorded | Excluded. Both active hash fields conflict. Keep the profile-only route while the owner establishes identity, version and scope. |
+| 0112212 | 7 | Unrecorded / unrecorded in primary fields | Excluded. Both active hash fields are absent and the recorded provenance conflicts with canonical identity. Obtain the original syllabus and mapping. |
+| 0112313 | 8 | Unrecorded / unrecorded in primary fields | Excluded. Both active hash fields are absent and the recorded provenance conflicts with canonical identity. Obtain the original syllabus and mapping. |
+| 0142210 | 13 | Unrecorded / 0142210 | Excluded. Both active hash fields are absent. Obtain the authoritative version and permitted sections. |
+| 0142211 | 8 | Unrecorded / 0142211 | Excluded. Both active hash fields are absent. Obtain the authoritative version and permitted sections. |
+| 0420134 | 22 | 2023/2024 / 420134 as recorded | Fingerprint fixed. The current CRLF bytes match the evaluated pin exactly and parse to the same JSON as the LF Git blob. All 22 items stay excluded on section permissions and source identity. Verify the original printed code and scope. |
+
+The active hash fields are root pdf_sha256 and project_adaptation.active_pdf_sha256. The university's [CS assessment mapping](https://www.zuj.edu.jo/wp-content/uploads/2022/12/ENG1.pdf#page=1) corroborates the five affected computer science IDs. Its [course descriptions](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_2_638682214426868910.pdf#page=1) corroborate titles and descriptions for 0125130 and 0125220. The [2021/22 AI plan](https://www.zuj.edu.jo/wp-content/uploads/2022/11/%D8%AE%D8%B7%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-2021-2022.pdf#page=3) corroborates 0142210 in a different year. The [2024/25 plan](https://service.zuj.edu.jo/cms/Uploaded_Files/Dept_Program_1_638728930705451024.pdf#page=2) corroborates 0420134 in a different year. The new references do not establish the exact adapted version or pilot scope. The [university IP instructions](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Uni_Law638737620971584661.pdf#page=190) do not provide a version-specific permission for this corpus. No owner-supplied originals or written grants were identified and no permission requests were sent.
+
+The refreshed inventory covers 61 courses and 486 items, including 56 educational and five limited profiles. All 61 PDFs and 486 page/text associations match the evaluated index. There are 133 technically verified items across 15 courses and 353 blocked. Correcting the LF/CRLF check removed the fingerprint flag from 22 rows but produced no newly verified items because those rows have other blockers. There are zero approved public sources and zero verified original-page mappings. The audit now counts positive page reads and text matches. Source and metadata files and the evaluated pins are unchanged. A future authorized substantive version change requires separately evaluating its candidate index.
+
+### Academic review, rights and source bindings
+
+Run this command from the repository root. Set RG08_INDEX to the exact evaluated index and choose an existing restricted external review directory.
+
+    python -m src.knowledge.rg08_source_verification --index $env:RG08_INDEX --out $reviewDir --private-inventory (Join-Path $reviewDir 'reviewer-inventory.json')
+
+The export creates a 61-course reviewer matrix and a private inventory of 486 exact source/section/page/excerpt associations, including reasons for rejection. Exact evidence and private source/version fields stay outside Git. The public ID and display record maps are empty. The existing developer evaluation summary contains the historical model decisions. The reviewer can use the authorized raw development run to associate those decisions with questions and chunks. The full-corpus inventory leaves semantic decisions unassessed where it has no live judgment.
+
+Use the existing matrix for all 61 title and translation decisions. For each academic claim record whether the entire question is supported by the exact excerpt, its course, year, current source, section and locator. Record the authorized reviewer's actual decision, role, reference ID, date, expiry and scope. Ask the rights owner to decide possession/access, internal processing, retrieval for evaluation, excerpt display, public redistribution and approved links separately for the original and adaptation version. Document the authoritative permission reference and conditions in the private file. The release owner must issue a separate scoped decision. No completed decisions are claimed. Use the three existing approval shapes documented above.
+
+An owner-supplied mapping row must pass verify_source_binding before it populates source_id_by_chunk and source_records[source_id].evidence_bindings. Use current exact version scopes and the existing claim and display fingerprints. Require project_citations(..., require_bound=True) at any future release boundary. The merged Agent projection remains internal preparation. Missing, stale or invalid bindings, approval, titles or URLs must yield zero approved citations. The current public API emits no released academic sources.
+
+### Reviewer-controlled held-out evaluation
+
+An independent reviewer supplies and freezes two external JSON lists before generation. Case rows contain id, category, course_id, language and question. Cover every category listed in CATEGORIES in rg08_heldout.py, with supported cases in Arabic and English. The separate key uses id, status (evidence_review_pending, no_supported_evidence, profile_only, or core_only), support_rubric, and locator_rubric. The rubrics describe the facts and exact source/locator criteria the reviewer expects before seeing results. Freeze the exact file bytes and enter review_record, cases_sha256 and key_sha256 in a reviewer-held manifest. The model run receives the cases and manifest only. The reviewer independently verifies authorship and custody.
+
+    python -m src.knowledge.rg08_heldout run --freeze $freeze --cases $cases --index $env:RG08_INDEX --out $privateRun
+    python -m src.knowledge.rg08_heldout score --freeze $freeze --cases $cases --key $key --results $privateRun --judgments $judgments --out $privateScore
+
+Each judgment has id, support (supported, partial, unsupported, uncertain, or no_candidate), and locator (correct, incorrect, or no_candidate). Judge the whole answer request and all cited items against the actual source. Score reports bilingual coverage, expected statuses, candidates, technical and model outcomes, human support, locator accuracy, unexpected evidence acceptance, and boundary failures. Use fresh output paths and keep outputs private. Workflow tests are synthetic. An independently controlled dataset and human scoring are pending.
+
+### Runtime and joint test checklist
+
+Check Python 3.11, pip check, ollama list, and both exact SHA checks in the [RG08 handoff](../data/knowledge/RG08_API_HANDOFF.md). Use the current loopback Ollama qwen3:4b and intfloat/multilingual-e5-small. The evaluated index and selector hashes verified. The English and Arabic academic calls for 0114150 each gave three pending items, with all six technically verified. One per language was supported_candidate by the model. Both answers remained blank. Missing academic, rights and release approvals disabled preparation. A live 0112110 call produced three candidates, all rejected technically. Unknown, malformed, out-of-scope, cross-course, cross-domain, limited-profile, both eligibility languages and mixed-registration cases returned their safe outcomes. Invalid and missing indexes returned invalid_index and no_index. A closed loopback port returned generation_unavailable and zero evidence. English cold load took 88.25 seconds and Arabic took 6.42 seconds. The prior transient English failure did not recur. Ammar previously confirmed that stopped Ollama caused his separate failure.
+
+The tested environment uses Python 3.11, sentence-transformers 6.3.0, protobuf 7.36.2, pytest 8.4.2 and Pillow 13.0.0. Pip found no broken requirements. Shared environment conflicts are a separate Ammar check. There is no configured DeepSeek credential in this worktree or process.
+
+Run the merged automation with:
+
+    python -m pytest -q tests/test_agent_knowledge_graph.py tests/test_agent_am51_grounded_review.py tests/test_web_api.py
+    python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+
+For the authorized joint session POST to /api/v1/advisor/message with message, optional conversation_id and optional course_context: {"course_id":"0114150"}. Capture status, response kind and permitted field names. Keep raw model and evidence output private.
+
+| Scenarios | Expected behavior |
+|---|---|
+| 1–2. Explicit Arabic/English academic request for 0114150 | Course resolves, supported candidates remain private, public review. |
+| 3–4. Arabic/English “What topics does this course cover?” with 0114150 selected | Same result through per-turn context. |
+| 5–6. Omit context or send null | No selected hint; explicit references resolve, ungrounded references clarify. |
+| 7–8. Context ID 9999999 or 114150 | Clarification before retrieval. |
+| 9–11. Conflicting explicit and deictic refs, multi-course, ambiguous | Clarify ambiguous/conflicting references. Standalone explicit references follow ordinary resolution. |
+| 12–14. New conversation, follow-up using returned ID, omit selected hint | New ID starts clean and prior hint cannot drive a later standalone request. |
+| 15–17. Arabic, English and mixed eligibility | Deterministic Core owns eligibility; Knowledge provides no policy answer. |
+| 18–20. Unsupported content, unapproved source, unavailable runtime | Safe review/fallback without a draft or sources. |
+| 21–22. Test-only stale scope, wrong source version, invalid locator or link | Fully rejected projection. |
+| 23–24. Inspect the public reply on all academic paths | Existing review/unavailable behavior with no draft, private evidence, citation or diagnostic leakage. |
+
+Ammar leads the joint live API/browser test and shared gateway and environment coordination. Abdullah owns DeepSeek and bilingual graph/context verification. Khaled will revalidate newly supplied authoritative versions or reviewer records. The independent reviewer, rights holder and release owner retain their respective decisions. No After-MVP work is included.
+
+### Final verification
+
+Python 3.11 full pytest: 613 passed, zero failures and skips. Frontend: 69 passed. Typecheck, lint, production build, compileall, pip check and Git diff checks passed. Vite reported the existing 721.91 kB bundle advisory. The real Catalog returned HTTP 200 with all 61 label/provenance pairs, and the Advisor returned HTTP 503 with only its safe detail field while DeepSeek was missing and Knowledge integrity was verified. The merged automated Agent and contract tests passed. The authorized positive live graph/API and browser test is still pending.
+
+The follow-up is ready for Ammar's internal engineering review. MVP Knowledge can use the safe internal review path with the documented source exclusions. Academic publication and final MVP closure require the owner decisions and joint checks above.

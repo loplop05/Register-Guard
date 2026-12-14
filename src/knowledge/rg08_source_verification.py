@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import subprocess
 import unicodedata
 import pymupdf
 from collections import Counter, defaultdict
@@ -54,6 +55,19 @@ def load_pinned_index(path: Path) -> tuple[dict[str, Any], str]:
     return index, digest
 
 
+def check_private_path(path: Path, root: Path, *, new: bool = False) -> None:
+    """Keep reviewer files outside every worktree of this repository."""
+    paths = subprocess.check_output(
+        ["git", "-C", str(root), "worktree", "list", "--porcelain", "-z"],
+    ).decode("utf-8").split("\0")
+    roots = [Path(line.removeprefix("worktree ")).resolve()
+             for line in paths if line.startswith("worktree ")]
+    if any(path.resolve().is_relative_to(tree) for tree in roots):
+        raise ValueError("Reviewer artifacts must be outside repository worktrees")
+    if new and path.exists():
+        raise FileExistsError("Use a new private output file")
+
+
 def _read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as source:
         return list(csv.DictReader(source))
@@ -93,7 +107,9 @@ def _official_plan_comparison(course_id: str, arabic_title: str) -> str:
     return "same_id_arabic_title_mismatch_review"
 
 
-def build_package(root: Path, index: dict[str, Any], index_sha256: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
+def build_package(root: Path, index: dict[str, Any], index_sha256: str, *,
+                  evidence_rows: list[dict[str, Any]] | None = None
+                  ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     root = Path(root).resolve()
     source_audit = audit_corpus(root)
     audit_by_id = {row["course_id"]: row for row in source_audit["courses"]}
@@ -152,11 +168,23 @@ def build_package(root: Path, index: dict[str, Any], index_sha256: str) -> tuple
                                         index_sha256=index_sha256)
             if result["technical_integrity"] == "verified":
                 verified += 1
-            if not {"active_pdf_missing", "active_pdf_page_out_of_range", "active_source_pdf_unreadable",
-                    "chunk_text_not_on_active_page"}.intersection(result["reasons"]):
+            if result["active_page_read"]:
                 valid_active_page_locators += 1
-            if "chunk_text_not_on_active_page" not in result["reasons"]:
+            if result["full_chunk_on_active_page"]:
                 exact_page_quote_matches += 1
+            if evidence_rows is not None:
+                evidence_rows.append({
+                    **result,
+                    "evidence_id": chunk["chunk_id"],
+                    "index_sha256": index_sha256,
+                    "active_source": chunk["source_file"],
+                    "active_pdf_sha256": chunk["active_pdf_sha256"],
+                    "source_class": chunk["source_class"],
+                    "section_allowed": "metadata_section_not_allowed" not in result["reasons"],
+                    "content_scope": chunk["content_scope"],
+                    "exact_candidate_excerpt": chunk["text"],
+                    "publication": "excluded",
+                })
             course_reasons.update(result["reasons"])
             evidence_reasons.update(result["reasons"])
         total_verified += verified
@@ -255,6 +283,10 @@ def build_package(root: Path, index: dict[str, Any], index_sha256: str) -> tuple
             "source_authorization": row["source_use_authorization"],
             "english_title_classification": row["name_en_classification"],
             "english_title_review": row["english_title_independent_decision"],
+            "independent_academic_review": "pending",
+            "source_authentication": row["source_authentication"],
+            "release_approval": "pending",
+            "student_publication": "excluded",
         } for row in course_rows],
     }
     return summary, course_rows
@@ -277,10 +309,40 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--private-inventory", type=Path,
+                        help="New external JSON file for the restricted reviewer inventory")
     args = parser.parse_args()
+    private = args.private_inventory.resolve() if args.private_inventory else None
+    if private is not None:
+        check_private_path(private, args.root, new=True)
+        check_private_path(args.out, args.root)
     index, digest = load_pinned_index(args.index)
-    summary, rows = build_package(args.root, index, digest)
+    evidence_rows = [] if private is not None else None
+    summary, rows = build_package(args.root, index, digest, evidence_rows=evidence_rows)
     write_package(summary, rows, args.out)
+    if private is not None:
+        with private.open("x", encoding="utf-8") as target:
+            json.dump({
+                "schema_version": "am51_private_acceptance_v1",
+                "index_sha256": digest,
+                "courses": [{
+                    **row,
+                    "access_evidence": "local_project_copy_present",
+                    "internal_processing_permission": "rights_scope_unverified",
+                    "evaluation_permission": "rights_scope_unverified",
+                    "excerpt_display_permission": "pending",
+                    "public_redistribution_permission": "pending",
+                    "public_link_permission": "pending",
+                    "academic_year_applicability": "independent_review_pending",
+                    "release_approval": "pending",
+                    "student_publication": "excluded",
+                } for row in rows],
+                "evidence": evidence_rows,
+                "source_id_by_chunk": {},
+                "source_records": {},
+                "approved_public_sources": 0,
+                "student_facing": False,
+            }, target, ensure_ascii=False, indent=2)
     print(json.dumps({k: v for k, v in summary.items() if k != "courses"}, ensure_ascii=True, indent=2))
 
 
