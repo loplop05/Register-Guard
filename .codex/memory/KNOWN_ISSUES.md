@@ -51,3 +51,13 @@ Updated: 2026-12-14 (Asia/Amman)
   metadata fingerprint mismatch; changed metadata content still fails closed.
 - Student-facing answers and citations remain disabled until all source,
   academic, and release gates are approved.
+
+## KI-007 — Advisor course-context caller and citation display are incomplete
+
+- Status: Ammar's route-level readiness gate and course-context receiver are
+  integrated at `c06d049`. The backend currently reports `review_pending`, so
+  the Gateway is not mounted and students cannot send messages.
+- Abdullah still needs to add the explicit S04 navigation state
+  `{ course_context: { course_id } }`. Khaled still needs to coordinate S08
+  rendering for the strict `approved_sources` response before any approved
+  answer can be exposed without losing its citation.

@@ -7,13 +7,15 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - Checked: 2026-12-14 (Asia/Amman)
-- AM-51/AM-52/AM-54 implementations: English-name provenance, Advisor API contracts, and Khaled's final Knowledge acceptance handoff are on `integration/Ammar`
+- AM-51/AM-52/AM-54/AM-55 implementations: English-name provenance, Advisor API contracts, Khaled's final Knowledge acceptance handoff, and Ammar's fail-closed Gateway receiver are on `integration/Ammar`
 - `origin/main`: `209a86f`; integration is not a release to `main`
 - PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
 - PR #26: merged into integration at `9cd6991`
 - PR #29: reviewed and merged into integration at `4e5c810`; its only changed file was Abdullah's Agent handoff
 - PR #30: reviewed and merged into integration at `e6674c3`; nine Knowledge, evidence-validation, test, and handoff files, with no Core, Agent, frontend, or dependency changes
 - Integration verification after PR #30: Python 613 passed, 0 skipped; compileall and Git whitespace checks passed. Frontend 69, typecheck, lint, build, and dependency checks were reported by Khaled and not rerun because their files were unchanged.
+- AM-55 frontend: Advisor remains disabled unless the readiness API reports `configured` and `content_release: approved`; the current backend reports `review_pending`. The Gateway can receive a single selected course from router state, but the S04 caller still needs Abdullah's change and confirmation.
+- AM-55 checks: frontend 73 tests, lint, typecheck, and build passed. Build keeps the existing >500 kB chunk warning.
 - PR #25 had no GitHub Actions runs or commit status checks at its head; the integration suite was run after conflict resolution
 
 PR #25 initially conflicted with the shared `src/contracts.py`,
@@ -38,7 +40,9 @@ frontend suites were run against the reconciled result.
   `{ "course_id": "0114150" }`. It validates seven ASCII digits and current
   Catalog membership, then passes the ID only as an ephemeral hint for that
   invocation. It does not populate Core academic context, completed courses,
-  or desired courses. The frontend gateway/S04 caller is not enabled yet.
+  or desired courses. Ammar's route-level Gateway receiver validates router
+  state and keeps sending disabled while `content_release` is `review_pending`;
+  Abdullah's S04 caller is still pending.
 - **Advisor response:** preserve `conversation_id`, `kind`, and `text`; the API
   schema defines optional `approved_sources` with strict allowlisted citation
   fields, matching course IDs, 1-10 citations, and all three approval flags.
@@ -61,6 +65,10 @@ frontend suites were run against the reconciled result.
   unapproved sources blocked and S08's `ApprovedSources` view remains
   disconnected. **DO NOT MERGE integration to `main` or enable student-facing
   sources yet.**
+- The Gateway intentionally exposes only safe text replies. Before any release
+  readiness is changed to `approved`, Khaled must coordinate the S08 rendering
+  of the strict `approved_sources` bundle so a sourced answer cannot lose its
+  citations in the browser adapter.
 
 ## Gate 1 - Basic review
 

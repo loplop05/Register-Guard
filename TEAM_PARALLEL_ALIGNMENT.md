@@ -1,8 +1,8 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-14 (AM-53 PR #25 integration)
+**Last verified:** 2026-12-14 (AM-55 Advisor Gateway route receiver)
 **Working branch:** `integration/Ammar`
-**Integration base before PR #25 merge:** `0ab2f8f` (`origin/integration/Ammar`)
+**AM-55 implementation checkpoint:** `c06d049` (`origin/integration/Ammar`)
 **Main base:** `origin/main` at `209a86f`
 
 This current snapshot supersedes older entries below. Re-run the baseline
@@ -12,18 +12,19 @@ commands before relying on its state.
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
-| Ammar | `origin/integration/Ammar` | AM-51/52 API changes and PR #25 are integrated here; `main` was not changed. |
+| Ammar | `origin/integration/Ammar` at AM-55 checkpoint `c06d049` | PR #25/#29/#30 and AM-55 are integrated; the release readiness gate keeps student messaging disabled. `main` was not changed. |
 | Ammar | `origin/main` -> `209a86f` | Release branch remains unchanged. |
-| Khaled | `origin/feat/khaled-mvp-knowledge-integration` -> `1df6d2f` | PR #25's exact head is integrated into `integration/Ammar`; source, academic, and release approvals remain pending. |
+| Khaled | `origin/feat/khaled-am51-final-source-acceptance` -> `7e93cb0` | PR #30 is merged at `e6674c3`; source, academic, held-out, and release approvals remain pending. |
 | Abdullah | `origin/feat/abdullah-am51-agent-integration` -> `148d373` | PR #26 is closed and merged into integration at `9cd6991`; its eight-file Agent preparation is present in the target. |
 
-PR #25's 24 files across plan/Knowledge/evaluation/source review, the
-disconnected ApprovedSources component, and docs were integrated. Its shared
-contract/catalog/API-test overlaps were resolved on the target while preserving
-the strict English title/classification pair and API safety tests. Integration
-verification passed 607 Python tests (no skips) and 69 frontend tests, plus
-lint, typecheck, build, compileall, and whitespace checks. GitHub had no Actions
-runs or status checks on the PR head.
+PR #25 and PR #30's Knowledge and evidence work is integrated. PR #30 merged
+as `e6674c3`; integration verification passed 613 Python tests (no skips).
+AM-55 is pushed as `c06d049`: the App route mounts a Gateway only when
+readiness says `configured` and `content_release: approved`. Current runtime
+readiness is `review_pending`, so student messages stay disabled. Router state
+accepts only `{ course_context: { course_id } }` with an exact seven-digit ID;
+the backend still validates catalog membership. Frontend tests pass 73/73,
+lint/typecheck/build pass, and the build has the existing >500 kB chunk warning.
 
 ## Current contract and compatibility findings
 
@@ -32,19 +33,23 @@ runs or status checks on the PR head.
   Arabic-only output and does not make the Catalog or eligibility rules fail.
 - The PR #25 title sidecar and review matrix each have 61 rows/unique IDs, all
   four classifications, and zero title/classification tuple differences.
-- AM-53 tests: full Python suite 607 passed with no skips; frontend 69 passed;
-  lint, typecheck, build, compileall, and Git whitespace checks passed.
+- PR #30 and AM-55 verification: Python 613 passed with no skips; frontend 73
+  passed; lint, typecheck, build, and Git whitespace checks passed. Build keeps
+  the existing large-chunk warning.
 - The backend accepts optional/null course context and passes a validated
-  Catalog ID to the Agent ephemerally. The frontend gateway/S04 caller is not
-  enabled. The response schema has the allowlisted `approved_sources` shape,
-  but the runtime emits no bundle; S08 remains disconnected.
-- PR #25 is integrated into the Ammar integration branch. Source-use rights,
-  independent academic review, held-out evaluation, six hash conflicts, four
-  legacy records, and the stale `0420134` fingerprint remain unresolved. UI
-  provenance display agreement and final joint API/Agent/UI checks remain open.
-- AM-53 used the existing integration checkout; no new branch, worktree, or
-  Desktop folder was created. `pip check` reported only pre-existing conflicts
-  in unrelated installed packages; PR #25 changes no dependency file.
+  Catalog ID to the Agent ephemerally. Ammar's route-level receiver and release
+  guard are integrated; Abdullah still needs to add the explicit S04 caller.
+  The API response schema has the allowlisted `approved_sources` shape, but the
+  Gateway/UI does not render citations yet. Do not set the release readiness to
+  `approved` until S08 can display the citation bundle safely.
+- Source-use rights, independent academic review, held-out reviewer evaluation,
+  six PDF hash conflicts, and four legacy records remain unresolved. PR #30
+  fixes `0420134` LF/CRLF compatibility while content drift still fails. The
+  runtime keeps student messaging disabled while `content_release` is
+  `review_pending`.
+- AM-53 through AM-55 used the existing integration checkout; no new branch or
+  Desktop folder was created. No open PRs appeared in the refreshed GitHub
+  search at AM-55.
 
 ## Historical branch and PR state (verified 2026-12-04; superseded)
 

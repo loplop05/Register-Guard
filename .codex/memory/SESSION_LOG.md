@@ -248,3 +248,17 @@
   held-out reviewer evaluation, and release approval remain pending. The
   `0420134` LF/CRLF metadata fingerprint issue is fixed and content drift is
   still rejected.
+
+## 2026-12-14 — AM-55 — Add Ammar's release-gated Advisor Gateway receiver
+
+- Added the readiness request and route guard in `App.tsx`: only configured
+  runtime plus approved content release mounts the Gateway. Current runtime
+  reports `review_pending`, so Advisor messaging remains disabled.
+- Added a strict route-state receiver for one seven-digit
+  `{ course_context: { course_id } }` and forwards only that hint to the API.
+  The backend continues validating Catalog membership. Abdullah's S04 caller
+  and Khaled's S08 citation display remain owner actions; neither feature folder
+  was edited.
+- Pushed commit `c06d049` to existing `integration/Ammar`, no new branch or
+  Desktop folder. Frontend tests: 73 passed; lint, typecheck, build, and diff
+  check passed. Build reported the existing large-chunk warning.
