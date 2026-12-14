@@ -550,8 +550,7 @@ function CourseDetails({ course, locale, completed, desired, exempted, completed
     </section>}
     <Link className={styles.detailLink} state={{ from: '/workspace/tree' }} to={`/workspace/course/${course.course_id}`}>{ar ? 'فتح تفاصيل المقرر ←' : 'Open S09 course details →'}</Link>
     <div className={styles.advisorHandoff}>
-      <button type="button" disabled aria-describedby="advisor-context-unavailable">{ar ? 'اسأل المساعد الذكي' : 'Ask AI Advisor'}</button>
-      <small id="advisor-context-unavailable">{ar ? 'غير متاح: بوابة Advisor لا تستقبل سياق المقرر المحدد.' : 'Unavailable: the Advisor gateway does not accept selected-course context.'}</small>
+      <Link to="/workspace/advisor" state={{ course_context: { course_id: course.course_id } }}>{ar ? 'اسأل المساعد الذكي' : 'Ask AI Advisor'}</Link>
     </div>
     <p className={styles.detailDisclaimer}>{ar ? 'العلاقات المسجلة لا تحسم الأهلية؛ يحددها Core.' : 'Recorded relationships do not determine eligibility; Core remains authoritative.'}</p>
   </aside>;
