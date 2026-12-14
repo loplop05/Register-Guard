@@ -1,16 +1,18 @@
 # Implementation status
 
-Updated: 2026-12-14 (Asia/Amman)
+Updated: 2026-12-15 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar`; AM-55 implementation commit `c06d049` is pushed and synchronized with origin before this status-documentation commit.
+- Active checkout: `integration/Ammar`; AM-55 release gating and AM-56 approved-source rendering are integrated on the existing branch. Student release remains blocked by `review_pending` and external evidence approvals.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`; its source and release approvals are still pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
 - PR #29 is merged into `integration/Ammar` at `4e5c810`.
 - PR #30 is merged into `integration/Ammar` at `e6674c3`. It adds the private held-out reviewer workflow, stricter evidence page/quote checks, LF/CRLF metadata fingerprint compatibility, and the final Knowledge acceptance handoff. GitHub reports no CI runs or status checks for its head.
-- AM-55 is pushed at `c06d049`. The Advisor route reads backend readiness and mounts a Gateway only for `configured` plus `content_release: approved`; runtime currently reports `review_pending`, so messaging remains disabled. The route accepts one seven-digit course context from navigation state. S04 and S08 owner work remains pending.
+- AM-55 keeps the Advisor disabled unless readiness is `configured` and `content_release: approved`; the current runtime reports `review_pending`.
+- PR #31 is open Draft at `a226e888579cb756956278450a32e754794ad76a`, targeting `integration/Ammar` and opened against initial base `41b10e4`. It changes only the three CourseTree files. Exact-head frontend tests (74), lint, typecheck, build, and diff checks passed; owner confirmation and the 24 shared scenarios remain pending.
+- AM-56 connects the Gateway's optional `approved_sources` field to S08. The frontend validates the exact approval flags/citation schema and requires citations to match the selected S04 course. The backend runtime does not populate `approved_sources`, so the UI currently shows no citations and student messaging stays disabled.
 - AM-09 and AM-10 remain open. S06/S07 are implemented in integration; final joint journey, accessibility, source acceptance, and release gates remain.
 
 ## Completed and verified
@@ -50,12 +52,14 @@ Updated: 2026-12-14 (Asia/Amman)
 - AM-55 adds the shared browser readiness request and strict S04-to-Advisor
   route-state receiver without editing Abdullah's S04 or Khaled's S08 files.
   The Gateway forwards only `course_context.course_id` after route validation;
-  the backend still checks Catalog membership. It returns only safe text, so
-  citation rendering must be coordinated before any student-facing release.
+  the backend still checks Catalog membership.
+- AM-56 mounts the approved citation component in S08. The browser displays
+  only the strict approved bundle and rejects mismatches with the selected
+  course. The API currently returns safe text only and does not populate the
+  optional citation bundle.
 - AM-52 wires the backend `course_context` request through per-invocation
   Catalog validation to the ephemeral Agent input. The response schema defines
-  optional approved citations, but the runtime does not emit them and the S08
-  component remains unmounted.
+  optional approved citations, but the runtime does not emit them.
 - AM-32 shared UI handoff: React Flow/Dagre dependencies, completed-course
   actions, unknown/user-entered academic context state, revision-based result
   freshness, compatibility for the frontend API request names, nullable
@@ -68,7 +72,8 @@ Updated: 2026-12-14 (Asia/Amman)
 ## In progress or pending
 
 - AM-09: routes S01-S10 are present, with S06/S07 merged through PR #27. The full planner-to-results and integrated desktop/tablet accessibility checks remain open. The current Advisor API/gateway still returns fixed safe review/unavailable output.
-- AM-52 backend context support and the AM-55 browser receiver are active. Abdullah's explicit S04 caller and Khaled's S08 citation display still need owner coordination.
+- PR #31 carries Abdullah's S04 caller but remains Draft and unmerged. The UI owner confirmation and the 24 bilingual shared scenarios are still pending.
+- S08 can render a valid approved citation bundle, but the runtime has no citation projection yet. A live Arabic and English API smoke returned `200/review` with only `conversation_id`, `kind`, and `text`; content release remains `review_pending`.
 - PR #25/#30 integration is complete, but source-use rights, independent academic review, six PDF hash discrepancies, four legacy records, held-out reviewer evaluation, and release approval remain open. The `0420134` LF/CRLF fingerprint issue is fixed; altered metadata content is rejected. Do not enable student-facing messages/sources or promote integration to `main` before the remaining gates pass.
 - Mobile remains deferred to AM-35; native zoom and integrated screen-reader checks remain open.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.

@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-14 (Asia/Amman)
+Updated: 2026-12-15 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -32,11 +32,12 @@ Updated: 2026-12-14 (Asia/Amman)
 
 ## KI-005 — Bilingual Agent-to-RG08 acceptance is incomplete
 
-- Status: Open coordination item.
-- The assembled English DeepSeek → Agent → KnowledgeAPI smoke safely returned
-  a fixed blocked/review response without evidence or eligibility. The Arabic
-  fixture stopped at `needs_clarification` before retrieval, so bilingual
-  request understanding and live retrieval acceptance remain incomplete.
+- Status: Open coordination item; the full 24-scenario journey is not complete.
+- On 2026-12-15, direct English and Arabic Advisor API requests both returned
+  `200/review` with only `conversation_id`, `kind`, and `text`; no citations or
+  evidence fields were returned. Readiness was configured and the pinned index
+  verified, but `content_release` remained `review_pending`. This does not
+  replace the joint DeepSeek → LangGraph → KnowledgeAPI/S08 scenario run.
 
 ## KI-006 — Catalog provenance display and source acceptance gates remain open
 
@@ -52,12 +53,13 @@ Updated: 2026-12-14 (Asia/Amman)
 - Student-facing answers and citations remain disabled until all source,
   academic, and release gates are approved.
 
-## KI-007 — Advisor course-context caller and citation display are incomplete
+## KI-007 — Advisor course-context and citation acceptance are incomplete
 
-- Status: Ammar's route-level readiness gate and course-context receiver are
-  integrated at `c06d049`. The backend currently reports `review_pending`, so
-  the Gateway is not mounted and students cannot send messages.
-- Abdullah still needs to add the explicit S04 navigation state
-  `{ course_context: { course_id } }`. Khaled still needs to coordinate S08
-  rendering for the strict `approved_sources` response before any approved
-  answer can be exposed without losing its citation.
+- Status: PR #31 contains Abdullah's S04 navigation state at
+  `a226e888579cb756956278450a32e754794ad76a`, but remains Draft and unmerged.
+  Its 24 shared scenarios and the requested UI-owner confirmation remain open.
+- S08 now renders only a strict `approved_sources` bundle and requires its
+  course ID to match S04's selected course. The API runtime still returns only
+  `conversation_id`, `kind`, and `text`; no citation projection is populated.
+  The readiness gate remains `review_pending`, so student messaging and
+  citations stay disabled.

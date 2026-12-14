@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppState } from '../../app/state/useAppState';
 import { Button } from '../../components/ui/Button';
+import { ApprovedSources } from './ApprovedSources';
+import { parseApprovedSourceBundle, type ApprovedSourceBundle } from './sourceBundle';
 import styles from './Advisor.module.css';
 
 const copy = {
@@ -11,23 +13,41 @@ const copy = {
 
 // Proposed feature-local port only. No HTTP endpoint, thread identifiers, or raw graph data.
 // Ammar must approve/map the transport before supplying an implementation.
-export type AdvisorReply = { kind: 'answer' | 'clarification' | 'review'; text: string };
+export type AdvisorReply = {
+  kind: 'answer' | 'clarification' | 'review';
+  text: string;
+  approved_sources?: ApprovedSourceBundle;
+};
 export interface AdvisorGateway {
   send: (message: string, signal: AbortSignal) => Promise<unknown>;
   reset: () => Promise<void>;
 }
-function safeReply(value: unknown): AdvisorReply {
+function safeReply(value: unknown, selectedCourseId?: string): AdvisorReply {
   if (!value || typeof value !== 'object') throw new Error('Invalid response');
   const reply = value as Record<string, unknown>;
-  if (Object.keys(reply).some(key => key !== 'kind' && key !== 'text')) throw new Error('Invalid response');
+  const allowedKeys = ['kind', 'text', 'approved_sources'];
+  if (Object.keys(reply).some(key => !allowedKeys.includes(key))) throw new Error('Invalid response');
   if (reply.kind !== 'answer' && reply.kind !== 'clarification' && reply.kind !== 'review') throw new Error('Invalid response');
   if (typeof reply.text !== 'string' || !reply.text.trim() || reply.text.length > 16000) throw new Error('Invalid response');
-  return { kind: reply.kind, text: reply.text };
+  const hasSourceField = Object.prototype.hasOwnProperty.call(reply, 'approved_sources');
+  const hasSources = hasSourceField && reply.approved_sources !== null;
+  const approvedSources = hasSources ? parseApprovedSourceBundle(reply.approved_sources) : null;
+  // Keep answers and their citations atomic so invalid sources cannot be silently dropped.
+  if (hasSources && (reply.kind !== 'answer' || !approvedSources
+    || (selectedCourseId !== undefined
+      && (!/^\d{7}$/.test(selectedCourseId) || approvedSources.course_id !== selectedCourseId)))) {
+    throw new Error('Invalid response');
+  }
+  return {
+    kind: reply.kind,
+    text: reply.text,
+    ...(approvedSources ? { approved_sources: approvedSources } : {}),
+  };
 }
 type Turn = { question: string; reply: AdvisorReply };
 
 // Default route export deliberately has no live gateway.
-export function Advisor({ gateway }: { gateway?: AdvisorGateway } = {}) {
+export function Advisor({ gateway, selectedCourseId }: { gateway?: AdvisorGateway; selectedCourseId?: string } = {}) {
   const { locale } = useAppState();
   const t = copy[locale];
   const [draft, setDraft] = useState('');
@@ -49,7 +69,7 @@ export function Advisor({ gateway }: { gateway?: AdvisorGateway } = {}) {
     request.current = controller;
     setBusy(true); setError(false);
     try {
-      const reply = safeReply(await gateway.send(question, controller.signal));
+      const reply = safeReply(await gateway.send(question, controller.signal), selectedCourseId);
       if (request.current !== controller || controller.signal.aborted) return;
       setTurns(old => [...old, { question, reply }]); setDraft('');
     } catch {
@@ -70,7 +90,7 @@ export function Advisor({ gateway }: { gateway?: AdvisorGateway } = {}) {
     <section className={styles.panel} aria-label={t.title}>
       {!gateway && <div className={styles.unavailable} role="status"><span className={styles.serviceIcon} aria-hidden="true">ⓘ</span><h2>{t.unavailable}</h2><p>{t.reason}</p></div>}
       {turns.length === 0 && <div className={styles.help}><h2>{t.help}</h2><ul>{t.links.map(([label, path]) => <li key={path}><Link to={path}><span>{label}</span><span className={styles.linkArrow} aria-hidden="true">{locale === 'ar' ? '←' : '→'}</span></Link></li>)}</ul></div>}
-      {turns.length > 0 && <div className={styles.transcript} aria-live="polite">{turns.map((turn, i) => <div key={i} className={styles.turn}><div className={styles.question}><strong>{t.user}</strong><p dir="auto">{turn.question}</p></div><div className={styles.answer}><strong>{t.assistant}</strong>{turn.reply.kind !== 'answer' && <p className={styles.kind}>{turn.reply.kind === 'clarification' ? t.clarification : t.review}</p>}<p dir="auto">{turn.reply.text.split(/(\b[0-9]{7}\b)/g).map((part, j) => /^[0-9]{7}$/.test(part) ? <bdi dir="ltr" key={j}>{part}</bdi> : part)}</p></div></div>)}</div>}
+      {turns.length > 0 && <div className={styles.transcript} aria-live="polite">{turns.map((turn, i) => <div key={i} className={styles.turn}><div className={styles.question}><strong>{t.user}</strong><p dir="auto">{turn.question}</p></div><div className={styles.answer}><strong>{t.assistant}</strong>{turn.reply.kind !== 'answer' && <p className={styles.kind}>{turn.reply.kind === 'clarification' ? t.clarification : t.review}</p>}<p dir="auto">{turn.reply.text.split(/(\b[0-9]{7}\b)/g).map((part, j) => /^[0-9]{7}$/.test(part) ? <bdi dir="ltr" key={j}>{part}</bdi> : part)}</p>{turn.reply.approved_sources && <ApprovedSources value={turn.reply.approved_sources} locale={locale}/>}</div></div>)}</div>}
       {busy && <p role="status">{t.pending}</p>}
       {error && <p role="alert">{t.error}</p>}
       <form className={styles.form} onSubmit={event => { event.preventDefault(); void send(); }}>

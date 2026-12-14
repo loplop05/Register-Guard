@@ -42,6 +42,40 @@ it('forwards one validated course context on each Advisor request', async () => 
   });
 });
 
+it('forwards only the approved-source bundle and drops raw evidence fields', async () => {
+  const identifier = 'c'.repeat(32);
+  const approvedSources = {
+    status: 'approved',
+    course_id: '0114150',
+    release_approved: true,
+    source_use_authorized: true,
+    independent_academic_review_approved: true,
+    citations: [{
+      course_id: '0114150', source_id: 'course-guide', source_title: 'Reviewed course guide',
+      source_classification: 'approved project adaptation', document_version: '2024/2025',
+      section: 'Course objectives', page: 2, excerpt: 'A reviewed course excerpt.',
+    }],
+  };
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      conversation_id: identifier,
+      kind: 'answer',
+      text: 'Reviewed answer.',
+      approved_sources: approvedSources,
+      retrieved_evidence: 'PRIVATE EVIDENCE',
+    }),
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  const gateway = createAdvisorGateway();
+
+  expect(await gateway.send('Course question', new AbortController().signal)).toEqual({
+    kind: 'answer',
+    text: 'Reviewed answer.',
+    approved_sources: approvedSources,
+  });
+});
+
 it('reads only an exact seven-digit course context from router state', () => {
   expect(readAdvisorCourseContext({ course_context: { course_id: '0114150' } }))
     .toEqual({ course_id: '0114150' });

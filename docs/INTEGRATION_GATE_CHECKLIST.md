@@ -6,7 +6,7 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-14 (Asia/Amman)
+- Checked: 2026-12-15 (Asia/Amman)
 - AM-51/AM-52/AM-54/AM-55 implementations: English-name provenance, Advisor API contracts, Khaled's final Knowledge acceptance handoff, and Ammar's fail-closed Gateway receiver are on `integration/Ammar`
 - `origin/main`: `209a86f`; integration is not a release to `main`
 - PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
@@ -14,8 +14,10 @@ Eligibility remains owned by the deterministic Core.
 - PR #29: reviewed and merged into integration at `4e5c810`; its only changed file was Abdullah's Agent handoff
 - PR #30: reviewed and merged into integration at `e6674c3`; nine Knowledge, evidence-validation, test, and handoff files, with no Core, Agent, frontend, or dependency changes
 - Integration verification after PR #30: Python 613 passed, 0 skipped; compileall and Git whitespace checks passed. Frontend 69, typecheck, lint, build, and dependency checks were reported by Khaled and not rerun because their files were unchanged.
-- AM-55 frontend: Advisor remains disabled unless the readiness API reports `configured` and `content_release: approved`; the current backend reports `review_pending`. The Gateway can receive a single selected course from router state, but the S04 caller still needs Abdullah's change and confirmation.
-- AM-55 checks: frontend 73 tests, lint, typecheck, and build passed. Build keeps the existing >500 kB chunk warning.
+- AM-55 frontend: Advisor remains disabled unless the readiness API reports `configured` and `content_release: approved`; the current backend reports `review_pending`. PR #31 adds Abdullah's S04 caller on exact head `a226e888579cb756956278450a32e754794ad76a`, opened against integration at `41b10e4`; it remains Draft and unmerged.
+- PR #31 exact-head checks: frontend 74 tests, lint, typecheck, build, and `git diff --check` passed. The shared 24 scenarios and owner confirmation are still pending.
+- AM-56 S08 frontend: the Gateway now forwards the optional `approved_sources` field and S08 renders it only after strict approval/schema validation; selected-course citations must match the course context. The API runtime currently returns only `conversation_id`, `kind`, and `text`, so no citation bundle is populated.
+- AM-56 integration checks: Python 613, frontend 78, lint, typecheck, build, compileall, and `git diff --check` passed. The live Arabic and English API smoke returned `200/review` with no citations while release remains `review_pending`. Build keeps the existing >500 kB chunk warning.
 - PR #25 had no GitHub Actions runs or commit status checks at its head; the integration suite was run after conflict resolution
 
 PR #25 initially conflicted with the shared `src/contracts.py`,
@@ -61,14 +63,15 @@ frontend suites were run against the reconciled result.
   authorization, independent academic evidence review, held-out reviewer
   evaluation, six PDF hash discrepancies, and four incomplete legacy records
   remain unresolved. Khaled's report records 133 technically verified chunks
-  and 353 blocked chunks; no public source is approved. The runtime keeps
-  unapproved sources blocked and S08's `ApprovedSources` view remains
-  disconnected. **DO NOT MERGE integration to `main` or enable student-facing
-  sources yet.**
-- The Gateway intentionally exposes only safe text replies. Before any release
-  readiness is changed to `approved`, Khaled must coordinate the S08 rendering
-  of the strict `approved_sources` bundle so a sourced answer cannot lose its
-  citations in the browser adapter.
+  and 353 blocked chunks; no public source is approved. S08 now mounts the
+  `ApprovedSources` view, but the runtime does not populate `approved_sources`
+  and `content_release` remains `review_pending`. **DO NOT MERGE integration to
+  `main` or enable student-facing sources yet.**
+- The Gateway forwards safe text and the optional `approved_sources` bundle.
+  The frontend validates the exact approval flags and citation schema, and
+  matches citations to the selected course when S04 supplied one. Before any
+  release readiness is changed to `approved`, Abdullah must supply the backend
+  citation projection and the team must pass the bilingual joint scenarios.
 
 ## Gate 1 - Basic review
 
