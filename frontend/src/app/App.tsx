@@ -43,7 +43,7 @@ function AdvisorRoute() {
     () => releaseApproved ? createAdvisorGateway(courseContext) : undefined,
     [courseContext, releaseApproved],
   );
-  return <Advisor {...(gateway ? { gateway } : {})}/>;
+  return <Advisor {...(gateway ? { gateway, selectedCourseId: courseContext?.course_id } : {})}/>;
 }
 
 export function App() {

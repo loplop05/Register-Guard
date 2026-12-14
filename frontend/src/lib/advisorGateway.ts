@@ -46,7 +46,13 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext): Advi
       const payload = await response.json() as AdvisorWireReply;
       if (!/^[0-9a-f]{32}$/.test(payload.conversation_id)) throw new Error('Invalid conversation.');
       conversationId = payload.conversation_id;
-      return { kind: payload.kind, text: payload.text };
+      return {
+        kind: payload.kind,
+        text: payload.text,
+        ...(Object.prototype.hasOwnProperty.call(payload, 'approved_sources')
+          ? { approved_sources: payload.approved_sources }
+          : {}),
+      };
     },
     async reset() {
       const previous = conversationId;
