@@ -6,18 +6,52 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-04
-- Current remote integration branch: `origin/integration/Ammar` at `cab75e0`
-- Current remote main branch: `origin/main` at `f3ca81e5`
-- PRs #9-#12: reviewed and merged into `integration/Ammar`
-- PR #13: frontend-safe handoff integrated locally and published on the current baseline
-- PR #14: reviewed and merged into `integration/Ammar` as `8a80d1b`
-- PR #15: reviewed and merged backend integration into `main` as `f3ca81e5`
-- RG-08 branch/API: integrated for internal, fail-closed use
-- Exact merged-tree suite: 507 tests passed
-- AM-23 Core safety regressions: malformed/unknown inputs, academic context,
-  and placement boundaries
-  cases return structured `needs_review`
+- Checked: 2026-12-14 (Asia/Amman)
+- Integration baseline before AM-51: `origin/integration/Ammar` at `0760c61`
+- `origin/main`: `209a86f`; integration is not a release to `main`
+- PR #25: open Draft, head `1df6d2f`, targets integration at `0760c61`; 24 changed files
+- PR #26: merged into integration at `9cd6991`
+- Local AM-51 verification: `python -m pytest -q -rs` passed 532, skipped 15 PR #25-dependent
+  Agent cases because `src.knowledge.rg08_evidence_validation` is not on integration; compileall and diff check passed
+- PR #25 has no GitHub Actions runs or commit status checks at its current head
+
+## AM-51 contract review decision
+
+- The Catalog contract carries `name_en` with its `name_en_classification` as a
+  pair. Only the four declared classifications are accepted. A missing,
+  malformed, duplicate, incomplete, or mismatched sidecar disables every
+  English label for that load; it does not affect eligibility rules or catalog
+  availability. The Catalog API returns the pair only when both values pass
+  validation.
+- The 61-row title sidecar on PR #25 matches the 61-row review matrix by
+  course ID, English title, and classification. Frontend display of the
+  classification still needs agreement with the UI owner; no UI behavior was
+  changed in AM-51.
+- **Advisor request target:** preserve `message` and `conversation_id`; allow
+  omitted/null `course_context` or the exact object `{ "course_id": "0114150" }`.
+  Validate seven ASCII digits and current Catalog membership, then pass the ID
+  only as an ephemeral hint for that invocation. It must not populate Core
+  academic context, completed courses, or desired courses. Conflicting,
+  multi-course, and unsupported requests clarify before retrieval.
+- **Advisor response target:** preserve `conversation_id`, `kind`, and `text`;
+  add optional `approved_sources` only on an approved content response. Require
+  `status: "approved"`, matching course ID, all three server-verified approval
+  flags, and 1-10 allowlisted citations. Citations contain course ID, approved
+  source ID/title/classification/version, section, active project-document
+  page, reviewed excerpt, and an optional authorized credential-free HTTPS URL.
+  No paths, hashes, scores, prompts, raw evidence, or approval records cross
+  the API boundary.
+- Ammar approves these as target shapes for coordinated implementation. They
+  are **not enabled** in the current Advisor API or gateway. Any missing,
+  stale, or mismatched evidence/source/release approval preserves the fixed
+  review/unavailable response and omits the citation bundle. The Core remains
+  the only eligibility authority.
+- PR #25 remains **DO NOT MERGE YET**: source-use authorization, independent
+  academic evidence review, held-out evaluation, six hash discrepancies, four
+  legacy source records, and the stale `0420134` metadata fingerprint remain
+  unresolved. The classification finding is fixed on Ammar integration; Khaled
+  must carry that shared-file correction into the PR branch before its review
+  can be closed.
 
 ## Gate 1 - Basic review
 
@@ -116,10 +150,10 @@ Record the real result for every command. A zero-test run is not a pass.
 - **MERGE READY:** every relevant gate passes, the target/base is current, no overlap remains, and Ammar explicitly approves the merge.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
-Current decision: **BACKEND MERGED TO `main` FOR INTERNAL ENGINEERING**.
-The exact main tree passes the synthetic and compilation gates and contains no
-content difference from the verified integration tree. Independent human
-evidence review was skipped, the fresh benchmark is not independently authored,
-source redistribution rights are not independently verified, and full DeepSeek
-graph smoke is not run. These remain evidence/release limitations; they do not
-authorize student-facing evidence or official registration claims.
+Current decision: **DO NOT MERGE YET** into `main`. Integration contains newer
+frontend, Core, and Agent work than `main`. PR #25 remains Draft; source-use
+authorization, independent academic review, held-out evaluation, exact source
+version reconciliation, frontend provenance display agreement, and final
+joint accessibility/API checks remain incomplete. The RG08 student-facing
+answer and citation path stays disabled; no official registration claims are
+authorized.

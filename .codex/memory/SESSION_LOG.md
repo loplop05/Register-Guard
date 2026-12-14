@@ -213,3 +213,20 @@
 - Baseline: 42 frontend and 519 Python tests passed. Final: 49 frontend and 519 Python tests passed, plus lint, typecheck, build and compileall. Headless Edge: 82 EN/AR cases, zero horizontal overflow and interaction failures. Live API: 61 courses, synthetic Core `needs_review`, safe Advisor `review`, reset 204.
 - Native zoom and screen-reader checks remain unverified after Windows Computer Use was blocked; 720px reflow proxy passed. No integration/main merge was made. See `docs/frontend/TOP_NAVIGATION_REDESIGN.md` for measurements and screenshots.
 - Published the feature branch and opened draft PR #22 to `integration/Ammar`. The integration and main branches remain unchanged.
+
+## 2026-12-14 — AM-51 — Catalog provenance and Advisor contract review
+
+- Started on clean `integration/Ammar` at `0760c61`; refreshed origin and
+  verified PR #25 as Draft at `1df6d2f` and PR #26 as merged at `9cd6991`.
+- Added optional `name_en_classification` to the Core catalog contract, strict
+  complete-sidecar loading, and paired Catalog API projection. Added 61-row
+  synthetic, invalid-sidecar, and API pairing regressions.
+- Re-reviewed the PR #25 title sidecar against its review matrix (61 rows,
+  zero differences). Adopted the target Advisor request/citation shapes while
+  keeping their public transport disabled pending UI and evidence gates.
+- Verification: focused API tests 14 passed; full Python 532 passed/15 skipped
+  (all skips require PR #25 Knowledge modules); compileall and diff check passed.
+  PR #25 still has no GitHub Actions runs or
+  status checks and remains **DO NOT MERGE YET**.
+- See the roadmap AM-51 entry and current integration gate for source blockers,
+  scope, contract fields, and the branch publication outcome.

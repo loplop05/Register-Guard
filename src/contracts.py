@@ -9,6 +9,12 @@ made-up numbers or blank fields as approval.
 from typing import Literal, NotRequired, TypedDict
 
 ReviewStatus = Literal["verified", "needs_review"]
+EnglishNameClassification = Literal[
+    "source_english_title_unverified",
+    "project_translation",
+    "project_descriptor",
+    "project_reviewed_label",
+]
 TriState = Literal["yes", "no", "unknown"]
 DecisionStatus = Literal[
     "eligible",
@@ -37,6 +43,9 @@ ConditionStatus = Literal["failed", "unknown"]
 class Course(TypedDict):
     course_id: str
     name_ar: str
+    # Display-only English metadata; the Core never uses it for rule decisions.
+    name_en: NotRequired[str]
+    name_en_classification: NotRequired[EnglishNameClassification]
     credits: int | None
     category: str
     review_status: ReviewStatus

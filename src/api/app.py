@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 import re
+from typing import get_args
 
 from fastapi import FastAPI, HTTPException
 
@@ -17,12 +18,14 @@ from src.api.schemas import (
     EligibilityResponse,
 )
 from src.api import advisor_runtime
+from src.contracts import EnglishNameClassification
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
 from src.core.alternatives import find_alternatives
 from src.core.catalog import CatalogValidationError, load_catalog
 from src.core.checker import check_eligibility
 
 COURSE_ID = re.compile(r"^[0-9]{7}$")
+_VALID_ENGLISH_NAME_CLASSIFICATIONS = frozenset(get_args(EnglishNameClassification))
 ADVISORY_NOTICE = (
     "Advisory only. This project-reviewed pilot catalog is not official "
     "registration policy and does not check seats or timetable fit."
@@ -84,26 +87,39 @@ def get_catalog() -> CatalogResponse:
     for edge in prerequisites:
         prerequisite_ids[edge["course_id"]].append(edge["required_course_id"])
 
-    records = [
-        CourseRecord(
-            course_id=course_id,
-            name_ar=course["name_ar"],
-            name_en=(
-                course.get("name_en").strip()
-                if isinstance(course.get("name_en"), str) and course["name_en"].strip()
-                else None
-            ),
-            credits=course["credits"],
-            category=course["category"],
-            review_status=course["review_status"],
-            prerequisite_review_status=course["prerequisite_review_status"],
-            prerequisite_coverage_complete=bool(
-                course.get("prerequisite_coverage_complete", False)
-            ),
-            prerequisite_ids=sorted(prerequisite_ids[course_id]),
+    records = []
+    for course_id, course in sorted(courses.items()):
+        name_en = course.get("name_en")
+        classification = course.get("name_en_classification")
+        if (
+            isinstance(name_en, str)
+            and name_en.strip()
+            and isinstance(classification, str)
+            and classification.strip() in _VALID_ENGLISH_NAME_CLASSIFICATIONS
+        ):
+            name_en = name_en.strip()
+            classification = classification.strip()
+        else:
+            # Keep labels and their provenance paired at the HTTP boundary.
+            name_en = None
+            classification = None
+
+        records.append(
+            CourseRecord(
+                course_id=course_id,
+                name_ar=course["name_ar"],
+                name_en=name_en,
+                name_en_classification=classification,
+                credits=course["credits"],
+                category=course["category"],
+                review_status=course["review_status"],
+                prerequisite_review_status=course["prerequisite_review_status"],
+                prerequisite_coverage_complete=bool(
+                    course.get("prerequisite_coverage_complete", False)
+                ),
+                prerequisite_ids=sorted(prerequisite_ids[course_id]),
+            )
         )
-        for course_id, course in sorted(courses.items())
-    ]
     return CatalogResponse(
         courses=records,
         catalog_count=len(records),

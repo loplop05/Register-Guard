@@ -100,7 +100,26 @@ no browser field asserts that a transcript was verified. A result is current
 only for the selection, academic context, and catalog revision that produced
 it; changes stale old results and late responses are ignored.
 
-`CatalogCourse.name_en` is optional and nullable. The API returns no English
-name until Khaled supplies a reviewed catalog value; the UI falls back to the
-Arabic name rather than inventing a translation. S04 uses `@xyflow/react` and
-`dagre`, with a keyboard-accessible non-graph path required by the handoff.
+`CatalogCourse.name_en` is optional and nullable. The API only returns it with
+its paired classification; the UI must show that provenance or use the Arabic
+name as a fallback. S04 uses `@xyflow/react` and `dagre`, with a
+keyboard-accessible non-graph path required by the handoff.
+
+## ED-013 — Pair English display labels with their provenance
+
+`Course.name_en` and `Course.name_en_classification` are optional display
+metadata and must be loaded and returned together. The sidecar must match the
+full current catalog, contain unique seven-character ASCII IDs, non-empty
+labels, and one of the four declared classifications. Any malformed,
+incomplete, duplicate, or mismatched sidecar suppresses all English labels for
+that load while keeping the Arabic catalog available. The Core never uses
+these fields for eligibility. The UI must show the provenance or use Arabic
+fallback when the classification is absent.
+
+The target Advisor contract preserves the existing `conversation_id/kind/text`
+response and adds optional `approved_sources` only after version-bound source
+authorization, independent academic review, and release approval. Optional
+course context is a seven-ASCII-digit Catalog hint scoped to one invocation;
+it is not Core academic context. These shapes are approved for coordinated
+implementation but remain disabled on the public API/gateway until consumers
+and evidence gates are ready.

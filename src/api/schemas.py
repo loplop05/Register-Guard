@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
-from src.contracts import DecisionStatus
+from src.contracts import DecisionStatus, EnglishNameClassification
 
 
 class AcademicContextInput(BaseModel):
@@ -42,6 +42,7 @@ class CourseRecord(BaseModel):
     course_id: str
     name_ar: str
     name_en: str | None = None
+    name_en_classification: EnglishNameClassification | None = None
     credits: int | None
     category: str
     review_status: Literal["verified", "needs_review"]

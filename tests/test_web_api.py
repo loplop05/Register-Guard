@@ -6,7 +6,7 @@ from src.api.app import app
 from src.api import advisor_runtime
 from src.core.academic_rules import load_academic_rules
 from src.core.alternatives import find_alternatives
-from src.core.catalog import load_catalog
+from src.core.catalog import _load_english_names, load_catalog
 from src.core.checker import check_eligibility
 
 client = TestClient(app)
@@ -22,6 +22,11 @@ def test_catalog_endpoint_serves_real_project_catalog_without_internal_sources()
     assert any(course["course_id"] == "0420101" for course in payload["courses"])
     assert all("name_en" in course for course in payload["courses"])
     assert all(course["name_en"] is None or isinstance(course["name_en"], str) for course in payload["courses"])
+    assert all("name_en_classification" in course for course in payload["courses"])
+    assert all(
+        (course["name_en"] is None) == (course["name_en_classification"] is None)
+        for course in payload["courses"]
+    )
     assert "source_ref" not in response.text
 
 
@@ -29,6 +34,7 @@ def test_catalog_endpoint_returns_a_reviewed_english_name_when_available(monkeyp
     course = {
         "name_ar": "مقرر تجريبي",
         "name_en": "Synthetic course name",
+        "name_en_classification": "project_reviewed_label",
         "credits": 3,
         "category": "university_required",
         "review_status": "verified",
@@ -40,7 +46,102 @@ def test_catalog_endpoint_returns_a_reviewed_english_name_when_available(monkeyp
     response = client.get("/api/v1/catalog")
 
     assert response.status_code == 200
-    assert response.json()["courses"][0]["name_en"] == "Synthetic course name"
+    course = response.json()["courses"][0]
+    assert course["name_en"] == "Synthetic course name"
+    assert course["name_en_classification"] == "project_reviewed_label"
+
+
+def test_catalog_endpoint_hides_english_name_without_valid_classification(monkeypatch):
+    course = {
+        "name_ar": "مقرر تجريبي",
+        "name_en": "Unpaired label",
+        "name_en_classification": "unreviewed_guess",
+        "credits": 3,
+        "category": "university_required",
+        "review_status": "verified",
+        "prerequisite_review_status": "verified",
+        "prerequisite_coverage_complete": True,
+    }
+    monkeypatch.setattr("src.api.app.load_catalog", lambda: ({"0420101": course}, []))
+
+    response = client.get("/api/v1/catalog")
+
+    assert response.status_code == 200
+    projected = response.json()["courses"][0]
+    assert projected["name_en"] is None
+    assert projected["name_en_classification"] is None
+
+
+def test_complete_english_name_sidecar_pairs_all_61_names_and_classifications(
+    tmp_path, monkeypatch
+):
+    catalog, prerequisites = load_catalog()
+    classifications = (
+        "source_english_title_unverified",
+        "project_translation",
+        "project_descriptor",
+        "project_reviewed_label",
+    )
+    sidecar = tmp_path / "course_names_en.csv"
+    rows = ["course_id,name_en,name_en_classification"]
+    expected = {}
+    for index, course_id in enumerate(sorted(catalog)):
+        name_en = f"Synthetic English title {index}"
+        classification = classifications[index % len(classifications)]
+        rows.append(f"{course_id},{name_en},{classification}")
+        expected[course_id] = (name_en, classification)
+    sidecar.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    monkeypatch.setattr("src.core.catalog._ENGLISH_NAMES_PATH", sidecar)
+
+    loaded_catalog, loaded_prerequisites = load_catalog()
+
+    assert len(loaded_catalog) == 61
+    assert {
+        course_id: (course["name_en"], course["name_en_classification"])
+        for course_id, course in loaded_catalog.items()
+    } == expected
+    assert {course["name_en_classification"] for course in loaded_catalog.values()} == set(
+        classifications
+    )
+    assert "0101101" in loaded_catalog  # Leading zeroes remain part of the ID.
+    assert check_eligibility([], ["0420101"], catalog, prerequisites) == check_eligibility(
+        [], ["0420101"], loaded_catalog, loaded_prerequisites
+    )
+
+
+def test_invalid_english_name_sidecar_falls_back_without_partial_names(
+    tmp_path, monkeypatch
+):
+    catalog, _ = load_catalog()
+    sidecar = tmp_path / "course_names_en.csv"
+    rows = ["course_id,name_en,name_en_classification"]
+    for course_id in sorted(catalog):
+        classification = (
+            "invalid_classification" if course_id == "0101101" else "project_translation"
+        )
+        rows.append(f"{course_id},Synthetic title,{classification}")
+    sidecar.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    monkeypatch.setattr("src.core.catalog._ENGLISH_NAMES_PATH", sidecar)
+
+    loaded_catalog, _ = load_catalog()
+
+    assert _load_english_names(sidecar, set(catalog)) == {}
+    assert all("name_en" not in course for course in loaded_catalog.values())
+    assert all("name_en_classification" not in course for course in loaded_catalog.values())
+
+
+def test_missing_english_name_sidecar_keeps_the_arabic_catalog_available(
+    tmp_path, monkeypatch
+):
+    missing_sidecar = tmp_path / "missing_course_names_en.csv"
+    monkeypatch.setattr("src.core.catalog._ENGLISH_NAMES_PATH", missing_sidecar)
+
+    catalog, prerequisites = load_catalog()
+
+    assert len(catalog) == 61
+    assert prerequisites
+    assert all("name_en" not in course for course in catalog.values())
+    assert all("name_en_classification" not in course for course in catalog.values())
 
 
 def test_eligibility_endpoint_returns_exact_core_status_for_a_user_request():

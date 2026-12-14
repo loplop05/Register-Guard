@@ -1,13 +1,14 @@
 # Implementation status
 
-Updated: 2026-12-12 (Asia/Amman)
+Updated: 2026-12-14 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `feat/ammar-top-navigation` from refreshed `origin/integration/Ammar` at `88a5f6c`.
-- `origin/integration/Ammar` resolves to `88a5f6c`; PR #21 head remains `159b723` and targets `main`; `origin/main` is `209a86f`.
-- Draft PR #22 proposes AM-49 from `feat/ammar-top-navigation` to `integration/Ammar`. It is not merged; native zoom and S06/S07 journey gates remain open.
-- PR #21 is still open from the older `159b723` head to `main`. Its AM-47 review is historical; refresh the diff and checks before any merge. AM-09/AM-10 and RG08 acceptance gates remain open.
+- Active checkout: `integration/Ammar`, at `0760c61` before the AM-51 publication.
+- `origin/integration/Ammar` was also `0760c61`; `origin/main` is `209a86f`.
+- PR #25 is open Draft at `1df6d2f`, targets `integration/Ammar`, and has 24 changed files. It has no GitHub Actions runs or commit status checks.
+- PR #26 is merged into `integration/Ammar` at `9cd6991`.
+- AM-09 and AM-10 remain open. S06/S07 are implemented in integration; final joint journey, accessibility, source acceptance, and release gates remain.
 
 ## Completed and verified
 
@@ -29,6 +30,14 @@ Updated: 2026-12-12 (Asia/Amman)
   Arabic stopped at `needs_clarification`, so bilingual acceptance remains open.
 - Khaled RG08 exact evaluated index and selector hashes verified locally; the
   internal API returns safe empty-answer projections.
+- AM-51 added the four-value `EnglishNameClassification` type, complete-sidecar
+  loading of paired English labels/provenance, and paired Catalog API output.
+  Invalid or incomplete sidecars expose no English labels; eligibility rules
+  ignore the display metadata.
+- AM-51 reviewed PR #25's title sidecar and matrix: both have 61 rows and 61
+  unique IDs, all four classifications, and zero tuple differences. The
+  draft PR still discards the classification in its own Core loader; the fix
+  currently exists on Ammar's integration branch only.
 - AM-32 shared UI handoff: React Flow/Dagre dependencies, completed-course
   actions, unknown/user-entered academic context state, revision-based result
   freshness, compatibility for the frontend API request names, nullable
@@ -40,10 +49,10 @@ Updated: 2026-12-12 (Asia/Amman)
 
 ## In progress or pending
 
-- FE-AM-09: route hookup and the Advisor API/gateway are on integration. Mohammad's S06/S07, the full planner-to-results journey, and integrated desktop/tablet accessibility review remain open.
-- Current integration route coverage: S01/S02/S03/S04/S05/S08/S09/S10 render their pages. S06/S07 remain placeholders; S09 is a deep link, not a primary navigation item. The Advisor gateway and API were published to `origin/integration/Ammar` as `1f8e6d1` under AM-46.
-- AM-49 adds a responsive mobile AppShell on its feature branch after Ammar's navigation-pack request. EN/AR browser reflow at 360/390/720px passed; native 200% zoom and complete mobile feature acceptance remain open.
-- Khaled must coordinate reviewed English catalog values; the current API correctly returns `name_en: null` rather than inventing translations.
+- AM-09: routes S01-S10 are present, with S06/S07 merged through PR #27. The full planner-to-results and integrated desktop/tablet accessibility checks remain open. The current Advisor API/gateway still returns fixed safe review/unavailable output.
+- AM-51 adopted the target Advisor contract shapes: per-request optional course context and an optional approved-source bundle with three server-verified gates. The live API still rejects `course_context` and does not expose citations; transport and UI behavior require coordinated implementation.
+- The English title sidecar is currently on PR #25, not integration. Integration's loader now carries the label/classification pair when that complete sidecar is integrated. The frontend classification display still needs UI-owner agreement.
+- Mobile remains deferred to AM-35; native zoom and integrated screen-reader checks remain open.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
 - Khaled: source authorization, independent human evidence review, blind
@@ -66,12 +75,21 @@ screen implementation progress, not total task or release completion.
 | Mohammad | 0 / 2 | 0% |
 | **Total** | **8 / 10** | **80%** |
 
-Remaining work outside that screen count: Mohammad's S06/S07, end-to-end
-planner-to-results and integrated accessibility review, Abdullah's bilingual
-live graph acceptance, Khaled's RG08 acceptance (K-1/K-4 partial; K-2/K-3
-incomplete), and the AM-10 release audit.
+The old 8/10 route count predates AM-09 and is historical. Current AM-09 status
+records S06/S07 implemented; the end-to-end journey and integrated
+accessibility review remain. Abdullah's bilingual live graph acceptance,
+Khaled's RG08 approval gates, and the AM-10 release audit are also open.
 
 ## Latest verified checks
+
+- AM-51 local `integration/Ammar`: focused Catalog/API tests 14 passed; full
+  Python suite 532 passed, 15 skipped (all skipped Agent tests depend on
+  `src.knowledge.rg08_evidence_validation`, which is not on integration);
+  `python -m compileall -q src tests` and `git diff --check` passed.
+- PR #25's latest description reports 601 Python tests passed with zero skips,
+  69 frontend tests passed, and typecheck/lint/build/dependency checks passed.
+  These are author-reported PR-branch results; GitHub has no workflow runs or
+  commit status checks for `1df6d2f`.
 
 - AM-49 feature branch: frontend lint/typecheck/build PASS, 49 frontend tests PASS, 519 Python tests PASS, compileall PASS; 82 headless Edge cases had zero overflow or interaction failures. Native zoom and screen-reader checks remain open.
 

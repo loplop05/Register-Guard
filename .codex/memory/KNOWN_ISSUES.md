@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-12 (Asia/Amman)
+Updated: 2026-12-14 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -37,3 +37,15 @@ Updated: 2026-12-12 (Asia/Amman)
   a fixed blocked/review response without evidence or eligibility. The Arabic
   fixture stopped at `needs_clarification` before retrieval, so bilingual
   request understanding and live retrieval acceptance remain incomplete.
+
+## KI-006 — Catalog provenance display and PR #25 synchronization remain open
+
+- Status: Backend pair projection is implemented on Ammar integration; PR #25
+  remains Draft and still drops `name_en_classification` in its own Core
+  loader. The 61-row sidecar is not yet on integration.
+- Frontend contract/display coordination is pending. Until the UI can identify
+  a label's classification, it must not imply that an unverified source title
+  has project or university approval.
+- PR #25 also retains unresolved source rights, independent review, held-out
+  evaluation, six hash conflicts, four incomplete legacy records, and stale
+  `0420134` metadata fingerprint blockers.
