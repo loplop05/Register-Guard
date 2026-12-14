@@ -1,14 +1,57 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-04 (AM-28 PR #14 post-merge backend validation)
+**Last verified:** 2026-12-14 (AM-51 Catalog provenance and PR #25 review)
 **Working branch:** `integration/Ammar`
-**Runtime verification baseline:** `8a80d1b` (`origin/integration/Ammar` after PR #14)
-**Main base:** `origin/main` at `f3ca81e5`; backend integration is merged for internal engineering
+**Integration implementation commit:** `d6972e0` (`origin/integration/Ammar`)
+**Main base:** `origin/main` at `209a86f`
 
-This is a compact resume reference, not proof that a feature works. Re-run the
-baseline commands and inspect code before relying on any entry.
+This current snapshot supersedes older entries below. Re-run the baseline
+commands before relying on its state.
 
-## Branch and PR state
+## Current branch and PR state
+
+| Owner | Ref | Verified state |
+| --- | --- | --- |
+| Ammar | `origin/integration/Ammar` contains implementation commit `d6972e0` | AM-51 Catalog provenance code and contract review are pushed here; `main` was not changed. |
+| Ammar | `origin/main` -> `209a86f` | Release branch remains unchanged. |
+| Khaled | `origin/feat/khaled-mvp-knowledge-integration` -> `1df6d2f` | After `d6972e0`, PR #25 was open Draft, 7 commits ahead/1 behind, and GitHub reported `mergeable: false`. Its body still reports the old zero-behind state at `0760c61`. Refresh the compare after later target changes. |
+| Abdullah | `origin/feat/abdullah-am51-agent-integration` -> `148d373` | PR #26 is closed and merged into integration at `9cd6991`; its eight-file Agent preparation is present in the target. |
+
+PR #25 changes 24 files across Khaled's plan/Knowledge/evaluation/source
+review, ApprovedSources, and documentation, plus shared `src/contracts.py`,
+`src/core/catalog.py`, and `tests/test_web_api.py`. The current integration
+commit overlaps those three shared files; Khaled must sync before PR #25 can
+be reviewed again. The PR has no GitHub Actions runs or commit status checks.
+Its description reports 601 Python tests and 69 frontend tests passed; those
+PR-head checks were not rerun on integration.
+
+## Current contract and compatibility findings
+
+- Core remains the only eligibility authority. English title and classification
+  are optional paired display metadata; a bad or incomplete sidecar yields
+  Arabic-only output and does not make the Catalog or eligibility rules fail.
+- The PR #25 title sidecar and review matrix each have 61 rows/unique IDs, all
+  four classifications, and zero title/classification tuple differences.
+- AM-51 tests: focused Catalog/API suite 14 passed; full Python suite 532 passed
+  and 15 skipped. All skips are PR #25-dependent Agent tests missing
+  `src.knowledge.rg08_evidence_validation` on integration. Compileall and diff
+  checks passed. Frontend tests were not rerun because AM-51 changed no frontend
+  files; the 69-test result belongs to PR #25's author report.
+- Ammar approved the target Advisor request shape with per-invocation optional
+  Catalog course context and the response shape with optional, allowlisted
+  `approved_sources` only after three server-side approval gates. Public
+  course-context/citation transport is not implemented or enabled yet; S08
+  keeps its fixed review/unavailable output.
+- PR #25 remains **DO NOT MERGE YET**: source-use rights, independent academic
+  review, held-out evaluation, six hash conflicts, four incomplete legacy
+  records, and stale `0420134` metadata fingerprint remain unresolved. UI
+  provenance display agreement and final joint API/Agent/UI checks remain open.
+- AM-51 used `registerguard-engineering` and `registerguard-alignment`; no skill
+  files changed. GitHub connector verified PR metadata, review history, compare
+  state, workflow runs, and statuses. No branch, worktree, or extra Desktop
+  folder was created.
+
+## Historical branch and PR state (verified 2026-12-04; superseded)
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
@@ -32,7 +75,7 @@ GitHub status: PR #12 is closed and merged into `integration/Ammar` as
 `f3ca81e5`. PR #14 had Devin Review success, no GitHub Actions run, and no
 completed independent human evidence review.
 
-## Verified interfaces and ownership
+## Historical verified interfaces and ownership
 
 - `src/contracts.py` and `src/core/**` are Ammar-owned. The deterministic Core
   alone decides `eligible`, `ineligible`, `already_completed`, and `needs_review`.
@@ -47,7 +90,7 @@ completed independent human evidence review.
 - Team PRs target `integration/Ammar`; only a reviewed release PR may target
   `main`. Ammar approves every merge.
 
-## Compatibility findings
+## Historical compatibility findings
 
 - Current Core/Agent boundary tests cover matched, blocked, `needs_review`,
   unknown-course clarification, full-graph fake models, and rejection of an
@@ -98,7 +141,7 @@ completed independent human evidence review.
   60 profile metadata hashes use CRLF bytes instead of the evaluated LF bytes.
   Replacing only those embedded hash values reproduces the evaluated bytes.
 
-## Current blockers and next action
+## Historical blockers and next action (2026-12-04)
 
 - Khaled: source authorization/redistribution rights, independent semantic
   review, independently authored held-out evaluation, and complete artifact
@@ -117,7 +160,7 @@ when Ammar chooses the technology, owner, and transport. Do not expose RG08
 candidate evidence or treat this merge as official registration approval.
 Do not expose candidate evidence to students.
 
-## Verification and workflow assets
+## Historical verification and workflow assets (through 2026-12-04)
 
 - Baseline checks: `git status --short --branch`, `git branch -vv`,
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
@@ -139,7 +182,7 @@ Do not expose candidate evidence to students.
 - GitHub connector was used for PR metadata, reviews and merges. No new MCP
   configuration was made.
 
-**Integration status:** PRs #9, #10, #11, #12, and #14 are MERGED into
+**Historical integration status (through 2026-12-04):** PRs #9, #10, #11, #12, and #14 are MERGED into
 `integration/Ammar`; PR #13 remains open/draft on GitHub but its documentation
 is present in the baseline; PR #15 is MERGED into `main` as `f3ca81e5`. The
 backend is **INTERNAL ENGINEERING READY**. Independent human evidence review,

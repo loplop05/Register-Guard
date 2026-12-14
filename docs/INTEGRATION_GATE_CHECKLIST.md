@@ -7,13 +7,17 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - Checked: 2026-12-14 (Asia/Amman)
-- Integration baseline before AM-51: `origin/integration/Ammar` at `0760c61`
+- AM-51 implementation: `origin/integration/Ammar` contains `d6972e0`; `origin/main` is unchanged
 - `origin/main`: `209a86f`; integration is not a release to `main`
-- PR #25: open Draft, head `1df6d2f`, targets integration at `0760c61`; 24 changed files
+- PR #25: open Draft, head `1df6d2f`, targets integration; at the `d6972e0` update it was 7 ahead/1 behind and GitHub reported `mergeable: false`
 - PR #26: merged into integration at `9cd6991`
 - Local AM-51 verification: `python -m pytest -q -rs` passed 532, skipped 15 PR #25-dependent
   Agent cases because `src.knowledge.rg08_evidence_validation` is not on integration; compileall and diff check passed
 - PR #25 has no GitHub Actions runs or commit status checks at its current head
+
+After `d6972e0`, PR #25 overlaps the shared `src/contracts.py`,
+`src/core/catalog.py`, and `tests/test_web_api.py` changes. Khaled must sync
+the branch and rerun its checks before another review.
 
 ## AM-51 contract review decision
 

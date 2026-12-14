@@ -226,7 +226,12 @@
   keeping their public transport disabled pending UI and evidence gates.
 - Verification: focused API tests 14 passed; full Python 532 passed/15 skipped
   (all skips require PR #25 Knowledge modules); compileall and diff check passed.
-  PR #25 still has no GitHub Actions runs or
-  status checks and remains **DO NOT MERGE YET**.
+  PR #25 still has no GitHub Actions runs or status checks and remains
+  **DO NOT MERGE YET**.
+- Published implementation commit `d6972e0` fast-forward to
+  `origin/integration/Ammar`; `origin/main` stayed at `209a86f`. GitHub then
+  reported PR #25 as 7 ahead/1 behind and `mergeable: false`, with overlap in
+  the contract, Core catalog, and shared API test. No branch or extra Desktop
+  folder was created.
 - See the roadmap AM-51 entry and current integration gate for source blockers,
   scope, contract fields, and the branch publication outcome.

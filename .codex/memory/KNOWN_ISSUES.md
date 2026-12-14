@@ -42,7 +42,9 @@ Updated: 2026-12-14 (Asia/Amman)
 
 - Status: Backend pair projection is implemented on Ammar integration; PR #25
   remains Draft and still drops `name_en_classification` in its own Core
-  loader. The 61-row sidecar is not yet on integration.
+  loader. After AM-51, its branch was 1 commit behind the integration target
+  and GitHub reported `mergeable: false`; three shared files need Khaled to
+  sync. The 61-row sidecar is not yet on integration.
 - Frontend contract/display coordination is pending. Until the UI can identify
   a label's classification, it must not imply that an unverified source title
   has project or university approval.
