@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import type { BrowserAuditResult, CatalogCourse, CatalogResponse, Locale } from '../../lib/contracts';
 import { buildCourseEdges, COURSE_NODE_HEIGHT, COURSE_NODE_WIDTH, courseName, filterCourses, getCourseConnections, layoutCourses, partitionCourses, prerequisiteCoverageLabel } from './courseTreeModel';
@@ -402,7 +402,7 @@ it('undoes one course state change only while the shared selection revision is c
   expect(state.selection.completed).toEqual([]);
 });
 
-it('shows only fresh Core conditions and reports unavailable course-context handoff to Advisor', () => {
+it('shows only fresh Core conditions and links the selected course to Advisor', () => {
   state.isAuditResultFresh = true;
   state.auditResult = {
     checks: [{ course_id: '0101201', status: 'needs_review', reason: 'Review required.', missing_prerequisites: ['0101102'], unmet_conditions: [{ code: 'approval', status: 'unknown', reason: 'Approval information has not been provided.' }] }],
@@ -413,7 +413,22 @@ it('shows only fresh Core conditions and reports unavailable course-context hand
   mount();
   fireEvent.click(screen.getByRole('button', { name: '0101201' }));
   expect(screen.getByText(/Approval information has not been provided/)).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Ask AI Advisor' }).hasAttribute('disabled')).toBe(true);
-  expect(screen.getByText(/Advisor gateway does not accept selected-course context/)).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Ask AI Advisor' }).getAttribute('href')).toBe('/workspace/advisor');
   expect(screen.getByRole('link', { name: /Continue to Planner/ }).getAttribute('href')).toBe('/workspace/planner');
+});
+
+it('sends only the explicitly selected course in Advisor route state', () => {
+  state.catalog = fixture;
+  function AdvisorState() {
+    const location = useLocation();
+    return <output data-testid="advisor-context">{JSON.stringify(location.state)}</output>;
+  }
+  render(<MemoryRouter initialEntries={['/workspace/tree']}><Routes>
+    <Route path="/workspace/tree" element={<CourseTreePage />} />
+    <Route path="/workspace/advisor" element={<AdvisorState />} />
+  </Routes></MemoryRouter>);
+  expect(screen.queryByRole('link', { name: 'Ask AI Advisor' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: '0101201' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Ask AI Advisor' }));
+  expect(screen.getByTestId('advisor-context').textContent).toBe('{"course_context":{"course_id":"0101201"}}');
 });
