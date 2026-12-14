@@ -4,10 +4,11 @@ Updated: 2026-12-14 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar`, with AM-51 implementation commit `d6972e0` pushed.
-- `origin/integration/Ammar` contains `d6972e0`; `origin/main` remains `209a86f`.
-- PR #25 is open Draft at `1df6d2f`; after the AM-51 push it was 7 ahead/1 behind and GitHub reported `mergeable: false`. Its shared catalog files overlap; no GitHub Actions runs or commit status checks are registered.
+- Active checkout: `integration/Ammar`, with AM-51/52 and PR #25 integration published there.
+- `origin/main` remains `209a86f`; integration work is not a release to main.
+- PR #25 head `1df6d2f` is integrated into `integration/Ammar`; its source and release approvals are still pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
+- PR #29 is merged into `integration/Ammar` at `4e5c810`.
 - AM-09 and AM-10 remain open. S06/S07 are implemented in integration; final joint journey, accessibility, source acceptance, and release gates remain.
 
 ## Completed and verified
@@ -34,11 +35,14 @@ Updated: 2026-12-14 (Asia/Amman)
   loading of paired English labels/provenance, and paired Catalog API output.
   Invalid or incomplete sidecars expose no English labels; eligibility rules
   ignore the display metadata.
-- AM-51 reviewed PR #25's title sidecar and matrix: both have 61 rows and 61
-  unique IDs, all four classifications, and zero tuple differences. The
-  draft PR still discards the classification in its own Core loader; the fix
-  currently exists on Ammar's integration branch only. Khaled must sync the
-  shared contract/catalog/test changes before PR review can resume.
+- AM-53 integrated PR #25's 61-row English sidecar and Knowledge modules. The
+  strict shared contract/catalog loader preserves the title/classification
+  pair; synthetic and real-data API tests cover malformed, incomplete, and
+  complete sidecars.
+- AM-52 wires the backend `course_context` request through per-invocation
+  Catalog validation to the ephemeral Agent input. The response schema defines
+  optional approved citations, but the runtime does not emit them and the S08
+  component remains unmounted.
 - AM-32 shared UI handoff: React Flow/Dagre dependencies, completed-course
   actions, unknown/user-entered academic context state, revision-based result
   freshness, compatibility for the frontend API request names, nullable
@@ -51,8 +55,8 @@ Updated: 2026-12-14 (Asia/Amman)
 ## In progress or pending
 
 - AM-09: routes S01-S10 are present, with S06/S07 merged through PR #27. The full planner-to-results and integrated desktop/tablet accessibility checks remain open. The current Advisor API/gateway still returns fixed safe review/unavailable output.
-- AM-51 adopted the target Advisor contract shapes: per-request optional course context and an optional approved-source bundle with three server-verified gates. The live API still rejects `course_context` and does not expose citations; transport and UI behavior require coordinated implementation.
-- The English title sidecar is currently on PR #25, not integration. Integration's loader now carries the label/classification pair when that complete sidecar is integrated. The frontend classification display still needs UI-owner agreement.
+- AM-52 backend context support is active; the browser gateway/S04 caller and frontend title-classification display still need coordinated UI-owner review.
+- PR #25 source-use rights, independent academic review, six hash discrepancies, four legacy records, the stale `0420134` fingerprint, and held-out evaluation remain open. Do not enable student-facing sources or promote integration to `main` before those gates pass.
 - Mobile remains deferred to AM-35; native zoom and integrated screen-reader checks remain open.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.

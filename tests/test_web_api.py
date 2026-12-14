@@ -1,5 +1,9 @@
 """HTTP boundary tests against the project catalog and deterministic Core."""
 
+import csv
+from collections import Counter
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 import pytest
@@ -31,6 +35,38 @@ def test_catalog_endpoint_serves_real_project_catalog_without_internal_sources()
         for course in payload["courses"]
     )
     assert "source_ref" not in response.text
+
+
+def test_catalog_endpoint_preserves_real_english_labels_and_provenance_by_course_id():
+    root = Path(__file__).resolve().parents[1]
+    with (root / "data/plan/courses.csv").open(encoding="utf-8-sig", newline="") as handle:
+        catalog_rows = {row["course_id"]: row for row in csv.DictReader(handle)}
+    with (root / "data/plan/course_names_en.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as handle:
+        name_rows = {row["course_id"]: row for row in csv.DictReader(handle)}
+
+    response = client.get("/api/v1/catalog")
+
+    assert response.status_code == 200
+    api_courses = {course["course_id"]: course for course in response.json()["courses"]}
+    assert len(api_courses) == 61
+    assert set(api_courses) == set(catalog_rows) == set(name_rows)
+    assert Counter(row["name_en_classification"] for row in name_rows.values()) == {
+        "source_english_title_unverified": 5,
+        "project_translation": 21,
+        "project_descriptor": 6,
+        "project_reviewed_label": 29,
+    }
+    for course_id, row in catalog_rows.items():
+        api_course = api_courses[course_id]
+        name = name_rows[course_id]
+        assert api_course["name_ar"] == row["name_ar"]
+        assert api_course["name_en"] == name["name_en"].strip()
+        assert api_course["name_en_classification"] == name["name_en_classification"]
+    assert api_courses["0420101"]["course_id"] == "0420101"
+    assert api_courses["0142436"]["name_en"] == "Machine Learning Applications"
+    assert api_courses["0142490"]["name_en"] == "Field Training"
 
 
 def test_catalog_endpoint_returns_a_reviewed_english_name_when_available(monkeypatch):
@@ -129,6 +165,25 @@ def test_invalid_english_name_sidecar_falls_back_without_partial_names(
     loaded_catalog, _ = load_catalog()
 
     assert _load_english_names(sidecar, set(catalog)) == {}
+    assert all("name_en" not in course for course in loaded_catalog.values())
+    assert all("name_en_classification" not in course for course in loaded_catalog.values())
+
+
+def test_incomplete_english_name_sidecar_does_not_block_the_catalog(
+    tmp_path, monkeypatch
+):
+    catalog, _ = load_catalog()
+    sidecar = tmp_path / "course_names_en.csv"
+    sidecar.write_text(
+        "course_id,name_en,name_en_classification\n"
+        "0420101,Incomplete mapping,project_reviewed_label\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("src.core.catalog._ENGLISH_NAMES_PATH", sidecar)
+
+    loaded_catalog, _ = load_catalog()
+
+    assert len(loaded_catalog) == len(catalog) == 61
     assert all("name_en" not in course for course in loaded_catalog.values())
     assert all("name_en_classification" not in course for course in loaded_catalog.values())
 

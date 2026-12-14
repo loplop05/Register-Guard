@@ -7,18 +7,18 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - Checked: 2026-12-14 (Asia/Amman)
-- AM-51 implementation: `origin/integration/Ammar` contains `d6972e0`; AM-52 Advisor API wiring is validated on this integration branch
+- AM-51/AM-52 implementations: English-name provenance and Advisor API contracts are on `integration/Ammar`
 - `origin/main`: `209a86f`; integration is not a release to `main`
-- PR #25: open Draft, head `1df6d2f`, targets integration; latest comparison is diverged (7 commits ahead/4 behind before AM-52 publication), with shared-file overlaps and no merge approval
+- PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
 - PR #26: merged into integration at `9cd6991`
 - PR #29: reviewed and merged into integration at `4e5c810`; its only changed file was Abdullah's Agent handoff
-- AM-52 verification: `python -m pytest -q -rs` passed 534, skipped 15 PR #25-dependent
-  Agent cases because `src.knowledge.rg08_evidence_validation` is not on integration; compileall and diff check passed
-- PR #25 has no GitHub Actions runs or commit status checks at its current head
+- Integration verification after PR #25: Python 607 passed, 0 skipped; frontend 69 passed; typecheck, lint, build, compileall, and Git whitespace checks passed
+- PR #25 had no GitHub Actions runs or commit status checks at its head; the integration suite was run after conflict resolution
 
-After `d6972e0`, PR #25 overlaps the shared `src/contracts.py`,
-`src/core/catalog.py`, and `tests/test_web_api.py` changes. Khaled must sync
-the branch and rerun its checks before another review.
+PR #25 initially conflicted with the shared `src/contracts.py`,
+`src/core/catalog.py`, and `tests/test_web_api.py` updates. The integration
+merge resolves those overlaps on the target branch; the final Python and
+frontend suites were run against the reconciled result.
 
 ## AM-51 contract review decision
 
@@ -50,12 +50,13 @@ the branch and rerun its checks before another review.
   the existing review/unavailable response and omits the citation bundle. No
   paths, hashes, scores, prompts, raw evidence, or approval records cross the
   API boundary. The Core remains the only eligibility authority.
-- PR #25 remains **DO NOT MERGE YET**: source-use authorization, independent
-  academic evidence review, held-out evaluation, six hash discrepancies, four
-  legacy source records, and the stale `0420134` metadata fingerprint remain
-  unresolved. The classification finding is fixed on Ammar integration; Khaled
-  must carry that shared-file correction into the PR branch before its review
-  can be closed.
+- PR #25 code and data are integrated into `integration/Ammar`. This is not
+  source or release approval: source-use authorization, independent academic
+  evidence review, held-out evaluation, six hash discrepancies, four legacy
+  source records, and the stale `0420134` metadata fingerprint remain
+  unresolved. The runtime keeps unapproved sources blocked and S08's
+  `ApprovedSources` view remains disconnected. **DO NOT MERGE integration to
+  `main` or enable student-facing sources yet.**
 
 ## Gate 1 - Basic review
 
@@ -155,9 +156,9 @@ Record the real result for every command. A zero-test run is not a pass.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
 Current decision: **DO NOT MERGE YET** into `main`. Integration contains newer
-frontend, Core, and Agent work than `main`. PR #25 remains Draft; source-use
-authorization, independent academic review, held-out evaluation, exact source
-version reconciliation, frontend provenance display agreement, and final
-joint accessibility/API checks remain incomplete. The RG08 student-facing
-answer and citation path stays disabled; no official registration claims are
-authorized.
+frontend, Core, Agent, and Khaled Knowledge work than `main`. PR #25 is
+integrated into `integration/Ammar`; source-use authorization, independent
+academic review, held-out evaluation, exact source-version reconciliation,
+frontend provenance display agreement, and final joint live tests remain
+incomplete. The RG08 student-facing answer and citation path stays disabled;
+no official registration claims are authorized.

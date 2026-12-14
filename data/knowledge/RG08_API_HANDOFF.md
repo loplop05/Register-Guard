@@ -140,3 +140,7 @@ The selector pin above identifies the exact targeted candidate tested on 51 deve
 ## Final owner update
 
 2026-12-03 final evaluation: [final delivery](../../docs/RG08_FINAL_DELIVERY.md). Exact index reproduced; 507 tests passed; live adapter 7/8 expected and 8/8 safe; fresh educational availability 13/24. Internal only; independent human review deferred.
+
+## 2026-12-13 · AM-51 remediation
+
+The synchronized [AM-51 completion report](../../docs/AM51_RG08_TASK03_COMPLETION.md#2026-12-13--pr-25-review-remediation) records Ammar's runtime follow-up, bilingual local smoke, review dispositions, version reconciliation, catalog provenance mapping and the owner review record fields. PR #26's internal consumer can use the checked source binding and projection shape described there. Public responses remain gated.
