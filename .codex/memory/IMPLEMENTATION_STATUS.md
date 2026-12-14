@@ -4,7 +4,7 @@ Updated: 2026-12-15 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar` at local `25588da`, two commits ahead of `origin/integration/Ammar` at `33946ab` (not pushed). Feature commit `d93d663` adds the AM-63 Landing/Tutorial work and is synced with the refreshed Integration tree. `origin/main` remains `209a86f`. AM-55 release gating and AM-56 approved-source rendering remain in integration. Student release remains blocked by `review_pending` and external evidence approvals.
+- Active checkout: `integration/Ammar` contains AM-63 feature commit `d93d663`, synced with `origin/integration/Ammar` at `33946ab`, plus local integration and docs commits. It has not been pushed. `origin/main` remains `209a86f`. AM-55 release gating and AM-56 approved-source rendering remain in integration. Student release remains blocked by `review_pending` and external evidence approvals.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`; its source and release approvals are still pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
