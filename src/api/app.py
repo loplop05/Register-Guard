@@ -44,7 +44,11 @@ def advisor_readiness() -> dict[str, str]:
     return advisor_runtime.runtime_readiness()
 
 
-@app.post("/api/v1/advisor/message", response_model=AdvisorMessageResponse)
+@app.post(
+    "/api/v1/advisor/message",
+    response_model=AdvisorMessageResponse,
+    response_model_exclude_none=True,
+)
 def advisor_message(request: AdvisorMessageRequest) -> AdvisorMessageResponse:
     message = request.message.strip()
     if not message:
@@ -52,7 +56,16 @@ def advisor_message(request: AdvisorMessageRequest) -> AdvisorMessageResponse:
     if advisor_runtime.runtime_readiness()["status"] != "configured":
         raise HTTPException(status_code=503, detail="The advisor is unavailable.")
     try:
-        conversation_id, kind, answer = advisor_runtime.ask(message, request.conversation_id)
+        selected_course_id = (
+            request.course_context.course_id
+            if request.course_context is not None
+            else None
+        )
+        conversation_id, kind, answer = advisor_runtime.ask(
+            message,
+            request.conversation_id,
+            selected_course_id=selected_course_id,
+        )
     except KeyError as exc:
         raise HTTPException(status_code=410, detail=str(exc)) from exc
     except OverflowError as exc:

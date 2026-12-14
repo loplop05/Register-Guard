@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import threading
 import time
 from dataclasses import dataclass, field
@@ -154,14 +155,39 @@ def _reply(state: dict, question: str) -> tuple[str, str]:
     )
 
 
-def ask(question: str, conversation_id: str | None) -> tuple[str, str, str]:
+def ask(
+    question: str,
+    conversation_id: str | None,
+    selected_course_id: str | None = None,
+) -> tuple[str, str, str]:
     identifier, session = conversations.get(conversation_id)
     with session.lock:
         if session.turns >= MAX_TURNS:
             conversations.reset(identifier)
             raise KeyError("Conversation limit reached. Start a new conversation.")
+
+        if selected_course_id is not None:
+            courses, _ = load_catalog()
+            if (
+                not re.fullmatch(r"[0-9]{7}", selected_course_id)
+                or selected_course_id not in courses
+            ):
+                session.turns += 1
+                arabic = any("\u0600" <= char <= "\u06ff" for char in question)
+                clarification = (
+                    "يرجى تحديد مقرر واحد باستخدام رمز صحيح من سبعة أرقام."
+                    if arabic
+                    else "Please select one course using a valid seven-digit course code."
+                )
+                return identifier, "clarification", clarification
+
+        payload: dict[str, object] = {
+            "messages": [HumanMessage(content=question)]
+        }
+        if selected_course_id is not None:
+            payload["selected_course_id"] = selected_course_id
         state = session.graph.invoke(
-            {"messages": [HumanMessage(content=question)]},
+            payload,
             {"configurable": {"thread_id": identifier}},
         )
         session.turns += 1

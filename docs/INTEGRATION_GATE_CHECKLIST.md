@@ -7,11 +7,12 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - Checked: 2026-12-14 (Asia/Amman)
-- AM-51 implementation: `origin/integration/Ammar` contains `d6972e0`; `origin/main` is unchanged
+- AM-51 implementation: `origin/integration/Ammar` contains `d6972e0`; AM-52 Advisor API wiring is validated on this integration branch
 - `origin/main`: `209a86f`; integration is not a release to `main`
-- PR #25: open Draft, head `1df6d2f`, targets integration; at the `d6972e0` update it was 7 ahead/1 behind and GitHub reported `mergeable: false`
+- PR #25: open Draft, head `1df6d2f`, targets integration; latest comparison is diverged (7 commits ahead/4 behind before AM-52 publication), with shared-file overlaps and no merge approval
 - PR #26: merged into integration at `9cd6991`
-- Local AM-51 verification: `python -m pytest -q -rs` passed 532, skipped 15 PR #25-dependent
+- PR #29: reviewed and merged into integration at `4e5c810`; its only changed file was Abdullah's Agent handoff
+- AM-52 verification: `python -m pytest -q -rs` passed 534, skipped 15 PR #25-dependent
   Agent cases because `src.knowledge.rg08_evidence_validation` is not on integration; compileall and diff check passed
 - PR #25 has no GitHub Actions runs or commit status checks at its current head
 
@@ -31,25 +32,24 @@ the branch and rerun its checks before another review.
   course ID, English title, and classification. Frontend display of the
   classification still needs agreement with the UI owner; no UI behavior was
   changed in AM-51.
-- **Advisor request target:** preserve `message` and `conversation_id`; allow
-  omitted/null `course_context` or the exact object `{ "course_id": "0114150" }`.
-  Validate seven ASCII digits and current Catalog membership, then pass the ID
-  only as an ephemeral hint for that invocation. It must not populate Core
-  academic context, completed courses, or desired courses. Conflicting,
-  multi-course, and unsupported requests clarify before retrieval.
-- **Advisor response target:** preserve `conversation_id`, `kind`, and `text`;
-  add optional `approved_sources` only on an approved content response. Require
-  `status: "approved"`, matching course ID, all three server-verified approval
-  flags, and 1-10 allowlisted citations. Citations contain course ID, approved
-  source ID/title/classification/version, section, active project-document
-  page, reviewed excerpt, and an optional authorized credential-free HTTPS URL.
-  No paths, hashes, scores, prompts, raw evidence, or approval records cross
-  the API boundary.
-- Ammar approves these as target shapes for coordinated implementation. They
-  are **not enabled** in the current Advisor API or gateway. Any missing,
-  stale, or mismatched evidence/source/release approval preserves the fixed
-  review/unavailable response and omits the citation bundle. The Core remains
-  the only eligibility authority.
+- **Advisor request:** preserve `message` and `conversation_id`; the backend API
+  now accepts omitted/null `course_context` or the exact object
+  `{ "course_id": "0114150" }`. It validates seven ASCII digits and current
+  Catalog membership, then passes the ID only as an ephemeral hint for that
+  invocation. It does not populate Core academic context, completed courses,
+  or desired courses. The frontend gateway/S04 caller is not enabled yet.
+- **Advisor response:** preserve `conversation_id`, `kind`, and `text`; the API
+  schema defines optional `approved_sources` with strict allowlisted citation
+  fields, matching course IDs, 1-10 citations, and all three approval flags.
+  The runtime does not populate the bundle, and null is omitted from API
+  responses. No sources or drafts reach students while approval gates remain.
+- **Fallback behavior:** conflicting, multi-course, malformed, unknown, and
+  unsupported selected-course requests clarify before retrieval. The Agent's
+  ephemeral channel is scoped to one graph invocation.
+- Any missing, stale, or mismatched evidence/source/release approval preserves
+  the existing review/unavailable response and omits the citation bundle. No
+  paths, hashes, scores, prompts, raw evidence, or approval records cross the
+  API boundary. The Core remains the only eligibility authority.
 - PR #25 remains **DO NOT MERGE YET**: source-use authorization, independent
   academic evidence review, held-out evaluation, six hash discrepancies, four
   legacy source records, and the stale `0420134` metadata fingerprint remain

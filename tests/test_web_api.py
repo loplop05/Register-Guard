@@ -1,9 +1,12 @@
 """HTTP boundary tests against the project catalog and deterministic Core."""
 
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
+import pytest
 
 from src.api.app import app
 from src.api import advisor_runtime
+from src.api.schemas import ApprovedSourcesBundle
 from src.core.academic_rules import load_academic_rules
 from src.core.alternatives import find_alternatives
 from src.core.catalog import _load_english_names, load_catalog
@@ -248,23 +251,156 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
     )
     monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
 
-    first = client.post("/api/v1/advisor/message", json={"message": "What topics does 0114150 cover?"})
+    first = client.post(
+        "/api/v1/advisor/message",
+        json={
+            "message": "What topics does this course cover?",
+            "course_context": {"course_id": "0114150"},
+        },
+    )
     assert first.status_code == 200
     payload = first.json()
     assert set(payload) == {"conversation_id", "kind", "text"}
     assert payload["kind"] == "review"
     assert "PRIVATE_RG08_SENTINEL" not in first.text
     identifier = payload["conversation_id"]
+    assert graph.calls[0][0]["selected_course_id"] == "0114150"
 
     second = client.post("/api/v1/advisor/message", json={"message": "And this course?", "conversation_id": identifier})
     assert second.status_code == 200
     assert second.json()["conversation_id"] == identifier
-    assert len(graph.calls) == 2
+    third = client.post(
+        "/api/v1/advisor/message",
+        json={"message": "Another question", "conversation_id": identifier, "course_context": None},
+    )
+    assert third.status_code == 200
+    assert third.json()["conversation_id"] == identifier
+    assert len(graph.calls) == 3
+    assert "selected_course_id" not in graph.calls[1][0]
+    assert "selected_course_id" not in graph.calls[2][0]
     assert all(call[1]["configurable"]["thread_id"] == identifier for call in graph.calls)
 
     assert client.post("/api/v1/advisor/reset", json={"conversation_id": identifier}).status_code == 204
     expired = client.post("/api/v1/advisor/message", json={"message": "Hello", "conversation_id": identifier})
     assert expired.status_code == 410
+
+
+def test_advisor_context_clarifies_unknown_or_malformed_course_without_graph_call(monkeypatch):
+    class FakeGraph:
+        calls = []
+
+        def invoke(self, payload, config):
+            self.calls.append((payload, config))
+            return {"course_operation_outcomes": [{"status": "blocked"}]}
+
+    graph = FakeGraph()
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: graph)
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: object())
+    monkeypatch.setattr(
+        advisor_runtime,
+        "runtime_readiness",
+        lambda: {"status": "configured", "catalog": "available", "deepseek": "configured", "knowledge": "verified", "content_release": "review_pending"},
+    )
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+
+    for course_id in ("9999999", "٠١١٤١٥٠", "not-a-course", ""):
+        response = client.post(
+            "/api/v1/advisor/message",
+            json={
+                "message": "شو مواضيع هالمادة؟",
+                "course_context": {"course_id": course_id},
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["kind"] == "clarification"
+        assert "approved_sources" not in response.json()
+
+    assert graph.calls == []
+
+    extra_nested_field = client.post(
+        "/api/v1/advisor/message",
+        json={
+            "message": "What topics does this course cover?",
+            "course_context": {"course_id": "0114150", "source_id": "private"},
+        },
+    )
+    numeric_course_id = client.post(
+        "/api/v1/advisor/message",
+        json={
+            "message": "What topics does this course cover?",
+            "course_context": {"course_id": 114150},
+        },
+    )
+    assert extra_nested_field.status_code == numeric_course_id.status_code == 422
+
+
+def test_approved_sources_contract_rejects_unsafe_or_mismatched_citations():
+    approved_sources = {
+        "status": "approved",
+        "course_id": "0114150",
+        "release_approved": True,
+        "source_use_authorized": True,
+        "independent_academic_review_approved": True,
+        "citations": [
+            {
+                "course_id": "0114150",
+                "source_id": "source-0114150-v1",
+                "source_title": "Reviewed course document",
+                "source_classification": "project adaptation",
+                "document_version": "v1",
+                "section": "course topics",
+                "page": 1,
+                "excerpt": "Synthetic reviewed excerpt.",
+                "url": "https://example.edu/course/0114150",
+            }
+        ],
+    }
+    assert ApprovedSourcesBundle.model_validate(approved_sources).course_id == "0114150"
+
+    mismatched = {
+        **approved_sources,
+        "citations": [
+            {**approved_sources["citations"][0], "course_id": "0142231"}
+        ],
+    }
+    credentialed_url = {
+        **approved_sources,
+        "citations": [
+            {**approved_sources["citations"][0], "url": "https://student:secret@example.edu"}
+        ],
+    }
+    malformed_port = {
+        **approved_sources,
+        "citations": [
+            {**approved_sources["citations"][0], "url": "https://example.edu:invalid"}
+        ],
+    }
+    insecure_url = {
+        **approved_sources,
+        "citations": [
+            {**approved_sources["citations"][0], "url": "http://example.edu/course"}
+        ],
+    }
+    unexpected_field = {
+        **approved_sources,
+        "internal_evidence_id": "private",
+    }
+    unexpected_citation_field = {
+        **approved_sources,
+        "citations": [
+            {**approved_sources["citations"][0], "evidence_id": "private"}
+        ],
+    }
+    for invalid_payload in (
+        mismatched,
+        credentialed_url,
+        malformed_port,
+        insecure_url,
+        unexpected_field,
+        unexpected_citation_field,
+    ):
+        with pytest.raises(ValidationError):
+            ApprovedSourcesBundle.model_validate(invalid_payload)
 
 
 def test_advisor_readiness_reports_configuration_without_secrets():

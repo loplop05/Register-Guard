@@ -374,16 +374,18 @@ The Al-Zaytoonah plan screenshots and transcribed course data are **unverified**
 
 ## 7. Task state and next task
 
+- [X] **AM-52 - Merge Abdullah's API contract handoff and wire safe Advisor context.** PR #29 merged to `integration/Ammar` at `4e5c810`. The API validates optional selected-course context, forwards it only ephemerally, and clarifies invalid or unknown references. The approved-source response schema is strict but remains unpopulated until source and release gates pass. Full Python: 534 passed, 15 PR #25-dependent skips; compileall and diff checks passed.
+
 Update this table after every approved task. Do not claim a task is done based on intention alone.
 
 | Field                     | Current value                                                                                                                           |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Current task              | AM-51 — English-title provenance and gated Advisor/source contract review                                               |
-| State                     | Core/Catalog API projection pushed to `origin/integration/Ammar` as `d6972e0`; PR #25 remains unmerged              |
+| Current task | AM-52 - Approve and wire the Advisor context and citation contracts |
+| State | PR #29 merged at 4e5c810; AM-52 API wiring and tests are validated on integration/Ammar |
 | Active working branch     | `integration/Ammar`                                                                                                  |
-| Last passing test command | `rtk python -m pytest -q -rs` — PASS (532 passed, 15 skipped; PR #25 Knowledge modules are not on integration)              |
-| Last PR checked           | PR #25 open Draft, head `1df6d2f`, base `0760c61`; PR #26 merged at `9cd6991`                                           |
-| Next merge gate           | AM-09 final joint API/Agent/UI checks after shared-file sync and UI-owner coordination                                 |
+| Last passing test command | rtk python -m pytest -q -rs - PASS (534 passed, 15 skipped; PR #25 Knowledge module absent) |
+| Last PR checked | PR #29 merged at 4e5c810; PR #25 open Draft at 1df6d2f, diverged from integration |
+| Next merge gate | Re-review PR #25 after Khaled syncs shared changes, then run final joint API/Agent/UI checks |
 | Current blockers          | PR #25 source rights, independent academic review, held-out benchmark, six hash discrepancies, four legacy records, and stale `0420134` fingerprint remain open |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
@@ -1344,5 +1346,15 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Effect and limits:** Catalog consumers receive paired English label provenance when a complete sidecar is present; bad sidecar data cannot create partial English output or affect Core statuses. No Knowledge, Agent, source data, or frontend owner files were changed. Frontend display of the classification and Course Context/citation transport wiring still require coordinated API/UI implementation. The source-integrity report still records six hash conflicts, four incomplete legacy records, and the stale `0420134` metadata fingerprint; source-use rights and independent review remain pending.
 - **Publication and merge recommendation:** Ammar requested changes directly on the existing integration branch; no branch or extra Desktop folder was created. Pushed implementation commit `d6972e0` fast-forward from `0760c61` to `origin/integration/Ammar`; `origin/main` remains `209a86f`. After that push, GitHub compared PR #25 at `1df6d2f` as 7 commits ahead/1 behind the `d6972e0` target and reported `mergeable: false`; the PR body still carries its older 0-behind text. The shared-file changes now overlap `src/contracts.py`, `src/core/catalog.py`, and `tests/test_web_api.py`, so Khaled must sync the branch before re-review. PR #25 remains Draft and **DO NOT MERGE YET**; no merge to `main` is authorized.
 - **Next:** Complete UI-owner agreement for Catalog title provenance and wire the approved Advisor request/response shapes only after API, Agent, and UI consumers are synchronized; then run the final joint integration checks. Keep sources and answers disabled pending the evidence and release gates.
+
+### 2026-12-14 - AM-52 - Merge PR #29 and wire the Advisor context contract
+
+- **Branch and review:** Refreshed `origin` on `integration/Ammar`. PR #29 targets this branch and changes only Abdullah's `src/agent/AM51_INTEGRATION_HANDOFF.md`; its API description matches the current request/response shape and keeps proposed fields distinct. The target had not changed that file since the merge base. A local merge-tree check found no conflicts. Merged PR #29 through GitHub at `4e5c8109271e331313c45ced5fb08caf89d4f05b` and fast-forwarded the existing integration branch. No new branch or Desktop folder was created.
+- **Contract and implementation:** Approved the single-course `course_context` request shape. Added a strict nested model, Catalog and seven-ASCII-digit validation, per-invocation graph mapping, and safe bilingual clarification before graph execution for malformed or unknown IDs. Omitted and null context preserve current behavior. Added the exact optional `approved_sources` bundle/citation schema, strict fields, matching course IDs, bounded page/excerpt metadata, and credential-free HTTPS URL checks. The runtime does not construct or emit this bundle; null is omitted, so unapproved sources and drafts remain hidden. No frontend gateway/UI or Agent-owned files changed.
+- **Input -> processing -> output:** Student question plus optional course ID -> request schema and current Catalog validation -> ephemeral Agent hint for that invocation only -> existing safe review/clarification response. The typed citation bundle is accepted by the response contract only when deliberately constructed; no current runtime path constructs it.
+- **Verification:** Focused API suite: 16 passed. Full `rtk python -m pytest -q -rs`: 534 passed, 15 skipped. All skips are PR #25-dependent Agent tests because `src.knowledge.rg08_evidence_validation` is not present on integration. `rtk python -m compileall -q src tests` and `rtk git diff --check` passed. Frontend checks were not run because frontend files and the gateway were unchanged.
+- **PR #25 / limitations:** Fresh GitHub metadata shows PR #25 remains open Draft at `1df6d2f`, targets `integration/Ammar`, is seven commits ahead and four behind at the pre-AM-52 comparison, and GitHub reports it non-mergeable. It overlaps `src/contracts.py`, `src/core/catalog.py`, and `tests/test_web_api.py`; the branch must sync and rerun checks. Six hash conflicts, four legacy records, stale `0420134` fingerprint, source-use rights, independent academic review, and held-out evaluation remain blockers. PR #29 is merged; this does not approve source content or enable student-facing citations.
+- **Publication and disposition:** AM-52 was completed directly on the existing `integration/Ammar` branch; no new branch or Desktop folder was used. `origin/main` remains `209a86f`. **DO NOT MERGE PR #25 or promote integration to `main` yet.**
+- **Next:** Khaled syncs PR #25 with integration and reruns his full suite. Then coordinate UI gateway/S04 enablement and bilingual DeepSeek/Agent/KnowledgeAPI testing after the source and release gates are provided.
 
 **Always check, then explain, then change, then test, then explain again.** Ammar remains the final merge decision-maker.
