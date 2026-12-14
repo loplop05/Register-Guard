@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppShell } from '../components/layout/AppShell';
 import { About } from '../features/about/About';
 import { Advisor } from '../features/advisor/Advisor';
@@ -10,9 +11,40 @@ import { Overview } from '../features/overview/Overview';
 import { PlannerPage } from '../features/planner/Planner';
 import { ResultsPage } from '../features/results/Results';
 import { Tutorial } from '../features/tutorial/Tutorial';
-import { createAdvisorGateway } from '../lib/advisorGateway';
+import {
+  createAdvisorGateway,
+  isAdvisorReleaseApproved,
+  readAdvisorCourseContext,
+} from '../lib/advisorGateway';
+import { apiClient } from '../lib/apiClient';
 
-const advisorGateway = createAdvisorGateway();
+function AdvisorRoute() {
+  const { state } = useLocation();
+  const courseContext = useMemo(() => readAdvisorCourseContext(state), [state]);
+  const [releaseApproved, setReleaseApproved] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+    void apiClient.getAdvisorReadiness(controller.signal)
+      .then((readiness) => {
+        if (active) setReleaseApproved(isAdvisorReleaseApproved(readiness));
+      })
+      .catch(() => {
+        if (active) setReleaseApproved(false);
+      });
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, []);
+
+  const gateway = useMemo(
+    () => releaseApproved ? createAdvisorGateway(courseContext) : undefined,
+    [courseContext, releaseApproved],
+  );
+  return <Advisor {...(gateway ? { gateway } : {})}/>;
+}
 
 export function App() {
   return <Routes><Route element={<AppShell/>}>
@@ -23,7 +55,7 @@ export function App() {
     <Route path="/workspace/completed" element={<CompletedCoursesPage/>}/>
     <Route path="/workspace/planner" element={<PlannerPage/>}/>
     <Route path="/workspace/results" element={<ResultsPage/>}/>
-    <Route path="/workspace/advisor" element={<Advisor gateway={advisorGateway}/>}/>
+    <Route path="/workspace/advisor" element={<AdvisorRoute/>}/>
     <Route path="/workspace/course/:courseId" element={<CourseDetailsPage/>}/>
     <Route path="/about" element={<About/>}/>
     <Route path="*" element={<Navigate to="/workspace" replace/>}/>

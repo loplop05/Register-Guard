@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppStateProvider } from './state/AppState';
 import { App } from './App';
@@ -17,12 +17,23 @@ vi.mock('@xyflow/react', () => ({
 
 const catalog = { catalog_count: 1, data_source: 'project_reviewed_pilot', advisory_notice: 'Advisory only.', courses: [{ course_id: '0420101', name_ar: 'العلوم العسكرية', credits: 3, category: 'university_required', review_status: 'verified', prerequisite_review_status: 'verified', prerequisite_coverage_complete: true, prerequisite_ids: [] }] };
 
+let advisorReadiness: unknown;
+
 beforeEach(() => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => catalog }));
+  advisorReadiness = { status: 'configured', content_release: 'approved' };
+  vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+    const path = String(input);
+    const body = path.endsWith('/advisor/readiness')
+      ? advisorReadiness
+      : path.endsWith('/advisor/message')
+        ? { conversation_id: 'a'.repeat(32), kind: 'clarification', text: 'Please clarify.' }
+        : catalog;
+    return { ok: true, json: async () => body };
+  }));
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
-function renderAt(path: string) {
-  return render(<MemoryRouter initialEntries={[path]}><AppStateProvider><App/></AppStateProvider></MemoryRouter>);
+function renderAt(path: string, state?: unknown) {
+  return render(<MemoryRouter initialEntries={[{ pathname: path, state }]}><AppStateProvider><App/></AppStateProvider></MemoryRouter>);
 }
 
 describe('shared application foundation', () => {
@@ -77,12 +88,23 @@ describe('shared application foundation', () => {
     expect(screen.queryByRole('link', { name: /Course details/ })).toBeNull();
 
     cleanup();
-    renderAt('/workspace/advisor');
+    renderAt('/workspace/advisor', { course_context: { course_id: '0420101' } });
     expect(screen.getByRole('heading', { name: 'Ask RegisterGuard' })).toBeTruthy();
-    expect(screen.queryByText(/Live advisor is not available yet/)).toBeNull();
-    fireEvent.change(screen.getByLabelText('Your question'), { target: { value: 'What topics does 0114150 cover?' } });
+    await waitFor(() => expect(screen.queryByText(/Live advisor is not available yet/)).toBeNull());
+    fireEvent.change(screen.getByLabelText('Your question'), { target: { value: 'What topics does 0420101 cover?' } });
     expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', false);
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(await screen.findByText('Please clarify.')).toBeTruthy();
+    const messageCall = vi.mocked(fetch).mock.calls.find(([input]) => String(input).endsWith('/advisor/message'));
+    expect(JSON.parse(messageCall?.[1]?.body as string).course_context).toEqual({ course_id: '0420101' });
     expect(screen.queryByText(/RegisterGuard:/)).toBeNull();
+  });
+
+  it('keeps the Advisor disabled while content release is pending', async () => {
+    advisorReadiness = { status: 'configured', content_release: 'review_pending' };
+    renderAt('/workspace/advisor');
+    expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
+    expect(await screen.findByText(/Live advisor is not available yet/)).toBeTruthy();
   });
 
   it('keeps the mobile menu closed until requested', () => {

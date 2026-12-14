@@ -1,5 +1,9 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { createAdvisorGateway } from './advisorGateway';
+import {
+  createAdvisorGateway,
+  isAdvisorReleaseApproved,
+  readAdvisorCourseContext,
+} from './advisorGateway';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -18,4 +22,38 @@ it('keeps the conversation id in the gateway and sends only safe reply fields to
   await gateway.reset();
   expect(fetchMock.mock.calls[2][0]).toBe('/api/v1/advisor/reset');
   expect(JSON.parse(fetchMock.mock.calls[2][1].body).conversation_id).toBe(identifier);
+});
+
+it('forwards one validated course context on each Advisor request', async () => {
+  const identifier = 'b'.repeat(32);
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({ conversation_id: identifier, kind: 'clarification', text: 'Which course?' }),
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  const gateway = createAdvisorGateway({ course_id: '0114150' });
+
+  await gateway.send('What does this course cover?', new AbortController().signal);
+
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+    message: 'What does this course cover?',
+    conversation_id: null,
+    course_context: { course_id: '0114150' },
+  });
+});
+
+it('reads only an exact seven-digit course context from router state', () => {
+  expect(readAdvisorCourseContext({ course_context: { course_id: '0114150' } }))
+    .toEqual({ course_id: '0114150' });
+  expect(readAdvisorCourseContext({ course_context: { course_id: '114150' } })).toBeUndefined();
+  expect(readAdvisorCourseContext({ course_context: { course_id: '0114150', source_id: 'private' } }))
+    .toBeUndefined();
+  expect(readAdvisorCourseContext({ course_context: { course_id: 114150 } })).toBeUndefined();
+});
+
+it('requires runtime configuration and approved content release to enable the Advisor', () => {
+  expect(isAdvisorReleaseApproved({ status: 'configured', content_release: 'approved' })).toBe(true);
+  expect(isAdvisorReleaseApproved({ status: 'configured', content_release: 'review_pending' })).toBe(false);
+  expect(isAdvisorReleaseApproved({ status: 'unavailable', content_release: 'approved' })).toBe(false);
+  expect(isAdvisorReleaseApproved({ status: 'configured' })).toBe(false);
 });

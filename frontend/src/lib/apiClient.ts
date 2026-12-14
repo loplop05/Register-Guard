@@ -14,6 +14,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const apiClient = {
   getCatalog: () => request<CatalogResponse>('/api/v1/catalog'),
+  getAdvisorReadiness: (signal?: AbortSignal) => request<unknown>(
+    '/api/v1/advisor/readiness', signal ? { signal } : undefined,
+  ),
   checkEligibility: (payload: EligibilityRequest) => request<BrowserAuditResult>(
     '/api/v1/eligibility/check', { method: 'POST', body: JSON.stringify(payload) },
   ),

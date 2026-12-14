@@ -40,6 +40,28 @@ addressable directly but is not a permanent sidebar item.
 - These screens do not calculate eligibility. Core checks remain in the
   shared API path used by the planner/results flow.
 
+## Advisor course-context handoff
+
+AM-55 adds the Ammar-owned receiver in `frontend/src/app/App.tsx`. When a
+student explicitly opens the Advisor for one course from S04, navigate to
+`/workspace/advisor` with this React Router state:
+
+```tsx
+state={{ course_context: { course_id: course.course_id } }}
+```
+
+The route accepts only one exact seven-digit string. The Gateway sends it as
+`course_context` on each message; the API still checks Catalog membership and
+returns a clarification for an unknown course. Do not infer context from the
+student's whole desired-course list or send eligibility data through this
+route. Adding the S04 action remains Abdullah-owned and needs his confirmation.
+
+The route mounts the live Gateway only when readiness reports both
+`status: "configured"` and `content_release: "approved"`. The current API says
+`review_pending`, so student messaging remains disabled. Do not change that
+release status until source, academic, and citation display approvals are
+complete.
+
 ## PR and router hookup
 
 1. Abdullah syncs from refreshed `origin/integration/Ammar` and changes only

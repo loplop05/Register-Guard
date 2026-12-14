@@ -1,15 +1,42 @@
 import type { AdvisorGateway, AdvisorReply } from '../features/advisor/Advisor';
 
 type AdvisorWireReply = AdvisorReply & { conversation_id: string };
+export type AdvisorCourseContext = { course_id: string };
 
-export function createAdvisorGateway(): AdvisorGateway {
+const COURSE_ID_PATTERN = /^[0-9]{7}$/;
+
+export function readAdvisorCourseContext(state: unknown): AdvisorCourseContext | undefined {
+  if (!state || typeof state !== 'object' || !('course_context' in state)) return undefined;
+  const context = (state as { course_context?: unknown }).course_context;
+  if (!context || typeof context !== 'object') return undefined;
+  const fields = Object.keys(context);
+  const courseId = (context as { course_id?: unknown }).course_id;
+  if (fields.length !== 1 || fields[0] !== 'course_id'
+    || typeof courseId !== 'string' || !COURSE_ID_PATTERN.test(courseId)) return undefined;
+  return { course_id: courseId };
+}
+
+export function isAdvisorReleaseApproved(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false;
+  const readiness = value as Record<string, unknown>;
+  return readiness.status === 'configured' && readiness.content_release === 'approved';
+}
+
+export function createAdvisorGateway(courseContext?: AdvisorCourseContext): AdvisorGateway {
   let conversationId: string | null = null;
+  const safeCourseContext = courseContext && COURSE_ID_PATTERN.test(courseContext.course_id)
+    ? { course_id: courseContext.course_id }
+    : undefined;
   return {
     async send(message, signal) {
       const response = await fetch('/api/v1/advisor/message', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, conversation_id: conversationId }),
+        body: JSON.stringify({
+          message,
+          conversation_id: conversationId,
+          ...(safeCourseContext ? { course_context: safeCourseContext } : {}),
+        }),
         signal,
       });
       if (!response.ok) {
