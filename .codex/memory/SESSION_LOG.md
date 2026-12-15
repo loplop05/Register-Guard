@@ -304,3 +304,17 @@
   shared 24-case DeepSeek/HTTP acceptance was not run; its latest recorded
   status remains 5 PASS / 0 FAIL / 19 BLOCKED. No source edits, merge, commit,
   push, or feature-branch update were performed.
+
+## 2026-12-15 — AM-69 — Record department authorization for project-scope materials
+
+- Ammar confirmed department and department-head authorization to use course
+  materials, identifiers, and related information within the project scope.
+  Recorded that scope in the roadmap, implementation status, known issues, and
+  the integration gate checklist. Khaled should record the confirmation in his
+  K-1 handoff. Independent evidence review and release approval are separate
+  gates.
+- Refreshed Integration is `2b5e0b7`; PR #34 remains at `f95e8d6`, 1 ahead / 3
+  behind, with `mergeable: false` and no Actions runs, reviews, or threads.
+- `git diff --check` passed. Tests were not run for documentation-only edits.
+  No product code or teammate branch was changed; no merge, commit, or push was
+  made.

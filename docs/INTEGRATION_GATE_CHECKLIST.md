@@ -18,7 +18,7 @@ Eligibility remains owned by the deterministic Core.
 - PR #31 exact-head review: only the three CourseTree files changed; focused CourseTree tests passed (23/23), TypeScript typecheck and `git diff --check` passed. GitHub currently reports non-mergeable; local `git merge-tree` found no file conflict. There are no reviews or status checks. Abdullah must sync his branch; the bilingual 24 scenarios and UI-owner confirmation are also pending, so do not merge yet.
 - AM-56 S08 frontend: the Gateway now forwards the optional `approved_sources` field and S08 renders it only after strict approval/schema validation; selected-course citations must match the course context. The API runtime currently returns only `conversation_id`, `kind`, and `text`, so no citation bundle is populated.
 - AM-56 integration checks: Python 613, frontend 78, lint, typecheck, build, compileall, and `git diff --check` passed. The live Arabic and English API smoke returned `200/review` with no citations while release remains `review_pending`. Build keeps the existing >500 kB chunk warning.
-- API citation projection remains blocked: the public response schema is ready for a strict optional bundle, but the runtime has no trusted approved-bundle provider. Do not accept approval flags or source records from Agent/model state. Khaled's authoritative source-ID mapping/display records and the designated source-use, independent academic, and release approvals are prerequisites.
+- API citation projection remains blocked: the public response schema is ready for a strict optional bundle, but the runtime has no trusted approved-bundle provider. Do not accept approval flags or source records from Agent/model state. Ammar confirmed department authorization for project-scope use of course materials, IDs, and related information on 2026-12-15. Khaled's authoritative source-ID mapping/display records, independent academic review, and release approval remain prerequisites.
 - PR #25 had no GitHub Actions runs or commit status checks at its head; the integration suite was run after conflict resolution
 
 PR #25 initially conflicted with the shared `src/contracts.py`,
@@ -60,10 +60,13 @@ frontend suites were run against the reconciled result.
   API boundary. The Core remains the only eligibility authority.
 - PR #25 and PR #30 code/data are integrated into `integration/Ammar`. PR #30
   fixes the `0420134` LF/CRLF metadata fingerprint check while still rejecting
-  content drift. This is not source or release approval: source-use
-  authorization, independent academic evidence review, held-out reviewer
+  content drift. Ammar confirmed on 2026-12-15 that department authorization
+  covers use of course materials, IDs, and related information within the
+  project scope. Independent academic evidence review, held-out reviewer
   evaluation, six PDF hash discrepancies, and four incomplete legacy records
-  remain unresolved. Khaled's report records 133 technically verified chunks
+  remain unresolved; this confirmation does not itself complete content or
+  student-facing release approval. Khaled's report records 133 technically
+  verified chunks
   and 353 blocked chunks; no public source is approved. S08 now mounts the
   `ApprovedSources` view, but the runtime does not populate `approved_sources`
   and `content_release` remains `review_pending`. **DO NOT MERGE integration to
@@ -122,7 +125,10 @@ frontend suites were run against the reconciled result.
 
 Use [`KHALED_FINAL_HANDOFF.md`](KHALED_FINAL_HANDOFF.md) as the owner checklist.
 
-- [ ] Source authorization and redistribution limits are recorded.
+- [X] Ammar confirmed department authorization for project-scope use of course
+  materials, identifiers, and related information on 2026-12-15.
+- [ ] Khaled records the confirmation and its project-scope authorization in
+  K-1, including any documented source-group constraints.
 - [ ] Independent human evidence review covers representative successes,
   failures, B133, Arabic extraction, limited profiles, shared sources, and
   unsupported/mixed requests.
@@ -173,8 +179,9 @@ Record the real result for every command. A zero-test run is not a pass.
 
 Current decision: **DO NOT MERGE YET** into `main`. Integration contains newer
 frontend, Core, Agent, and Khaled Knowledge work than `main`. PR #25 is
-integrated into `integration/Ammar`; source-use authorization, independent
-academic review, held-out evaluation, exact source-version reconciliation,
+integrated into `integration/Ammar`; project-scope source-use authorization is
+confirmed by Ammar, while independent academic review, held-out evaluation,
+exact source-version reconciliation,
 frontend provenance display agreement, and final joint live tests remain
 incomplete. The RG08 student-facing answer and citation path stays disabled;
 no official registration claims are authorized.

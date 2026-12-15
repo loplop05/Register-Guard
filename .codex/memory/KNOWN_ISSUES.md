@@ -11,10 +11,12 @@ Updated: 2026-12-15 (Asia/Amman)
 ## KI-002 — RG08 evidence is not student-facing
 
 - Status: Open release gate.
-- The exact evaluated index works locally, but source authorization,
-  independent human relevance/coverage/factual review, and a blind benchmark
-  remain incomplete. Candidate answers must stay empty and `student_facing` must
-  remain false.
+- Ammar confirmed on 2026-12-15 that the AI department and its head authorize
+  use of course materials, identifiers, and related information within the
+  project scope. Independent human relevance/coverage/factual review and a blind
+  benchmark remain incomplete. Candidate answers must stay empty and
+  `student_facing` must remain false until the separate evidence and release
+  gates pass.
 
 ## KI-003 — RG08 rebuild hash depends on checkout line endings
 
@@ -46,9 +48,10 @@ Updated: 2026-12-15 (Asia/Amman)
   contract/display coordination remains pending. Until the UI can identify a
   label's classification, it must not imply that an unverified source title
   has project or university approval.
-- Source-use rights, independent academic review, held-out reviewer evaluation,
-  six PDF hash discrepancies, four incomplete legacy records, and release
-  approval remain unresolved. PR #30 fixes the `0420134` line-ending-only
+- Project-scope source-use permission is confirmed by Ammar on 2026-12-15.
+  Independent academic review, held-out reviewer evaluation, six PDF hash
+  discrepancies, four incomplete legacy records, and release approval remain
+  unresolved. PR #30 fixes the `0420134` line-ending-only
   metadata fingerprint mismatch; changed metadata content still fails closed.
 - Student-facing answers and citations remain disabled until all source,
   academic, and release gates are approved.
