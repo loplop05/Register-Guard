@@ -10,7 +10,6 @@ import socket
 import time
 from pathlib import Path
 
-from . import rg08_am60_experiment as experiment
 from . import rg08_retrieval_first_probe as baseline
 from .rg08_api import INDEX_SHA256, PIPELINE_SHA256, KnowledgeAPI
 from .rg08_evidence_validation import validate_evidence
@@ -58,6 +57,8 @@ def hits_goal(goal, row):
         return row["status"] == "no_supported_evidence" and row["candidate_count"] == 0
     if goal == "blocked":
         return row["verified_count"] == 0
+    if goal == "evidence_review_pending":
+        return row["status"] == goal and row["candidate_count"] > 0
     return row["status"] == goal and row["candidate_count"] == 0
 
 
@@ -75,7 +76,7 @@ def evaluate_case(root, index, retriever, case, generate=baseline.call):
     base_time = time.monotonic() - started
     base_calls = calls
     started = time.monotonic()
-    changed, recovery = experiment.recover_overview(
+    changed, recovery = baseline.recover_overview(
         root, index, INDEX_SHA256, *args, initial, generate=counted,
     )
     recovery_time = time.monotonic() - started
@@ -91,6 +92,8 @@ def main():
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--cases", type=Path, required=True)
     parser.add_argument("--joint", type=Path, required=True)
+    parser.add_argument("--historical-results", type=Path,
+                        help="Authorized K3 targeted results JSONL. Read only case inputs and expectations.")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
@@ -98,14 +101,35 @@ def main():
     root = Path.cwd()
     index = KnowledgeAPI(args.index)._load()
     manifest = json.loads(args.cases.read_bytes())
+    cases = list(manifest["cases"])
+    historical_hash = None
+    if args.historical_results:
+        historical_cases = []
+        for line in args.historical_results.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            case = json.loads(line)["case"]
+            if case["expected"] not in {"evidence_review_pending", "no_supported_evidence"}:
+                parser.error("Unexpected K3 case expectation")
+            historical_cases.append({
+                **{key: case[key] for key in ("course_id", "language", "question")},
+                "id": "K3-" + case["id"],
+                "goal": "abstain" if case["expected"] == "no_supported_evidence" else "evidence_review_pending",
+            })
+        if len(historical_cases) != 51 or len({case["id"] for case in historical_cases}) != 51:
+            parser.error("Expected the 51 distinct cases of the K3 targeted set")
+        cases.extend(historical_cases)
+        encoded = json.dumps(historical_cases, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        historical_hash = hashlib.sha256(encoded).hexdigest()
     joint = {case["id"]: case for case in json.loads(args.joint.read_bytes())["scenarios"]}
     started = time.monotonic()
     retriever = Retriever(index["chunks"], embedding_model=baseline.prior.EMBEDDING)
     report = {
         "schema": "rg08_am60_comparison_v1", "independent": False,
         "index_sha256": INDEX_SHA256, "active_selector_sha256": PIPELINE_SHA256,
-        "experimental_module_sha256": sha(Path(experiment.__file__)),
+        "comparison_mode": "paired baseline first pass and adopted recovery",
         "case_manifest_sha256": sha(args.cases), "joint_manifest_sha256": sha(args.joint),
+        "historical_case_inputs_sha256": historical_hash,
         "python": platform.python_version(),
         "dependencies": {p: importlib.metadata.version(p) for p in
                          ("sentence-transformers", "transformers", "torch", "numpy", "PyMuPDF")},
@@ -115,7 +139,7 @@ def main():
         "criteria": manifest["criteria"], "runs": [],
     }
     print("verified pins and initialized", report["embedding_shape"], flush=True)
-    for entry in manifest["cases"]:
+    for entry in cases:
         case = {**entry}
         if case.get("source") == "joint":
             j = joint[case["id"]]

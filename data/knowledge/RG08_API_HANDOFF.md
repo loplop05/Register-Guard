@@ -25,7 +25,7 @@ $env:RG08_INDEX = (Resolve-Path "../RG08_Backups/rg08_full_index.json").Path
 ```
 
 Expected index SHA256: `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`.
-Expected selector SHA256: `f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6`.
+Expected selector SHA256 on the AM-60 adoption tree: `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`.
 
 Index has 61 profiles, 56 educational courses, 486 chunks, five limited profiles. Do not regenerate or change pins to bypass mismatches. Line-ending conversion can change the selector hash; coordinate exact evaluated bytes and Git settings before integration. Pins cover the index and selector only, not all code/dependencies or model weights. Restart the process to revalidate cached files. If no authorized index is available, keep academic RAG disabled.
 
@@ -135,7 +135,7 @@ Internal integration is validated, not student release. Candidate rate 84/112, A
 
 ### Final RG08 candidate update
 
-The selector pin above identifies the exact targeted candidate tested on 51 development cases (34/51 expected statuses versus 23/51 baseline). This is not a release approval. Independent human review was skipped at the owner request; student-facing evidence remains disabled. Full post-install regression and API/adapter validation must be recorded separately. The index is unchanged.
+The historical selector `f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6` identifies the exact targeted candidate tested on 51 development cases (34/51 expected statuses versus 23/51 baseline). This is not a release approval. Independent human review was skipped at the owner request; student-facing evidence remains disabled. Full post-install regression and API/adapter validation must be recorded separately. The index is unchanged.
 
 ## Final owner update
 
@@ -148,3 +148,11 @@ The synchronized [AM-51 completion report](../../docs/AM51_RG08_TASK03_COMPLETIO
 ## 2026-12-14 · Integrated runtime and final acceptance
 
 Use the [final Knowledge acceptance handoff](../../docs/AM51_RG08_TASK03_COMPLETION.md#2026-12-14--final-knowledge-acceptance) for the restricted inventory command, source dispositions, held-out workflow and joint scenarios. The integrated backend accepts nullable course context. Public publication and S04/frontend gateway integration remain gated. No public source IDs are approved.
+
+## 2026-12-15 · AM-60 selector adoption
+
+The active pin identifies the exact selector file that contains both the baseline selection/reviewer entry point and the conditional overview recovery. The previous selector fingerprint is `f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6`. The archived offline experiment fingerprint is `08ece47c58689c9ea6c1f071c53a80a42c81a88eca2eafd32eb389f367c85d3e`. The evaluated index fingerprint is unchanged. The [joint acceptance results](../../docs/AM51_JOINT_ACCEPTANCE.md#am-60-selector-adoption) record the 76-trial wider comparison and actual KnowledgeAPI verification.
+
+The evaluated environment used Python 3.11.15, sentence-transformers 5.7.0, transformers 5.24.1, torch 2.15.0, NumPy 2.4.6, PyMuPDF 1.28.2, and Ollama 0.40.22 serving qwen3:4b with intfloat/multilingual-e5-small embeddings. In the configured joint session, keep the same authorized index and release settings. Keep independent academic review, source-use and display authorization, and release-owner approval recorded separately.
+
+For an approved rollback, restore src/knowledge/rg08_retrieval_first_probe.py and src/knowledge/rg08_api.py together from integration commit a946ace9ce883b3b00bd00335521dcb082da61c9, or revert the adoption commit as a unit if it has been integrated. Keep the same authorized index. Verify the old selector fingerprint, the index fingerprint, and runtime readiness after restarting Advisor to discard cached objects. Repeat the safe J02 and unsupported controls and keep content_release set to review_pending.
