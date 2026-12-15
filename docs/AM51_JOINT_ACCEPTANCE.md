@@ -6,6 +6,8 @@ Use this package to run the existing release boundary and establish whether an a
 - [Blank results template](../data/knowledge/evaluation/am51_joint_acceptance_results_template.json)
 - [Sanitized results from Khaled's run](../data/knowledge/evaluation/am51_joint_acceptance_local_20261215.json)
 
+For the adopted tree, start with the [AM-60 adoption results](#am-60-selector-adoption). Earlier test-tree and experiment sections preserve their original results.
+
 ## Exact test tree and release boundary
 
 The combined checkout starts at integration `e486027086b741850b2a102e11297d5fc58edb3b`. PR #30 is merged at `e6674c3652daf2a3a0486fb1706a3d768aa052f1`. The run applied PR #31's original S04 delta at `a226e888579cb756956278450a32e754794ad76a` over the latest S08 integration. Before delivery Abdullah synchronized his draft to `bd782bdca6cda565e459f60d961d87a34b6f8897`. Git verified that its tree exactly matches the tested combined tree `60263fc27fd1d5c11af6e491660097048aa42c88`. Its only delta relative to integration is the three S04 CourseTree files. With Ammar's coordination, use a detached local test worktree at this already combined head or use the same tree after reviewed integration.
@@ -50,13 +52,13 @@ If the approved local Ollama service is stopped, run `ollama serve` in its local
     (Invoke-RestMethod http://127.0.0.1:11434/api/tags).models.name
     python -c "from sentence_transformers import SentenceTransformer; m=SentenceTransformer('intfloat/multilingual-e5-small'); print('E5 dimension',m.get_sentence_embedding_dimension())"
 
-Choose the authorized local index file. Verify both hashes before starting the process. A mismatch requires recovering the exact evaluated bytes from the owner. Preserve the original pin.
+Choose the authorized local index file. Verify both hashes before starting the process. The selector fingerprint in this setup block is for the adopted tree. For historical runs use the corresponding checkout and selector fingerprint. Recover the exact evaluated bytes from the owner if verification fails.
 
     $env:RG08_INDEX = (Resolve-Path $authorizedIndexFile).Path
     $index = (Get-FileHash -Algorithm SHA256 $env:RG08_INDEX).Hash.ToLowerInvariant()
     $selector = (Get-FileHash -Algorithm SHA256 src/knowledge/rg08_retrieval_first_probe.py).Hash.ToLowerInvariant()
     if ($index -ne '5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf' -or
-        $selector -ne 'f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6') { throw 'RG08 pin mismatch' }
+        $selector -ne 'cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f') { throw 'RG08 pin mismatch' }
 
 Reuse the already authorized DeepSeek configuration on the credential owner's machine. The backend loads the local git-ignored project `.env` or existing process environment. Check presence through readiness and do not include secret values in commands, logs or artifacts. Start each service on loopback. Vite proxies `/api` to port 8000.
 
@@ -217,7 +219,7 @@ Use `$comparisonPython` in place of `python` in the pin and smoke procedure. In 
 
 For either path require `configured`, `deepseek=configured`, `knowledge=verified` and `content_release=review_pending` in readiness and inspect the loopback model list. Record J02's exact input and diagnostics separately. Use authorized direct API calls for configured joint cases and leave the browser composer gated. An observed `200/review` needs correlated Knowledge call evidence when that scenario requires retrieval.
 
-## AM-60 post-integration and selector experiment
+## AM-60 post-integration and selector experiment (historical)
 
 AM-60 starts from integration `ee692fe5047de94112ce61f643857d29eb376bf6`. PR #31 is merged at `a1f24b5f61719506effe6df91900c8a5cc13fd74` and PR #32 at `c18d37312bef92a52c6333ccafee17dff4cdc52f`. The earlier Khaled run and the team's separate pre-PR #32 live run (**14 PASS, 10 FAIL**) are historical. The ten failures were J01, J02, J05, J06, J11, J12, J13, J14, J18 and J23. The historical snapshots and 24 scenario inputs remain separate from the AM-60 observations.
 
@@ -282,3 +284,51 @@ The production path remains on the active selector. All 23 API request bodies fo
 The current active joint totals are **5 PASS, 1 FAIL, 18 BLOCKED, 0 NOT RUN**. The experimental candidate is offline, so the 24 integrated scenarios were **NOT RUN** with the experiment. Its separate 25-run development outcome is 23 pass / 2 fail; the same active selector comparison is 20 pass / 5 fail. There is no authorized configured joint result on this machine. Each of the 24 rows, its owner, actual subchecks and historical counts remain in the results JSON.
 
 **Owner decision.** Khaled has an inactive experimental implementation and reproducible evidence for J02. Abdullah should verify the configured Agent calls, conversation isolation and the canvas click path. Ammar should confirm the exact combined tree, coordinate the authorized credential and browser session, and decide whether to authorize a draft PR for the candidate. Keep the original selector active until a separately approved benchmark and independent review cover the exact candidate. The shared session should use the already authorized index on the chosen machine. Verify pins, model process and readiness before the HTTP run and correlate each required Knowledge call with its public reply. Keep the current academic release state and composer gate.
+
+## AM-60 selector adoption
+
+The feature uses integration base a946ace9ce883b3b00bd00335521dcb082da61c9, which includes Ammar's import of the earlier offline package and PRs #31 and #32. KnowledgeAPI now calls the evaluated recovery entry point in the pinned selector. In exact J02 the first pass retrieved seven same-course chunks. The relevance reviewer rejected the three initially selected excerpts. Recovery reuses the original question and retrieval pool, asks for complementary topic descriptions and learning outcomes, and applies the same reviewer and technical evidence validator before returning a private candidate. A successful first pass takes its existing path. A rejected, invalid, or unavailable retry leaves the previous rejection in effect.
+
+### Frozen wider comparison
+
+The pre-adoption paired development run used the 25 AM-60 trials and all 51 historical K3 targeted cases. The criteria and case inputs were frozen before viewing candidate results. Historical K3 success uses its original expected internal status and a positive candidate count. The original runner's generic scoring Boolean was corrected using the recorded status and counts, and regression coverage now protects that scoring rule. AM-60 positive cases require every selected excerpt to pass technical validation. The historical known cases and the targeted J02 measure engineering behavior.
+
+| Check | Baseline | Recovery |
+| --- | ---: | ---: |
+| All development goals | 56/76 | 59/76 |
+| AM-60 development goals | 20/25 | 23/25 |
+| K3 development goals | 36/51 | 36/51 |
+| Arabic positive goals | 19/39 | 22/39 |
+| English positive goals | 11/11 | 11/11 |
+| Exact J02 technically verified outcomes | 0/3 | 3/3 |
+| Rows with all selected candidates technically verified | 14 | 17 |
+| Unsupported controls accepted | 0/19 | 0/19 |
+| Overall model calls and median case latency | 131 and 6.719 s | 141 and 7.086 s |
+| Exact J02 model calls per trial and median case latency | 2 and 5.578 s | 4 and 14.016 s |
+
+All 76 paired trials kept the course scope and private output boundary. Every recovered J02 trial had three verified excerpts with exact locators. The five retries took at most two added calls each. The unchanged reviewer rejected both other retries, on Arabic Calculus and the unmapped case. The warm timing summary excludes the separately measured 80.75-second initialization. Reproduce the paired comparison on the adopted tree with the [authorized pinned setup](#abdullahs-powershell-setup) and the existing runner. Use the original K3 results JSONL from Khaled's authorized local backup, entering its path and a new output path outside Git.
+
+    python -m src.knowledge.rg08_am60_evaluate --index $env:RG08_INDEX --cases data/knowledge/evaluation/am60_selector_cases.json --joint data/knowledge/evaluation/am51_joint_acceptance_cases.json --historical-results $authorizedK3Jsonl --out $sanitizedReport
+
+### Actual runtime and joint scenarios
+
+KnowledgeAPI matched both installed file pins. The original J02 returned three verified internal excerpts on two direct calls and one call through the real LangGraph and Advisor server function. The warm repeats took 12.985 and 13.203 seconds with four model calls each. The first direct request included initialization and took 68.765 seconds. Narrow Arabic and broad and narrow English each returned three verified excerpts with two calls. B133 and the cross-course comparison returned zero candidates. The excluded source returned three private candidates, all rejected by technical validation. The limited course remained profile-only. Invalid and missing index and a closed Ollama port each produced their expected safe fallback and zero evidence. A live catalog GET returned HTTP 200 with 61/61 English names and classifications matching the project catalog, including five titles classified as source-unverified.
+
+Readiness showed available catalog, verified Knowledge, missing DeepSeek and review_pending. All 23 Advisor bodies reached FastAPI. The actual endpoint returned 22 HTTP 503 responses and one structural HTTP 422 for numeric J08. The direct Advisor server function ran the merged graph and projected only conversation_id, kind and text. Configured HTTP acceptance remains pending.
+
+| Scenarios | Locally observed checks | Joint status |
+| --- | --- | --- |
+| J01–J04 | J01/J03 English and J02/J04 Arabic reached Knowledge for 0114150 with three technically verified internal excerpts each. | BLOCKED |
+| J05–J08 | Omitted, null and invalid context clarified without Knowledge calls in the graph. Numeric J08 returned HTTP 422. | BLOCKED |
+| J09–J11 | Explicit ID won in J09. Conflicting deictic, multi-course and ambiguous requests clarified without Knowledge. | BLOCKED |
+| J12–J14 | A new conversation stayed isolated, an explicit follow-up reused its conversation, and omission on the same conversation did not reuse a selected-course hint. | BLOCKED |
+| J15–J17 | Knowledge returned core_only without evidence or model calls. Two synthetic loopback eligibility requests matched direct Core at needs_review. The unconfigured Advisor server function returned review without Knowledge. | BLOCKED |
+| J18 | Exact unsupported request reached real Knowledge for 0114150, returned no_supported_evidence and zero candidates, and projected review. | BLOCKED |
+| J19–J20 | Excluded source had zero technical passes. Missing/invalid index and unavailable Ollama yielded empty evidence. Unconfigured FastAPI returned the specified strict 503 fallback. | PASS |
+| J21–J22 | Synthetic review preparation, validation and schema fixtures rejected stale approvals, invalid locators, unauthorized maps and unsafe links. | PASS |
+| J23 | Correlated J01/J02/J03/J04/J18 with real Knowledge calls and the exact server-function review projection. Configured public HTTP 200 correlation remains pending. | BLOCKED |
+| J24 | Headless Edge verified English and Arabic keyboard handoff, S08 course ID and Arabic RTL, disabled composer and Send, and zero transcripts, citations and message POSTs. Synthetic citation UI checks also passed. | PASS |
+
+Joint totals are **5 PASS, 0 FAIL, 19 BLOCKED, 0 NOT RUN** at the listed layers. The earlier active J02 failure is resolved at KnowledgeAPI and the real server-function boundary. The current live run cannot establish configured HTTP success. Ammar coordinates the credential and the approved local runtime. Abdullah and Ammar rerun the 23 configured J01–J18 requests, correlate J23 against real Knowledge calls, compare J15–J17 through the configured Agent with deterministic Core, and handle the separately recorded CourseTree pointer issue. Khaled supports the exact-runtime checks and the independent bilingual and source-review process. The review_pending release policy continues to keep raw evidence private and student academic answers and citations disabled.
+
+Full regression on the synchronized product and test tree passed 654 Python tests with zero skips, including 296 focused cases, and 84 frontend tests across 13 files. Python compileall, pip check, frontend typecheck and lint, and production build passed. The build reported the existing 748.21 kB JavaScript advisory. The [sanitized adoption record](../data/knowledge/evaluation/am51_joint_acceptance_local_20261215.json) includes the measured environment, benchmark groups, and per-request observations. See the [RG08 handoff](../data/knowledge/RG08_API_HANDOFF.md#2026-12-15--am-60-selector-adoption) for exact selector identities and rollback.

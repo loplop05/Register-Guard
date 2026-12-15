@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from src.knowledge.rg08_am60_experiment import is_overview, recover_overview
+from src.knowledge.rg08_retrieval_first_probe import is_overview, recover_overview
 from tests.test_rg08_evidence_validation import make_case as make_evidence_case
 
 
