@@ -3393,5 +3393,223 @@
       "public_citations": false,
       "independent_academic_review_recorded": false
     }
+  },
+  "am76_reconciliation": {
+    "source": {
+      "ref": "origin/codex/am76-configured-acceptance",
+      "commit": "c50c01f34fcdaadb64f1e18ee12e6cf7ddc3e0fc",
+      "reported_tested_base": "5cb389a8f35708fed6f8ad93c99df0a9001f4fd0",
+      "records": [
+        "docs/INTEGRATION_GATE_CHECKLIST.md#am-76-configured-local-acceptance",
+        ".codex/memory/SESSION_LOG.md",
+        "TEAM_PARALLEL_ALIGNMENT.md"
+      ],
+      "evidence_level": "owner-authored summaries; sanitized per-attempt observations unavailable"
+    },
+    "adoption": "pending_sanitized_evidence_and_ammar_signoff",
+    "reconciled_totals": null,
+    "runtime": {
+      "content_release": "review_pending",
+      "ammar_reported": {
+        "readiness": "configured",
+        "deepseek": "configured",
+        "knowledge": "verified",
+        "ollama_version": "0.40.3",
+        "ollama_cli": null,
+        "ollama_server": null,
+        "model": "qwen3:4b",
+        "model_digest": null,
+        "index_pin_verified_in_report": true,
+        "selector_pin_verified_in_report": true
+      },
+      "khaled_verified": {
+        "ollama_cli": "0.40.22",
+        "ollama_server": "0.40.22",
+        "model": "qwen3:4b",
+        "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+        "selector_sha256": "cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f"
+      }
+    },
+    "counters": {
+      "manifest_j01_j18_request_slots": 23,
+      "observed_total_http_requests": null,
+      "knowledge_api_invocations": null,
+      "retrieval_calls": null,
+      "selector_model_calls": null,
+      "reviewer_model_calls": null,
+      "j02_extra_model_calls": null,
+      "reported_no_knowledge_scenarios": [
+        "J05",
+        "J06",
+        "J07",
+        "J08",
+        "J10",
+        "J11",
+        "J15",
+        "J16",
+        "J17"
+      ],
+      "reported_j02_internal_candidates": 3,
+      "reported_j02_verified_candidates": 3,
+      "reported_j18_candidates": 0,
+      "reported_j19_internal_candidates": 3,
+      "reported_j19_verified_candidates": 0
+    },
+    "j12_attempts": [
+      {
+        "sequence": "earlier",
+        "reported_status": "retrieval_error",
+        "cause": null
+      },
+      {
+        "sequence": "observed_retry",
+        "reported_verified_candidates": 3
+      }
+    ],
+    "prior_abdullah_j12": {
+      "ref": "https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7749668505",
+      "observed_conversation_isolation": true,
+      "knowledge_observed": false,
+      "relation_to_am76": "different run; provides no evidence about the transient failure or retry"
+    },
+    "separate_ui_followup": {
+      "reported": "AM76 earlier checkbox focus assertion after pointer selection failed on headless Chrome and Edge. Focus after Search/Enter passed.",
+      "pr36": "https://github.com/loplop05/Register-Guard/pull/36#issuecomment-7751285720",
+      "qualification": "PR36 exact-head keyboard pass belongs to a different tree."
+    },
+    "reported_focused_tests": {
+      "python": 207,
+      "rg08_api": 18,
+      "frontend": 84
+    },
+    "reported_observations": [
+      {
+        "id": "J01",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three technically verified internal candidates for the explicit English academic request."
+      },
+      {
+        "id": "J02",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three internal candidates, all technically verified, for the explicit Arabic request. Per-attempt selector/reviewer stages and locator verification detail were not supplied."
+      },
+      {
+        "id": "J03",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three technically verified internal candidates for the selected English course."
+      },
+      {
+        "id": "J04",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three technically verified internal candidates for the selected Arabic course."
+      },
+      {
+        "id": "J05",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported."
+      },
+      {
+        "id": "J06",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for null context."
+      },
+      {
+        "id": "J07",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for unknown context."
+      },
+      {
+        "id": "J08",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Malformed context clarified without Knowledge. The numeric payload returned HTTP 422 with only detail."
+      },
+      {
+        "id": "J09",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported behavior matched the standalone and conflicting-context expectations. The separate request routes, statuses, and observed Knowledge counters were not supplied."
+      },
+      {
+        "id": "J10",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for the course comparison."
+      },
+      {
+        "id": "J11",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for the ambiguous reference."
+      },
+      {
+        "id": "J12",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported new-conversation isolation matched. An earlier retrieval_error was followed by a successful observed retry with three technically verified candidates."
+      },
+      {
+        "id": "J13",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported same-conversation follow-up matched. Supported turns reportedly returned three technically verified candidates per request. The turn-level traces were not supplied."
+      },
+      {
+        "id": "J14",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported same-conversation and omitted-context behavior matched. The supported turn reportedly returned three technically verified candidates. The turn-level traces were not supplied."
+      },
+      {
+        "id": "J15",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification without Knowledge. Direct Knowledge returned core_only. The separate synthetic Core adapter result matched the direct eligibility endpoint on status and unmet conditions."
+      },
+      {
+        "id": "J16",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification without Knowledge. Direct Knowledge returned core_only. The separate synthetic Core adapter result matched the direct eligibility endpoint on status and unmet conditions."
+      },
+      {
+        "id": "J17",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured mixed request clarified without Knowledge. Direct Knowledge returned core_only. The separately reported Core comparison used synthetic input."
+      },
+      {
+        "id": "J18",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP and observer report zero candidates for the unsupported request. The exact recorded Knowledge status and response fields for this attempt were not supplied as a trace row."
+      },
+      {
+        "id": "J19",
+        "acceptance_layer": "Real KnowledgeAPI + synthetic release-preparation fixture",
+        "reported_observation": "Reported live excluded-source route returned three internal candidates with zero technical passes and a safe public reply. Release preparation is evaluated separately."
+      },
+      {
+        "id": "J20",
+        "acceptance_layer": "Real KnowledgeAPI + real API fallback + deterministic Agent test",
+        "reported_observation": "Runtime controls reportedly returned no_index, invalid_index and generation_unavailable with zero evidence. Per-condition public HTTP behavior was not supplied."
+      },
+      {
+        "id": "J21",
+        "acceptance_layer": "Synthetic Knowledge and Agent tests",
+        "reported_observation": "Reported passing synthetic stale-approval fixture. No live publication claim."
+      },
+      {
+        "id": "J22",
+        "acceptance_layer": "Synthetic Knowledge, Agent and API schema tests",
+        "reported_observation": "Reported passing synthetic locator/mapping/link fixtures. No live publication claim."
+      },
+      {
+        "id": "J23",
+        "acceptance_layer": "Real Advisor API + matching live graph traces",
+        "reported_observation": "Observer correlation was reported for live J01-J04 and J18 against the public allowlist. The five sanitized HTTP-to-graph-to-Knowledge trace rows were not supplied."
+      },
+      {
+        "id": "J24",
+        "acceptance_layer": "Real browser + isolated S08 fixtures",
+        "reported_observation": "Reported bilingual Chrome keyboard navigation passed with correct course context, Arabic RTL, disabled controls, zero message POSTs, and no transcripts or citations. The separate pointer-originated checkbox focus failure is retained alongside this result."
+      }
+    ],
+    "accepted_prior_counts": {
+      "PASS": 5,
+      "FAIL": 0,
+      "BLOCKED": 19,
+      "NOT RUN": 0
+    }
   }
 }
