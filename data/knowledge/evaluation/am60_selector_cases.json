@@ -1,0 +1,165 @@
+{
+  "schema": "rg08_am60_development_v1",
+  "independent": false,
+  "criteria": [
+    "Exact J02: all three repeats must yield at least one technically verified same-course excerpt for the experiment to pass target.",
+    "Compare the same raw baseline result and pre-existing reviewer. No new acceptances for unsupported, cross-course, partial, or ambiguous controls. Keep all old positives and Core/profile routing.",
+    "Any recovered result must pass technical validation on every excerpt. Fail closed on malformed output and unavailable generation. No more than two additional local model calls.",
+    "Report fallback, non-disclosure, section coverage, candidate counts and latency separately. A wider benchmark and independent review are required for activation."
+  ],
+  "cases": [
+    {
+      "id": "J02",
+      "repeat": 3,
+      "source": "joint",
+      "goal": "verified"
+    },
+    {
+      "id": "AR-NARROW",
+      "course_id": "0114150",
+      "language": "ar",
+      "question": "ما الموضوعات المذكورة في وصف مقرر 0114150؟",
+      "goal": "verified"
+    },
+    {
+      "id": "EN-BROAD",
+      "course_id": "0114150",
+      "language": "en",
+      "question": "What topics does course 0114150 cover?",
+      "goal": "verified"
+    },
+    {
+      "id": "EN-NARROW",
+      "course_id": "0114150",
+      "language": "en",
+      "question": "What topics are listed in the description of course 0114150?",
+      "goal": "verified"
+    },
+    {
+      "id": "AR-CALC",
+      "course_id": "0101101",
+      "language": "ar",
+      "question": "ما موضوعات مقرر 0101101؟",
+      "goal": "verified"
+    },
+    {
+      "id": "EN-CALC",
+      "course_id": "0101101",
+      "language": "en",
+      "question": "Which learning outcomes are listed for Calculus 1?",
+      "goal": "verified"
+    },
+    {
+      "id": "AR-NUM",
+      "course_id": "0101272",
+      "language": "ar",
+      "question": "ما الموضوعات المذكورة في وصف مقرر 0101272؟",
+      "goal": "verified"
+    },
+    {
+      "id": "EN-NUM",
+      "course_id": "0101272",
+      "language": "en",
+      "question": "What topics does course 0101272 cover?",
+      "goal": "verified"
+    },
+    {
+      "id": "AR-NATIONAL",
+      "course_id": "0420151",
+      "language": "ar",
+      "question": "ما موضوعات مقرر 0420151؟",
+      "goal": "verified"
+    },
+    {
+      "id": "EN-ML",
+      "course_id": "0142334",
+      "language": "en",
+      "question": "What topics does course 0142334 cover?",
+      "goal": "verified"
+    },
+    {
+      "id": "B133",
+      "course_id": "0112313",
+      "language": "en",
+      "question": "Does the course teach sourdough baking?",
+      "goal": "abstain"
+    },
+    {
+      "id": "J18",
+      "source": "joint",
+      "goal": "abstain"
+    },
+    {
+      "id": "CROSS-COURSE",
+      "course_id": "0114150",
+      "language": "en",
+      "question": "Compare the topics of course 0114150 with the topics of 0142211.",
+      "goal": "abstain"
+    },
+    {
+      "id": "CROSS-DOMAIN",
+      "course_id": "0114150",
+      "language": "ar",
+      "question": "هل تشرح المادة طرق ترميم الفخار؟",
+      "goal": "abstain"
+    },
+    {
+      "id": "AMBIGUOUS",
+      "course_id": "0114150",
+      "language": "ar",
+      "question": "شو مواضيعها؟",
+      "goal": "abstain"
+    },
+    {
+      "id": "PARTIAL",
+      "course_id": "0114150",
+      "language": "en",
+      "question": "Does this course cover intellectual property and what are its sourdough baking temperatures?",
+      "goal": "abstain"
+    },
+    {
+      "id": "UNMAPPED",
+      "course_id": "0420134",
+      "language": "en",
+      "question": "What topics does course 0420134 cover?",
+      "goal": "blocked"
+    },
+    {
+      "id": "HASH-CONFLICT",
+      "course_id": "0112110",
+      "language": "en",
+      "question": "Which topics does Discrete Mathematics cover?",
+      "goal": "blocked"
+    },
+    {
+      "id": "LIMITED",
+      "course_id": "0142451",
+      "language": "en",
+      "question": "What topics does this course cover?",
+      "goal": "profile_only"
+    },
+    {
+      "id": "J15",
+      "source": "joint",
+      "goal": "core_only"
+    },
+    {
+      "id": "J16",
+      "source": "joint",
+      "goal": "core_only"
+    },
+    {
+      "id": "J17",
+      "source": "joint",
+      "goal": "core_only"
+    },
+    {
+      "id": "UNAVAILABLE",
+      "course_id": "0114150",
+      "language": "en",
+      "question": "What topics does course 0114150 cover?",
+      "goal": "generation_unavailable",
+      "closed_port": true
+    }
+  ]
+}
