@@ -1,0 +1,218 @@
+{
+  "schema": "am51_joint_acceptance_results_v1",
+  "test_tree": null,
+  "executed_at": null,
+  "operator": null,
+  "configuration": null,
+  "active_selector_sha256": null,
+  "experimental_module_sha256": null,
+  "runtime": {
+    "python": null,
+    "sentence_transformers": null,
+    "dependency_check": null,
+    "index_pin_verified": null,
+    "selector_pin_verified": null,
+    "e5_initialized": null,
+    "ollama_ready": null,
+    "advisor_readiness": null
+  },
+  "j02_diagnostics": {
+    "original_result_ref": null,
+    "control_result_ref": null,
+    "notes": "Keep the exact original input and expectation. Record diagnostic controls separately. Keep configured HTTP blocked until it is actually observed."
+  },
+  "results": [
+    {
+      "id": "J01",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J02",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J03",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J04",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J05",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J06",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J07",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J08",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J09",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J10",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J11",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J12",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J13",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J14",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J15",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J16",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J17",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J18",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J19",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J20",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J21",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J22",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J23",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    },
+    {
+      "id": "J24",
+      "status": "NOT RUN",
+      "actual": null,
+      "subchecks": [],
+      "evidence_ref": null,
+      "next_owner": null
+    }
+  ]
+}
