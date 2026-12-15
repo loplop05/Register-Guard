@@ -138,19 +138,73 @@ try {
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x:pane.x+25, y:pane.y+15, button:'left', clickCount:1 });
     assert.notEqual(await evaluate("document.querySelector('.react-flow__viewport').getAttribute('style')"), before, 'canvas did not pan');
   };
+  const key = async (name, shift = false) => {
+    const code = { Tab: 9, Enter: 13, Space: 32 }[name];
+    const key = name === 'Space' ? ' ' : name;
+    const text = name === 'Space' ? ' ' : name === 'Enter' ? '\r' : undefined;
+    const params = { key, code: name, windowsVirtualKeyCode: code, modifiers: shift ? 8 : 0 };
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', ...params, ...(text ? { text, unmodifiedText: text } : {}) });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
+  };
+  const settle = () => evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
+  const tabTo = async (condition) => {
+    for (let i = 0; i < 400; i++) {
+      if (await evaluate(`Boolean(document.activeElement && (${condition}))`)) return;
+      await key('Tab');
+    }
+    assert.fail(`keyboard target not reached: ${condition}`);
+  };
   const checkKeyboard = async () => {
-    for (const selector of ['input[type=checkbox]', 'button[data-course-action]']) {
-      const state = `(() => {const el=document.querySelector('[data-course-id="0114150"] ${selector}'); return el.type==='checkbox' ? el.checked : el.getAttribute('aria-pressed')==='true'})()`;
-      const before = await evaluate(state);
-      await evaluate(`document.querySelector('[data-course-id="0114150"] ${selector}').focus()`);
-      await evaluate('new Promise((resolve)=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
-      const focused = await evaluate(`document.activeElement===document.querySelector('[data-course-id="0114150"] ${selector}')`);
-      assert.ok(focused, `could not focus ${selector}`);
-      await send('Input.dispatchKeyEvent', {type:'keyDown',key:' ',code:'Space',text:' ',unmodifiedText:' ',windowsVirtualKeyCode:32});
-      await send('Input.dispatchKeyEvent', {type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
-      await evaluate('new Promise(requestAnimationFrame)');
-      const after = await evaluate(state);
-      assert.equal(after, !before, `keyboard: ${selector}`);
+    const tile = `document.activeElement.matches('[data-course-id] button[class*="tileSelect"]')`;
+    const activeId = () => evaluate(`document.activeElement.closest('[data-course-id]')?.getAttribute('data-course-id')`);
+    const focused = (selector) => evaluate(`document.activeElement.matches(${JSON.stringify(selector)})`);
+    const focusRing = () => evaluate(`(() => {const el=document.activeElement;const style=getComputedStyle(el);return el.matches(':focus-visible') && style.outlineStyle!=='none' && parseFloat(style.outlineWidth)>0})()`);
+    for (const width of [1024, 1440]) for (const locale of ['en', 'ar']) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+      await send('Page.navigate', { url: process.env.S04_URL ?? 'http://127.0.0.1:5175/workspace/tree' });
+      await evaluate(`new Promise((resolve,reject)=>{const end=Date.now()+10000;const check=()=>document.querySelectorAll('.react-flow__node').length===45 ? resolve(true) : Date.now()>end ? reject(Error('catalog timeout')) : setTimeout(check,50);check()})`);
+      if (await evaluate('document.documentElement.lang') !== locale) {
+        const label = locale === 'ar' ? 'العربية' : 'English';
+        await tabTo(`document.activeElement.tagName==='BUTTON' && document.activeElement.textContent.trim()===${JSON.stringify(label)}`);
+        await key('Enter');
+        await settle();
+      }
+      assert.equal(await evaluate('document.documentElement.lang'), locale);
+      assert.equal(await evaluate('document.documentElement.dir'), locale === 'ar' ? 'rtl' : 'ltr');
+      await tabTo(tile);
+      const first = await activeId();
+      await key('Enter'); await settle();
+      assert.equal(await evaluate(`document.querySelector('[class*="detailTop"] bdi')?.textContent`), first);
+      await key('Tab'); await settle();
+      assert.ok(await focused('[data-course-id] input[type=checkbox]'));
+      assert.ok(await focusRing(), 'completed focus indicator missing');
+      if ((locale === 'en' && width === 1440) || (locale === 'ar' && width === 1024)) await screenshot(`completed-${locale}-${width}.png`);
+      const checked = () => evaluate('document.activeElement.checked');
+      const completedBefore = await checked();
+      await key('Space'); await settle(); assert.equal(await checked(), !completedBefore);
+      await key('Enter'); await settle(); assert.equal(await checked(), !completedBefore);
+      await key('Space'); await settle(); assert.equal(await checked(), completedBefore);
+      await key('Tab'); await settle();
+      assert.ok(await focused('[data-course-id] button[data-course-action]'));
+      assert.ok(await focusRing(), 'desired focus indicator missing');
+      if ((locale === 'en' && width === 1440) || (locale === 'ar' && width === 1024)) await screenshot(`desired-${locale}-${width}.png`);
+      const pressed = () => evaluate(`document.activeElement.getAttribute('aria-pressed')`);
+      const desiredBefore = await pressed();
+      await key('Space'); await settle(); assert.notEqual(await pressed(), desiredBefore);
+      await key('Enter'); await settle(); assert.equal(await pressed(), desiredBefore);
+      await key('Tab', true); await settle(); assert.ok(await focused('[data-course-id] input[type=checkbox]'));
+      await key('Tab', true); await settle(); assert.ok(await focused('[data-course-id] button[class*="tileSelect"]'));
+      await tabTo(`${tile} && document.activeElement.closest('[data-course-id]')?.getAttribute('data-course-id')!==${JSON.stringify(first)}`);
+      await evaluate('new Promise(resolve=>setTimeout(resolve,160))');
+      const focusStyle = await evaluate(`(() => {const tile=document.activeElement.closest('[data-course-id]');const style=getComputedStyle(tile);return {opacity:Number(style.opacity),outline:style.outlineStyle,visible:document.activeElement.matches(':focus-visible')}})()`);
+      await screenshot(`keyboard-${locale}-${width}.png`);
+      assert.ok(focusStyle.visible && focusStyle.opacity >= 0.9 && focusStyle.outline !== 'none', `invisible focus: ${JSON.stringify(focusStyle)}`);
+      const second = await activeId();
+      await key('Enter'); await settle();
+      assert.equal(await evaluate(`document.querySelector('[class*="detailTop"] bdi')?.textContent`), second);
+      await tabTo(`document.activeElement.matches('aside a[href^="/workspace/course/"]')`);
+      await key('Enter'); await settle();
+      assert.equal(await evaluate('location.pathname'), `/workspace/course/${second}`);
     }
   };
 
@@ -159,7 +213,6 @@ try {
   await evaluate('new Promise((resolve) => setTimeout(resolve, 1000))');
   await screenshot('before-en.png');
   await clickCourse('0114150');
-  await checkKeyboard();
   await clickCourse('0101221', true);
   await clickCourse('0114150');
   assert.equal(await evaluate(`document.querySelector('[class*="detailTop"] bdi')?.textContent`), '0114150');
@@ -178,7 +231,8 @@ try {
   await panAndZoom();
   for (const kind of ['completed','desired']) for (const order of ['control-first','pane-first','normal','normal']) await controlClick(kind, order);
   await screenshot('after-ar.png');
-  console.log('S04 real-browser pointer selection: PASS');
+  await checkKeyboard();
+  console.log('S04 real-browser pointer and keyboard selection: PASS');
 } finally {
   socket?.close();
   chrome.kill();

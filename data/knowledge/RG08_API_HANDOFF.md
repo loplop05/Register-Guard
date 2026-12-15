@@ -170,3 +170,20 @@ K-4 uses the exact selector and index SHA-256 above. The verified runtime was Py
 For configured joint acceptance use [the unchanged steps and cases](../../docs/AM51_JOINT_ACCEPTANCE.md#execute-and-record) after readiness shows configured, verified Knowledge and `review_pending`. Correlate actual Knowledge calls for J02, J18 and J23 with public replies. J02 expects verified internal excerpts, J18 expects zero supported evidence, and J23 requires configured HTTP 200 review with only `conversation_id`, `kind` and `text`. Ammar coordinates the authorized credential and session with Abdullah. Khaled verifies the pins and Knowledge observations. Keep `review_pending` and deterministic Core authority.
 
 K1-K4 verification on the AM-69 integration baseline passed 85 focused Python tests and 654 full Python tests with zero skips. Python compileall, pip check, Git whitespace and both exact fingerprints passed. A synthetic invocation of the reviewer preflight exercised the 122-case coverage and fail-closed file validation.
+
+## 2026-12-16 · AM-76 configured acceptance reconciliation
+
+The [AM-76 observations](evaluation/am51_joint_acceptance_local_20261215.json) preserve Ammar's owner-reported outcomes for J01–J24 in a separate section. The official counts remain **5 PASS, 0 FAIL, 19 BLOCKED, 0 NOT RUN** pending the sanitized attempt records and Ammar's adoption decision. AM-75 smoke and Abdullah's earlier run remain separate. See [Ammar's configured run report](https://github.com/loplop05/Register-Guard/blob/c50c01f34fcdaadb64f1e18ee12e6cf7ddc3e0fc/docs/INTEGRATION_GATE_CHECKLIST.md#am-76-configured-local-acceptance).
+
+| Runtime | Ollama | Model and fingerprints |
+| --- | --- | --- |
+| Ammar’s configured AM-76 | 0.40.3 reported. Separate CLI and server version outputs were unavailable. | qwen3:4b worked per the report. The model digest and actual file-hash outputs were unavailable. The tested code pins match this handoff. |
+| Khaled’s verified local runtime | CLI 0.40.22 and running server 0.40.22. | qwen3:4b digest `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`. Both exact file hashes matched the pins above. |
+
+Capture CLI and server versions separately and compare qwen3:4b digests before agreeing on a shared runtime or changing installations. Matching model names alone leave version and digest equivalence unresolved.
+
+For reconciliation, Ammar should provide the existing results template with one row per scenario and a sanitized attempt list, including initial failures and repeats. Each attempt should identify the case, turn and attempt, executed layer, HTTP status and allowed field names, response kind, graph route, course ID and language, and whether conversation continuity matched. Provide counts separately for KnowledgeAPI invocations, retrieval calls, selector and reviewer generation calls, and J02 recovery calls. Supply status, candidate count, technical validation count and locator-verification result for each Knowledge call. Leave uninstrumented values unknown. The 23 original J01–J18 request slots exclude retries and do not measure Knowledge or model calls.
+
+Include J12's initial `retrieval_error` and the successful retry as separate attempts. Preserve J18's zero-candidate result and supply its recorded Knowledge status. For J23 supply the five correlated HTTP, graph and Knowledge observations for J01–J04 and J18. Include J19/J20 runtime fallback evidence, J21/J22 fixture references, and J24 browser gate observations at their actual layers. Use safe field names, counts and sanitized references. Keep credentials, prompts, response text, conversation IDs, excerpts and private source records out of the handoff.
+
+Keep source exclusions and independent K-2/K-3 requirements in effect. Configured acceptance does not change `content_release: review_pending`.

@@ -55,6 +55,7 @@
 .tileSelected{border-color:var(--forest-800);box-shadow:0 0 0 2px #b8d2bf,0 2px 8px #123a2a18}
 .tileHighlighted{border-color:var(--forest-700);box-shadow:0 0 0 1px #b7d2bd}
 .tileDimmed{opacity:.22;filter:saturate(.45)}
+.tileDimmed:focus-within{opacity:1;filter:none;transition:none}
 .tileSelect{display:flex;flex:1;flex-direction:column;gap:1px;width:100%;min-width:0;padding:4px 6px 1px;border:0;background:transparent;color:var(--ink);text-align:start}
 .tileId{display:flex;align-items:center;justify-content:flex-start;gap:4px;width:100%;color:var(--forest-900);font:700 10px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .tileCategory{display:block;width:100%;overflow:hidden;color:var(--muted);font:650 9px/1.15 Inter,"IBM Plex Sans Arabic",sans-serif;text-align:start;text-overflow:ellipsis;white-space:nowrap}

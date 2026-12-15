@@ -7,3 +7,5 @@ Current team entry point: [API handoff](RG08_API_HANDOFF.md). Current evidence a
 ## Final owner update
 
 2026-12-03: final selector installed; 55 focused and 507 full tests passed; post-tuning 139/160, fresh 33/44; live adapter 7/8 expected and 8/8 safe; byte-identical index rebuild. See [final delivery](../../docs/RG08_FINAL_DELIVERY.md). Internal review only; independent human review deferred.
+
+2026-12-16: AM-76 owner-reported observations were reconciled against the 24 scenario identifiers. The per-attempt records and adoption decision remain pending. The [current API handoff](RG08_API_HANDOFF.md#2026-12-16--am-76-configured-acceptance-reconciliation) records the Ollama version comparison and trace requirements.
