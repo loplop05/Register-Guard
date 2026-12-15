@@ -24,13 +24,13 @@ Updated: 2026-12-16 (Asia/Amman)
 - The local rebuild has identical chunks but different embedded provenance
   hashes under CRLF. Do not republish or change pins without Khaled's review.
 
-## KI-004 — Planner and results screens are not integrated
+## KI-004 - Planner and Results acceptance remains open
 
-- Status: Open AM-09 gate.
-- The React frontend, local FastAPI API, and browser Advisor gateway are on
-  `integration/Ammar`. S06/S07 remain placeholders, and the complete
-  planner-to-results journey plus integrated desktop/tablet accessibility
-  review have not passed. Do not treat the current branch as release-complete.
+- Status: S06/S07 are implemented in Integration; AM-09 acceptance remains open.
+- The complete Planner-to-Results-to-Advisor journey and integrated desktop/tablet
+  accessibility review (keyboard, screen reader, contrast, native zoom/reflow,
+  and Arabic RTL) have not all passed. Mobile remains AM-35 after desktop/tablet.
+  Do not treat the current branch as release-complete.
 
 ## KI-005 — Bilingual Agent-to-RG08 acceptance is incomplete
 
@@ -66,13 +66,14 @@ Updated: 2026-12-16 (Asia/Amman)
 - Student-facing answers and citations remain disabled until all source,
   academic, and release gates are approved.
 
-## KI-007 — Advisor course-context and citation acceptance are incomplete
+## KI-007 - Advisor course-context and citation acceptance are incomplete
 
-- Status: PR #31 contains Abdullah's S04 navigation state at
-  `a226e888579cb756956278450a32e754794ad76a`, but remains Draft and unmerged.
-  Its 24 shared scenarios and the requested UI-owner confirmation remain open.
-- S08 now renders only a strict `approved_sources` bundle and requires its
-  course ID to match S04's selected course. The API runtime still returns only
+- Status: Abdullah's S04 caller merged into Integration at `a1f24b5`; final
+  joint acceptance remains open. The current full 24-case result is 5 PASS / 0
+  FAIL / 19 BLOCKED; the separate initial nine-case subset is 3 PASS / 0 FAIL /
+  6 BLOCKED. The six blocked cases need the authorized configured runtime.
+- S08 renders only a strict `approved_sources` bundle and requires its course ID
+  to match S04's selected course. The API runtime still returns only
   `conversation_id`, `kind`, and `text`; no citation projection is populated.
   The readiness gate remains `review_pending`, so student messaging and
   citations stay disabled.

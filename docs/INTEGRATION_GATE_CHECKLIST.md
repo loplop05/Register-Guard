@@ -6,7 +6,7 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-16 (Asia/Amman)
+- Checked: 2026-12-16 (Asia/Amman); `integration/Ammar` is at `7507e3f`, `origin/main` at `209a86f`; PRs #32 through #35 are merged and no PRs are open.
 - AM-51/AM-52/AM-54/AM-55 implementations: English-name provenance, Advisor API contracts, Khaled's final Knowledge acceptance handoff, and Ammar's fail-closed Gateway receiver are on `integration/Ammar`
 - `origin/main`: `209a86f`; integration is not a release to `main`
 - PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
@@ -28,6 +28,21 @@ PR #25 initially conflicted with the shared `src/contracts.py`,
 merge resolves those overlaps on the target branch; the final Python and
 frontend suites were run against the reconciled result.
 
+## AM-73 final closeout order
+
+1. **Ammar + Khaled:** start the authorized shared runtime and verify the pinned
+   RG08 index/selector plus `sentence-transformers`, `qwen3:4b`, and DeepSeek.
+2. **Abdullah + Khaled:** rerun J01/J12/J13/J14/J18/J23 over HTTP; confirm J18
+   returns zero evidence and record J23 through HTTP, LangGraph, KnowledgeAPI,
+   and the safe public response. Then rerun the full 24-case matrix.
+3. **Khaled + independent reviewer:** complete K2 judgments and freeze/run K3
+   using reviewer-authored cases and key. Record source-specific rights separately.
+4. **Ammar:** close the full Planner-to-Results-to-Advisor and desktop/tablet
+   accessibility review; follow with AM-35 mobile review. Then run AM-10.
+5. Keep `content_release: review_pending` until acceptance, independent review,
+   source rights, and release approval are recorded. A `main` promotion is a
+   separate reviewed and explicitly approved release action.
+
 ## AM-51 contract review decision
 
 - The Catalog contract carries `name_en` with its `name_en_classification` as a
@@ -47,7 +62,7 @@ frontend suites were run against the reconciled result.
   invocation. It does not populate Core academic context, completed courses,
   or desired courses. Ammar's route-level Gateway receiver validates router
   state and keeps sending disabled while `content_release` is `review_pending`;
-  Abdullah's S04 caller is still pending.
+  Abdullah's S04 caller merged at `a1f24b5`.
 - **Advisor response:** preserve `conversation_id`, `kind`, and `text`; the API
   schema defines optional `approved_sources` with strict allowlisted citation
   fields, matching course IDs, 1-10 citations, and all three approval flags.

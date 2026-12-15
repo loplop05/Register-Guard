@@ -4,7 +4,7 @@ Updated: 2026-12-16 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar` and `origin/integration/Ammar` are synced at merge commit `ed306da` after PR #35. This task's roadmap/status/session-log/integration-checklist updates are local and uncommitted. `origin/main` remains `209a86f`; Integration work is not a release to main. AM-55 release gating and AM-56 approved-source rendering remain in integration. Student release remains blocked by `review_pending` and acceptance/release checks.
+- Active checkout: `integration/Ammar` and `origin/integration/Ammar` are synced at `7507e3f` before the AM-73 documentation update; `origin/main` remains `209a86f`. PRs #32 through #35 are merged and no open PRs were found. Integration is not a release to main. Student-facing answers remain gated by `content_release: review_pending` and unfinished acceptance/release checks.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`. Ammar confirms the department authorized use of course materials, identifiers, and related information within the project scope; independent evidence review and release approval remain pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
@@ -175,12 +175,21 @@ Khaled's RG08 approval gates, and the AM-10 release audit are also open.
 - Python compileall and `git diff --check` passed; `npm audit` found 0 vulnerabilities.
 - PR #21 has no registered review, GitHub Actions run, or status check.
 
-## Next recommended order
+## Next recommended order (AM-73, 2026-12-16)
 
-1. Complete the FastAPI planner-to-results journey and coordinate Mohammad's
-   S06/S07 screens.
-2. Run integrated desktop/tablet keyboard, screen-reader, contrast, and zoom
-   review; keep mobile deferred to AM-35.
-3. Have Abdullah review and rerun the Arabic DeepSeek graph path, and have
-   Khaled/authorized reviewers close RG08 K-1 through K-4 evidence gates.
-4. Run the AM-10 release audit only after its product and evidence gates pass.
+1. Ammar and Khaled bring up the authorized shared runtime and confirm the
+   documented index/selector pins, `sentence-transformers`, Ollama
+   `qwen3:4b`, and DeepSeek configuration.
+2. Abdullah reruns the six blocked initial cases over HTTP, verifies J18's
+   zero-evidence result and correlates J23 through HTTP, LangGraph, KnowledgeAPI,
+   and the safe public response. Then the team reruns all 24 scenarios.
+3. Khaled coordinates the independent K2 bilingual evidence judgments and
+   reviewer-authored/frozen K3 held-out set and run. Resolve source-specific
+   display/redistribution questions separately from project-scope permission.
+4. Ammar closes Planner-to-Results-to-Advisor acceptance and integrated desktop /
+   tablet keyboard, screen-reader, contrast, zoom/reflow, and Arabic RTL checks;
+   do AM-35 mobile review after these pass. Mohammad has no blocking code task;
+   design review is optional if he is available.
+5. Ammar runs AM-10 only after acceptance, independent review, rights, and UI
+   gates close. Keep `content_release: review_pending` until approved and use a
+   separate reviewed PR for any release promotion to `main`.

@@ -340,3 +340,11 @@
 - Verified Abdullah's PR #32 comment, posted at 2026-12-16 00:00:40 Asia/Amman. Initial subset result: 3 PASS (J05/J06/J11), 0 FAIL, 6 BLOCKED (J01/J12/J13/J14/J18/J23).
 - FastAPI returned expected safe response kinds/public fields. J12 used a separate conversation; J13/J14 reused the expected conversation; J14 did not restore omitted context. Positive content turns made no KnowledgeAPI call because the tested environment lacked `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`. Independent DeepSeek connectivity passed; J23 remains unverified end to end.
 - The full 24-case result remains 5 PASS / 0 FAIL / 19 BLOCKED. No code or test was run/changed for this documentation update. Keep `content_release: review_pending`; next run the blocked cases and full 24 scenarios in the authorized shared environment.
+
+## 2026-12-16 - AM-73 - Final per-owner closeout report
+
+- Refreshed the branch/PR state: Integration and origin are at `7507e3f`, main is `209a86f`, PRs #32 through #35 are merged, and no open PRs were found.
+- Distinguished the separate live results: 24-case acceptance is 5 PASS / 0 FAIL / 19 BLOCKED; Abdullah's initial nine-case subset is 3 PASS / 0 FAIL / 6 BLOCKED.
+- Assigned the immediate runtime/acceptance work to Ammar, Khaled, and Abdullah; documented independent K2/K3 reviewer needs and that Mohammad has no blocking code item currently assigned.
+- Refreshed roadmap, alignment, implementation status, known-issue, and integration checklist documentation.
+- No source code, branch, index, selector, release flag, or PR was changed. `git diff --check` is the documentation verification; application tests were not run.
