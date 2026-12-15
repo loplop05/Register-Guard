@@ -6,12 +6,46 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked 2026-12-16 (Asia/Amman): local `codex/am76-configured-acceptance` is based on `integration/Ammar` `5cb389a`; `origin/integration/Ammar` remains `5cb389a`, and `origin/main` is `209a86f`. PRs #32 through #35 are merged; no open PRs were found.
-- AM-51/AM-52/AM-54/AM-55 implementations and PR #34/#35 remain integrated on `integration/Ammar`; this local branch changes documentation only.
+- Checked 2026-12-16 (Asia/Amman): PR #36 was reviewed and merged into Integration as `f3df7dc`; PR #37 was reviewed separately and merged as `8fc2c8c`. The local `feat/ammar-release-closeout` contains these Integration changes plus the AM-77 test and UI closeout. `origin/main` remains `209a86f`.
+- AM-51/AM-52/AM-54/AM-55 and PRs #34-#37 are integrated on `integration/Ammar`. The local branch changes one narrow CourseTree mobile style and adds test-only scripts and sanitized reports.
 - Integration is not a release to `main`.
 - Configured loopback readiness reported `deepseek=configured`, `knowledge=verified`, and `content_release=review_pending`; Catalog returned 61 courses.
-- AM-76 exercised J01-J24 at the layers specified in the acceptance plan; details and remaining sign-off are below. No result file under Khaled-owned `data/knowledge/evaluation` was changed.
-- Focused verification: Python 207 passed, RG08 API 18 passed, frontend 84 passed. Keep the release gate and citation path closed pending academic review, source rights, UI acceptance, and final sign-off.
+- PR #37 recorded AM-76 in Khaled's results file while keeping the official 5 PASS / 0 FAIL / 19 BLOCKED result until adoption. AM-77 reran a configured, sanitized trace and local browser journey; see below.
+- Full Python 654 passed; frontend 84 passed, lint/typecheck/build passed. Keep the release gate and citation path closed pending independent academic review, held-out evaluation, remaining accessibility acceptance, and final sign-off.
+
+## AM-77 integrated technical closeout
+
+The new [sanitized trace](../artifacts/acceptance/am77_joint_trace_20261216.json)
+records all 23 J01-J18 HTTP request slots, 10 KnowledgeAPI invocations, 10
+retrievals, 12 selector model calls, 12 reviewer model calls, and 4 recovery
+model calls. J23 has five correlated routes: J01-J04 each returned three
+technically and locator-verified internal candidates; J18 returned zero.
+J02 made two selector and two reviewer calls including recovery. J12's new
+first turn returned three verified candidates and its second turn clarified
+with a new conversation; the earlier AM-76 transient failure remains recorded
+separately. Every successful HTTP response exposed only the public allowlist;
+the malformed J08 request returned 422 with only `detail`.
+
+The same report records J19's three internally rejected candidates, J20's
+missing/invalid-index and unavailable-generator fallbacks, and the configured
+HTTP fallback with Knowledge disabled. J21/J22 focused fixture/API checks
+passed 87/87. The [browser journey](../artifacts/acceptance/journey/results.json)
+passed in English and Arabic: live synthetic Planner request returned Core
+`needs_review`, Results displayed it and hid it after input changed, and the
+CourseTree handoff supplied the exact Advisor course context. The Advisor
+composer remained disabled with zero message POSTs, transcripts, or citation
+cards. Headless Edge layout/navigation measured 144 route-language-width cases
+at 320-1440px after a 320px CourseTree heading fix: zero document overflow and
+zero interaction failures. This is a viewport/reflow proxy; native 200% browser
+zoom and screen-reader interpretation still require separate review.
+
+Exact-head PR #36's CourseTree browser probe passed in headless Chrome and
+Edge. PR #37 changed only Khaled's Knowledge documentation/results and retained
+the prior official count. The local Ollama CLI/server are both 0.40.3, while
+Khaled's run reported 0.40.22; the `qwen3:4b` digest matched. No student-facing
+RG08 answer or citation was enabled. **DO NOT MERGE YET** into `main` until
+the independent K2/K3 results, team adoption of the joint matrix, remaining
+manual accessibility review, and release-owner sign-off are recorded.
 
 ## AM-76 configured local acceptance
 

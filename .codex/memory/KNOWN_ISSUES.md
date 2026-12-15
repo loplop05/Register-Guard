@@ -32,7 +32,7 @@ Updated: 2026-12-16 (Asia/Amman)
   and Arabic RTL) have not all passed. Mobile remains AM-35 after desktop/tablet.
   Do not treat the current branch as release-complete.
 
-## KI-005 - Correlated bilingual Agent-to-RG08 acceptance is awaiting formal recording
+## KI-005 - Correlated bilingual Agent-to-RG08 acceptance awaits adoption
 
 - Status: the configured local run exercised J01-J18 HTTP bodies with the
   test-only observer and safe public schema; J23 correlated the required live
@@ -45,8 +45,10 @@ Updated: 2026-12-16 (Asia/Amman)
 - J15-J17 clarified with no student record and made no Knowledge call. Direct
   KnowledgeAPI returned `core_only`; a synthetic Core adapter/HTTP comparison
   matched the outcome fields.
-- The checked-in `data/knowledge/evaluation` record does not yet include AM-76;
-  Khaled owns that file. Until it and team sign-off are updated, the last official
+- Khaled's PR #37 has recorded the AM-76 attempts in the Knowledge-owned
+  results file and is integrated. AM-77 adds a separate, sanitized configured
+  HTTP trace with per-attempt counters and J23 correlation. Abdullah's J12/J23
+  reconciliation and team adoption are not recorded. The last official
   24-case disposition remains 5 PASS / 0 FAIL / 19 BLOCKED. Keep
   `content_release: review_pending`.
 
@@ -75,10 +77,10 @@ Updated: 2026-12-16 (Asia/Amman)
   trusted approved-bundle provider. Citations remain unavailable by design while
   `content_release` is `review_pending`.
 
-## KI-008 - CourseTree checkbox focus after pointer selection needs owner review
+## KI-008 - CourseTree checkbox focus after pointer selection resolved
 
-- Status: open. `CourseTree.browser.mjs` failed its checkbox-focus assertion in
-  both headless Chrome and Edge after pointer-selecting `0114150`. A separate
-  browser check showed search + Enter selection and checkbox focus both succeed;
-  Khaled also reported the Edge control-interaction matrix passing. Reconcile the
-  different interaction sequence with the UI owner before closing AM-09.
+- Status: resolved by Abdullah's PR #36, integrated as `f3df7dc`.
+  Exact-head `CourseTree.browser.mjs` passed in headless Chrome and Edge;
+  84 frontend tests, typecheck, lint, and build passed. This closes the
+  specific pointer-to-checkbox focus failure; the broader manual screen-reader
+  and native-zoom acceptance under AM-09 remains open.

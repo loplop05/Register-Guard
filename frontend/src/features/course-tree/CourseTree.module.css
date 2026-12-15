@@ -184,6 +184,7 @@
 .tileActions{min-height:24px}
 .completeControl,.desiredControl{min-height:24px}
 .treeHeader button{min-height:24px;padding-inline:4px}
+@media(max-width:400px){.header{flex-wrap:wrap;gap:4px 12px}}
 @media(max-width:1200px){
   .toolbar{flex-wrap:wrap;align-items:end}
   .toolbar .search{flex-basis:45%}
