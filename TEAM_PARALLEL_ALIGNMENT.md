@@ -1,7 +1,7 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-16 (AM-73 final closeout plan)
-**Working branch:** `integration/Ammar` at `7507e3f` (synced with origin)
+**Last verified:** 2026-12-16 (AM-74 Knowledge readiness update)
+**Working branch:** `integration/Ammar` at `d380ef8` (synced with origin)
 **Release branch:** `origin/main` at `209a86f` (Integration is not promoted)
 **Open pull requests:** none in `loplop05/Register-Guard`
 
@@ -12,61 +12,68 @@ must not be used as the present state without a fresh GitHub/Git check.
 
 | Owner / work | Verified state |
 | --- | --- |
-| Ammar / Integration | `integration/Ammar` and `origin/integration/Ammar` are synced at `7507e3f`; working tree was clean before this documentation refresh. |
+| Ammar / Integration | `integration/Ammar` and `origin/integration/Ammar` are synced at `d380ef8`; the working tree was clean before this task. |
 | `main` | `origin/main` remains `209a86f`; no release promotion has occurred. |
-| PR #32 | Abdullah's Agent routing remediation is merged into Integration at `c18d373`. |
+| PR #32 | Abdullah's Agent routing remediation is merged at `c18d373`; Khaled's AM-74 Knowledge readiness report is documented in [the PR comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890). |
 | PR #33 | Khaled's J02 selector remediation is merged at `0f59cfa`; the production KnowledgeAPI uses the reviewed active selector, with the original index retained. |
 | PR #34 | CourseTree interaction fix is merged at `b0b2bae`; Khaled reports Edge interaction success, while keyboard automation still has a checkbox-focus limitation. |
 | PR #35 | K1-K4 documentation and source-register updates are merged at `ed306da`; no runtime code changed in this PR. |
 
-## Current acceptance and release state
+## Current runtime and acceptance state
 
-- The wider J02 comparison reported 3/3 PASS; the overall benchmark improved
-  from 56/76 to 59/76, and AM60 from 20/25 to 23/25. These are recorded
-  evaluation results, not a replacement for the live joint acceptance.
-- The latest full 24-scenario joint result is **5 PASS / 0 FAIL / 19 BLOCKED**.
-  Abdullah's separate initial nine-case live subset is **3 PASS / 0 FAIL /
-  6 BLOCKED**: J05/J06/J11 passed; J01/J12/J13/J14/J18/J23 were blocked by
-  missing `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers` in that test
-  environment. The two measurements are different runs and scopes.
-- J18 needs a real KnowledgeAPI zero-evidence trace; J23 needs an end-to-end
-  HTTP -> LangGraph -> KnowledgeAPI -> safe public response correlation.
-- `content_release` remains `review_pending`; student-facing answers and
-  citations are gated. Department permission covers project-scope material
-  use; source-specific display/redistribution, independent academic review,
-  held-out evaluation, and release approval remain separate requirements.
-- PR #35 prepared the K2/K3 review procedures. Independent K2 judgments and
-  independent reviewer-authored/frozen K3 cases and execution are still open.
+- Khaled reports the authorized Knowledge environment ready on `d380ef8`:
+  Python 3.11.15, `sentence-transformers` 5.7.0, local E5 with 486 x 384
+  embeddings, Ollama 0.40.22 serving `qwen3:4b`, and `pip check` passing.
+  Catalog API returned 61/61 courses. Index pin
+  `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf` and
+  selector pin `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`
+  matched. Focused Knowledge/API/Agent/held-out tests: 159 passed.
+- Local J02 passed through direct KnowledgeAPI and local LangGraph with three
+  private excerpts and verified locators. Local Knowledge J18 returned
+  `no_supported_evidence` with zero candidates. Local J12-J14 context checks
+  passed. These are local checks, not the coordinated HTTP acceptance.
+- DeepSeek is missing in the shared API runtime. Eleven targeted HTTP requests
+  returned 503 `detail`; readiness reported `knowledge=verified`,
+  `deepseek=missing`, and `content_release=review_pending`. J23's local safe
+  projection check passed, but its full HTTP-to-Knowledge trace is not verified.
+- The latest full 24-scenario disposition remains the previous **5 PASS / 0
+  FAIL / 19 BLOCKED** until the team reruns it. The earlier nine-case report
+  (3 PASS / 0 FAIL / 6 BLOCKED) came from a separate environment and run.
+- J02's wider evaluation reported 3/3 PASS and improved the overall benchmark
+  from 56/76 to 59/76. This does not replace the live 24-case acceptance.
+- K2/K3 procedures are integrated from PR #35. Independent reviewer inputs and
+  judgments, plus source-specific display/redistribution rights, remain open.
+  Keep `content_release` at `review_pending` and student answers/citations gated.
 
 ## Owner actions to close the project
 
-- **Ammar:** coordinate the authorized shared runtime and 24-case acceptance;
-  record evidence, finish the integrated Planner-to-Results-to-Advisor and
-  desktop/tablet accessibility review; run AM-10 release audit only after
-  acceptance, independent review, source rights, and UI gates close. Decide
-  separately whether to promote a reviewed release to `main`.
-- **Khaled:** prepare the authorized Knowledge runtime (pinned index/selector,
-  `sentence-transformers`, and `qwen3:4b`); verify J02 on that runtime; lead
-  source integrity/rights follow-up and coordinate K2/K3 with the independent
-  reviewer. Keep the index and credentials in authorized custody.
-- **Abdullah:** rerun the six blocked initial cases in the configured full
-  stack, trace J23 across HTTP/LangGraph/KnowledgeAPI, confirm J18 returns no
-  evidence, and repair any Agent-owned regressions on his branch. Recheck the
-  CourseTree keyboard path or resolve the checkbox-focus test harness issue.
-- **Mohammad:** S06/S07 implementation was taken over by Ammar and is present in
-  Integration. No blocking code task is currently assigned to Mohammad; if
-  available, he can review the Planner/Results design and route acceptance.
-- **Independent academic reviewer:** make K2 evidence judgments and author the
-  K3 held-out inputs/key before execution. The evaluator must be independent of
-  the model/generation process.
+- **Ammar:** start the shared session by configuring the already-authorized
+  DeepSeek credentials in the approved runtime; do not expose secrets in chat or
+  logs. Then coordinate Abdullah's HTTP run and the full 24-case matrix, record
+  evidence, finish Planner-to-Results-to-Advisor and desktop/tablet accessibility,
+  and run AM-10 only after evidence, rights, and UI gates close.
+- **Abdullah:** once DeepSeek readiness is confirmed, rerun J01, J12-J14, J18,
+  and J23 over HTTP with real Knowledge traces; then lead the full 24-case run.
+  Record case ID, route, course/language, Knowledge status, counts, HTTP status,
+  and allowlisted response fields. Fix any Agent-owned regressions. Recheck the
+  CourseTree keyboard path or the checkbox-focus test harness issue.
+- **Khaled:** verify the runtime observations and J02/J18 evidence locators in
+  the shared session. No Knowledge environment setup remains from his report.
+  Coordinate the independent K2/K3 inputs and source-rights follow-up; preserve
+  index and selector pins.
+- **Mohammad:** S06/S07 are present after Ammar's takeover. No blocking code task
+  is assigned; design and route review is optional if he is available.
+- **Independent academic reviewer:** provide K2 bilingual judgments and author
+  and freeze the K3 held-out inputs/key before execution. Stay independent of
+  question generation and model evaluation.
 
 ## Integration and safety rules
 
 Core remains the only eligibility authority; Agent and RAG may explain but may
 not set eligibility. Keep tests synthetic, preserve the original index, and do
-not change `content_release` to `approved` until all evidence, source, academic,
-and release gates are documented. Team PRs target `integration/Ammar`; a
-separate reviewed and explicitly approved release is required for `main`.
+not change `content_release` to `approved` until evidence, source, academic, and
+release gates are documented. Team PRs target `integration/Ammar`; any release
+to `main` requires a separate review and Ammar's explicit approval.
 
 ## Historical branch and PR state (verified 2026-12-04; superseded)
 

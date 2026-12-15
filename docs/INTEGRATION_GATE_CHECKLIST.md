@@ -6,7 +6,7 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-16 (Asia/Amman); `integration/Ammar` is at `7507e3f`, `origin/main` at `209a86f`; PRs #32 through #35 are merged and no PRs are open.
+- Checked: 2026-12-16 (Asia/Amman); `integration/Ammar` is at `d380ef8`, `origin/main` at `209a86f`; PRs #32 through #35 are merged and no PRs are open.
 - AM-51/AM-52/AM-54/AM-55 implementations: English-name provenance, Advisor API contracts, Khaled's final Knowledge acceptance handoff, and Ammar's fail-closed Gateway receiver are on `integration/Ammar`
 - `origin/main`: `209a86f`; integration is not a release to `main`
 - PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
@@ -17,7 +17,7 @@ Eligibility remains owned by the deterministic Core.
 - AM-55 frontend: Advisor remains disabled unless the readiness API reports `configured` and `content_release: approved`; the current backend reports `review_pending`. PR #31's S04 caller is merged at `a1f24b5`.
 - PR #34: merged at `b0b2bae`. Khaled's later Edge report records 160/160 bilingual Completed/Desired clicks, pan/zoom, selection/details, S09/Advisor navigation, zero Advisor POSTs, and 23/23 focused CourseTree tests. The earlier Edge/Chrome automation runner still has a checkbox-focus limitation; manual keyboard verification remains open.
 - PR #35: merged at `ed306da`; its eight changed files are documentation and the source-review register, with no runtime code or dependencies. Exact index and selector hashes and 61 project-use attestations were verified; public/source rights and academic approval remain separate gates.
-- Initial nine-case live report on PR #32: 3 PASS (J05/J06/J11), 0 FAIL, 6 BLOCKED (J01/J12/J13/J14/J18/J23). Abdullah reports the test environment lacked `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`; separate DeepSeek connectivity succeeded. Repeat the blocked cases in the authorized shared runtime and correlate J23 end to end. The full 24-case baseline remains 5 PASS / 0 FAIL / 19 BLOCKED.
+- Earlier nine-case report on PR #32: 3 PASS (J05/J06/J11), 0 FAIL, 6 BLOCKED (J01/J12/J13/J14/J18/J23) because that environment lacked the Knowledge dependencies. Khaled's later AM-74 report verifies the Knowledge runtime and local traces; the shared API now reports `deepseek=missing`, so configure DeepSeek before the HTTP rerun. The prior full 24-case disposition remains 5 PASS / 0 FAIL / 19 BLOCKED until retested.
 - AM-56 S08 frontend: the Gateway now forwards the optional `approved_sources` field and S08 renders it only after strict approval/schema validation; selected-course citations must match the course context. The API runtime currently returns only `conversation_id`, `kind`, and `text`, so no citation bundle is populated.
 - AM-56 integration checks: Python 613, frontend 78, lint, typecheck, build, compileall, and `git diff --check` passed. The live Arabic and English API smoke returned `200/review` with no citations while release remains `review_pending`. Build keeps the existing >500 kB chunk warning.
 - API citation projection remains blocked: the public response schema is ready for a strict optional bundle, but the runtime has no trusted approved-bundle provider. Do not accept approval flags or source records from Agent/model state. Ammar confirmed project-scope authorization on 2026-12-15; PR #35 records it across the 61-course source register. Applicable source/display rights, independent academic review, and release approval remain prerequisites.
@@ -28,13 +28,19 @@ PR #25 initially conflicted with the shared `src/contracts.py`,
 merge resolves those overlaps on the target branch; the final Python and
 frontend suites were run against the reconciled result.
 
+## AM-74 Knowledge readiness update
+
+Khaled's verified PR #32 report ([comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890)) confirms the pinned index/selector, local Knowledge dependencies/model, Catalog 61/61, and 159 focused tests. Local J02 and J18 checks passed; J23's local safe projection check passed. The shared API still reports `deepseek=missing`; 11 targeted HTTP requests returned 503 `detail`. Configure the authorized DeepSeek setting, rerun the HTTP cases, then record a fresh 24-case disposition. The prior 5 PASS / 0 FAIL / 19 BLOCKED result remains current until then.
+
 ## AM-73 final closeout order
 
-1. **Ammar + Khaled:** start the authorized shared runtime and verify the pinned
-   RG08 index/selector plus `sentence-transformers`, `qwen3:4b`, and DeepSeek.
-2. **Abdullah + Khaled:** rerun J01/J12/J13/J14/J18/J23 over HTTP; confirm J18
-   returns zero evidence and record J23 through HTTP, LangGraph, KnowledgeAPI,
-   and the safe public response. Then rerun the full 24-case matrix.
+1. **Ammar:** configure the already-authorized DeepSeek setting in the approved
+   shared runtime; keep credentials out of chat and logs. Khaled verifies the
+   Knowledge pins and evidence observations.
+2. **Abdullah + Khaled:** once readiness confirms DeepSeek is configured, rerun
+   J01/J12/J13/J14/J18/J23 over HTTP; confirm J18 returns zero evidence and
+   correlate J23 through HTTP, LangGraph, KnowledgeAPI, and the safe public
+   response. Then rerun the full 24-case matrix.
 3. **Khaled + independent reviewer:** complete K2 judgments and freeze/run K3
    using reviewer-authored cases and key. Record source-specific rights separately.
 4. **Ammar:** close the full Planner-to-Results-to-Advisor and desktop/tablet

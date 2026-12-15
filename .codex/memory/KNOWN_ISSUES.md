@@ -32,24 +32,22 @@ Updated: 2026-12-16 (Asia/Amman)
   and Arabic RTL) have not all passed. Mobile remains AM-35 after desktop/tablet.
   Do not treat the current branch as release-complete.
 
-## KI-005 — Bilingual Agent-to-RG08 acceptance is incomplete
+## KI-005 - Bilingual Agent-to-RG08 HTTP acceptance is incomplete
 
-- Status: Open coordination item; the full 24-scenario journey is not complete.
-- On 2026-12-15, direct English and Arabic Advisor API requests both returned
-  `200/review` with only `conversation_id`, `kind`, and `text`; no citations or
-  evidence fields were returned. Readiness was configured and the pinned index
-  verified, but `content_release` remained `review_pending`. This does not
-  replace the joint DeepSeek → LangGraph → KnowledgeAPI/S08 scenario run.
-- Abdullah's initial nine-case live run, reported on PR #32 on 2026-12-16,
-  passed J05/J06/J11 over HTTP and blocked J01/J12/J13/J14/J18/J23, with no
-  failures. In that test environment `RG08_INDEX`, `qwen3:4b`, and
-  `sentence-transformers` were unavailable, so Knowledge calls did not occur
-  for the positive content turns. FastAPI returned the expected safe response
-  kinds/public fields; J12 used a separate conversation, J13/J14 reused the
-  expected conversation, and J14 did not restore omitted context. An
-  independent DeepSeek connectivity check passed, but J23 was not verified end
-  to end. Rerun these cases on the authorized shared Knowledge environment; the
-  full 24-case result remains 5 PASS / 0 FAIL / 19 BLOCKED.
+- Status: The Knowledge runtime is now reported ready, but the shared API
+  environment still reports `deepseek=missing`; full HTTP acceptance is blocked.
+- Khaled's 2026-12-16 PR #32 report at `d380ef8` verified the pinned index and
+  selector, dependencies/model, Catalog 61/61, and 159 focused tests. Local J02
+  returned three verified private excerpts; local J18 returned zero evidence;
+  local J23 safe projection and J12-J14 context checks passed. Eleven targeted
+  HTTP requests returned 503 `detail`, so full HTTP/J23 correlation is not yet
+  verified.
+- The earlier nine-case HTTP run was 3 PASS / 0 FAIL / 6 BLOCKED in an
+  environment missing the Knowledge dependencies. The last full 24-case result
+  remains 5 PASS / 0 FAIL / 19 BLOCKED until a new coordinated run completes.
+- Next: Ammar configures the already-authorized DeepSeek setting in the approved
+  runtime; Abdullah reruns the blocked cases and full matrix; Khaled verifies
+  Knowledge traces and locators. Keep `content_release: review_pending`.
 
 ## KI-006 — Catalog provenance display and source acceptance gates remain open
 
@@ -71,7 +69,7 @@ Updated: 2026-12-16 (Asia/Amman)
 - Status: Abdullah's S04 caller merged into Integration at `a1f24b5`; final
   joint acceptance remains open. The current full 24-case result is 5 PASS / 0
   FAIL / 19 BLOCKED; the separate initial nine-case subset is 3 PASS / 0 FAIL /
-  6 BLOCKED. The six blocked cases need the authorized configured runtime.
+  6 BLOCKED. Knowledge is now reported ready; the shared DeepSeek configuration is missing, and HTTP acceptance must be rerun after it is configured.
 - S08 renders only a strict `approved_sources` bundle and requires its course ID
   to match S04's selected course. The API runtime still returns only
   `conversation_id`, `kind`, and `text`; no citation projection is populated.

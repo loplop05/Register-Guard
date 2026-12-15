@@ -348,3 +348,11 @@
 - Assigned the immediate runtime/acceptance work to Ammar, Khaled, and Abdullah; documented independent K2/K3 reviewer needs and that Mohammad has no blocking code item currently assigned.
 - Refreshed roadmap, alignment, implementation status, known-issue, and integration checklist documentation.
 - No source code, branch, index, selector, release flag, or PR was changed. `git diff --check` is the documentation verification; application tests were not run.
+
+## 2026-12-16 - AM-74 - Record Knowledge readiness and DeepSeek blocker
+
+- Verified Khaled's PR #32 comment `issuecomment-7750503890` and refreshed Git: local/origin Integration is `d380ef8`, `origin/main` is `209a86f`, no open PRs; the working tree was clean before this documentation update.
+- Knowledge report: index/selector pins matched; Python 3.11.15, sentence-transformers 5.7.0, local E5 486 x 384, Ollama 0.40.22 with `qwen3:4b`; Catalog 61/61; focused tests 159 passed. Local J02/J18 passed; local J23 safe projection and J12-J14 context checks passed.
+- Shared API readiness reports `deepseek=missing`; 11 targeted HTTP requests returned 503. No new 24-case result is claimed; previous 5 PASS / 0 FAIL / 19 BLOCKED remains.
+- Next owner: Ammar configures the already-authorized DeepSeek setting; Abdullah then reruns the blocked HTTP cases and all 24; Khaled verifies Knowledge traces. K2/K3 inputs and source rights remain independent gates.
+- Documentation-only changes to the roadmap, alignment, status, issue, checklist, and session log. `rtk git diff --check` passed; no application tests or code changes, no commit/push/merge.

@@ -4,7 +4,7 @@ Updated: 2026-12-16 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar` and `origin/integration/Ammar` are synced at `7507e3f` before the AM-73 documentation update; `origin/main` remains `209a86f`. PRs #32 through #35 are merged and no open PRs were found. Integration is not a release to main. Student-facing answers remain gated by `content_release: review_pending` and unfinished acceptance/release checks.
+- Active checkout: `integration/Ammar` and `origin/integration/Ammar` are synced at `d380ef8` before this AM-74 documentation update; `origin/main` remains `209a86f`. PRs #32 through #35 are merged and no open PRs were found. Integration is not a release to main. Student-facing answers remain gated by `content_release: review_pending` and unfinished acceptance/release checks.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`. Ammar confirms the department authorized use of course materials, identifiers, and related information within the project scope; independent evidence review and release approval remain pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
@@ -14,7 +14,8 @@ Updated: 2026-12-16 (Asia/Amman)
 - PR #31 was merged into `integration/Ammar` at `a1f24b5`. Abdullah PR #34 was merged at `b0b2bae` from exact head `0391ef0`. Khaled's later PR comment reports 160/160 Completed/Desired clicks on Edge in Arabic/English, pan/zoom, selection/details, S09/Advisor navigation, 23/23 focused CourseTree tests, and zero Advisor POSTs. Edge/Chrome browser automation earlier stopped before interaction because the runner could not focus `input[type=checkbox]`; manual keyboard verification remains unconfirmed.
 - Khaled PR #35 merged at `ed306da` from head `0040200`; it changes eight documentation/review-register files, not runtime code. The 61-course register records project-use authorization while public/source-specific authorization and academic release remain unapproved. We verified the source register's prior technical fields are unchanged, and the index/active-selector hashes match. GitHub had no CI run, reviews, or review threads.
 - PR #33 merged into `integration/Ammar` at `0f59cfa`; its AM60 record reports 5 PASS, 0 FAIL, and 19 BLOCKED on the 24-case shared acceptance. The merge does not close those blocked cases or the release gates.
-- Abdullah's initial nine-case live report is recorded on PR #32: J05/J06/J11 passed HTTP; 6 cases (J01/J12/J13/J14/J18/J23) were BLOCKED, with 0 FAIL. FastAPI returned expected safe response kinds/public fields; J12 isolated its conversation, J13/J14 reused the expected conversation, and J14 did not restore omitted context. Positive content turns made no KnowledgeAPI call because that test environment lacked `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`. A separate DeepSeek connectivity check passed; J23 remains unverified end to end. This is separate from the unchanged 24-case result of 5 PASS / 0 FAIL / 19 BLOCKED.
+- Abdullah's initial nine-case report on PR #32 was 3 PASS / 0 FAIL / 6 BLOCKED in an environment missing `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`; that was the earlier run. Khaled's later AM-74 report verifies the Knowledge runtime and local traces. Full J23 over HTTP and the unchanged 24-case result (5 PASS / 0 FAIL / 19 BLOCKED) still need the shared DeepSeek-configured rerun.
+- AM-74: Khaled's verified PR #32 report at `d380ef8` confirms index and selector pins, Python 3.11.15, sentence-transformers 5.7.0, Ollama 0.40.22 / `qwen3:4b`, local E5 486 x 384, Catalog 61/61, and 159 focused Knowledge/API/Agent/held-out tests. Local J02 returned three verified private excerpts via KnowledgeAPI and LangGraph; local J18 returned zero candidates; local J23 safe projection and J12-J14 context checks passed. Shared readiness still reports `deepseek=missing`; 11 targeted HTTP requests returned 503. This does not update the full 24-case disposition (still 5 PASS / 0 FAIL / 19 BLOCKED) or complete J23 over HTTP.
 - AM-56 connects the Gateway's optional `approved_sources` field to S08. The frontend validates the exact approval flags/citation schema and requires citations to match the selected S04 course. The backend runtime does not populate `approved_sources`, so the UI currently shows no citations and student messaging stays disabled.
 - AM-09 and AM-10 remain open. S06/S07 are implemented in integration; final joint journey, accessibility, source acceptance, and release gates remain.
 
@@ -175,21 +176,17 @@ Khaled's RG08 approval gates, and the AM-10 release audit are also open.
 - Python compileall and `git diff --check` passed; `npm audit` found 0 vulnerabilities.
 - PR #21 has no registered review, GitHub Actions run, or status check.
 
-## Next recommended order (AM-73, 2026-12-16)
+## Next recommended order (AM-74, 2026-12-16)
 
-1. Ammar and Khaled bring up the authorized shared runtime and confirm the
-   documented index/selector pins, `sentence-transformers`, Ollama
-   `qwen3:4b`, and DeepSeek configuration.
-2. Abdullah reruns the six blocked initial cases over HTTP, verifies J18's
-   zero-evidence result and correlates J23 through HTTP, LangGraph, KnowledgeAPI,
-   and the safe public response. Then the team reruns all 24 scenarios.
-3. Khaled coordinates the independent K2 bilingual evidence judgments and
-   reviewer-authored/frozen K3 held-out set and run. Resolve source-specific
-   display/redistribution questions separately from project-scope permission.
-4. Ammar closes Planner-to-Results-to-Advisor acceptance and integrated desktop /
-   tablet keyboard, screen-reader, contrast, zoom/reflow, and Arabic RTL checks;
-   do AM-35 mobile review after these pass. Mohammad has no blocking code task;
-   design review is optional if he is available.
-5. Ammar runs AM-10 only after acceptance, independent review, rights, and UI
-   gates close. Keep `content_release: review_pending` until approved and use a
-   separate reviewed PR for any release promotion to `main`.
+1. Ammar configures the already-authorized DeepSeek setting in the approved
+   shared runtime and confirms API readiness. Keep credentials out of chat/logs.
+2. Abdullah reruns J01, J12-J14, J18, and J23 over HTTP with real Knowledge
+   traces; Khaled verifies the evidence and locators. Then repeat the full 24
+   scenarios and record the new disposition.
+3. The independent reviewer provides K2 judgments and authors/freezes the K3
+   held-out cases and key; Khaled supports the workflow and resolves
+   source-specific display/redistribution questions.
+4. Ammar closes the Planner-to-Results-to-Advisor journey and integrated
+   desktop/tablet accessibility review; do AM-35 mobile review after these pass.
+5. Run AM-10 only after acceptance, independent review, rights, and UI gates
+   close. Keep `content_release: review_pending` until separately approved.
