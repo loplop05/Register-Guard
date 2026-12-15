@@ -11,7 +11,7 @@ def setup(monkeypatch,tmp_path):
     calls=[]
     monkeypatch.setattr(api,'Retriever',lambda *a,**k:calls.append(1) or object())
     raw={'status':'candidate_extractive_review_pending','course_id':'0114150','student_facing':False,'answer':'','draft_answer':'UNTRUSTED','claims':[{'chunk_id':'x','quote':c['text'],'text':c['text'],'source_context':c['text'],'source_file':'fake.pdf'}],'retrieved_ids':['x']}
-    monkeypatch.setattr(api.pipeline,'run',lambda *a:raw)
+    monkeypatch.setattr(api.pipeline,'run',lambda *a, **kw:raw)
     return obj,raw,calls
 
 def test_candidate_is_internal(setup):

@@ -2367,5 +2367,1031 @@
       "NOT RUN": 0,
       "reason": "Configured joint session not performed locally; this is separate from independently executed checks."
     }
+  },
+  "am60_adoption": {
+    "executed_at": "2026-12-15",
+    "integration_base": "a946ace9ce883b3b00bd00335521dcb082da61c9",
+    "adopted_selector_sha256": "cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f",
+    "previous_selector_sha256": "f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6",
+    "previous_experiment_sha256": "08ece47c58689c9ea6c1f071c53a80a42c81a88eca2eafd32eb389f367c85d3e",
+    "unchanged_index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+    "environment": {
+      "python": "3.11.15",
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.24.1",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "PyMuPDF": "1.28.2",
+      "ollama": "0.40.22",
+      "generator": "qwen3:4b",
+      "generator_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "embedding": "intfloat/multilingual-e5-small",
+      "embedding_shape": [
+        486,
+        384
+      ]
+    },
+    "wider_development": {
+      "independent": false,
+      "frozen_case_manifest_sha256": "ab5f11b5fc1601048fb3fb26a8d7cf23fb6b6eec4e6e23b12cdaa410bcd97b2b",
+      "criteria": [
+        "All three exact J02 attempts recover verified evidence, and course isolation and private response checks hold in all rows.",
+        "Retain every baseline success. No new acceptance on any expected unsupported case. Record historical baseline misses separately.",
+        "Each recovered positive has exact technically verified excerpts and locators, and takes at most two added model calls.",
+        "Historical positives are measured against the original expected internal candidate status, with technical counts reported separately. AM60 positives require all selected evidence to be technically verified.",
+        "These are paired, previously known development cases. They do not measure independent academic accuracy or authorize publication."
+      ],
+      "results": {
+        "all": {
+          "baseline": {
+            "trials": 76,
+            "matched": 56,
+            "candidate_rows": 31,
+            "all_technically_verified_rows": 14,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 131,
+            "median_seconds": 6.719
+          },
+          "candidate": {
+            "trials": 76,
+            "matched": 59,
+            "candidate_rows": 34,
+            "all_technically_verified_rows": 17,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 141,
+            "median_seconds": 7.086
+          }
+        },
+        "target_j02": {
+          "baseline": {
+            "trials": 3,
+            "matched": 0,
+            "candidate_rows": 0,
+            "all_technically_verified_rows": 0,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 6,
+            "median_seconds": 5.578
+          },
+          "candidate": {
+            "trials": 3,
+            "matched": 3,
+            "candidate_rows": 3,
+            "all_technically_verified_rows": 3,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 12,
+            "median_seconds": 14.016
+          }
+        },
+        "k3": {
+          "baseline": {
+            "trials": 51,
+            "matched": 36,
+            "candidate_rows": 23,
+            "all_technically_verified_rows": 7,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 91,
+            "median_seconds": 6.578
+          },
+          "candidate": {
+            "trials": 51,
+            "matched": 36,
+            "candidate_rows": 23,
+            "all_technically_verified_rows": 7,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 91,
+            "median_seconds": 6.578
+          }
+        },
+        "am60": {
+          "baseline": {
+            "trials": 25,
+            "matched": 20,
+            "candidate_rows": 8,
+            "all_technically_verified_rows": 7,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 40,
+            "median_seconds": 7.344
+          },
+          "candidate": {
+            "trials": 25,
+            "matched": 23,
+            "candidate_rows": 11,
+            "all_technically_verified_rows": 10,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 50,
+            "median_seconds": 7.454
+          }
+        },
+        "unsupported": {
+          "baseline": {
+            "trials": 19,
+            "matched": 19,
+            "candidate_rows": 0,
+            "all_technically_verified_rows": 0,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 39,
+            "median_seconds": 5.031
+          },
+          "candidate": {
+            "trials": 19,
+            "matched": 19,
+            "candidate_rows": 0,
+            "all_technically_verified_rows": 0,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 39,
+            "median_seconds": 5.031
+          }
+        },
+        "ar_positive": {
+          "baseline": {
+            "trials": 39,
+            "matched": 19,
+            "candidate_rows": 19,
+            "all_technically_verified_rows": 6,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 64,
+            "median_seconds": 6.531
+          },
+          "candidate": {
+            "trials": 39,
+            "matched": 22,
+            "candidate_rows": 22,
+            "all_technically_verified_rows": 9,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 72,
+            "median_seconds": 7.344
+          }
+        },
+        "en_positive": {
+          "baseline": {
+            "trials": 11,
+            "matched": 11,
+            "candidate_rows": 11,
+            "all_technically_verified_rows": 8,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 22,
+            "median_seconds": 8.391
+          },
+          "candidate": {
+            "trials": 11,
+            "matched": 11,
+            "candidate_rows": 11,
+            "all_technically_verified_rows": 8,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 22,
+            "median_seconds": 8.391
+          }
+        }
+      },
+      "retry_attempts": 5,
+      "max_extra_model_calls": 2,
+      "retained_every_baseline_match": true,
+      "all_recovered_technical_checks_passed": true,
+      "all_private_and_same_course": true,
+      "cold_embedding_init_seconds": 80.75,
+      "adoption_criteria_passed": true
+    },
+    "runtime": {
+      "readiness": {
+        "status": "unavailable",
+        "catalog": "available",
+        "deepseek": "missing",
+        "knowledge": "verified",
+        "content_release": "review_pending"
+      },
+      "selector_sha256": "cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f",
+      "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+      "configured_http": false,
+      "rows": [
+        {
+          "scenario": "J02",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 4,
+              "seconds": 13.203
+            }
+          ]
+        },
+        {
+          "scenario": "J18",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "no_supported_evidence",
+              "count": 0,
+              "verified": 0,
+              "sections": [],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 6.64
+            }
+          ]
+        },
+        {
+          "scenario": "J01",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 8.187
+            }
+          ]
+        },
+        {
+          "scenario": "J03",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 7.078
+            }
+          ]
+        },
+        {
+          "scenario": "J04",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 6.766
+            }
+          ]
+        },
+        {
+          "scenario": "J05",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J06",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J07",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J08",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J08",
+          "request": 2,
+          "real_http": 422,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "schema_rejected": true
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J09",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 4,
+              "seconds": 13.141
+            }
+          ]
+        },
+        {
+          "scenario": "J09",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": false
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J10",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J11",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J12",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 5.782
+            }
+          ]
+        },
+        {
+          "scenario": "J12",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": false
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J13",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 6.891
+            }
+          ]
+        },
+        {
+          "scenario": "J13",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": true
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 8.047
+            }
+          ]
+        },
+        {
+          "scenario": "J14",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 5.688
+            }
+          ]
+        },
+        {
+          "scenario": "J14",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": true
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J15",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J16",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J17",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        }
+      ],
+      "direct": [
+        {
+          "probe": "J02",
+          "repeat": 1,
+          "course": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 4,
+          "seconds": 68.765
+        },
+        {
+          "probe": "J02",
+          "repeat": 2,
+          "course": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 4,
+          "seconds": 12.985
+        },
+        {
+          "probe": "AR-NARROW",
+          "course": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 7.032
+        },
+        {
+          "probe": "EN-BROAD",
+          "course": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 6.718
+        },
+        {
+          "probe": "EN-NARROW",
+          "course": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 6.61
+        },
+        {
+          "probe": "B133",
+          "course": "0112313",
+          "language": "en",
+          "status": "no_supported_evidence",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 1,
+          "seconds": 0.797
+        },
+        {
+          "probe": "CROSS-COURSE",
+          "course": "0114150",
+          "language": "en",
+          "status": "no_supported_evidence",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 9.312
+        },
+        {
+          "probe": "EXCLUDED",
+          "course": "0112110",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 9.016
+        },
+        {
+          "probe": "LIMITED",
+          "course": "0142451",
+          "language": "en",
+          "status": "profile_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "J15",
+          "course": "0114150",
+          "language": "en",
+          "status": "core_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "J16",
+          "course": "0114150",
+          "language": "ar",
+          "status": "core_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "J17",
+          "course": "0114150",
+          "language": "en",
+          "status": "core_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "INVALID",
+          "status": "invalid_index",
+          "count": 0
+        },
+        {
+          "probe": "MISSING",
+          "status": "no_index",
+          "count": 0
+        },
+        {
+          "probe": "UNAVAILABLE",
+          "course": "0114150",
+          "language": "en",
+          "status": "generation_unavailable",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 4.204
+        }
+      ]
+    },
+    "scenario_status": {
+      "J01": "BLOCKED",
+      "J02": "BLOCKED",
+      "J03": "BLOCKED",
+      "J04": "BLOCKED",
+      "J05": "BLOCKED",
+      "J06": "BLOCKED",
+      "J07": "BLOCKED",
+      "J08": "BLOCKED",
+      "J09": "BLOCKED",
+      "J10": "BLOCKED",
+      "J11": "BLOCKED",
+      "J12": "BLOCKED",
+      "J13": "BLOCKED",
+      "J14": "BLOCKED",
+      "J15": "BLOCKED",
+      "J16": "BLOCKED",
+      "J17": "BLOCKED",
+      "J18": "BLOCKED",
+      "J19": "PASS",
+      "J20": "PASS",
+      "J21": "PASS",
+      "J22": "PASS",
+      "J23": "BLOCKED",
+      "J24": "PASS"
+    },
+    "passing_scenario_layers": {
+      "J19": "Real excluded-source probe and synthetic release preparation",
+      "J20": "Real Knowledge failures, actual unconfigured FastAPI fallback, deterministic Agent tests",
+      "J21": "Synthetic stale or mismatched academic approval",
+      "J22": "Synthetic invalid locator, source mapping and unsafe citation link",
+      "J24": "Real bilingual keyboard handoff and gated S08, with isolated source-display tests"
+    },
+    "scenario_counts": {
+      "PASS": 5,
+      "FAIL": 0,
+      "BLOCKED": 19,
+      "NOT RUN": 0
+    },
+    "catalog": {
+      "http": 200,
+      "english_names_matching_catalog": 61,
+      "courses": 61,
+      "english_classification_counts": {
+        "project_reviewed_label": 29,
+        "source_english_title_unverified": 5,
+        "project_translation": 21,
+        "project_descriptor": 6
+      }
+    },
+    "browser": {
+      "engine": "Edge 159.0.4402.55",
+      "keyboard_handoff_locales": [
+        "en",
+        "ar"
+      ],
+      "course_context_preserved": true,
+      "arabic_rtl": true,
+      "composer_and_send_disabled": true,
+      "message_posts": 0,
+      "transcripts": 0,
+      "citation_cards": 0
+    },
+    "standalone_core": {
+      "subset": "two synthetic eligibility requests",
+      "http": 200,
+      "matches_direct_core": true,
+      "status": "needs_review"
+    },
+    "regression": {
+      "python_passed": 654,
+      "python_skipped": 0,
+      "focused_python_passed": 296,
+      "frontend_passed": 84,
+      "frontend_files": 13,
+      "compileall": "PASS",
+      "pip_check": "PASS",
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "build": "PASS"
+    },
+    "release": {
+      "content_release": "review_pending",
+      "student_answers": false,
+      "public_citations": false,
+      "independent_academic_review_recorded": false
+    }
   }
 }
