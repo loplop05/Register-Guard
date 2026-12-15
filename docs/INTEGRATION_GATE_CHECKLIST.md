@@ -6,27 +6,89 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-16 (Asia/Amman); `integration/Ammar` is at `d380ef8`, `origin/main` at `209a86f`; PRs #32 through #35 are merged and no PRs are open.
-- AM-51/AM-52/AM-54/AM-55 implementations: English-name provenance, Advisor API contracts, Khaled's final Knowledge acceptance handoff, and Ammar's fail-closed Gateway receiver are on `integration/Ammar`
-- `origin/main`: `209a86f`; integration is not a release to `main`
-- PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
-- PR #26: merged into integration at `9cd6991`
-- PR #29: reviewed and merged into integration at `4e5c810`; its only changed file was Abdullah's Agent handoff
-- PR #30: reviewed and merged into integration at `e6674c3`; nine Knowledge, evidence-validation, test, and handoff files, with no Core, Agent, frontend, or dependency changes
-- Integration verification: Python 654 passed, 0 skipped on the AM60 integration baseline; the current local post-PR #35 run also passed 654/654. PR #35 is documentation-only and GitHub has no CI run for its head.
-- AM-55 frontend: Advisor remains disabled unless the readiness API reports `configured` and `content_release: approved`; the current backend reports `review_pending`. PR #31's S04 caller is merged at `a1f24b5`.
-- PR #34: merged at `b0b2bae`. Khaled's later Edge report records 160/160 bilingual Completed/Desired clicks, pan/zoom, selection/details, S09/Advisor navigation, zero Advisor POSTs, and 23/23 focused CourseTree tests. The earlier Edge/Chrome automation runner still has a checkbox-focus limitation; manual keyboard verification remains open.
-- PR #35: merged at `ed306da`; its eight changed files are documentation and the source-review register, with no runtime code or dependencies. Exact index and selector hashes and 61 project-use attestations were verified; public/source rights and academic approval remain separate gates.
-- Earlier nine-case report on PR #32: 3 PASS (J05/J06/J11), 0 FAIL, 6 BLOCKED (J01/J12/J13/J14/J18/J23) because that environment lacked the Knowledge dependencies. Khaled's later AM-74 report verifies the Knowledge runtime and local traces; the shared API now reports `deepseek=missing`, so configure DeepSeek before the HTTP rerun. The prior full 24-case disposition remains 5 PASS / 0 FAIL / 19 BLOCKED until retested.
-- AM-56 S08 frontend: the Gateway now forwards the optional `approved_sources` field and S08 renders it only after strict approval/schema validation; selected-course citations must match the course context. The API runtime currently returns only `conversation_id`, `kind`, and `text`, so no citation bundle is populated.
-- AM-56 integration checks: Python 613, frontend 78, lint, typecheck, build, compileall, and `git diff --check` passed. The live Arabic and English API smoke returned `200/review` with no citations while release remains `review_pending`. Build keeps the existing >500 kB chunk warning.
-- API citation projection remains blocked: the public response schema is ready for a strict optional bundle, but the runtime has no trusted approved-bundle provider. Do not accept approval flags or source records from Agent/model state. Ammar confirmed project-scope authorization on 2026-12-15; PR #35 records it across the 61-course source register. Applicable source/display rights, independent academic review, and release approval remain prerequisites.
-- PR #25 had no GitHub Actions runs or commit status checks at its head; the integration suite was run after conflict resolution
+- Checked 2026-12-16 (Asia/Amman): PR #36 was reviewed and merged into Integration as `f3df7dc`; PR #37 was reviewed separately and merged as `8fc2c8c`. The local `feat/ammar-release-closeout` contains these Integration changes plus the AM-77 test and UI closeout. `origin/main` remains `209a86f`.
+- AM-51/AM-52/AM-54/AM-55 and PRs #34-#37 are integrated on `integration/Ammar`. The local branch changes one narrow CourseTree mobile style and adds test-only scripts and sanitized reports.
+- Integration is not a release to `main`.
+- Configured loopback readiness reported `deepseek=configured`, `knowledge=verified`, and `content_release=review_pending`; Catalog returned 61 courses.
+- PR #37 recorded AM-76 in Khaled's results file while keeping the official 5 PASS / 0 FAIL / 19 BLOCKED result until adoption. AM-77 reran a configured, sanitized trace and local browser journey; see below.
+- Full Python 654 passed; frontend 84 passed, lint/typecheck/build passed. Keep the release gate and citation path closed pending independent academic review, held-out evaluation, remaining accessibility acceptance, and final sign-off.
 
-PR #25 initially conflicted with the shared `src/contracts.py`,
-`src/core/catalog.py`, and `tests/test_web_api.py` updates. The integration
-merge resolves those overlaps on the target branch; the final Python and
-frontend suites were run against the reconciled result.
+## AM-77 integrated technical closeout
+
+The new [sanitized trace](../artifacts/acceptance/am77_joint_trace_20261216.json)
+records all 23 J01-J18 HTTP request slots, 10 KnowledgeAPI invocations, 10
+retrievals, 12 selector model calls, 12 reviewer model calls, and 4 recovery
+model calls. J23 has five correlated routes: J01-J04 each returned three
+technically and locator-verified internal candidates; J18 returned zero.
+J02 made two selector and two reviewer calls including recovery. J12's new
+first turn returned three verified candidates and its second turn clarified
+with a new conversation; the earlier AM-76 transient failure remains recorded
+separately. Every successful HTTP response exposed only the public allowlist;
+the malformed J08 request returned 422 with only `detail`.
+
+The same report records J19's three internally rejected candidates, J20's
+missing/invalid-index and unavailable-generator fallbacks, and the configured
+HTTP fallback with Knowledge disabled. J21/J22 focused fixture/API checks
+passed 87/87. The [browser journey](../artifacts/acceptance/journey/results.json)
+passed in English and Arabic: live synthetic Planner request returned Core
+`needs_review`, Results displayed it and hid it after input changed, and the
+CourseTree handoff supplied the exact Advisor course context. The Advisor
+composer remained disabled with zero message POSTs, transcripts, or citation
+cards. Headless Edge layout/navigation measured 144 route-language-width cases
+at 320-1440px after a 320px CourseTree heading fix: zero document overflow and
+zero interaction failures. This is a viewport/reflow proxy; native 200% browser
+zoom and screen-reader interpretation still require separate review.
+
+Exact-head PR #36's CourseTree browser probe passed in headless Chrome and
+Edge. PR #37 changed only Khaled's Knowledge documentation/results and retained
+the prior official count. The local Ollama CLI/server are both 0.40.3, while
+Khaled's run reported 0.40.22; the `qwen3:4b` digest matched. No student-facing
+RG08 answer or citation was enabled. **DO NOT MERGE YET** into `main` until
+the independent K2/K3 results, team adoption of the joint matrix, remaining
+manual accessibility review, and release-owner sign-off are recorded.
+
+## AM-76 configured local acceptance
+
+The local configured API and Vite app were started on loopback. Readiness returned
+`configured`, `deepseek=configured`, `knowledge=verified`, and
+`content_release=review_pending`; Catalog returned 61 courses. Local Ollama is 0.40.3 versus Khaled?s report of 0.40.22; `qwen3:4b` worked, but align versions on the shared rerun. All J01-J18
+request bodies were exercised through the test-only Knowledge observer, including
+the expected clarification/422 controls and safe public response fields. J01-J04
+and J13/J14 showed three technically verified candidates per supported request;
+J18 returned no candidates. J19 returned three internal candidates and zero
+technical passes. J20 produced `no_index`, `invalid_index`, and
+`generation_unavailable` with no evidence. J21/J22 fixture checks passed. J23
+correlated the five specified live routes with the public allowlist.
+
+J15-J17 clarified without Knowledge when no student record was provided. Direct
+KnowledgeAPI returned `core_only`; an explicit synthetic Core adapter check
+matched the direct eligibility HTTP endpoint for status and unmet conditions.
+J24 passed through the real local browser in English and Arabic, including course
+context, RTL, disabled composer/Send, no transcript or citation cards, and zero
+Advisor message POSTs. One earlier J12 retrieval attempt failed transiently; the
+repeated observed request passed.
+
+Focused Python passed 207/207; RG08 API passed 18/18; frontend passed 84/84.
+A separate CourseTree browser script fails to focus its checkbox after pointer
+selection in headless Chrome and Edge, while direct checkbox focus after search
+and Enter succeeds. The UI owner should reconcile that exact test with Khaled's
+reported Edge interaction result.
+
+All 24 IDs have local evidence at their documented layers, but the formal
+Knowledge-owned results record and team sign-off are still pending. The last
+recorded official 24-case disposition remains 5 PASS / 0 FAIL / 19 BLOCKED until
+Khaled updates the sanitized matrix. Keep `content_release: review_pending`.
+
+## AM-75 configured HTTP smoke
+
+The loopback API is now configured (`deepseek=configured`, `knowledge=verified`,
+release still `review_pending`). Health returned 200 and Catalog 61 courses.
+Ammar sent 11 synthetic requests across J01-J04, J18, and J12-J14; all returned
+HTTP 200 with only `conversation_id`, `kind`, and `text`, and the expected
+conversation relationships held. This smoke did not have the test-only
+Knowledge observer, so J23 route correlation and the full 24-case matrix remain
+open. The previous full disposition stays 5 PASS / 0 FAIL / 19 BLOCKED until a
+new coordinated run.
 
 ## AM-74 Knowledge readiness update
 
@@ -34,13 +96,11 @@ Khaled's verified PR #32 report ([comment](https://github.com/loplop05/Register-
 
 ## AM-73 final closeout order
 
-1. **Ammar:** configure the already-authorized DeepSeek setting in the approved
-   shared runtime; keep credentials out of chat and logs. Khaled verifies the
-   Knowledge pins and evidence observations.
-2. **Abdullah + Khaled:** once readiness confirms DeepSeek is configured, rerun
-   J01/J12/J13/J14/J18/J23 over HTTP; confirm J18 returns zero evidence and
-   correlate J23 through HTTP, LangGraph, KnowledgeAPI, and the safe public
-   response. Then rerun the full 24-case matrix.
+1. **Abdullah + Khaled:** attach the test-only Knowledge observer and rerun
+   J01-J04, J12-J14, J18, and J23 over configured HTTP; verify counts, context,
+   and the safe public response.
+2. **Team:** rerun the full 24-case matrix and record a new disposition. The
+   current 5 PASS / 0 FAIL / 19 BLOCKED result remains until then.
 3. **Khaled + independent reviewer:** complete K2 judgments and freeze/run K3
    using reviewer-authored cases and key. Record source-specific rights separately.
 4. **Ammar:** close the full Planner-to-Results-to-Advisor and desktop/tablet

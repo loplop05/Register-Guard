@@ -32,22 +32,25 @@ Updated: 2026-12-16 (Asia/Amman)
   and Arabic RTL) have not all passed. Mobile remains AM-35 after desktop/tablet.
   Do not treat the current branch as release-complete.
 
-## KI-005 - Bilingual Agent-to-RG08 HTTP acceptance is incomplete
+## KI-005 - Correlated bilingual Agent-to-RG08 acceptance awaits adoption
 
-- Status: The Knowledge runtime is now reported ready, but the shared API
-  environment still reports `deepseek=missing`; full HTTP acceptance is blocked.
-- Khaled's 2026-12-16 PR #32 report at `d380ef8` verified the pinned index and
-  selector, dependencies/model, Catalog 61/61, and 159 focused tests. Local J02
-  returned three verified private excerpts; local J18 returned zero evidence;
-  local J23 safe projection and J12-J14 context checks passed. Eleven targeted
-  HTTP requests returned 503 `detail`, so full HTTP/J23 correlation is not yet
-  verified.
-- The earlier nine-case HTTP run was 3 PASS / 0 FAIL / 6 BLOCKED in an
-  environment missing the Knowledge dependencies. The last full 24-case result
-  remains 5 PASS / 0 FAIL / 19 BLOCKED until a new coordinated run completes.
-- Next: Ammar configures the already-authorized DeepSeek setting in the approved
-  runtime; Abdullah reruns the blocked cases and full matrix; Khaled verifies
-  Knowledge traces and locators. Keep `content_release: review_pending`.
+- Status: the configured local run exercised J01-J18 HTTP bodies with the
+  test-only observer and safe public schema; J23 correlated the required live
+  routes. J19/J20 were checked at their specified runtime layers, J21/J22
+  fixtures passed, and J24 passed through the local browser in English and Arabic.
+- J01-J04 and J13/J14 supported requests returned three technically verified
+  internal candidates; J18 returned zero candidates. J05-J08 and J10/J11
+  clarified without Knowledge; malformed numeric J08 returned the expected 422.
+  J12 had one transient `retrieval_error`, then passed on an observed repeat.
+- J15-J17 clarified with no student record and made no Knowledge call. Direct
+  KnowledgeAPI returned `core_only`; a synthetic Core adapter/HTTP comparison
+  matched the outcome fields.
+- Khaled's PR #37 has recorded the AM-76 attempts in the Knowledge-owned
+  results file and is integrated. AM-77 adds a separate, sanitized configured
+  HTTP trace with per-attempt counters and J23 correlation. Abdullah's J12/J23
+  reconciliation and team adoption are not recorded. The last official
+  24-case disposition remains 5 PASS / 0 FAIL / 19 BLOCKED. Keep
+  `content_release: review_pending`.
 
 ## KI-006 — Catalog provenance display and source acceptance gates remain open
 
@@ -66,12 +69,18 @@ Updated: 2026-12-16 (Asia/Amman)
 
 ## KI-007 - Advisor course-context and citation acceptance are incomplete
 
-- Status: Abdullah's S04 caller merged into Integration at `a1f24b5`; final
-  joint acceptance remains open. The current full 24-case result is 5 PASS / 0
-  FAIL / 19 BLOCKED; the separate initial nine-case subset is 3 PASS / 0 FAIL /
-  6 BLOCKED. Knowledge is now reported ready; the shared DeepSeek configuration is missing, and HTTP acceptance must be rerun after it is configured.
-- S08 renders only a strict `approved_sources` bundle and requires its course ID
-  to match S04's selected course. The API runtime still returns only
-  `conversation_id`, `kind`, and `text`; no citation projection is populated.
-  The readiness gate remains `review_pending`, so student messaging and
-  citations stay disabled.
+- Status: Abdullah's S04 caller merged into Integration at `a1f24b5`. AM-76
+  verified the gated Advisor route in English and Arabic: selected course
+  context matched, composer and Send stayed disabled, no transcript/citations
+  appeared, and zero message POSTs occurred.
+- The API still returns only `conversation_id`, `kind`, and `text`; it has no
+  trusted approved-bundle provider. Citations remain unavailable by design while
+  `content_release` is `review_pending`.
+
+## KI-008 - CourseTree checkbox focus after pointer selection resolved
+
+- Status: resolved by Abdullah's PR #36, integrated as `f3df7dc`.
+  Exact-head `CourseTree.browser.mjs` passed in headless Chrome and Edge;
+  84 frontend tests, typecheck, lint, and build passed. This closes the
+  specific pointer-to-checkbox focus failure; the broader manual screen-reader
+  and native-zoom acceptance under AM-09 remains open.

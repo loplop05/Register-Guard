@@ -13,7 +13,7 @@ from urllib.request import urlopen
 import websocket
 
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-WIDTHS = (360, 390, 720, 768, 1024, 1280, 1440, 1920)
+WIDTHS = (320, 360, 375, 390, 720, 768, 1024, 1280, 1440, 1920)
 ROUTES = (
     "/", "/how-it-works", "/about",
     "/workspace/tree", "/workspace/completed", "/workspace/planner",
@@ -54,12 +54,12 @@ class EdgeSession:
                 return message.get("result", {})
 
     def evaluate(self, expression: str):
-        result = self.send("Runtime.evaluate", {
+        response = self.send("Runtime.evaluate", {
             "expression": expression, "returnByValue": True, "awaitPromise": True,
-        })["result"]
-        if "exceptionDetails" in result:
-            raise RuntimeError(result["exceptionDetails"])
-        return result.get("value")
+        })
+        if "exceptionDetails" in response:
+            raise RuntimeError(response["exceptionDetails"])
+        return response["result"].get("value")
 
     def width(self, width: int):
         self.send("Emulation.setDeviceMetricsOverride", {
@@ -125,9 +125,9 @@ def run(base: str, out: Path, baseline: bool):
                     row["case"] = "overview"
                     records.append(row)
                     print(f"{row['case']} {language} {width}: client={row['client']} scroll={row['scroll']} main={row['mainWidth']} inner={row['innerWidth']}")
-                    if not baseline and width in (360, 390, 768, 1440):
+                    if not baseline and width in (320, 375, 390, 768, 1440):
                         browser.screenshot(out / f"overview-{width}-{language}.png")
-                        if width in (390, 768, 1440):
+                        if width in (320, 375, 390, 768, 1440):
                             control = "Menu" if width < 768 else ("More" if width < 1280 else "Planning")
                             browser.evaluate(f"Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === {json.dumps(control if language == 'en' else {'Menu': 'القائمة', 'More': 'المزيد', 'Planning': 'التخطيط'}[control])})?.click()")
                             time.sleep(.25)
@@ -136,7 +136,7 @@ def run(base: str, out: Path, baseline: bool):
                                             "control": control,
                                             "expanded": browser.evaluate("Array.from(document.querySelectorAll('button[aria-expanded]')).some(b => b.getAttribute('aria-expanded') === 'true')")})
             if not baseline:
-                for width in (390, 768, 1440):
+                for width in (320, 375, 390, 768, 1024, 1440):
                     browser.width(width)
                     for language in ("en", "ar"):
                         for route in ROUTES:
@@ -148,7 +148,7 @@ def run(base: str, out: Path, baseline: bool):
                             row["case"] = "route"
                             records.append(row)
                             print(f"{route} {language} {width}: client={row['client']} scroll={row['scroll']} heading={row['heading']}")
-                            if width in (390, 1440) and route in ("/workspace/tree", "/workspace/completed", "/workspace/planner", "/workspace/results", "/workspace/advisor"):
+                            if width in (320, 375, 390, 1440) and route in ("/workspace/tree", "/workspace/completed", "/workspace/planner", "/workspace/results", "/workspace/advisor"):
                                 browser.screenshot(out / f"{route.rsplit('/', 1)[-1]}-{width}-{language}.png")
                 browser.width(390)
                 browser.navigate(f"{base}/workspace")
@@ -164,9 +164,8 @@ def run(base: str, out: Path, baseline: bool):
                 records.append({"case": "escape", "closed": browser.evaluate("document.querySelector('button[aria-controls=mobile-navigation]').getAttribute('aria-expanded') === 'false'"),
                                 "focusReturned": browser.evaluate("document.activeElement === document.querySelector('button[aria-controls=mobile-navigation]')")})
                 browser.navigate(f"{base}/workspace/tree")
-                chosen = browser.evaluate("document.querySelector('button[role=option] bdi')?.textContent")
-                browser.evaluate("document.querySelector('button[role=option]')?.click()")
-                browser.evaluate("Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'Mark completed')?.click()")
+                chosen = "0114150"
+                browser.evaluate("document.querySelector('[data-course-id=\"0114150\"] input[type=checkbox]').click()")
                 browser.evaluate("document.querySelector('button[aria-controls=mobile-navigation]').click()")
                 browser.evaluate("document.querySelector('#mobile-navigation a[href=\"/workspace/completed\"]').click()")
                 time.sleep(.25)

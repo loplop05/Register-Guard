@@ -1,0 +1,62 @@
+[
+  {
+    "planner_results": {
+      "locale": "en",
+      "live_core_http": 200,
+      "requested_course": "0420101",
+      "core_status": "needs_review",
+      "stale_result_hidden": true
+    },
+    "advisor_gate": {
+      "locale": "en",
+      "selected_course": "0114150",
+      "composer_disabled": true,
+      "message_posts": 0,
+      "transcripts": 0,
+      "citation_cards": 0
+    },
+    "viewport": {
+      "path": "/workspace/advisor",
+      "language": "en",
+      "direction": "ltr",
+      "viewport": 1440,
+      "client": 1425,
+      "scroll": 1425,
+      "headerWidth": 1425,
+      "headerHeight": 65,
+      "mainWidth": 1320,
+      "innerWidth": 1224,
+      "heading": "Ask RegisterGuard"
+    }
+  },
+  {
+    "planner_results": {
+      "locale": "ar",
+      "live_core_http": 200,
+      "requested_course": "0420101",
+      "core_status": "needs_review",
+      "stale_result_hidden": true
+    },
+    "advisor_gate": {
+      "locale": "ar",
+      "selected_course": "0114150",
+      "composer_disabled": true,
+      "message_posts": 0,
+      "transcripts": 0,
+      "citation_cards": 0
+    },
+    "viewport": {
+      "path": "/workspace/advisor",
+      "language": "ar",
+      "direction": "rtl",
+      "viewport": 1440,
+      "client": 1425,
+      "scroll": 1425,
+      "headerWidth": 1425,
+      "headerHeight": 65,
+      "mainWidth": 1320,
+      "innerWidth": 1224,
+      "heading": "اسأل RegisterGuard"
+    }
+  }
+]
