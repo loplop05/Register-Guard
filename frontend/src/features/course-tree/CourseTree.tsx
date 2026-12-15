@@ -57,6 +57,7 @@ type TileProps = {
   highlighted: boolean;
   dimmed: boolean;
   hasConditions: boolean;
+  graphNode?: boolean;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
   onKeyboardFocus: (id: string | null) => void;
@@ -64,7 +65,9 @@ type TileProps = {
   onDesired: (id: string) => void;
 };
 
-function CourseTile({ course, locale, selected, completed, desired, exempted, highlighted, dimmed, hasConditions, onSelect, onHover, onKeyboardFocus, onCompleted, onDesired }: TileProps) {
+function CourseTile({ course, locale, selected, completed, desired, exempted, highlighted, dimmed, hasConditions, graphNode, onSelect, onHover, onKeyboardFocus, onCompleted, onDesired }: TileProps) {
+  const selectedOnPointerDown = useRef(false);
+  const actionPointer = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const ar = locale === 'ar';
   const name = courseName(course, locale);
   const nameLocale = courseNameLocale(course, locale);
@@ -84,8 +87,18 @@ function CourseTile({ course, locale, selected, completed, desired, exempted, hi
     desired && styles.tileDesired,
   ].filter(Boolean).join(' ');
 
+  // React Flow can move the node before mouseup, so pointer selection cannot rely on click alone.
   return <div className={classes} dir={ar ? 'rtl' : 'ltr'} data-course-id={course.course_id} data-highlighted={highlighted} data-dimmed={dimmed} onMouseEnter={() => onHover(course.course_id)} onMouseLeave={() => onHover(null)} onFocusCapture={() => onKeyboardFocus(course.course_id)} onBlurCapture={(event) => { if (!(event.relatedTarget instanceof HTMLElement) || !event.currentTarget.contains(event.relatedTarget)) onKeyboardFocus(null); }}>
-    <button type="button" className={`${styles.tileSelect} nodrag nopan`} aria-pressed={selected} onClick={() => onSelect(course.course_id)} aria-label={`${course.course_id} ${name}`}>
+    <button type="button" className={`${styles.tileSelect} nodrag nopan`} aria-pressed={selected}
+      onPointerDown={(event) => {
+        selectedOnPointerDown.current = Boolean(graphNode && event.pointerType === 'mouse' && event.button === 0);
+        if (selectedOnPointerDown.current) onSelect(course.course_id);
+      }}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (!selectedOnPointerDown.current || event.detail === 0) onSelect(course.course_id);
+        selectedOnPointerDown.current = false;
+      }} aria-label={`${course.course_id} ${name}`}>
       <span className={styles.tileId}><bdi dir="ltr">{course.course_id}</bdi></span>
       <span className={styles.tileCategory}>{categoryName(course.category, locale)}</span>
       <strong className={styles.tileName} lang={nameLocale} dir={nameLocale === 'ar' ? 'rtl' : 'ltr'}>{name}</strong>
@@ -96,12 +109,40 @@ function CourseTile({ course, locale, selected, completed, desired, exempted, hi
         {exempted && <span className={styles.exemption}>{ar ? 'إعفاء' : 'Exempt'}</span>}
       </span>
     </button>
-    <div className={`${styles.tileActions} nodrag nopan`} onClick={(event) => event.stopPropagation()}>
-      <label className={styles.completeControl} title={ar ? 'تحديد كمكتمل' : 'Mark completed'}>
+    <div className={`${styles.tileActions} nodrag nopan`}
+      onPointerDown={(event) => {
+        event.stopPropagation();
+        if (!graphNode || !event.isPrimary || event.button !== 0) return;
+        actionPointer.current = { x: event.clientX, y: event.clientY, moved: false };
+        // Keep the original target through mouseup so labels retain native activation.
+        (event.target as Element).setPointerCapture?.(event.pointerId);
+      }}
+      onPointerMove={(event) => {
+        const start = actionPointer.current;
+        if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) start.moved = true;
+      }}
+      onPointerUp={(event) => {
+        const start = actionPointer.current;
+        if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) start.moved = true;
+      }}
+      onPointerCancel={() => { actionPointer.current = null; }}
+      onMouseDown={(event) => event.stopPropagation()}
+      onTouchStart={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+      onKeyUp={(event) => event.stopPropagation()}
+      onClickCapture={(event) => {
+        if (event.detail > 0 && actionPointer.current?.moved) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        actionPointer.current = null;
+      }}
+      onClick={(event) => event.stopPropagation()}>
+      <label data-course-action className={styles.completeControl} title={ar ? 'تحديد كمكتمل' : 'Mark completed'}>
         <input type="checkbox" checked={completed} onChange={() => onCompleted(course.course_id)} aria-label={`${ar ? 'مكتمل' : 'Completed'}: ${course.course_id} ${name}`} />
         <span>{completed ? (ar ? 'مكتمل ✓' : 'Done ✓') : (ar ? 'مكتمل' : 'Done')}</span>
       </label>
-      <button type="button" className={`${styles.desiredControl} ${desired ? styles.desiredActive : ''}`} aria-pressed={desired} aria-label={`${ar ? 'مرغوب' : 'Desired'}: ${course.course_id} ${name}`} onClick={() => onDesired(course.course_id)}>
+      <button data-course-action type="button" className={`${styles.desiredControl} ${desired ? styles.desiredActive : ''}`} aria-pressed={desired} aria-label={`${ar ? 'مرغوب' : 'Desired'}: ${course.course_id} ${name}`} onClick={() => onDesired(course.course_id)}>
         <span aria-hidden="true">{desired ? '★' : '☆'}</span><span>{ar ? 'مرغوب' : 'Desired'}</span>
       </button>
     </div>
@@ -142,6 +183,8 @@ export function CourseTreePage() {
   const [resetVersion, setResetVersion] = useState(0);
   const viewAreaRef = useRef<HTMLDivElement | null>(null);
   const graphFlow = useRef<ReactFlowInstance<CourseNode, Edge> | null>(null);
+  const paneAction = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const centerSelection = useRef(true);
   const courses = useMemo(() => catalog?.courses ?? [], [catalog]);
   const byId = useMemo(() => new Map(courses.map((course) => [course.course_id, course])), [courses]);
   const partition = useMemo(() => partitionCourses(courses), [courses]);
@@ -191,9 +234,10 @@ export function CourseTreePage() {
     return () => document.removeEventListener('fullscreenchange', syncFullscreen);
   }, []);
 
-  const onSelect = (id: string) => {
+  const onSelect = (id: string, center = true) => {
     const course = byId.get(id);
     if (!course) return;
+    centerSelection.current = center;
     const targetView = courseView(course.category);
     if (targetView) {
       if (targetView !== view) setCategoryFilters([]);
@@ -204,7 +248,7 @@ export function CourseTreePage() {
   };
 
   useEffect(() => {
-    if (view !== 'study' || !selectedId || query.trim()) return;
+    if (!centerSelection.current || view !== 'study' || !selectedId || query.trim()) return;
     const position = positionById.get(selectedId);
     if (position) graphFlow.current?.setCenter(position.x + COURSE_NODE_WIDTH / 2, position.y + COURSE_NODE_HEIGHT / 2, { zoom: 0.95, duration: 180 });
   }, [view, selectedId, query, positionById]);
@@ -265,7 +309,7 @@ export function CourseTreePage() {
       hasConditions: Boolean(coreChecks.get(course.course_id)?.unmet_conditions?.length),
       onSelect,
       onHover: setHoveredId,
-      onKeyboardFocus: setKeyboardFocusedId,
+      onKeyboardFocus: (id) => { if (!selectedId) setKeyboardFocusedId(id); },
       onCompleted,
       onDesired,
     };
@@ -281,7 +325,7 @@ export function CourseTreePage() {
     id,
     type: 'course',
     position,
-    data: tileProps(byId.get(id) as CatalogCourse),
+    data: { ...tileProps(byId.get(id) as CatalogCourse), graphNode: true, onSelect: (courseId) => onSelect(courseId, false) },
     sourcePosition: ar ? Position.Left : Position.Right,
     targetPosition: ar ? Position.Right : Position.Left,
   }));
@@ -430,13 +474,45 @@ export function CourseTreePage() {
           {selectedId && <button type="button" onClick={() => { setSelectedId(null); setHoveredId(null); setKeyboardFocusedId(null); }}>{ar ? 'إنهاء التركيز' : 'Clear focus'}</button>}
           <button type="button" disabled={Boolean(query.trim())} onClick={() => void toggleFullscreen()}>{isFullscreen ? (ar ? 'إنهاء ملء الشاشة' : 'Exit full screen') : (ar ? 'ملء الشاشة' : 'Full screen')}</button>
         </div>
-        {displayMode === 'tree' ? <div ref={viewAreaRef} className={styles.mapCanvas} style={{ aspectRatio: `${graphWidth} / ${graphHeight}` }}>
+        {displayMode === 'tree' ? <div ref={viewAreaRef} className={styles.mapCanvas} style={{ aspectRatio: `${graphWidth} / ${graphHeight}` }}
+          onPointerDownCapture={(event) => {
+            paneAction.current = null;
+            if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element) || !event.target.matches('.react-flow__pane')) return;
+            const action = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[data-course-action]')).find((element) => {
+              const rect = element.getBoundingClientRect();
+              return event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+            });
+            const control = action?.querySelector('input') ?? action;
+            if (!control) return;
+            // Flow can hit the pane over a visible control. Route this press to the control.
+            paneAction.current = { x: event.clientX, y: event.clientY, moved: false };
+            control.setPointerCapture(event.pointerId);
+            event.stopPropagation();
+          }}
+          onPointerMoveCapture={(event) => {
+            const start = paneAction.current;
+            if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) start.moved = true;
+          }}
+          onPointerUpCapture={(event) => {
+            const start = paneAction.current;
+            if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) start.moved = true;
+          }}
+          onPointerCancelCapture={() => { if (paneAction.current) paneAction.current.moved = true; }}
+          onMouseDownCapture={(event) => { if (paneAction.current) event.stopPropagation(); }}
+          onTouchStartCapture={(event) => { if (paneAction.current) event.stopPropagation(); }}
+          onClickCapture={(event) => {
+            if (event.detail > 0 && paneAction.current?.moved) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            paneAction.current = null;
+          }}>
           <ReactFlow<CourseNode, Edge>
             nodes={studyNodes}
             edges={studyEdges}
             nodeTypes={nodeTypes}
             onInit={(instance) => { graphFlow.current = instance; }}
-            onNodeClick={(_, node) => onSelect(node.id)}
+            onNodeClick={(_, node) => onSelect(node.id, false)}
             fitView
             fitViewOptions={{ padding: 0.02, maxZoom: 1 }}
             minZoom={0.5}
