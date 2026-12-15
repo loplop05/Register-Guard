@@ -8,13 +8,16 @@ and are not persisted by this API.
 
 ## Run locally
 
-Use two terminals from the repository root.
+Use two terminals from the repository root. Python 3.11 is the supported
+runtime. In PowerShell, create the project virtual environment if it does not
+exist, then install the API requirements into that environment:
 
 Terminal 1 starts the API from the real project catalog and rules:
 
 ```powershell
-python -m pip install -r requirements.txt
-python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+if (-not (Test-Path .venv\Scripts\python.exe)) { py -3.11 -m venv .venv }
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
 ```
 
 Terminal 2 starts the web client and its same-origin `/api` proxy:
@@ -22,15 +25,17 @@ Terminal 2 starts the web client and its same-origin `/api` proxy:
 ```powershell
 cd frontend
 npm ci
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
 Open the URL printed by Vite. The application needs both processes. If the API
 is unavailable, catalog loading and checks show an error with a retry path.
-The shared header has desktop, compact and mobile navigation in English and
-Arabic. Planning and More are disclosure buttons; Course details remains a
-contextual route. Planner and Results are still preparation pages until
-Mohammad's feature screens are integrated. The navigation implementation plan,
+The shared header has desktop and compact navigation in English and Arabic.
+Planning and More are disclosure buttons; Course details remains a contextual
+route. Planner and Results are integrated with the deterministic Core API;
+they remain advisory preparation tools, not official registration. Mobile
+accessibility and the broader release gates remain tracked under AM-09 and
+AM-35. The navigation implementation plan,
 browser measurements and before/after captures are in
 `docs/frontend/TOP_NAVIGATION_REDESIGN.md` and
 `frontend/artifacts/screenshots/navigation/`.
@@ -94,10 +99,10 @@ Core; test student inputs are synthetic.
 
 | Owner | Routes | Feature folder |
 | --- | --- | --- |
-| Khaled | S01 `/`, S02 `/how-it-works`, S08 `/workspace/advisor` | `src/features/landing/`, `tutorial/`, `advisor/` |
-| Ammar | S03 `/workspace`, S10 `/about`, shared shell/state/API/router | `src/features/overview/`, `about/`, `src/app/`, `src/components/`, `src/lib/`, `src/styles/` |
+| Ammar | S01 `/`, S02 `/how-it-works`, S03 `/workspace`, S06 `/workspace/planner`, S07 `/workspace/results`, S10 `/about`, shared shell/state/API/router | `src/features/landing/`, `tutorial/`, `overview/`, `planner/`, `eligibility/`, `about/`, `src/app/`, `src/components/`, `src/lib/`, `src/styles/` |
+| Khaled | S08 `/workspace/advisor` | `src/features/advisor/`, `src/knowledge/`, `data/knowledge/`, `data/plan/` |
 | Abdullah | S04 `/workspace/tree`, S05 `/workspace/completed`, S09 `/workspace/course/:courseId` | `src/features/course-tree/`, `completed/`, `course-details/` |
-| Mohammad | S06 `/workspace/planner`, S07 `/workspace/results` | `src/features/planner/`, `eligibility/` |
+| Mohammad | Future UI work, pending confirmation | To be agreed |
 
 Feature owners should change only their assigned feature folders and export
 page components. Coordinate with Ammar to connect reviewed exports to the
