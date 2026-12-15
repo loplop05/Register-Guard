@@ -1,79 +1,45 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-16 (AM-74 Knowledge readiness update)
-**Working branch:** `integration/Ammar` at `d380ef8` (synced with origin)
-**Release branch:** `origin/main` at `209a86f` (Integration is not promoted)
+**Last verified:** 2026-12-16 (AM-76 configured local acceptance)
+**Working branch:** `codex/am76-configured-acceptance`, based on Integration `5cb389a` (local, not pushed)
+**Remote Integration:** `origin/integration/Ammar` at `5cb389a`
+**Release branch:** `origin/main` at `209a86f` (not promoted)
 **Open pull requests:** none in `loplop05/Register-Guard`
 
-This is the current team snapshot. Older checkpoints below are historical and
-must not be used as the present state without a fresh GitHub/Git check.
+Older checkpoints below are history. Use this snapshot for current coordination.
 
 ## Current branch and PR state
 
-| Owner / work | Verified state |
+| Work | Verified state |
 | --- | --- |
-| Ammar / Integration | `integration/Ammar` and `origin/integration/Ammar` are synced at `d380ef8`; the working tree was clean before this task. |
+| Integration | `origin/integration/Ammar` remains at `5cb389a`; this local feature branch is based on it. The working tree contains documentation updates only. |
 | `main` | `origin/main` remains `209a86f`; no release promotion has occurred. |
-| PR #32 | Abdullah's Agent routing remediation is merged at `c18d373`; Khaled's AM-74 Knowledge readiness report is documented in [the PR comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890). |
-| PR #33 | Khaled's J02 selector remediation is merged at `0f59cfa`; the production KnowledgeAPI uses the reviewed active selector, with the original index retained. |
-| PR #34 | CourseTree interaction fix is merged at `b0b2bae`; Khaled reports Edge interaction success, while keyboard automation still has a checkbox-focus limitation. |
-| PR #35 | K1-K4 documentation and source-register updates are merged at `ed306da`; no runtime code changed in this PR. |
+| PR #32 | Abdullah's Agent remediation is merged at `c18d373`; Khaled's Knowledge report is in [the PR comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890). |
+| PR #33 | J02 selector remediation merged at `0f59cfa`; production KnowledgeAPI uses the reviewed selector and preserves the original index. |
+| PR #34 | CourseTree fix merged at `b0b2bae`; Khaled reported Edge interaction checks passing. AM-76's separate headless browser script still fails at checkbox focus after pointer selection. |
+| PR #35 | K1-K4 documentation and source-register update merged at `ed306da`; no runtime code changed in that PR. |
 
-## Current runtime and acceptance state
+## AM-76 configured local acceptance
 
-- Khaled reports the authorized Knowledge environment ready on `d380ef8`:
-  Python 3.11.15, `sentence-transformers` 5.7.0, local E5 with 486 x 384
-  embeddings, Ollama 0.40.22 serving `qwen3:4b`, and `pip check` passing.
-  Catalog API returned 61/61 courses. Index pin
-  `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf` and
-  selector pin `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`
-  matched. Focused Knowledge/API/Agent/held-out tests: 159 passed.
-- Local J02 passed through direct KnowledgeAPI and local LangGraph with three
-  private excerpts and verified locators. Local Knowledge J18 returned
-  `no_supported_evidence` with zero candidates. Local J12-J14 context checks
-  passed. These are local checks, not the coordinated HTTP acceptance.
-- DeepSeek is missing in the shared API runtime. Eleven targeted HTTP requests
-  returned 503 `detail`; readiness reported `knowledge=verified`,
-  `deepseek=missing`, and `content_release=review_pending`. J23's local safe
-  projection check passed, but its full HTTP-to-Knowledge trace is not verified.
-- The latest full 24-scenario disposition remains the previous **5 PASS / 0
-  FAIL / 19 BLOCKED** until the team reruns it. The earlier nine-case report
-  (3 PASS / 0 FAIL / 6 BLOCKED) came from a separate environment and run.
-- J02's wider evaluation reported 3/3 PASS and improved the overall benchmark
-  from 56/76 to 59/76. This does not replace the live 24-case acceptance.
-- K2/K3 procedures are integrated from PR #35. Independent reviewer inputs and
-  judgments, plus source-specific display/redistribution rights, remain open.
-  Keep `content_release` at `review_pending` and student answers/citations gated.
+- Started the local FastAPI and Vite processes on loopback after finding them stopped. The pre-existing ignored `.env` loaded successfully; no credential value was printed. Readiness is `configured`, `deepseek=configured`, `knowledge=verified`, `content_release=review_pending`; Catalog returned 61 courses. Local Ollama is 0.40.3, versus Khaled?s reported 0.40.22; `qwen3:4b` worked, but align versions on the shared rerun.
+- Exercised all J01-J18 HTTP request bodies through the observed local API. Expected safe public fields, clarifications, conversation behavior, and Knowledge call counts were observed. J01-J04 and J13/J14 supported turns returned three technically verified internal candidates; J18 returned zero candidates. J05-J08 and J10/J11 clarified without Knowledge; malformed numeric J08 returned 422 with only `detail`. J09 and J12-J14 conversation relationships matched the manifest. One earlier J12 attempt returned `retrieval_error`; a repeated observed attempt passed with three verified candidates.
+- J15-J17 returned safe clarification with no Knowledge call. Direct KnowledgeAPI checks returned `core_only` with no evidence; a synthetic Core adapter result matched the direct eligibility HTTP endpoint on course status and unmet conditions.
+- J19 reached Knowledge over HTTP and returned three internal candidates with zero technical passes and a safe public reply. J20 returned `no_index`, `invalid_index`, and `generation_unavailable`, each with empty evidence and `student_facing=false`. J21-J22 fixture checks passed in the focused suite. J23 correlated the observed J01-J04/J18 calls with the allowlisted public response shape.
+- J24 passed in headless Chrome in English and Arabic: Enter selected `0114150`, the Advisor route carried that course context, RTL was set in Arabic, composer and Send were disabled, no transcript/citation cards appeared, and no `/advisor/message` POST occurred.
+- Separate CourseTree browser automation failed at the checkbox-focus assertion after pointer selection in both headless Chrome and Edge. Direct checkbox focus passed after search/Enter selection. This is an open pointer-to-keyboard focus check for the UI owner to reconcile with the earlier Edge report.
+- Tests run here: focused Python 207 passed; RG08 API 18 passed; frontend 84 passed. No source, test, index, selector, config, or release-gate file was changed.
+
+All 24 case IDs now have local checks at their documented layers. Khaled owns the sanitized results file under `data/knowledge/evaluation`; it was not edited here. Until that record and team sign-off are updated, the previously recorded official 24-case total remains 5 PASS / 0 FAIL / 19 BLOCKED. Keep `content_release=review_pending`.
 
 ## Owner actions to close the project
 
-- **Ammar:** start the shared session by configuring the already-authorized
-  DeepSeek credentials in the approved runtime; do not expose secrets in chat or
-  logs. Then coordinate Abdullah's HTTP run and the full 24-case matrix, record
-  evidence, finish Planner-to-Results-to-Advisor and desktop/tablet accessibility,
-  and run AM-10 only after evidence, rights, and UI gates close.
-- **Abdullah:** once DeepSeek readiness is confirmed, rerun J01, J12-J14, J18,
-  and J23 over HTTP with real Knowledge traces; then lead the full 24-case run.
-  Record case ID, route, course/language, Knowledge status, counts, HTTP status,
-  and allowlisted response fields. Fix any Agent-owned regressions. Recheck the
-  CourseTree keyboard path or the checkbox-focus test harness issue.
-- **Khaled:** verify the runtime observations and J02/J18 evidence locators in
-  the shared session. No Knowledge environment setup remains from his report.
-  Coordinate the independent K2/K3 inputs and source-rights follow-up; preserve
-  index and selector pins.
-- **Mohammad:** S06/S07 are present after Ammar's takeover. No blocking code task
-  is assigned; design and route review is optional if he is available.
-- **Independent academic reviewer:** provide K2 bilingual judgments and author
-  and freeze the K3 held-out inputs/key before execution. Stay independent of
-  question generation and model evaluation.
+- **Ammar:** review the local evidence and coordinate final sign-off; keep the public release gate closed until K2/K3, source rights, and UI acceptance are documented.
+- **Abdullah:** review the observed Agent/Knowledge traces, repeat the intermittent J12 request once in the agreed shared session, and reproduce the pointer-selection/checkbox-focus case in headed Edge with the UI owner.
+- **Khaled:** validate and record the sanitized J01-J24 dispositions in the Knowledge-owned results file; confirm index/selector pins and Knowledge counters; continue the K2/K3 and source-rights handoff.
+- **Mohammad / UI owner:** ownership is still pending confirmation. Review the headless checkbox-focus failure against the reported Edge interaction results and record the correct owner or remedy.
+- **Independent reviewer and source owners:** provide K2 bilingual judgments, freeze and run K3 with reviewer-authored cases/key, and resolve source-specific display or redistribution rights.
 
-## Integration and safety rules
-
-Core remains the only eligibility authority; Agent and RAG may explain but may
-not set eligibility. Keep tests synthetic, preserve the original index, and do
-not change `content_release` to `approved` until evidence, source, academic, and
-release gates are documented. Team PRs target `integration/Ammar`; any release
-to `main` requires a separate review and Ammar's explicit approval.
+Core alone decides eligibility. Agent and RAG may explain only. Use synthetic student data, preserve the original index, and keep public answers/citations gated until review and release approval. Any `main` promotion needs a separate review and Ammar's explicit approval.
 
 ## Historical branch and PR state (verified 2026-12-04; superseded)
 
