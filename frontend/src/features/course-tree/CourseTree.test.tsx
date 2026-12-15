@@ -186,7 +186,7 @@ it('focuses a course, its direct prerequisites and dependents without moving the
   mount();
   const initialPositions = screen.getAllByTestId(/^flow-node-/).map((node) => [node.getAttribute('data-course-id'), node.getAttribute('data-x'), node.getAttribute('data-y')]);
   fireEvent.click(screen.getByRole('button', { name: '0101102' }));
-  await waitFor(() => expect(flowMock.setCenter).toHaveBeenCalled());
+  expect(flowMock.setCenter).not.toHaveBeenCalled();
   for (const id of ['0101101', '0101102', '0101201', '0101401']) expect(screen.getByTestId(`flow-node-${id}`).getAttribute('data-dimmed')).toBe('false');
   expect(screen.getByTestId('flow-node-0120001').getAttribute('data-dimmed')).toBe('true');
   const focusedEdges = screen.getAllByTestId('flow-edge').filter((edge) => edge.getAttribute('data-edge-class')?.includes('edgeFocused'));
@@ -246,6 +246,9 @@ it('searches the entire catalog and switches to the result course view', () => {
   expect(screen.getByRole('button', { name: /University Courses/ }).getAttribute('aria-pressed')).toBe('true');
   expect((screen.getByLabelText('Search all courses') as HTMLInputElement).value).toBe('');
   expect(screen.getByRole('heading', { name: 'ثقافة رقمية' })).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Search all courses'), { target: { value: '0101102' } });
+  fireEvent.click(screen.getByRole('button', { name: '0101102 Programming' }));
+  expect(flowMock.setCenter).toHaveBeenCalled();
 });
 
 it('uses the existing shared completed and desired actions and their separate exemption state', () => {

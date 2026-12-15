@@ -57,6 +57,7 @@ type TileProps = {
   highlighted: boolean;
   dimmed: boolean;
   hasConditions: boolean;
+  graphNode?: boolean;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
   onKeyboardFocus: (id: string | null) => void;
@@ -64,7 +65,8 @@ type TileProps = {
   onDesired: (id: string) => void;
 };
 
-function CourseTile({ course, locale, selected, completed, desired, exempted, highlighted, dimmed, hasConditions, onSelect, onHover, onKeyboardFocus, onCompleted, onDesired }: TileProps) {
+function CourseTile({ course, locale, selected, completed, desired, exempted, highlighted, dimmed, hasConditions, graphNode, onSelect, onHover, onKeyboardFocus, onCompleted, onDesired }: TileProps) {
+  const selectedOnPointerDown = useRef(false);
   const ar = locale === 'ar';
   const name = courseName(course, locale);
   const nameLocale = courseNameLocale(course, locale);
@@ -84,8 +86,18 @@ function CourseTile({ course, locale, selected, completed, desired, exempted, hi
     desired && styles.tileDesired,
   ].filter(Boolean).join(' ');
 
+  // React Flow can move the node before mouseup, so pointer selection cannot rely on click alone.
   return <div className={classes} dir={ar ? 'rtl' : 'ltr'} data-course-id={course.course_id} data-highlighted={highlighted} data-dimmed={dimmed} onMouseEnter={() => onHover(course.course_id)} onMouseLeave={() => onHover(null)} onFocusCapture={() => onKeyboardFocus(course.course_id)} onBlurCapture={(event) => { if (!(event.relatedTarget instanceof HTMLElement) || !event.currentTarget.contains(event.relatedTarget)) onKeyboardFocus(null); }}>
-    <button type="button" className={`${styles.tileSelect} nodrag nopan`} aria-pressed={selected} onClick={() => onSelect(course.course_id)} aria-label={`${course.course_id} ${name}`}>
+    <button type="button" className={`${styles.tileSelect} nodrag nopan`} aria-pressed={selected}
+      onPointerDown={(event) => {
+        selectedOnPointerDown.current = Boolean(graphNode && event.pointerType === 'mouse' && event.button === 0);
+        if (selectedOnPointerDown.current) onSelect(course.course_id);
+      }}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (!selectedOnPointerDown.current || event.detail === 0) onSelect(course.course_id);
+        selectedOnPointerDown.current = false;
+      }} aria-label={`${course.course_id} ${name}`}>
       <span className={styles.tileId}><bdi dir="ltr">{course.course_id}</bdi></span>
       <span className={styles.tileCategory}>{categoryName(course.category, locale)}</span>
       <strong className={styles.tileName} lang={nameLocale} dir={nameLocale === 'ar' ? 'rtl' : 'ltr'}>{name}</strong>
@@ -142,6 +154,7 @@ export function CourseTreePage() {
   const [resetVersion, setResetVersion] = useState(0);
   const viewAreaRef = useRef<HTMLDivElement | null>(null);
   const graphFlow = useRef<ReactFlowInstance<CourseNode, Edge> | null>(null);
+  const centerSelection = useRef(true);
   const courses = useMemo(() => catalog?.courses ?? [], [catalog]);
   const byId = useMemo(() => new Map(courses.map((course) => [course.course_id, course])), [courses]);
   const partition = useMemo(() => partitionCourses(courses), [courses]);
@@ -191,9 +204,10 @@ export function CourseTreePage() {
     return () => document.removeEventListener('fullscreenchange', syncFullscreen);
   }, []);
 
-  const onSelect = (id: string) => {
+  const onSelect = (id: string, center = true) => {
     const course = byId.get(id);
     if (!course) return;
+    centerSelection.current = center;
     const targetView = courseView(course.category);
     if (targetView) {
       if (targetView !== view) setCategoryFilters([]);
@@ -204,7 +218,7 @@ export function CourseTreePage() {
   };
 
   useEffect(() => {
-    if (view !== 'study' || !selectedId || query.trim()) return;
+    if (!centerSelection.current || view !== 'study' || !selectedId || query.trim()) return;
     const position = positionById.get(selectedId);
     if (position) graphFlow.current?.setCenter(position.x + COURSE_NODE_WIDTH / 2, position.y + COURSE_NODE_HEIGHT / 2, { zoom: 0.95, duration: 180 });
   }, [view, selectedId, query, positionById]);
@@ -281,7 +295,7 @@ export function CourseTreePage() {
     id,
     type: 'course',
     position,
-    data: tileProps(byId.get(id) as CatalogCourse),
+    data: { ...tileProps(byId.get(id) as CatalogCourse), graphNode: true, onSelect: (courseId) => onSelect(courseId, false) },
     sourcePosition: ar ? Position.Left : Position.Right,
     targetPosition: ar ? Position.Right : Position.Left,
   }));
@@ -436,7 +450,7 @@ export function CourseTreePage() {
             edges={studyEdges}
             nodeTypes={nodeTypes}
             onInit={(instance) => { graphFlow.current = instance; }}
-            onNodeClick={(_, node) => onSelect(node.id)}
+            onNodeClick={(_, node) => onSelect(node.id, false)}
             fitView
             fitViewOptions={{ padding: 0.02, maxZoom: 1 }}
             minZoom={0.5}
