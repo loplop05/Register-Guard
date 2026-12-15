@@ -287,3 +287,20 @@
   `33946ab`; the local Integration branch was fast-forwarded to merge commit
   `25588da`. No push or PR was made. AM-35 accessibility/zoom, AM-58 citation,
   and AM-60 acceptance evidence/release gates remain separate and open.
+
+## 2026-12-15 — AM-68 — Review PR #34 and verify CourseTree in Edge
+
+- Refreshed origin and GitHub. PR #34 is open against `integration/Ammar`, head
+  `f95e8d6`, 1 ahead / 2 behind, with no Actions runs, reviews, or review
+  threads. The three-file diff is limited to Abdullah's CourseTree component,
+  its tests, and browser runner; no overlap with merged PR #33.
+- Exact PR frontend suite: 84 passed; typecheck, lint, production build, and
+  `git diff --check` passed. Microsoft Edge manual checks on the isolated PR
+  preview passed for English and Arabic: selected 0101221 and 0114150, toggled
+  and restored desired selection, and opened the details route for 0114150.
+- PR base is behind current Integration, so the fix has not been verified on
+  the shared build and the review recommendation is **DO NOT MERGE YET** until
+  Abdullah updates his branch and the exact-head checks are refreshed. The
+  shared 24-case DeepSeek/HTTP acceptance was not run; its latest recorded
+  status remains 5 PASS / 0 FAIL / 19 BLOCKED. No source edits, merge, commit,
+  push, or feature-branch update were performed.
