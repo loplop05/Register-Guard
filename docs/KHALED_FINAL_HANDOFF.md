@@ -25,6 +25,8 @@ handoff. The Core remains the only authority for eligibility decisions.
 
 ### K-1 — Source authorization
 
+Confirmed for project use under AM-69 on 2026-12-15. The [source authorization register](../data/knowledge/review/rg08_source_integrity_summary.json) records Ammar's confirmation from the AI department and its head. Public redistribution and student-facing academic publication remain gated.
+
 - Record which supplied/project-adapted sources may be used internally.
 - Record redistribution and student-facing limitations for each source group.
 - Keep unauthorized originals, private records, and generated model artifacts
@@ -68,7 +70,7 @@ handoff. The Core remains the only authority for eligibility decisions.
 Khaled's work is complete for the next team stage only when all four items
 above have evidence in the handoff and Ammar verifies:
 
-- [ ] source authorization and redistribution limits are recorded;
+- [x] project-use authorization and redistribution limits are recorded;
 - [ ] independent human evidence review is complete and unresolved cases are
       listed;
 - [ ] blind/held-out benchmark results are complete and reproducible;
@@ -117,5 +119,7 @@ benchmark result, known limitations, and any remaining blocker. Ammar will
 review the evidence and update the integration/release decision.
 
 ## Final owner update
+
+2026-12-15: PR #33 is merged and the AM60 selector is active internally. The [current Knowledge handoff](../data/knowledge/RG08_API_HANDOFF.md#2026-12-15--am-69-k1k4-evidence-gates) records current fingerprints, runtime verification and regression results. The [existing reviewer workflow](RG08_EVIDENCE_REVIEW.md#k-2-independent-evidence-review) is ready for independent K-2 judgments and the K-3 frozen cases and key. Configured J02, J18 and J23 HTTP acceptance, applicable public source and display rights, and the separate release decision remain open.
 
 2026-12-03 owner return: [final delivery](RG08_FINAL_DELIVERY.md) records K1–K4 evidence, tests, remaining blockers and deviations. Acceptance checklist above remains for Ammar to verify; independent human review deferred and no release approval. Live adapter 7/8 expected, 8/8 safe; full graph not run.

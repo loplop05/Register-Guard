@@ -1,6 +1,6 @@
 {
   "schema_version": "am51_rg08_source_review_v1",
-  "scope": "internal technical source audit; no academic/source-use/release approval",
+  "scope": "internal technical source audit with recorded project-use authorization; academic and public release gates apply",
   "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
   "index_course_count": 61,
   "index_chunk_count": 486,
@@ -29,6 +29,23 @@
     "unverified_or_missing": 29
   },
   "source_authorization": "unverified_for_public_release",
+  "project_use_authorization": {
+    "status": "confirmed",
+    "authority": "AI department and department head",
+    "confirmation_date": "2026-12-15",
+    "confirmed_by": "Ammar",
+    "record": "AM-69 in AMMAR_CODEX_ROADMAP.md",
+    "record_commit": "e4e3c58937b9ddb428b4607e1cf1de888b67f163",
+    "materials": [
+      "course materials",
+      "course identifiers",
+      "related information"
+    ],
+    "usage_scope": "within RegisterGuard project scope, subject to existing source integrity exclusions",
+    "public_redistribution": "not_approved",
+    "external_cloud_transfer": "not_approved",
+    "student_facing_academic_publication": "not_approved"
+  },
   "academic_release_approval": "none_claimed",
   "candidate_chunks": 486,
   "chunk_source_class_counts": {
@@ -77,6 +94,7 @@
       "chunk_count": 6,
       "verified_chunk_count": 6,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -91,6 +109,7 @@
       "chunk_count": 6,
       "verified_chunk_count": 6,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
       "english_title_review": "pending",
@@ -105,6 +124,7 @@
       "chunk_count": 12,
       "verified_chunk_count": 12,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -119,6 +139,7 @@
       "chunk_count": 14,
       "verified_chunk_count": 14,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -137,6 +158,7 @@
         "metadata_root_pdf_hash_mismatch",
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -154,6 +176,7 @@
         "metadata_active_pdf_hash_mismatch",
         "metadata_root_pdf_hash_mismatch"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
       "english_title_review": "pending",
@@ -173,6 +196,7 @@
         "recorded_original_course_mismatch",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -190,6 +214,7 @@
         "metadata_active_pdf_hash_mismatch",
         "metadata_root_pdf_hash_mismatch"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
       "english_title_review": "pending",
@@ -209,6 +234,7 @@
         "recorded_original_course_mismatch",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -223,6 +249,7 @@
       "chunk_count": 7,
       "verified_chunk_count": 7,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -237,6 +264,7 @@
       "chunk_count": 9,
       "verified_chunk_count": 9,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -254,6 +282,7 @@
         "metadata_active_pdf_hash_mismatch",
         "metadata_root_pdf_hash_mismatch"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -274,6 +303,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -291,6 +321,7 @@
         "metadata_active_pdf_hash_mismatch",
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -308,6 +339,7 @@
         "metadata_active_pdf_hash_mismatch",
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
       "english_title_review": "pending",
@@ -324,6 +356,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -340,6 +373,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -356,6 +390,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -374,6 +409,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -390,6 +426,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -407,6 +444,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "source_english_title_unverified",
       "english_title_review": "pending",
@@ -423,6 +461,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -439,6 +478,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -455,6 +495,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -473,6 +514,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -491,6 +533,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -509,6 +552,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -525,6 +569,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -543,6 +588,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -561,6 +607,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
       "english_title_review": "pending",
@@ -579,6 +626,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
       "english_title_review": "pending",
@@ -597,6 +645,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
       "english_title_review": "pending",
@@ -615,6 +664,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -633,6 +683,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
       "english_title_review": "pending",
@@ -651,6 +702,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -669,6 +721,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -687,6 +740,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -705,6 +759,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -719,6 +774,7 @@
       "chunk_count": 0,
       "verified_chunk_count": 0,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
       "english_title_review": "pending",
@@ -733,6 +789,7 @@
       "chunk_count": 0,
       "verified_chunk_count": 0,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_descriptor",
       "english_title_review": "pending",
@@ -747,6 +804,7 @@
       "chunk_count": 0,
       "verified_chunk_count": 0,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -761,6 +819,7 @@
       "chunk_count": 0,
       "verified_chunk_count": 0,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -775,6 +834,7 @@
       "chunk_count": 0,
       "verified_chunk_count": 0,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -789,6 +849,7 @@
       "chunk_count": 7,
       "verified_chunk_count": 7,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -803,6 +864,7 @@
       "chunk_count": 12,
       "verified_chunk_count": 12,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -821,6 +883,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -839,6 +902,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -853,6 +917,7 @@
       "chunk_count": 9,
       "verified_chunk_count": 9,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_reviewed_label",
       "english_title_review": "pending",
@@ -871,6 +936,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -888,6 +954,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -904,6 +971,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -918,6 +986,7 @@
       "chunk_count": 8,
       "verified_chunk_count": 8,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -936,6 +1005,7 @@
         "metadata_section_not_allowed",
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -952,6 +1022,7 @@
       "blockers": [
         "source_course_identity_unverified"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -968,6 +1039,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -984,6 +1056,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -998,6 +1071,7 @@
       "chunk_count": 10,
       "verified_chunk_count": 10,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -1014,6 +1088,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -1028,6 +1103,7 @@
       "chunk_count": 9,
       "verified_chunk_count": 9,
       "blockers": [],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -1044,6 +1120,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",
@@ -1060,6 +1137,7 @@
       "blockers": [
         "metadata_section_not_allowed"
       ],
+      "project_use_authorization": "confirmed_am69",
       "source_authorization": "unverified",
       "english_title_classification": "project_translation",
       "english_title_review": "pending",

@@ -32,7 +32,7 @@ The gateway reads an exact seven-digit course ID from S04 navigation state and f
 | Selector | `src/knowledge/rg08_retrieval_first_probe.py` |
 | Selector expected and verified SHA-256 | `f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6` |
 | Compatible setup | Python 3.11, project/RG08 requirements, documented sentence-transformers range `>=3,<6`, Ollama `qwen3:4b`, E5 `intfloat/multilingual-e5-small` |
-| Transfer | Source-sharing authorization has not been established. Artifact retained in owner environment. Use an authorized single-machine joint run with the credential owner entering their existing configuration locally, or obtain source-owner permission for a controlled transfer first. |
+| Transfer | AM-69 confirms project use. Transfer and redistribution require scope-specific authorization. The artifact stays in the owner environment. Use an authorized single-machine joint run with the credential owner entering their existing configuration locally, or obtain source-owner permission for a controlled transfer first. |
 
 ## Abdullah's PowerShell setup
 
@@ -283,7 +283,7 @@ The production path remains on the active selector. All 23 API request bodies fo
 
 The current active joint totals are **5 PASS, 1 FAIL, 18 BLOCKED, 0 NOT RUN**. The experimental candidate is offline, so the 24 integrated scenarios were **NOT RUN** with the experiment. Its separate 25-run development outcome is 23 pass / 2 fail; the same active selector comparison is 20 pass / 5 fail. There is no authorized configured joint result on this machine. Each of the 24 rows, its owner, actual subchecks and historical counts remain in the results JSON.
 
-**Owner decision.** Khaled has an inactive experimental implementation and reproducible evidence for J02. Abdullah should verify the configured Agent calls, conversation isolation and the canvas click path. Ammar should confirm the exact combined tree, coordinate the authorized credential and browser session, and decide whether to authorize a draft PR for the candidate. Keep the original selector active until a separately approved benchmark and independent review cover the exact candidate. The shared session should use the already authorized index on the chosen machine. Verify pins, model process and readiness before the HTTP run and correlate each required Knowledge call with its public reply. Keep the current academic release state and composer gate.
+**Historical owner decision before adoption.** At this stage Khaled had an inactive experiment and reproducible J02 evidence. PR #33 later merged the adopted selector. Abdullah should verify the configured Agent calls, conversation isolation and the canvas click path. Ammar should confirm the exact combined tree, coordinate the authorized credential and browser session, and decide whether to authorize a draft PR for the candidate. Keep the original selector active until a separately approved benchmark and independent review cover the exact candidate. The shared session should use the already authorized index on the chosen machine. Verify pins, model process and readiness before the HTTP run and correlate each required Knowledge call with its public reply. Keep the current academic release state and composer gate.
 
 ## AM-60 selector adoption
 
