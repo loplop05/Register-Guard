@@ -326,3 +326,17 @@
 - Exact-head checks: frontend tests 84/84 PASS; lint, typecheck, production build, and `git diff --check` PASS. Build emitted the existing 750.27 kB chunk-size advisory.
 - Manual Edge Completed/Desired clicks passed in English and Arabic; temporary state was cleared. Both Edge and Chrome browser automation stopped at checkbox focus before interaction, pan, or zoom automation. Keyboard automation remains unverified.
 - No Python, live Agent/DeepSeek, or 24-case shared run was performed. Latest shared acceptance remains 5 PASS / 0 FAIL / 19 BLOCKED; `content_release` remains `review_pending`. No `main` release was made.
+
+## 2026-12-16 - AM-71 - Merge Khaled PR #35 into Integration
+
+- Refreshed GitHub and reviewed PR #35's exact eight-file diff at `0040200e664d693f659866ffc3e5de1cb155a6b3`. Changes are documentation and the review register only; no runtime code, contract, or dependency changed. GitHub had no CI runs, reviews, or review threads.
+- GitHub merged PR #35 at `ed306dacf3223f9726a254c47fe1b6467a37dd37`; local `integration/Ammar` fast-forwarded to the matching `origin/integration/Ammar`. PR is closed/merged; `origin/main` remains `209a86f`.
+- Verified project-use authorization in all 61 source-register entries, preserved unapproved public/source and academic release fields, and confirmed the rest of the technical register is unchanged. Provisioned index and active selector hashes match their documented values.
+- Re-ran 55 focused RG08 tests and full Python regression: 654 passed, 0 skipped. `git diff --check` passed. PR author reports 85 focused tests/link checks; I did not independently reproduce those exact 85/link checks. No frontend checks were needed for this documentation-only diff.
+- Khaled's K-2 judgment and K-3 held-out procedure is ready, but independent judgments and frozen reviewer inputs are pending. The shared HTTP/DeepSeek acceptance remains 5 PASS / 0 FAIL / 19 BLOCKED; `content_release` remains `review_pending`.
+
+## 2026-12-16 - AM-72 - Record Abdullah's initial nine-case live acceptance
+
+- Verified Abdullah's PR #32 comment, posted at 2026-12-16 00:00:40 Asia/Amman. Initial subset result: 3 PASS (J05/J06/J11), 0 FAIL, 6 BLOCKED (J01/J12/J13/J14/J18/J23).
+- FastAPI returned expected safe response kinds/public fields. J12 used a separate conversation; J13/J14 reused the expected conversation; J14 did not restore omitted context. Positive content turns made no KnowledgeAPI call because the tested environment lacked `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`. Independent DeepSeek connectivity passed; J23 remains unverified end to end.
+- The full 24-case result remains 5 PASS / 0 FAIL / 19 BLOCKED. No code or test was run/changed for this documentation update. Keep `content_release: review_pending`; next run the blocked cases and full 24 scenarios in the authorized shared environment.

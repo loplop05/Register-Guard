@@ -6,19 +6,21 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked: 2026-12-15 (Asia/Amman)
+- Checked: 2026-12-16 (Asia/Amman)
 - AM-51/AM-52/AM-54/AM-55 implementations: English-name provenance, Advisor API contracts, Khaled's final Knowledge acceptance handoff, and Ammar's fail-closed Gateway receiver are on `integration/Ammar`
 - `origin/main`: `209a86f`; integration is not a release to `main`
 - PR #25: its 24-file head `1df6d2f` is integrated into `integration/Ammar`; shared catalog/API tests were reconciled on the target branch
 - PR #26: merged into integration at `9cd6991`
 - PR #29: reviewed and merged into integration at `4e5c810`; its only changed file was Abdullah's Agent handoff
 - PR #30: reviewed and merged into integration at `e6674c3`; nine Knowledge, evidence-validation, test, and handoff files, with no Core, Agent, frontend, or dependency changes
-- Integration verification after PR #30: Python 613 passed, 0 skipped; compileall and Git whitespace checks passed. Frontend 69, typecheck, lint, build, and dependency checks were reported by Khaled and not rerun because their files were unchanged.
-- AM-55 frontend: Advisor remains disabled unless the readiness API reports `configured` and `content_release: approved`; the current backend reports `review_pending`. PR #31 adds Abdullah's S04 caller. Its head is `bd782bdca6cda565e459f60d961d87a34b6f8897`; the current integration base is `a573a53`. The PR is Draft, 2 commits ahead / 1 behind, and unmerged.
-- PR #31 exact-head review: only the three CourseTree files changed; focused CourseTree tests passed (23/23), TypeScript typecheck and `git diff --check` passed. GitHub currently reports non-mergeable; local `git merge-tree` found no file conflict. There are no reviews or status checks. Abdullah must sync his branch; the bilingual 24 scenarios and UI-owner confirmation are also pending, so do not merge yet.
+- Integration verification: Python 654 passed, 0 skipped on the AM60 integration baseline; the current local post-PR #35 run also passed 654/654. PR #35 is documentation-only and GitHub has no CI run for its head.
+- AM-55 frontend: Advisor remains disabled unless the readiness API reports `configured` and `content_release: approved`; the current backend reports `review_pending`. PR #31's S04 caller is merged at `a1f24b5`.
+- PR #34: merged at `b0b2bae`. Khaled's later Edge report records 160/160 bilingual Completed/Desired clicks, pan/zoom, selection/details, S09/Advisor navigation, zero Advisor POSTs, and 23/23 focused CourseTree tests. The earlier Edge/Chrome automation runner still has a checkbox-focus limitation; manual keyboard verification remains open.
+- PR #35: merged at `ed306da`; its eight changed files are documentation and the source-review register, with no runtime code or dependencies. Exact index and selector hashes and 61 project-use attestations were verified; public/source rights and academic approval remain separate gates.
+- Initial nine-case live report on PR #32: 3 PASS (J05/J06/J11), 0 FAIL, 6 BLOCKED (J01/J12/J13/J14/J18/J23). Abdullah reports the test environment lacked `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`; separate DeepSeek connectivity succeeded. Repeat the blocked cases in the authorized shared runtime and correlate J23 end to end. The full 24-case baseline remains 5 PASS / 0 FAIL / 19 BLOCKED.
 - AM-56 S08 frontend: the Gateway now forwards the optional `approved_sources` field and S08 renders it only after strict approval/schema validation; selected-course citations must match the course context. The API runtime currently returns only `conversation_id`, `kind`, and `text`, so no citation bundle is populated.
 - AM-56 integration checks: Python 613, frontend 78, lint, typecheck, build, compileall, and `git diff --check` passed. The live Arabic and English API smoke returned `200/review` with no citations while release remains `review_pending`. Build keeps the existing >500 kB chunk warning.
-- API citation projection remains blocked: the public response schema is ready for a strict optional bundle, but the runtime has no trusted approved-bundle provider. Do not accept approval flags or source records from Agent/model state. Ammar confirmed department authorization for project-scope use of course materials, IDs, and related information on 2026-12-15. Khaled's authoritative source-ID mapping/display records, independent academic review, and release approval remain prerequisites.
+- API citation projection remains blocked: the public response schema is ready for a strict optional bundle, but the runtime has no trusted approved-bundle provider. Do not accept approval flags or source records from Agent/model state. Ammar confirmed project-scope authorization on 2026-12-15; PR #35 records it across the 61-course source register. Applicable source/display rights, independent academic review, and release approval remain prerequisites.
 - PR #25 had no GitHub Actions runs or commit status checks at its head; the integration suite was run after conflict resolution
 
 PR #25 initially conflicted with the shared `src/contracts.py`,
@@ -127,15 +129,16 @@ Use [`KHALED_FINAL_HANDOFF.md`](KHALED_FINAL_HANDOFF.md) as the owner checklist.
 
 - [X] Ammar confirmed department authorization for project-scope use of course
   materials, identifiers, and related information on 2026-12-15.
-- [ ] Khaled records the confirmation and its project-scope authorization in
-  K-1, including any documented source-group constraints.
+- [X] K-1 project-scope confirmation and source-group constraints are recorded
+  in PR #35 and the 61-course source authorization register.
 - [ ] Independent human evidence review covers representative successes,
   failures, B133, Arabic extraction, limited profiles, shared sources, and
   unsupported/mixed requests.
 - [ ] A blind or held-out benchmark is complete and reports citation/locator
   correctness, unsupported answers, Arabic/English results, and failures.
-- [ ] Exact evaluated index/selector hashes, environment, test counts,
-  limitations, and handoff are reproducible.
+- [X] K-4 handoff records the evaluated index/selector hashes, environment,
+  test counts, limitations, and reproducibility procedure; the hashes match the
+  provisioned index and active selector. K-2/K-3 review execution remains open.
 - [X] Focused RG08 tests, full synthetic regression, compilation, and diff
   checks pass on the synchronized baseline.
 - [X] Direct live KnowledgeAPI and Agent-adapter smoke passes for reviewed,

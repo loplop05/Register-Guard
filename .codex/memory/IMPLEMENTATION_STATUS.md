@@ -1,18 +1,20 @@
 # Implementation status
 
-Updated: 2026-12-15 (Asia/Amman)
+Updated: 2026-12-16 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `integration/Ammar` and `origin/integration/Ammar` are synced at merge commit `b0b2bae` after PR #34. The product merge is complete; this task's roadmap/status/session-log documentation updates are local and uncommitted. `origin/main` remains `209a86f`; Integration work is not a release to main. AM-55 release gating and AM-56 approved-source rendering remain in integration. Student release remains blocked by `review_pending` and acceptance/release checks.
+- Active checkout: `integration/Ammar` and `origin/integration/Ammar` are synced at merge commit `ed306da` after PR #35. This task's roadmap/status/session-log/integration-checklist updates are local and uncommitted. `origin/main` remains `209a86f`; Integration work is not a release to main. AM-55 release gating and AM-56 approved-source rendering remain in integration. Student release remains blocked by `review_pending` and acceptance/release checks.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`. Ammar confirms the department authorized use of course materials, identifiers, and related information within the project scope; independent evidence review and release approval remain pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.
 - PR #29 is merged into `integration/Ammar` at `4e5c810`.
 - PR #30 is merged into `integration/Ammar` at `e6674c3`. It adds the private held-out reviewer workflow, stricter evidence page/quote checks, LF/CRLF metadata fingerprint compatibility, and the final Knowledge acceptance handoff. GitHub reports no CI runs or status checks for its head.
 - AM-55 keeps the Advisor disabled unless readiness is `configured` and `content_release: approved`; the current runtime reports `review_pending`.
-- PR #31 was merged into `integration/Ammar` at `a1f24b5`. Abdullah PR #34 was merged at `b0b2bae` from exact head `0391ef0`; its three-file CourseTree fix is in the shared app. Manual Edge clicks for Completed/Desired passed in English and Arabic, with selections cleared afterward. Exact-head frontend tests passed 84/84; lint, typecheck, build, and diff check passed. Edge and Chrome automation both stopped before interaction checks because the runner could not focus `input[type=checkbox]`; keyboard automation and automated pan/zoom remain unverified.
+- PR #31 was merged into `integration/Ammar` at `a1f24b5`. Abdullah PR #34 was merged at `b0b2bae` from exact head `0391ef0`. Khaled's later PR comment reports 160/160 Completed/Desired clicks on Edge in Arabic/English, pan/zoom, selection/details, S09/Advisor navigation, 23/23 focused CourseTree tests, and zero Advisor POSTs. Edge/Chrome browser automation earlier stopped before interaction because the runner could not focus `input[type=checkbox]`; manual keyboard verification remains unconfirmed.
+- Khaled PR #35 merged at `ed306da` from head `0040200`; it changes eight documentation/review-register files, not runtime code. The 61-course register records project-use authorization while public/source-specific authorization and academic release remain unapproved. We verified the source register's prior technical fields are unchanged, and the index/active-selector hashes match. GitHub had no CI run, reviews, or review threads.
 - PR #33 merged into `integration/Ammar` at `0f59cfa`; its AM60 record reports 5 PASS, 0 FAIL, and 19 BLOCKED on the 24-case shared acceptance. The merge does not close those blocked cases or the release gates.
+- Abdullah's initial nine-case live report is recorded on PR #32: J05/J06/J11 passed HTTP; 6 cases (J01/J12/J13/J14/J18/J23) were BLOCKED, with 0 FAIL. FastAPI returned expected safe response kinds/public fields; J12 isolated its conversation, J13/J14 reused the expected conversation, and J14 did not restore omitted context. Positive content turns made no KnowledgeAPI call because that test environment lacked `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`. A separate DeepSeek connectivity check passed; J23 remains unverified end to end. This is separate from the unchanged 24-case result of 5 PASS / 0 FAIL / 19 BLOCKED.
 - AM-56 connects the Gateway's optional `approved_sources` field to S08. The frontend validates the exact approval flags/citation schema and requires citations to match the selected S04 course. The backend runtime does not populate `approved_sources`, so the UI currently shows no citations and student messaging stays disabled.
 - AM-09 and AM-10 remain open. S06/S07 are implemented in integration; final joint journey, accessibility, source acceptance, and release gates remain.
 
@@ -89,11 +91,12 @@ Updated: 2026-12-15 (Asia/Amman)
 - AM-63's source files did not overlap the seven commits on `origin/integration/Ammar`; its roadmap update was reconciled with the latest AM-59 through AM-62 records. The older navigation QA script has one stale CourseTree selector failure; current-DOM synthetic journey and public-page smoke checks passed.
 - FE-AM-02 design handoff is recorded complete in `docs/frontend/06_FE_AM_02_DESIGN_HANDOFF.md`; integrated accessibility acceptance remains open under FE-AM-09.
 - No university SIS/student-record connection exists; the live local data source is the repository's project-reviewed pilot catalog.
-- Khaled: record Ammar's project-scope permission in K-1 and complete
-  independent human evidence review, the blind benchmark, and RG08 release
-  approval.
-- Abdullah approved the AM-45 edit for one explicit Arabic syllabus form. It now reaches Matcher and KnowledgeAPI; he should review that diff and broader Arabic phrasings. English DeepSeek → Agent → KnowledgeAPI returned the fixed blocked response safely.
-- Khaled: complete K-1 through K-4 in `docs/KHALED_FINAL_HANDOFF.md`.
+- Khaled: K-1 authorization and K-4 documentation are recorded in merged PR #35.
+  Complete independent K-2 judgments and author/freeze/execute the K-3 held-out
+  evaluation with the independent reviewer; applicable source/display rights
+  and the separate release decision remain open. Coordinate the authorized
+  pinned-index/model environment with Ammar for the blocked live cases.
+- Abdullah: rerun the six initially blocked live cases after the shared Knowledge environment is available; correlate J23 across the full HTTP/Agent/Knowledge/public-response path. Then coordinate the 24-case acceptance with Ammar and Khaled.
 - AM-10: final release audit to `main` is not ready.
 
 ## Team screen progress (2026-12-12)

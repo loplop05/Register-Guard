@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-15 (Asia/Amman)
+Updated: 2026-12-16 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -40,6 +40,16 @@ Updated: 2026-12-15 (Asia/Amman)
   evidence fields were returned. Readiness was configured and the pinned index
   verified, but `content_release` remained `review_pending`. This does not
   replace the joint DeepSeek → LangGraph → KnowledgeAPI/S08 scenario run.
+- Abdullah's initial nine-case live run, reported on PR #32 on 2026-12-16,
+  passed J05/J06/J11 over HTTP and blocked J01/J12/J13/J14/J18/J23, with no
+  failures. In that test environment `RG08_INDEX`, `qwen3:4b`, and
+  `sentence-transformers` were unavailable, so Knowledge calls did not occur
+  for the positive content turns. FastAPI returned the expected safe response
+  kinds/public fields; J12 used a separate conversation, J13/J14 reused the
+  expected conversation, and J14 did not restore omitted context. An
+  independent DeepSeek connectivity check passed, but J23 was not verified end
+  to end. Rerun these cases on the authorized shared Knowledge environment; the
+  full 24-case result remains 5 PASS / 0 FAIL / 19 BLOCKED.
 
 ## KI-006 — Catalog provenance display and source acceptance gates remain open
 
