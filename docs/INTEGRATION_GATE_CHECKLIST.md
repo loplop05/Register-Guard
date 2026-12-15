@@ -6,8 +6,8 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
-- Checked 2026-12-16 (Asia/Amman): PR #36 was reviewed and merged into Integration as `f3df7dc`; PR #37 was reviewed separately and merged as `8fc2c8c`. The local `feat/ammar-release-closeout` contains these Integration changes plus the AM-77 test and UI closeout. `origin/main` remains `209a86f`.
-- AM-51/AM-52/AM-54/AM-55 and PRs #34-#37 are integrated on `integration/Ammar`. The local branch changes one narrow CourseTree mobile style and adds test-only scripts and sanitized reports.
+- Checked 2026-12-16 (Asia/Amman): PR #36 was reviewed and merged into Integration as `f3df7dc`; PR #37 was reviewed separately and merged as `8fc2c8c`; PR #38 carried the AM-76/AM-77 closeout and merged as `c3c78e7`. `origin/main` remains `209a86f`.
+- AM-51/AM-52/AM-54/AM-55 and PRs #34-#38 are integrated on `integration/Ammar`. The closeout adds one narrow CourseTree mobile style plus test-only scripts and sanitized reports.
 - Integration is not a release to `main`.
 - Configured loopback readiness reported `deepseek=configured`, `knowledge=verified`, and `content_release=review_pending`; Catalog returned 61 courses.
 - PR #37 recorded AM-76 in Khaled's results file while keeping the official 5 PASS / 0 FAIL / 19 BLOCKED result until adoption. AM-77 reran a configured, sanitized trace and local browser journey; see below.

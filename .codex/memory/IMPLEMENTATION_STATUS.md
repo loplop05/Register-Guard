@@ -4,7 +4,7 @@ Updated: 2026-12-16 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `feat/ammar-release-closeout` tracks its remote branch. `origin/integration/Ammar` is `8fc2c8c`, `origin/main` is `209a86f`, and PR #38 targets Integration with the AM-76/AM-77 closeout. Integration is not a release to main.
+- Active checkout: `docs/ammar-pr38-merge-record` records the Integration merge. `origin/integration/Ammar` includes PR #38 at `c3c78e7`; `origin/main` remains `209a86f`. Integration is not a release to main.
 - `origin/main` remains `209a86f`; integration work is not a release to main.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`. Ammar confirms the department authorized use of course materials, identifiers, and related information within the project scope; independent evidence review and release approval remain pending. GitHub had no Actions runs or status checks on that PR head.
 - PR #26 is merged into `integration/Ammar` at `9cd6991`.

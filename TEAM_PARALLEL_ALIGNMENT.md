@@ -1,10 +1,10 @@
 # RegisterGuard team alignment
 
 **Last verified:** 2026-12-16 (AM-77 technical closeout)
-**Working branch:** `feat/ammar-release-closeout`, PR #38 into Integration
-**Remote Integration:** `origin/integration/Ammar` at `8fc2c8c`
+**Working branch:** `docs/ammar-pr38-merge-record`, final merge record
+**Remote Integration:** `origin/integration/Ammar` includes PR #38 merge `c3c78e7`
 **Release branch:** `origin/main` at `209a86f` (not promoted)
-**Open pull requests:** #38 in `loplop05/Register-Guard`
+**Open pull requests:** none immediately after PR #38 merged
 
 Older checkpoints below are history. Use this snapshot for current coordination.
 
@@ -12,7 +12,7 @@ Older checkpoints below are history. Use this snapshot for current coordination.
 
 | Work | Verified state |
 | --- | --- |
-| Integration | `origin/integration/Ammar` is `8fc2c8c`. PR #38 adds Ammar's AM-76 documentation, AM-77 test-only closeout, and one narrow mobile style fix. |
+| Integration | PR #38 is merged as `c3c78e7`, adding Ammar's AM-76 documentation, AM-77 test-only closeout, and one narrow mobile style fix. |
 | `main` | `origin/main` remains `209a86f`; no release promotion has occurred. |
 | PR #32 | Abdullah's Agent remediation is merged at `c18d373`; Khaled's Knowledge report is in [the PR comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890). |
 | PR #33 | J02 selector remediation merged at `0f59cfa`; production KnowledgeAPI uses the reviewed selector and preserves the original index. |
@@ -20,7 +20,7 @@ Older checkpoints below are history. Use this snapshot for current coordination.
 | PR #35 | K1-K4 documentation and source-register update merged at `ed306da`; no runtime code changed in that PR. |
 | PR #36 | CourseTree checkbox focus fix merged at `f3df7dc`; exact-head Chrome/Edge browser probe passed. |
 | PR #37 | AM-76 result reconciliation merged at `8fc2c8c`; official 5 PASS / 0 FAIL / 19 BLOCKED retained until adoption. |
-| PR #38 | AM-76/AM-77 closeout into Integration is open; no `main` release is proposed. |
+| PR #38 | AM-76/AM-77 closeout merged as `c3c78e7`; no `main` release is proposed. |
 
 ## AM-77 technical closeout
 
