@@ -318,3 +318,11 @@
 - `git diff --check` passed. Tests were not run for documentation-only edits.
   No product code or teammate branch was changed; no merge, commit, or push was
   made.
+
+## 2026-12-15 - AM-70 - Merge Abdullah PR #34 into Integration
+
+- Ammar explicitly authorized the direct merge. Refreshed the PR and reviewed its exact three-file CourseTree diff at head `0391ef079c2424f177188811c7031c7cfd679c5f`.
+- GitHub merged PR #34 as `b0b2bae5ba7f6d5b698bac321467d965beee3349`; local `integration/Ammar` fast-forwarded to the same `origin/integration/Ammar` commit. Working tree was clean immediately after sync.
+- Exact-head checks: frontend tests 84/84 PASS; lint, typecheck, production build, and `git diff --check` PASS. Build emitted the existing 750.27 kB chunk-size advisory.
+- Manual Edge Completed/Desired clicks passed in English and Arabic; temporary state was cleared. Both Edge and Chrome browser automation stopped at checkbox focus before interaction, pan, or zoom automation. Keyboard automation remains unverified.
+- No Python, live Agent/DeepSeek, or 24-case shared run was performed. Latest shared acceptance remains 5 PASS / 0 FAIL / 19 BLOCKED; `content_release` remains `review_pending`. No `main` release was made.
