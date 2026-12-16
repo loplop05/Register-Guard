@@ -14,7 +14,7 @@
 .progress li > span:first-child { display: grid; flex: none; place-items: center; inline-size: 26px; block-size: 26px; margin-block-start: -1px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); font-size: 12px; font-variant-numeric: tabular-nums; transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease; }
 .progress .active { border-color: var(--forest-700); color: var(--forest-900); }
 .progress [aria-current='step'] { font-weight: 700; }
-.progress [aria-current='step'] > span:first-child { border-color: var(--forest-700); background: var(--forest-700); color: var(--surface); }
+.progress [aria-current='step'] > span:first-child { border-color: var(--forest-700); background: var(--brand-fill); color: var(--on-brand); }
 
 .lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); gap: clamp(24px, 5vw, 64px); align-items: center; min-block-size: 360px; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .lessonCopy { min-inline-size: 0; }
@@ -33,7 +33,7 @@
 .actions button { min-block-size: 44px; }
 .actions button:disabled { cursor: not-allowed; opacity: .55; }
 .completion { display: flex; align-items: flex-start; gap: 12px; margin-block: 16px; }
-.completion > span { display: grid; flex: none; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--forest-700); color: var(--surface); }
+.completion > span { display: grid; flex: none; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--brand-fill); color: var(--on-brand); }
 .completion svg { inline-size: 18px; block-size: 18px; }
 .completion p { margin: 3px 0 0; font-size: 14px; }
 
@@ -47,7 +47,7 @@
 .practiceList button[aria-pressed='true'] { border-color: var(--forest-700); background: var(--forest-100); }
 .practiceList button:focus-visible, .featureLink:focus-visible, .help:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .practiceMark { display: grid; flex: none; place-items: center; inline-size: 21px; block-size: 21px; border: 1px solid var(--forest-700); border-radius: 50%; background: var(--surface); color: var(--forest-700); }
-.practiceMark > span { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--forest-700); }
+.practiceMark > span { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--brand-fill); }
 .practiceMark svg { inline-size: 15px; block-size: 15px; }
 .feedback { min-block-size: 22px; margin: 10px 0 0!important; color: var(--forest-700)!important; font-size: 12px; line-height: 1.5; }
 .help { margin-block-start: 14px; }
