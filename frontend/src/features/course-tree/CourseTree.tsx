@@ -152,6 +152,8 @@ function CourseTile({ course, locale, selected, completed, desired, exempted, hi
 type CourseNodeData = TileProps;
 type CourseNode = Node<CourseNodeData, 'course'>;
 
+const handleSize = 7; // Matches the handle dimensions in CourseTree.module.css.
+
 function CourseGraphNode({ data }: NodeProps<CourseNode>) {
   const sourceSide = data.locale === 'ar' ? Position.Left : Position.Right;
   const targetSide = data.locale === 'ar' ? Position.Right : Position.Left;
@@ -181,7 +183,7 @@ export function CourseTreePage() {
   const [undoMessage, setUndoMessage] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [resetVersion, setResetVersion] = useState(0);
-  const viewAreaRef = useRef<HTMLDivElement | null>(null);
+  const viewAreaRef = useRef<HTMLElement | null>(null);
   const graphFlow = useRef<ReactFlowInstance<CourseNode, Edge> | null>(null);
   const paneAction = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const centerSelection = useRef(true);
@@ -189,7 +191,8 @@ export function CourseTreePage() {
   const byId = useMemo(() => new Map(courses.map((course) => [course.course_id, course])), [courses]);
   const partition = useMemo(() => partitionCourses(courses), [courses]);
   const selectedCourse = selectedId ? byId.get(selectedId) ?? null : null;
-  const focusedId = selectedId ?? keyboardFocusedId ?? hoveredId;
+  const activeFocusId = selectedId ?? keyboardFocusedId;
+  const focusedId = activeFocusId ?? hoveredId;
   const searchResults = useMemo(() => filterCourses(courses, query, 'all'), [courses, query]);
   const connections = useMemo(() => selectedId ? getCourseConnections(selectedId, courses) : { prerequisites: [], dependents: [] }, [selectedId, courses]);
   const focusConnections = useMemo(() => focusedId ? getCourseConnections(focusedId, courses) : { prerequisites: [], dependents: [] }, [focusedId, courses]);
@@ -229,7 +232,7 @@ export function CourseTreePage() {
     : new Set<string>(), [hasFilters, filterMatches, partition.studyPlan]);
 
   useEffect(() => {
-    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === viewAreaRef.current);
+    const syncFullscreen = () => setIsFullscreen(!!viewAreaRef.current && document.fullscreenElement === viewAreaRef.current);
     document.addEventListener('fullscreenchange', syncFullscreen);
     return () => document.removeEventListener('fullscreenchange', syncFullscreen);
   }, []);
@@ -295,7 +298,8 @@ export function CourseTreePage() {
     const selected = selectedId === course.course_id;
     const focusGraphActive = view === 'study' && displayMode === 'tree';
     const highlighted = selected || (focusGraphActive && relatedIds.has(course.course_id));
-    const dimmedByFocus = focusGraphActive && Boolean(focusedId && !highlighted);
+    // Hover highlights relationships without fading the rest of the graph on every pointer move.
+    const dimmedByFocus = focusGraphActive && Boolean(activeFocusId && !highlighted);
     const dimmedByFilter = view === 'study' && displayMode === 'tree' && hasFilters && !matchesListFilters(course) && !filterContextIds.has(course.course_id);
     return {
       course,
@@ -318,16 +322,33 @@ export function CourseTreePage() {
   const studyEdges = useMemo(() => buildCourseEdges(partition.studyPlan).map((edge) => {
     const focusEdge = Boolean(focusedId && (edge.source === focusedId || edge.target === focusedId));
     const filterEdge = hasFilters && !filterContextIds.has(edge.source) && !filterContextIds.has(edge.target);
-    return { ...edge, className: focusEdge ? styles.edgeFocused : focusedId || filterEdge ? styles.edgeDimmed : styles.edge };
-  }), [partition.studyPlan, focusedId, hasFilters, filterContextIds]);
+    return { ...edge, className: focusEdge ? styles.edgeFocused : activeFocusId || filterEdge ? styles.edgeDimmed : styles.edge };
+  }), [partition.studyPlan, focusedId, activeFocusId, hasFilters, filterContextIds]);
 
+  const sourcePosition = ar ? Position.Left : Position.Right;
+  const targetPosition = ar ? Position.Right : Position.Left;
+  // The tiles are fixed-size. Supply their geometry so controlled updates can draw before ResizeObserver runs.
+  const measured = { width: COURSE_NODE_WIDTH, height: COURSE_NODE_HEIGHT };
+  const handles: CourseNode['handles'] = (['source', 'target'] as const).map((type) => {
+    const position = type === 'source' ? sourcePosition : targetPosition;
+    return {
+      type,
+      position,
+      x: (position === Position.Left ? 0 : measured.width) - handleSize / 2,
+      y: (measured.height - handleSize) / 2,
+      width: handleSize,
+      height: handleSize,
+    };
+  });
   const studyNodes: CourseNode[] = positions.map(({ id, position }) => ({
     id,
     type: 'course',
     position,
     data: { ...tileProps(byId.get(id) as CatalogCourse), graphNode: true, onSelect: (courseId) => onSelect(courseId, false) },
-    sourcePosition: ar ? Position.Left : Position.Right,
-    targetPosition: ar ? Position.Right : Position.Left,
+    measured,
+    handles,
+    sourcePosition,
+    targetPosition,
   }));
 
   const crossViewRelationships = useMemo<Relationship[]>(() => courses.flatMap((dependent) => dependent.prerequisite_ids.flatMap((prerequisiteId) => {
@@ -466,7 +487,7 @@ export function CourseTreePage() {
       <div className={styles.sectionHead}><h2>{ar ? 'نتائج البحث' : 'Search results'}</h2><span>{searchResults.length}</span></div>
       {searchResults.length ? displayMode === 'list' ? renderGroupedList(searchResults, false) : renderTiles(searchResults) : <p className={styles.emptyLine}>{ar ? 'لا توجد نتائج مطابقة.' : 'No matching courses.'}</p>}
     </section> : view === 'study' ? <>
-      <section className={styles.tree} aria-label={ar ? 'شجرة المتطلبات المسجلة' : 'Recorded prerequisite tree'}>
+      <section ref={viewAreaRef} className={styles.tree} aria-label={ar ? 'شجرة المتطلبات المسجلة' : 'Recorded prerequisite tree'}>
         <div className={styles.treeHeader}>
           <span className={styles.legend}><i aria-hidden="true">{ar ? '←' : '→'}</i>{ar ? 'المتطلب السابق إلى المقرر التابع' : 'Prerequisite to dependent course'}</span>
           <span className={styles.treeCount}>{displayMode === 'tree' ? partition.studyPlan.length : filterMatches.length} {ar ? 'مقررًا' : 'courses'}</span>
@@ -474,7 +495,7 @@ export function CourseTreePage() {
           {selectedId && <button type="button" onClick={() => { setSelectedId(null); setHoveredId(null); setKeyboardFocusedId(null); }}>{ar ? 'إنهاء التركيز' : 'Clear focus'}</button>}
           <button type="button" disabled={Boolean(query.trim())} onClick={() => void toggleFullscreen()}>{isFullscreen ? (ar ? 'إنهاء ملء الشاشة' : 'Exit full screen') : (ar ? 'ملء الشاشة' : 'Full screen')}</button>
         </div>
-        {displayMode === 'tree' ? <div ref={viewAreaRef} className={styles.mapCanvas} style={{ aspectRatio: `${graphWidth} / ${graphHeight}` }}
+        {displayMode === 'tree' ? <div className={styles.mapCanvas} style={{ aspectRatio: `${graphWidth} / ${graphHeight}` }}
           onPointerDownCapture={(event) => {
             paneAction.current = null;
             if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element) || !event.target.matches('.react-flow__pane')) return;
@@ -528,7 +549,7 @@ export function CourseTreePage() {
             <Controls showInteractive={false} position={ar ? 'bottom-left' : 'bottom-right'} />
             <Background bgColor="#fbfdfb" color="#e3ebe5" gap={22} size={1} />
           </ReactFlow>
-        </div> : <div ref={viewAreaRef} className={styles.listCanvas}>{renderGroupedList(filterMatches)}{hasFilters && filterMatches.length === 0 && <p className={styles.emptyLine}>{ar ? 'لا توجد مقررات مطابقة لهذه الفلاتر.' : 'No courses match these filters.'}</p>}</div>}
+        </div> : <div className={styles.listCanvas}>{renderGroupedList(filterMatches)}{hasFilters && filterMatches.length === 0 && <p className={styles.emptyLine}>{ar ? 'لا توجد مقررات مطابقة لهذه الفلاتر.' : 'No courses match these filters.'}</p>}</div>}
         {crossViewRelationships.length > 0 && <section className={styles.crossViewSection} aria-label={ar ? 'علاقات بين الخطة الشجرية والمواد الحرة' : 'Recorded links across the two views'}>
           <h2>{ar ? 'روابط مسجلة مع المواد الحرة' : 'Recorded links to University Courses'}</h2>
           <div>{crossViewRelationships.map(({ prerequisite, dependent }) => <div className={styles.crossViewRow} data-testid="cross-view-edge" key={`${prerequisite.course_id}-${dependent.course_id}`}>
