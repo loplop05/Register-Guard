@@ -7,12 +7,12 @@ Eligibility remains owned by the deterministic Core.
 ## Current snapshot
 
 - AM-78 is a separately scoped **course presentation** explicitly requested by Ammar. A GitHub Pages build may be reviewed for `main` only if it exports Core-generated synthetic snapshots, rejects unsupported input, keeps the AI Advisor and citations closed, and passes the static browser/demo checks. It does not change `content_release=review_pending` or close independent K2/K3 and full accessibility gates for student-facing use.
-- Checked 2026-12-16 (Asia/Amman): PR #36 was reviewed and merged into Integration as `f3df7dc`; PR #37 was reviewed separately and merged as `8fc2c8c`; PR #38 carried the AM-76/AM-77 closeout and merged as `c3c78e7`. `origin/main` remains `209a86f`.
+- Checked 2026-12-16 (Asia/Amman): PRs #36-#39 are integrated; PR #40/#41 prepared the scoped Pages demo, PR #42 released it to `main`, and PR #43 fixed the Pages workflow dependency at `2d578e7`. Actions run `49683410256` passed. `origin/main` is `2d578e7`; `origin/integration/Ammar` is `5d2c72b`.
 - AM-51/AM-52/AM-54/AM-55 and PRs #34-#38 are integrated on `integration/Ammar`. The closeout adds one narrow CourseTree mobile style plus test-only scripts and sanitized reports.
-- Integration is not a release to `main`.
+- The static course presentation is released to `main`; this does not promote the full Integration branch or the student-facing Advisor.
 - Configured loopback readiness reported `deepseek=configured`, `knowledge=verified`, and `content_release=review_pending`; Catalog returned 61 courses.
 - PR #37 recorded AM-76 in Khaled's results file while keeping the official 5 PASS / 0 FAIL / 19 BLOCKED result until adoption. AM-77 reran a configured, sanitized trace and local browser journey; see below.
-- Full Python 654 passed; frontend 84 passed, lint/typecheck/build passed. Keep the release gate and citation path closed pending independent academic review, held-out evaluation, remaining accessibility acceptance, and final sign-off.
+- Python 654 and frontend 86 passed for the Pages release; lint, typecheck, build, bilingual local QA, and live URL/asset/snapshot checks passed. Keep the full student-facing release gate and citation path closed pending independent academic review, held-out evaluation, remaining accessibility acceptance, and final sign-off.
 
 ## AM-77 integrated technical closeout
 
@@ -262,11 +262,12 @@ Record the real result for every command. A zero-test run is not a pass.
 - **MERGE READY:** every relevant gate passes, the target/base is current, no overlap remains, and Ammar explicitly approves the merge.
 - Otherwise report **DO NOT MERGE YET** with named blockers.
 
-Current decision: **DO NOT MERGE YET** into `main`. Integration contains newer
-frontend, Core, Agent, and Khaled Knowledge work than `main`. PR #25 is
-integrated into `integration/Ammar`; project-scope source-use authorization is
-confirmed by Ammar, while independent academic review, held-out evaluation,
-exact source-version reconciliation,
-frontend provenance display agreement, and final joint live tests remain
-incomplete. The RG08 student-facing answer and citation path stays disabled;
-no official registration claims are authorized.
+Current decision: **DO NOT MERGE YET** for the full Integration/student-facing
+release. The narrowly scoped static course presentation is already deployed on
+`main`; it does not include a live API, Advisor, or citation path. Integration
+contains newer frontend, Core, Agent, and Khaled Knowledge work than the
+released demo. Project-scope source-use authorization is confirmed by Ammar,
+while independent academic review, held-out evaluation, exact source-version
+reconciliation, frontend provenance display agreement, and final joint live
+tests remain incomplete. The RG08 student-facing answer and citation path stays
+disabled; no official registration claims are authorized.

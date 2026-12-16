@@ -1,10 +1,9 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-16 (AM-77 technical closeout)
-**Working branch:** `docs/ammar-pr38-merge-record`, final merge record
-**Remote Integration:** `origin/integration/Ammar` includes PR #38 merge `c3c78e7`
-**Release branch:** `origin/main` at `209a86f` (not promoted)
-**Open pull requests:** none immediately after PR #38 merged
+**Last verified:** 2026-12-16 (AM-78 Pages deployment)
+**Working branch:** `docs/ammar-am78-pages-deployment-record`
+**Remote Integration:** `origin/integration/Ammar` at `5d2c72b`
+**Release branch:** `origin/main` at `2d578e7`; scoped static course demo deployed
 
 Older checkpoints below are history. Use this snapshot for current coordination.
 
@@ -13,16 +12,25 @@ Older checkpoints below are history. Use this snapshot for current coordination.
 | Work | Verified state |
 | --- | --- |
 | Integration | PR #38 is merged as `c3c78e7`, adding Ammar's AM-76 documentation, AM-77 test-only closeout, and one narrow mobile style fix. |
-| `main` | `origin/main` remains `209a86f`; no release promotion has occurred. |
+| `main` | Scoped static course presentation is deployed at `2d578e7`; this is not a full Integration/student-facing release. |
 | PR #32 | Abdullah's Agent remediation is merged at `c18d373`; Khaled's Knowledge report is in [the PR comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890). |
 | PR #33 | J02 selector remediation merged at `0f59cfa`; production KnowledgeAPI uses the reviewed selector and preserves the original index. |
 | PR #34 | CourseTree fix merged at `b0b2bae`; Khaled reported Edge interaction checks passing. |
 | PR #35 | K1-K4 documentation and source-register update merged at `ed306da`; no runtime code changed in that PR. |
 | PR #36 | CourseTree checkbox focus fix merged at `f3df7dc`; exact-head Chrome/Edge browser probe passed. |
 | PR #37 | AM-76 result reconciliation merged at `8fc2c8c`; official 5 PASS / 0 FAIL / 19 BLOCKED retained until adoption. |
-| PR #38 | AM-76/AM-77 closeout merged as `c3c78e7`; no `main` release is proposed. |
+| PR #38 | AM-76/AM-77 closeout merged as `c3c78e7`; it was not itself the later scoped `main` release. |
+| PR #40/#41 | Scoped static GitHub Pages course demo and its whitespace fix merged into Integration. |
+| PR #42 | Scoped course demo released from Integration to `main`; Pages workflow configured. |
+| PR #43 | Added root PyMuPDF 1.28.2 required by the full test suite; merged at `2d578e7`. Pages Actions run `49683410256` passed. |
 
-## AM-77 technical closeout
+## AM-78 deployed course presentation
+
+- Live site: https://loplop05.github.io/Register-Guard/ . The page, JS/CSS, catalog, and eligibility snapshot returned HTTP 200; the two public JSON files matched local Core-generated exports of 61 single-course results.
+- Local checks: Python 654 passed; frontend 86 passed; Pages build, lint, typecheck, compileall, and English/Arabic 320px QA passed.
+- Scope: static presentation only. There is no live Python API, AI Advisor, RG08 evidence, or student-facing decision. K2/K3, team adoption, source-specific publication approval, native zoom/screen reader review, and broader release approval remain open.
+
+## AM-77 technical closeout (Integration baseline)
 
 - The configured, sanitized HTTP observer recorded all 23 J01-J18 request slots, 10 KnowledgeAPI calls, 10 retrievals, 12 selector calls, 12 reviewer calls, and 4 recovery model calls. J23 correlated J01-J04/J18, with three private verified candidates for each supported route and zero for J18. The earlier AM-76 J12 transient error remains recorded separately from a successful new run.
 - J19/J20 safe controls and J21/J22 focused checks passed. The synthetic Planner-to-Results-to-gated-Advisor journey passed in English and Arabic over the running backend. Headless Edge measured 144 viewport cases after the 320px CourseTree header fix: zero document overflow and zero interaction failures.
