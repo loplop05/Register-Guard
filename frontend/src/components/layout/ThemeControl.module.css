@@ -1,0 +1,12 @@
+.control{position:relative;display:grid;place-items:center;flex:none;inline-size:44px;block-size:44px;border:1px solid var(--line-strong);border-radius:8px;color:var(--forest-900);background:var(--surface);transition:background-color 150ms ease}
+.control:hover{background:var(--forest-50)}
+.control svg{inline-size:19px;block-size:19px;pointer-events:none}
+.control select{position:absolute;inset:0;inline-size:100%;block-size:100%;border:0;border-radius:inherit;appearance:none;background:transparent;color:transparent;cursor:pointer}
+.control option{background:var(--surface);color:var(--ink)}
+.moon{display:none}
+:global(html[data-theme='dark']) .moon{display:block}
+:global(html[data-theme='dark']) .sun{display:none}
+@media(prefers-color-scheme:dark){
+  :global(html:not([data-theme='light'])) .moon{display:block}
+  :global(html:not([data-theme='light'])) .sun{display:none}
+}

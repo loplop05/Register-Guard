@@ -547,7 +547,7 @@ export function CourseTreePage() {
             aria-label={ar ? 'الخطة الشجرية مع اتجاه المتطلبات' : 'Study Plan prerequisite map'}
           >
             <Controls showInteractive={false} position={ar ? 'bottom-left' : 'bottom-right'} />
-            <Background bgColor="#fbfdfb" color="#e3ebe5" gap={22} size={1} />
+            <Background bgColor="var(--graph-background)" color="var(--graph-dot)" gap={22} size={1} />
           </ReactFlow>
         </div> : <div className={styles.listCanvas}>{renderGroupedList(filterMatches)}{hasFilters && filterMatches.length === 0 && <p className={styles.emptyLine}>{ar ? 'لا توجد مقررات مطابقة لهذه الفلاتر.' : 'No courses match these filters.'}</p>}</div>}
         {crossViewRelationships.length > 0 && <section className={styles.crossViewSection} aria-label={ar ? 'علاقات بين الخطة الشجرية والمواد الحرة' : 'Recorded links across the two views'}>
