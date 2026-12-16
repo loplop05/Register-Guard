@@ -189,7 +189,8 @@ export function CourseTreePage() {
   const byId = useMemo(() => new Map(courses.map((course) => [course.course_id, course])), [courses]);
   const partition = useMemo(() => partitionCourses(courses), [courses]);
   const selectedCourse = selectedId ? byId.get(selectedId) ?? null : null;
-  const focusedId = selectedId ?? keyboardFocusedId ?? hoveredId;
+  const activeFocusId = selectedId ?? keyboardFocusedId;
+  const focusedId = activeFocusId ?? hoveredId;
   const searchResults = useMemo(() => filterCourses(courses, query, 'all'), [courses, query]);
   const connections = useMemo(() => selectedId ? getCourseConnections(selectedId, courses) : { prerequisites: [], dependents: [] }, [selectedId, courses]);
   const focusConnections = useMemo(() => focusedId ? getCourseConnections(focusedId, courses) : { prerequisites: [], dependents: [] }, [focusedId, courses]);
@@ -295,7 +296,8 @@ export function CourseTreePage() {
     const selected = selectedId === course.course_id;
     const focusGraphActive = view === 'study' && displayMode === 'tree';
     const highlighted = selected || (focusGraphActive && relatedIds.has(course.course_id));
-    const dimmedByFocus = focusGraphActive && Boolean(focusedId && !highlighted);
+    // Hover highlights relationships without fading the rest of the graph on every pointer move.
+    const dimmedByFocus = focusGraphActive && Boolean(activeFocusId && !highlighted);
     const dimmedByFilter = view === 'study' && displayMode === 'tree' && hasFilters && !matchesListFilters(course) && !filterContextIds.has(course.course_id);
     return {
       course,
@@ -318,8 +320,8 @@ export function CourseTreePage() {
   const studyEdges = useMemo(() => buildCourseEdges(partition.studyPlan).map((edge) => {
     const focusEdge = Boolean(focusedId && (edge.source === focusedId || edge.target === focusedId));
     const filterEdge = hasFilters && !filterContextIds.has(edge.source) && !filterContextIds.has(edge.target);
-    return { ...edge, className: focusEdge ? styles.edgeFocused : focusedId || filterEdge ? styles.edgeDimmed : styles.edge };
-  }), [partition.studyPlan, focusedId, hasFilters, filterContextIds]);
+    return { ...edge, className: focusEdge ? styles.edgeFocused : activeFocusId || filterEdge ? styles.edgeDimmed : styles.edge };
+  }), [partition.studyPlan, focusedId, activeFocusId, hasFilters, filterContextIds]);
 
   const studyNodes: CourseNode[] = positions.map(({ id, position }) => ({
     id,

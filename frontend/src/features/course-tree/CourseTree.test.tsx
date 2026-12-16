@@ -200,11 +200,15 @@ it('focuses a course, its direct prerequisites and dependents without moving the
 it('supports temporary pointer and keyboard relationship focus without overriding a selected course', () => {
   mount();
   fireEvent.mouseEnter(screen.getByTestId('flow-node-0101102'));
-  expect(screen.getByTestId('flow-node-0101101').getAttribute('data-dimmed')).toBe('false');
-  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-dimmed')).toBe('true');
+  expect(screen.getByTestId('flow-node-0101101').getAttribute('data-highlighted')).toBe('true');
+  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-highlighted')).toBe('false');
+  expect(screen.getAllByTestId(/^flow-node-/).every((node) => node.getAttribute('data-dimmed') === 'false')).toBe(true);
+  expect(screen.getAllByTestId('flow-edge').some((edge) => edge.getAttribute('data-edge-class')?.includes('edgeFocused'))).toBe(true);
+  expect(screen.getAllByTestId('flow-edge').some((edge) => edge.getAttribute('data-edge-class')?.includes('edgeDimmed'))).toBe(false);
   fireEvent.mouseLeave(screen.getByTestId('flow-node-0101102'));
-  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-dimmed')).toBe('false');
+  expect(screen.getByTestId('flow-node-0101101').getAttribute('data-highlighted')).toBe('false');
   fireEvent.focus(screen.getByRole('button', { name: '0101102' }));
+  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-dimmed')).toBe('true');
   expect(screen.getByTestId('flow-node-0101401').getAttribute('data-dimmed')).toBe('false');
   fireEvent.click(screen.getByRole('button', { name: '0101102' }));
   fireEvent.mouseEnter(screen.getByTestId('flow-node-0120001'));
