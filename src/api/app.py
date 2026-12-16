@@ -1,11 +1,15 @@
 """Local HTTP API that reads the reviewed catalog and delegates decisions to Core."""
 
 from collections import defaultdict
+from contextlib import asynccontextmanager
 from functools import partial
+import os
 import re
+from threading import Thread
 from typing import get_args
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from starlette.concurrency import run_in_threadpool
 
 from src.api.schemas import (
     AdvisorMessageRequest,
@@ -19,6 +23,7 @@ from src.api.schemas import (
     EligibilityResponse,
 )
 from src.api import advisor_access, advisor_runtime
+from src.api.advisor_guidance import InvalidStudentPlan
 from src.contracts import EnglishNameClassification
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
 from src.core.alternatives import find_alternatives
@@ -32,11 +37,19 @@ ADVISORY_NOTICE = (
     "registration policy and does not check seats or timetable fit."
 )
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if os.getenv("RG08_PREWARM") == "1":
+        Thread(target=advisor_runtime.prewarm_knowledge, name="rg08-prewarm", daemon=True).start()
+    yield
+
+
 app = FastAPI(
     title="RegisterGuard Local API",
     version="1.0.0",
     docs_url=None,
     redoc_url=None,
+    lifespan=lifespan,
 )
 
 
@@ -62,7 +75,7 @@ async def advisor_message(http: Request, response: Response) -> AdvisorMessageRe
     message = request.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Enter a question.")
-    if advisor_runtime.runtime_readiness()["status"] != "configured":
+    if (await run_in_threadpool(advisor_runtime.runtime_readiness))["status"] != "configured":
         raise HTTPException(status_code=503, detail="The advisor is unavailable.")
     try:
         selected_course_id = (
@@ -76,9 +89,12 @@ async def advisor_message(http: Request, response: Response) -> AdvisorMessageRe
             request.conversation_id,
             selected_course_id=selected_course_id,
             owner=actor,
+            student_plan=request.student_plan,
         ))
     except HTTPException:
         raise
+    except InvalidStudentPlan as exc:
+        raise HTTPException(status_code=422, detail="The shared plan contains an unknown course.") from exc
     except KeyError as exc:
         raise HTTPException(status_code=410, detail=str(exc)) from exc
     except OverflowError as exc:
@@ -171,7 +187,7 @@ def check_courses(request: EligibilityRequest) -> EligibilityResponse:
 
     payload = request.model_dump(exclude_none=True)
     if "academic_context" in payload:
-        payload["academic_context"] = request.academic_context.model_dump(exclude_none=True)
+        payload["academic_context"] = request.academic_context.model_dump(exclude_none=True, exclude_unset=True)
 
     try:
         courses, prerequisites = load_catalog()

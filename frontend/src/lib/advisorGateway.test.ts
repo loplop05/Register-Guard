@@ -91,3 +91,19 @@ it('opens messaging only when explicitly available, independently of academic pu
   expect(advisorMessaging({ status: 'unavailable', messaging: 'available' })).toBe('unavailable');
   expect(advisorMessaging({ status: 'configured' })).toBe('unavailable');
 });
+
+it('sends student-plan facts only through an opted-in gateway', async () => {
+  const transport = vi.fn().mockResolvedValue({
+    ok: true, json: async () => ({ conversation_id: 'c'.repeat(32), kind: 'answer', text: 'Safe guidance.' }),
+  });
+  vi.stubGlobal('fetch', transport);
+  const signal = new AbortController().signal;
+  await createAdvisorGateway().send('Which courses did I select?', signal);
+  const plan = {
+    completed_course_ids: ['0112120'], desired_course_ids: ['0112220'],
+    academic_context: { exempted_course_ids: ['0120001'], completed_passed_credit_hours: 30 },
+  };
+  await createAdvisorGateway(undefined, false, plan).send('Which courses did I select?', signal);
+  expect(JSON.parse(transport.mock.calls[0][1].body)).not.toHaveProperty('student_plan');
+  expect(JSON.parse(transport.mock.calls[1][1].body).student_plan).toEqual(plan);
+});

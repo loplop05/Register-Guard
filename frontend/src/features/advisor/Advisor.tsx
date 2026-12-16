@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppState } from '../../app/state/useAppState';
 import { Button } from '../../components/ui/Button';
@@ -62,8 +63,9 @@ function safeReply(value: unknown, selectedCourseId?: string): AdvisorReply {
 }
 type Turn = { question: string; reply: AdvisorReply };
 
-export function Advisor({ gateway, selectedCourseId, messaging = gateway ? 'available' : 'unavailable', reviewPending = false }: {
+export function Advisor({ gateway, selectedCourseId, messaging = gateway ? 'available' : 'unavailable', reviewPending = false, contextControls }: {
   gateway?: AdvisorGateway | undefined; selectedCourseId?: string | undefined; messaging?: AdvisorMessaging; reviewPending?: boolean;
+  contextControls?: ReactNode;
 } = {}) {
   const { locale } = useAppState();
   const t = copy[locale];
@@ -73,12 +75,19 @@ export function Advisor({ gateway, selectedCourseId, messaging = gateway ? 'avai
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [previousGateway, setPreviousGateway] = useState(gateway);
   const request = useRef<AbortController | null>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const pending = useRef(false);
   const restoreFocus = useRef(false);
   useEffect(() => { if (!busy && !confirm && restoreFocus.current) { restoreFocus.current = false; composer.current?.focus(); } }, [busy, confirm]);
-  useEffect(() => () => { request.current?.abort(); request.current = null; pending.current = false; }, [gateway]);
+  if (gateway !== previousGateway) {
+    setPreviousGateway(gateway);
+    setDraft(''); setTurns([]); setBusy(false); setError(false); setConfirm(false);
+  }
+  useLayoutEffect(() => () => {
+    request.current?.abort(); request.current = null; pending.current = false;
+  }, [gateway]);
   async function send() {
     const question = draft.trim();
     if (!gateway || !question || question.length > 2000 || pending.current || confirm) return;
@@ -98,10 +107,19 @@ export function Advisor({ gateway, selectedCourseId, messaging = gateway ? 'avai
   }
   async function clear() {
     if (!gateway || pending.current) return;
+    const controller = new AbortController();
+    request.current = controller;
     pending.current = true; setBusy(true); setConfirm(false); setError(false);
-    try { await gateway.reset(); setTurns([]); setDraft(''); }
-    catch { setError(true); }
-    finally { pending.current = false; restoreFocus.current = true; setBusy(false); }
+    try {
+      await gateway.reset();
+      if (request.current === controller) { setTurns([]); setDraft(''); }
+    } catch {
+      if (request.current === controller) setError(true);
+    } finally {
+      if (request.current === controller) {
+        request.current = null; pending.current = false; restoreFocus.current = true; setBusy(false);
+      }
+    }
   }
   return <div className={styles.page} lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <header><h1>{t.title}</h1><p>{t.intro}</p></header>
@@ -109,7 +127,7 @@ export function Advisor({ gateway, selectedCourseId, messaging = gateway ? 'avai
       <div className={styles.unavailable} role="status"><span className={styles.serviceIcon} aria-hidden="true">ⓘ</span>
         <h2>{status[messaging]}</h2>{reviewPending && gateway && <p>{status.reviewPending}</p>}
       </div>
-      {selectedCourseId && <p>{status.context} <bdi dir="ltr">{selectedCourseId}</bdi></p>}
+      {contextControls ?? (selectedCourseId && <p>{status.context} <bdi dir="ltr">{selectedCourseId}</bdi></p>)}
       {gateway && turns.length === 0 && <Button type="button" variant="secondary" disabled={busy || confirm}
         onClick={() => { setDraft(status.planning); composer.current?.focus(); }}>{status.planning}</Button>}
       {turns.length === 0 && <div className={styles.help}><h2>{t.help}</h2><ul>{t.links.map(([label, path]) => <li key={path}><Link to={path}><span>{label}</span><span className={styles.linkArrow} aria-hidden="true">{locale === 'ar' ? '←' : '→'}</span></Link></li>)}</ul></div>}

@@ -651,3 +651,77 @@ def test_advisor_projects_catalog_fields_without_rendered_sources():
         "resolved_course_operations": [{"operation": "course_information", "canonical_course_id": "0114150"}],
     }, "What are the credits for course 0114150?")
     assert kind == "answer" and "0114150" in text and "PRIVATE_SOURCE_REF" not in text
+
+
+def test_advisor_validates_and_recomputes_each_opted_in_snapshot(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+
+    class RejectModel:
+        def invoke(self, *args, **kwargs):
+            raise AssertionError("A personalized Core check needs no model call")
+
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: RejectModel())
+    path = "/api/v1/advisor/message"
+    question = {"message": "Can I take OOP?"}
+    previous = {"completed_course_ids": [], "desired_course_ids": ["0112220"]}
+    response = advisor_client.post(path, json={**question, "student_plan": previous})
+    assert response.status_code == 200
+    first = response.json()
+    assert "0112120" in first["text"] and "Missing verified prerequisites" in first["text"]
+    current = {**previous, "completed_course_ids": ["0112120"]}
+    followup = {**question, "conversation_id": first["conversation_id"]}
+    second = advisor_client.post(path, json={**followup, "student_plan": current}).json()
+    assert "0112120" not in second["text"] and "does not confirm" in second["text"]
+    assert advisor_client.post(path, json=followup).json()["kind"] == "clarification"
+    for invalid in (
+        {**current, "audit_result": {"status": "eligible"}},
+        {**current, "completed_course_ids": ["9999999"]},
+        {**current, "desired_course_ids": ["0112120"]},
+        {**current, "academic_context": {"placement_exam_scores": {"computer": 101}}},
+    ):
+        result = advisor_client.post(path, json={**question, "student_plan": invalid})
+        assert result.status_code == 422 and set(result.json()) == {"detail"}
+
+
+def test_web_preserves_missing_versus_explicit_empty_exemptions():
+    request = {
+        "desired_course_ids": ["0120001", "0125130"],
+        "academic_context": {"placement_exam_scores": {"computer": 80}},
+    }
+    unreported = client.post("/api/v1/eligibility/check", json=request)
+    assert unreported.status_code == 200
+    assert [item["status"] for item in unreported.json()["checks"]] == ["already_completed", "already_completed"]
+    request["academic_context"]["exempted_course_ids"] = []
+    explicit = client.post("/api/v1/eligibility/check", json=request)
+    assert explicit.status_code == 200
+    assert [item["status"] for item in explicit.json()["checks"]] == ["needs_review", "needs_review"]
+
+
+def test_advisor_checks_placement_without_inventing_an_exemption_list(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    reply = advisor_client.post("/api/v1/advisor/message", json={
+        "message": "Can I take Introduction to Information Technology?",
+        "student_plan": {
+            "completed_course_ids": [],
+            "desired_course_ids": ["0125130"],
+            "academic_context": {"placement_exam_scores": {"computer": 80}},
+        },
+    })
+    assert reply.status_code == 200 and "exempt" in reply.json()["text"].lower()
+
+
+def test_advisor_passed_hours_are_not_reused_after_opt_out(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    path = "/api/v1/advisor/message"
+    question = {"message": "How many credits have I earned so far?"}
+    first = advisor_client.post(path, json={**question, "student_plan": {
+        "completed_course_ids": ["0112120"], "desired_course_ids": [],
+        "academic_context": {"completed_passed_credit_hours": 27},
+    }}).json()
+    assert "reported" in first["text"] and "27" in first["text"]
+    opted_out = advisor_client.post(path, json={**question, "conversation_id": first["conversation_id"]}).json()
+    assert opted_out["kind"] == "clarification"
+    assert "Share your current plan" in opted_out["text"] and "27" not in opted_out["text"]

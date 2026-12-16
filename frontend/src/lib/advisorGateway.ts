@@ -1,7 +1,13 @@
 import type { AdvisorGateway, AdvisorReply } from '../features/advisor/Advisor';
+import type { AcademicContext } from './contracts';
 
 type AdvisorWireReply = AdvisorReply & { conversation_id: string };
 export type AdvisorCourseContext = { course_id: string };
+export type AdvisorStudentPlan = {
+  completed_course_ids: string[];
+  desired_course_ids: string[];
+  academic_context?: AcademicContext;
+};
 
 const COURSE_ID_PATTERN = /^[0-9]{7}$/;
 
@@ -33,7 +39,7 @@ export function advisorMessaging(value: unknown): AdvisorMessaging {
   }
 }
 
-export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false): AdvisorGateway {
+export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan): AdvisorGateway {
   let conversationId: string | null = null;
   const safeCourseContext = courseContext && COURSE_ID_PATTERN.test(courseContext.course_id)
     ? { course_id: courseContext.course_id }
@@ -47,6 +53,7 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
           message,
           conversation_id: conversationId,
           ...(safeCourseContext ? { course_context: safeCourseContext } : {}),
+          ...(studentPlan ? { student_plan: studentPlan } : {}),
         }),
         signal: AbortSignal.any([signal, AbortSignal.timeout(185_000)]),
       });
