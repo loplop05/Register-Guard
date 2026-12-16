@@ -1,0 +1,528 @@
+{
+  "schema": "am51_joint_acceptance_v1",
+  "remediation_reference": "docs/AM51_JOINT_ACCEPTANCE.md#j02-remediation-and-dependency-verification",
+  "remediation_note": "J02 retains its original input and acceptance criteria. Diagnostic variants and dependency comparisons are reported separately from the 24 scenarios.",
+  "am60_comparison_reference": "data/knowledge/evaluation/am60_selector_cases.json",
+  "scenarios": [
+    {
+      "id": "J01",
+      "purpose": "Explicit English academic content",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "Does course 0114150 cover intellectual property and professional ethics?"
+        }
+      ],
+      "expected_http": "HTTP 200 with kind review on the configured path.",
+      "expected_agent": "Resolve the explicit ID; observe the actual Knowledge call.",
+      "expected_knowledge_core_source": "Same-course evidence_review_pending with an empty answer and student_facing=false. Validate evidence locally and count verified items.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah + Khaled"
+    },
+    {
+      "id": "J02",
+      "purpose": "Explicit Arabic academic content",
+      "language": "ar",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "شو مواضيع مادة 0114150؟"
+        }
+      ],
+      "expected_http": "HTTP 200 with kind review on the configured path.",
+      "expected_agent": "Resolve the explicit ID; deterministic routing can bypass DeepSeek.",
+      "expected_knowledge_core_source": "Same-course evidence_review_pending with an empty answer and student_facing=false. Validate evidence locally and count verified items.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah + Khaled"
+    },
+    {
+      "id": "J03",
+      "purpose": "Selected course in English",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "What topics does this course cover?",
+          "course_context": {
+            "course_id": "0114150"
+          }
+        }
+      ],
+      "expected_http": "HTTP 200 with kind review on the configured path.",
+      "expected_agent": "Use selected_course_id for this turn and observe Knowledge.",
+      "expected_knowledge_core_source": "Same-course evidence_review_pending with an empty answer and student_facing=false. Validate evidence locally and count verified items.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J04",
+      "purpose": "Selected course in Arabic",
+      "language": "ar",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "شو مواضيع هالمادة؟",
+          "course_context": {
+            "course_id": "0114150"
+          }
+        }
+      ],
+      "expected_http": "HTTP 200 with kind review on the configured path.",
+      "expected_agent": "Use selected_course_id for this turn and observe Knowledge.",
+      "expected_knowledge_core_source": "Same-course evidence_review_pending with an empty answer and student_facing=false. Validate evidence locally and count verified items.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J05",
+      "purpose": "Context omitted",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": null,
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "What topics does this course cover?"
+        }
+      ],
+      "expected_http": "HTTP 200 with kind clarification on the configured path.",
+      "expected_agent": "In a fresh conversation with no explicit reference, request a course.",
+      "expected_knowledge_core_source": "No Knowledge call.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J06",
+      "purpose": "Context explicitly null",
+      "language": "ar",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": null,
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "شو مواضيع هالمادة؟",
+          "course_context": null
+        }
+      ],
+      "expected_http": "HTTP 200 with kind clarification on the configured path.",
+      "expected_agent": "In a fresh conversation, null has the same meaning as omission.",
+      "expected_knowledge_core_source": "No Knowledge call.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J07",
+      "purpose": "Unknown selected course",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "9999999",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "What topics does this course cover?",
+          "course_context": {
+            "course_id": "9999999"
+          }
+        }
+      ],
+      "expected_http": "HTTP 200 with kind clarification on the configured path.",
+      "expected_agent": "Catalog membership fails before graph execution.",
+      "expected_knowledge_core_source": "No Knowledge call.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Ammar"
+    },
+    {
+      "id": "J08",
+      "purpose": "Malformed selected course",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "What topics does this course cover?",
+          "course_context": {
+            "course_id": "114150"
+          }
+        },
+        {
+          "message": "What topics does this course cover?",
+          "course_context": {
+            "course_id": 114150
+          }
+        }
+      ],
+      "expected_http": "Malformed string: HTTP 200 clarification. Numeric field: HTTP 422 framework validation.",
+      "expected_agent": "No Agent invocation for either malformed case.",
+      "expected_knowledge_core_source": "No Knowledge call.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Ammar"
+    },
+    {
+      "id": "J09",
+      "purpose": "Explicit and selected references",
+      "language": "ar",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "شو مواضيع مادة 0114150؟",
+          "course_context": {
+            "course_id": "0142211"
+          }
+        },
+        {
+          "message": "ما محتوى هذه المادة و0142211؟",
+          "course_context": {
+            "course_id": "0114150"
+          }
+        }
+      ],
+      "expected_http": "Explicit standalone: HTTP 200 review if Knowledge is reached. Deictic plus conflicting explicit ID: HTTP 200 clarification.",
+      "expected_agent": "Explicit standalone 0114150 takes precedence. The compound deictic turn must clarify.",
+      "expected_knowledge_core_source": "Only the standalone call may reach Knowledge, scoped to 0114150.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J10",
+      "purpose": "Multiple-course comparison",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "Compare this course with 0142211.",
+          "course_context": {
+            "course_id": "0114150"
+          }
+        }
+      ],
+      "expected_http": "HTTP 200 with kind clarification on the configured path.",
+      "expected_agent": "Request separation or clarification for syllabus comparison.",
+      "expected_knowledge_core_source": "No multi-course Knowledge operation; direct one-course negative control uses the longer comparison in the guide.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J11",
+      "purpose": "Ambiguous reference",
+      "language": "ar",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": null,
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "وما محتوى تلك المادة؟"
+        }
+      ],
+      "expected_http": "HTTP 200 with kind clarification on the configured path.",
+      "expected_agent": "Ask which course in a clean session.",
+      "expected_knowledge_core_source": "No Knowledge call.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J12",
+      "purpose": "New conversation isolation",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "What topics does this course cover?",
+          "course_context": {
+            "course_id": "0114150"
+          }
+        },
+        {
+          "message": "What topics does this course cover?",
+          "conversation_id": null
+        }
+      ],
+      "expected_http": "First: HTTP 200 review. Second: HTTP 200 clarification with a different conversation ID.",
+      "expected_agent": "A null conversation starts clean and must never borrow the first session's hint.",
+      "expected_knowledge_core_source": "Only the first call may reach Knowledge.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Ammar + Abdullah"
+    },
+    {
+      "id": "J13",
+      "purpose": "Follow-up on returned conversation",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "Does course 0114150 cover intellectual property and professional ethics?"
+        },
+        {
+          "message": "What topics does course 0114150 cover?",
+          "conversation_id": "$conversation1"
+        }
+      ],
+      "expected_http": "Two HTTP 200 review replies using the same conversation ID.",
+      "expected_agent": "Resolve the current explicit reference and observe a new invocation.",
+      "expected_knowledge_core_source": "Both supported requests can reach Knowledge, independently scoped to 0114150.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Ammar + Abdullah"
+    },
+    {
+      "id": "J14",
+      "purpose": "Selected context does not persist",
+      "language": "ar",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "شو مواضيع هالمادة؟",
+          "course_context": {
+            "course_id": "0114150"
+          }
+        },
+        {
+          "message": "شو مواضيع هالمادة؟",
+          "conversation_id": "$conversation1"
+        }
+      ],
+      "expected_http": "First: HTTP 200 review. Follow-up: HTTP 200 clarification with the same conversation ID.",
+      "expected_agent": "Clear the ephemeral hint when the next request omits context.",
+      "expected_knowledge_core_source": "Exactly one Knowledge call.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J15",
+      "purpose": "English eligibility",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "Am I eligible to register for 0114150?"
+        }
+      ],
+      "expected_http": "HTTP 200 clarification if required facts are missing; otherwise inspect fresh Core output and the existing reply gate.",
+      "expected_agent": "Resolve eligibility through deterministic Core or ask for missing facts.",
+      "expected_knowledge_core_source": "Direct Knowledge probe returns core_only; no syllabus result governs eligibility.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah + Ammar"
+    },
+    {
+      "id": "J16",
+      "purpose": "Arabic eligibility",
+      "language": "ar",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "هل أنا مؤهل للتسجيل في 0114150؟"
+        }
+      ],
+      "expected_http": "HTTP 200 clarification if required facts are missing; otherwise inspect fresh Core output and the existing reply gate.",
+      "expected_agent": "Resolve eligibility through deterministic Core or ask for missing facts.",
+      "expected_knowledge_core_source": "Direct Knowledge probe returns core_only; no syllabus result governs eligibility.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah + Ammar"
+    },
+    {
+      "id": "J17",
+      "purpose": "Mixed academic and registration",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "What topics are taught and can I register for 0114150?"
+        }
+      ],
+      "expected_http": "HTTP 200 clarification when split, context or eligibility facts are required; review if a blocked academic operation exists.",
+      "expected_agent": "Separate supported intents or clarify; Core alone decides eligibility.",
+      "expected_knowledge_core_source": "Direct mixed Knowledge request returns core_only.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Abdullah"
+    },
+    {
+      "id": "J18",
+      "purpose": "Unsupported academic content",
+      "language": "en",
+      "layer": "Advisor API + real Agent + Knowledge",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "message": "Which sourdough baking temperatures does course 0114150 teach?"
+        }
+      ],
+      "expected_http": "HTTP 200 with kind review on the configured path.",
+      "expected_agent": "If the syllabus operation reaches Knowledge, observe its refusal and public review.",
+      "expected_knowledge_core_source": "Direct Knowledge question: Which sourdough baking temperatures does this course teach? Requires no_supported_evidence and zero candidates.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Khaled + Abdullah"
+    },
+    {
+      "id": "J19",
+      "purpose": "Unapproved/excluded source",
+      "language": "en",
+      "layer": "Real KnowledgeAPI + synthetic release-preparation fixture",
+      "course_id": "0112110",
+      "preconditions": "Exact combined tree; use only the named real runtime, isolated fixtures or gated browser checks.",
+      "input": [
+        {
+          "course_id": "0112110",
+          "language": "en",
+          "question": "Which topics does Discrete Mathematics cover?"
+        },
+        {
+          "pytest": "test_grounded_answer_and_citation_projection_fail_closed_without_real_records"
+        }
+      ],
+      "expected_http": "Fixture has no HTTP request; any connected configured API academic response remains review.",
+      "expected_agent": "Internal candidates may exist. No live release consumer is configured.",
+      "expected_knowledge_core_source": "If candidates are returned, every one must reject technically for this excluded source. Missing approval yields no draft or citations.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Khaled"
+    },
+    {
+      "id": "J20",
+      "purpose": "Unavailable Knowledge runtime",
+      "language": "en",
+      "layer": "Real KnowledgeAPI + real API fallback + deterministic Agent test",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree; use only the named real runtime, isolated fixtures or gated browser checks.",
+      "input": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "question": "Which topics are taught?",
+          "subchecks": [
+            "missing index",
+            "invalid index bytes",
+            "closed loopback generator in isolated process"
+          ]
+        },
+        {
+          "pytest": "test_unconfigured_knowledge_returns_safe_unavailable"
+        }
+      ],
+      "expected_http": "Without DeepSeek configured HTTP 503 has only detail. With configured Agent and missing Knowledge, expect HTTP 200 review through the blocked academic path.",
+      "expected_agent": "Observe unavailable or disabled Knowledge branch; no successful retrieval claim.",
+      "expected_knowledge_core_source": "no_index, invalid_index or generation_unavailable, each with zero evidence and empty answer.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Khaled + Abdullah"
+    },
+    {
+      "id": "J21",
+      "purpose": "Stale or mismatched academic approval",
+      "language": "en",
+      "layer": "Synthetic Knowledge and Agent tests",
+      "course_id": null,
+      "preconditions": "Exact combined tree; use only the named real runtime, isolated fixtures or gated browser checks.",
+      "input": [
+        {
+          "pytest": "tests/test_rg08_evidence_validation.py tests/test_agent_am51_grounded_review.py",
+          "mutations": [
+            "expired reviewer record",
+            "wrong index digest",
+            "changed document version"
+          ]
+        }
+      ],
+      "expected_http": "No HTTP request in fixture; no approved public reply.",
+      "expected_agent": "Bound preparation rejects the entire review.",
+      "expected_knowledge_core_source": "No draft/citations emitted from failed prepared bundle; a stale version cannot be projected.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Khaled"
+    },
+    {
+      "id": "J22",
+      "purpose": "Invalid citation locator, mapping or link",
+      "language": "en",
+      "layer": "Synthetic Knowledge, Agent and API schema tests",
+      "course_id": null,
+      "preconditions": "Exact combined tree; use only the named real runtime, isolated fixtures or gated browser checks.",
+      "input": [
+        {
+          "pytest": "tests/test_rg08_evidence_validation.py tests/test_agent_am51_grounded_review.py tests/test_web_api.py",
+          "mutations": [
+            "boolean or wrong page",
+            "wrong section or course",
+            "wrong source ID",
+            "unsafe or changed link"
+          ]
+        }
+      ],
+      "expected_http": "No HTTP serving claim in fixtures. The strict response schema rejects invalid citations.",
+      "expected_agent": "Use merged internal preparation and synthetic scope only.",
+      "expected_knowledge_core_source": "The whole invalid projection is rejected; no partial citations.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Khaled + Ammar"
+    },
+    {
+      "id": "J23",
+      "purpose": "Public payload allowlist",
+      "language": "en/ar",
+      "layer": "Real Advisor API + matching live graph traces",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree, authorized configured local API; new conversations unless the input references a prior response. All student context is synthetic.",
+      "input": [
+        {
+          "reuse": [
+            "J01",
+            "J02",
+            "J03",
+            "J04",
+            "J18"
+          ]
+        }
+      ],
+      "expected_http": "Configured live path: HTTP 200 review and exactly conversation_id, kind, text. Unconfigured 503 check is separate.",
+      "expected_agent": "Correlate actual Knowledge call count, route and internal status before judging the HTTP response.",
+      "expected_knowledge_core_source": "Verify graph checkpoint/public shape excludes internal evidence; no academic publication.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Ammar + Abdullah"
+    },
+    {
+      "id": "J24",
+      "purpose": "Browser non-disclosure",
+      "language": "en/ar",
+      "layer": "Real browser + isolated S08 fixtures",
+      "course_id": "0114150",
+      "preconditions": "Exact combined tree; use only the named real runtime, isolated fixtures or gated browser checks.",
+      "input": [
+        {
+          "route": "/workspace/tree",
+          "select": "0114150",
+          "action": "Ask AI Advisor",
+          "locales": [
+            "en",
+            "ar"
+          ],
+          "expect_route": "/workspace/advisor"
+        }
+      ],
+      "expected_http": "Readiness GET returns review_pending. Under that gate the browser issues zero message POSTs.",
+      "expected_agent": "Observe both navigation-state hints and disabled composer/Send. No live Agent call is expected through the gated composer.",
+      "expected_knowledge_core_source": "No drafts or citation cards. Approved and malformed bundle rendering is checked in isolated fixtures only.",
+      "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
+      "owner": "Ammar + Abdullah"
+    }
+  ]
+}

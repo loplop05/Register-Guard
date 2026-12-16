@@ -1,6 +1,6 @@
 # Engineering decisions
 
-Updated: 2026-12-02 (Asia/Amman)
+Updated: 2026-12-12 (Asia/Amman)
 
 ## ED-001 — Deterministic Core is the eligibility authority
 
@@ -78,3 +78,48 @@ unreviewed completed prerequisite keeps the dependent course at `needs_review`.
 
 Reason: an unreviewed course identity must not become evidence for an eligible
 decision.
+
+## ED-011 — Serve the project catalog through a local API and preserve Core authority
+
+The local web API reads the repository's project-reviewed pilot catalog and
+academic rules, then calls `check_eligibility()` and `find_alternatives()`
+directly. The browser gets only safe DTO fields and unchanged Core statuses.
+Student input is not persisted. The API is local development infrastructure,
+not a university SIS integration or production-host configuration.
+
+Reason: connect the real repository data without giving the browser, Agent, or
+retrieval layer authority to decide course eligibility.
+
+## ED-012 — Share inputs and freshness in the browser; keep the API contract canonical
+
+The browser keeps `completed` and `desired` as in-memory selection state, then
+submits `completed_course_ids` and `desired_course_ids` to the local API. The
+API temporarily accepts the shorter field names as a compatibility bridge.
+Academic facts start unknown, exemptions remain a separate context field, and
+no browser field asserts that a transcript was verified. A result is current
+only for the selection, academic context, and catalog revision that produced
+it; changes stale old results and late responses are ignored.
+
+`CatalogCourse.name_en` is optional and nullable. The API only returns it with
+its paired classification; the UI must show that provenance or use the Arabic
+name as a fallback. S04 uses `@xyflow/react` and `dagre`, with a
+keyboard-accessible non-graph path required by the handoff.
+
+## ED-013 — Pair English display labels with their provenance
+
+`Course.name_en` and `Course.name_en_classification` are optional display
+metadata and must be loaded and returned together. The sidecar must match the
+full current catalog, contain unique seven-character ASCII IDs, non-empty
+labels, and one of the four declared classifications. Any malformed,
+incomplete, duplicate, or mismatched sidecar suppresses all English labels for
+that load while keeping the Arabic catalog available. The Core never uses
+these fields for eligibility. The UI must show the provenance or use Arabic
+fallback when the classification is absent.
+
+The target Advisor contract preserves the existing `conversation_id/kind/text`
+response and adds optional `approved_sources` only after version-bound source
+authorization, independent academic review, and release approval. Optional
+course context is a seven-ASCII-digit Catalog hint scoped to one invocation;
+it is not Core academic context. These shapes are approved for coordinated
+implementation but remain disabled on the public API/gateway until consumers
+and evidence gates are ready.

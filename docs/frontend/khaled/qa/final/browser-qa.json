@@ -1,0 +1,282 @@
+{
+  "fatal": null,
+  "checks": [
+    {
+      "name": "landing en 1440px",
+      "status": "PASS",
+      "detail": "{\"width\":1440,\"doc\":1425,\"main\":1425,\"client\":1425,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing en 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"doc\":1009,\"main\":1009,\"client\":1009,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing en 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"doc\":753,\"main\":753,\"client\":753,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing en 375px",
+      "status": "PASS",
+      "detail": "{\"width\":375,\"doc\":360,\"main\":360,\"client\":360,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing en 320px",
+      "status": "PASS",
+      "detail": "{\"width\":320,\"doc\":305,\"main\":305,\"client\":305,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing ar 1440px",
+      "status": "PASS",
+      "detail": "{\"width\":1440,\"doc\":1425,\"main\":1425,\"client\":1425,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing ar 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"doc\":1009,\"main\":1009,\"client\":1009,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing ar 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"doc\":753,\"main\":753,\"client\":753,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing ar 375px",
+      "status": "PASS",
+      "detail": "{\"width\":375,\"doc\":360,\"main\":360,\"client\":360,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing ar 320px",
+      "status": "PASS",
+      "detail": "{\"width\":320,\"doc\":305,\"main\":305,\"client\":305,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial en 1440px",
+      "status": "PASS",
+      "detail": "{\"width\":1440,\"doc\":1440,\"main\":1440,\"client\":1440,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial en 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"doc\":1009,\"main\":1009,\"client\":1009,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial en 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"doc\":753,\"main\":753,\"client\":753,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial en 375px",
+      "status": "PASS",
+      "detail": "{\"width\":375,\"doc\":360,\"main\":360,\"client\":360,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial en 320px",
+      "status": "PASS",
+      "detail": "{\"width\":320,\"doc\":305,\"main\":305,\"client\":305,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial ar 1440px",
+      "status": "PASS",
+      "detail": "{\"width\":1440,\"doc\":1440,\"main\":1440,\"client\":1440,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial ar 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"doc\":1009,\"main\":1009,\"client\":1009,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial ar 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"doc\":753,\"main\":753,\"client\":753,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial ar 375px",
+      "status": "PASS",
+      "detail": "{\"width\":375,\"doc\":360,\"main\":360,\"client\":360,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial ar 320px",
+      "status": "PASS",
+      "detail": "{\"width\":320,\"doc\":305,\"main\":305,\"client\":305,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor en 1440px",
+      "status": "PASS",
+      "detail": "{\"width\":1440,\"doc\":1425,\"main\":1425,\"client\":1425,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor en 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"doc\":1009,\"main\":1009,\"client\":1009,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor en 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"doc\":753,\"main\":753,\"client\":753,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor en 375px",
+      "status": "PASS",
+      "detail": "{\"width\":375,\"doc\":360,\"main\":360,\"client\":360,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor en 320px",
+      "status": "PASS",
+      "detail": "{\"width\":320,\"doc\":305,\"main\":305,\"client\":305,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor ar 1440px",
+      "status": "PASS",
+      "detail": "{\"width\":1440,\"doc\":1425,\"main\":1425,\"client\":1425,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor ar 1024px",
+      "status": "PASS",
+      "detail": "{\"width\":1024,\"doc\":1009,\"main\":1009,\"client\":1009,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor ar 768px",
+      "status": "PASS",
+      "detail": "{\"width\":768,\"doc\":753,\"main\":753,\"client\":753,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor ar 375px",
+      "status": "PASS",
+      "detail": "{\"width\":375,\"doc\":360,\"main\":360,\"client\":360,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor ar 320px",
+      "status": "PASS",
+      "detail": "{\"width\":320,\"doc\":305,\"main\":305,\"client\":305,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing en 720px reflow proxy (not actual browser zoom)",
+      "status": "PASS",
+      "detail": "{\"width\":720,\"doc\":705,\"main\":705,\"client\":705,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing ar 720px reflow proxy (not actual browser zoom)",
+      "status": "PASS",
+      "detail": "{\"width\":720,\"doc\":705,\"main\":705,\"client\":705,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial en 720px reflow proxy (not actual browser zoom)",
+      "status": "PASS",
+      "detail": "{\"width\":720,\"doc\":705,\"main\":705,\"client\":705,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "tutorial ar 720px reflow proxy (not actual browser zoom)",
+      "status": "PASS",
+      "detail": "{\"width\":720,\"doc\":705,\"main\":705,\"client\":705,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor en 720px reflow proxy (not actual browser zoom)",
+      "status": "PASS",
+      "detail": "{\"width\":720,\"doc\":705,\"main\":705,\"client\":705,\"dir\":\"ltr\",\"lang\":\"en\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "advisor ar 720px reflow proxy (not actual browser zoom)",
+      "status": "PASS",
+      "detail": "{\"width\":720,\"doc\":705,\"main\":705,\"client\":705,\"dir\":\"rtl\",\"lang\":\"ar\",\"headings\":1,\"fonts\":\"loaded\"}"
+    },
+    {
+      "name": "landing en keyboard and visible focus",
+      "status": "PASS",
+      "detail": "3 distinct feature controls inspected; not a full screen-reader audit"
+    },
+    {
+      "name": "landing ar keyboard and visible focus",
+      "status": "PASS",
+      "detail": "3 distinct feature controls inspected; not a full screen-reader audit"
+    },
+    {
+      "name": "tutorial en keyboard and visible focus",
+      "status": "PASS",
+      "detail": "7 distinct feature controls inspected; not a full screen-reader audit"
+    },
+    {
+      "name": "tutorial ar keyboard and visible focus",
+      "status": "PASS",
+      "detail": "7 distinct feature controls inspected; not a full screen-reader audit"
+    },
+    {
+      "name": "advisor en keyboard and visible focus",
+      "status": "PASS",
+      "detail": "3 distinct feature controls inspected; not a full screen-reader audit"
+    },
+    {
+      "name": "advisor ar keyboard and visible focus",
+      "status": "PASS",
+      "detail": "3 distinct feature controls inspected; not a full screen-reader audit"
+    },
+    {
+      "name": "Landing CTA navigation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Tutorial en: practice, next/back, finish/restart/skip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Tutorial ar: practice, next/back, finish/restart/skip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Advisor en: unavailable state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Advisor ar: unavailable state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "landing en reduced motion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "landing ar reduced motion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "tutorial en reduced motion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "tutorial ar reduced motion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "advisor en reduced motion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "advisor ar reduced motion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Browser uncaught JavaScript exceptions",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Isolated React preview, not shared router integration or live advisor.",
+    "720px reflow is a proxy for 1440px at 200% zoom; actual browser zoom and screen reader are not certified.",
+    "Screenshot inspection and full accessibility compliance require human review.",
+    "Catalog API not started by this runner; no live data or eligibility claims tested."
+  ]
+}

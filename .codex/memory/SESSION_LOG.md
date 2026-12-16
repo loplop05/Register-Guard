@@ -132,3 +132,251 @@
 - Focused API/Agent suite passed 193 tests; full suite passed 499; compile and
   diff checks passed. Full DeepSeek graph smoke is NOT RUN because the local
   environment has no `DEEPSEEK_API_KEY`.
+
+## 2026-12-11 — FE-AM-08/09/10 — Connect frontend to repository data and Core
+
+- Started `feat/ammar-live-core-workflow` from refreshed `origin/integration/Ammar` at `bc0cabd`; commit `2bec47a` was pushed to the feature branch and fast-forwarded to `origin/integration/Ammar`. No teammate feature files were edited.
+- Added a loopback FastAPI service for catalog and deterministic Core checks, replaced production demo fixtures with a same-origin API client, and exposed request/result/error state for feature owners.
+- Verified 61 real project catalog records, exact Core result mapping, safe response fields, seven-ASCII-digit validation, and no external browser resources. The pilot catalog is not a university SIS feed.
+- Python suite: 512 passed. Frontend lint/typecheck/unit/build passed (3 unit tests); npm audit found 0 vulnerabilities. Live screenshots captured in English S03/S10 and Arabic S10 at 1440px.
+- Team route screens, hosted API security, SIS integration, FE-AM-02 design review, accessibility review, and final end-to-end flow remain open.
+
+## 2026-12-11 — AM-30 — Organize shared frontend source folders
+
+- Created `feat/ammar-repo-organization` from `origin/integration/Ammar` at `abccc71` and moved App/route placeholders into `frontend/src/app/`.
+- Removed empty local `src/ui/` and `frontend/src/lib/fixtures/`; kept teammate feature folders and review artifacts. Ignored build/cache recursive deletion was rejected by automatic approval review.
+- Frontend lint/typecheck/build passed; 3 unit tests and 512 Python tests passed. Ammar approved publication; commit `a6e2f52` was pushed to the feature branch and fast-forwarded into `origin/integration/Ammar`.
+
+## 2026-12-12 — AM-32 — Prepare Abdullah's shared frontend handoff
+
+- Refreshed Git state and fetched `origin`; started `feat/ammar-s04-s05-s09-shared-contract` from `origin/integration/Ammar` at `2320161`. Worktree was clean before the branch change. Ammar confirmed Mohammad's UI ownership agreement.
+- Added `@xyflow/react` 13.1.0, `dagre` 0.8.5, and `@types/dagre` 0.7.54; added shared completed-course actions, mutually exclusive selections, explicit unknown/user-entered academic context, revision-based result freshness, and stale-response rejection.
+- Aligned the browser request with the API's canonical snake-case fields and added a temporary accepted alias for existing `completed`/`desired` payloads. Added optional nullable `name_en`; current catalog values remain null pending Khaled's reviewed data.
+- Added responsive mobile navigation with Escape/focus handling; documented the shared handoff. No S04/S05/S09 page component or route registration was taken over.
+- Verification: frontend lint/typecheck/build passed; 18 frontend unit tests passed; `npm audit` reported 0 vulnerabilities; full Python suite passed 514; focused web API suite passed 7; compileall and `git diff --check` passed.
+- Committed as `7326302`, pushed the feature branch, and opened PR #18 against `integration/Ammar`; not yet merged or released at this log update. Abdullah should sync only after integration. Browser screenshot and 200% zoom review were NOT RUN because the browser access host was unavailable.
+
+## 2026-12-12 — AM-33 — Prepare Abdullah route integration
+
+- Refreshed `integration/Ammar` at `f795162`; no UI feature branch or open PR for Abdullah's S04/S05/S09 work was present. Existing route paths remain placeholders.
+- Added a proposed named-export/state contract in `docs/frontend/07_ABDULLAH_ROUTE_HANDOFF.md`. Kept `/workspace/course/:courseId` available for S09 deep links and removed it from primary navigation, matching the course-details drawer intent.
+- Added an App integration regression for the S09 route/navigation behavior. Abdullah confirmation, his feature PR, final component hookup, and 200% browser review remain open.
+
+## 2026-12-12 — AM-34 — Defer mobile UI to the final project stage
+
+- Ammar clarified that mobile views are not needed during current UI integration and should be the final project stage. Removed the mobile-only AppShell drawer/menu, overlay/focus behavior, and narrow-screen CSS from this branch; retained desktop/tablet navigation, RTL, and the existing keyboard list requirement for the course tree.
+- Updated the master plan, team checklist, frontend lead guide, Abdullah handoff, README, and roadmap. 320px/375px screenshots and 200% zoom/reflow are final-stage checks, after desktop/tablet routes and the FastAPI journey.
+- Verification: frontend lint/typecheck/build passed; 19 frontend unit tests passed; `git diff --check` passed. Mobile screenshots and zoom were not run because those checks are now deferred by decision.
+
+## 2026-12-12 - AM-39 - Review and merge Abdullah PR #20
+
+- Refreshed `origin/integration/Ammar`; PR #20 targeted base `299564a` with exact head `f913b9c`, 8 files in Abdullah's curriculum feature/tests and handoff. No dependencies, contracts, or shared app files changed.
+- Exact-head verification passed: frontend lint, typecheck, build, 40 unit tests, full Python suite (514), compileall, and diff check. `npm ci` found 0 vulnerabilities. GitHub had no registered workflow runs or status checks.
+- After Ammar's request, merged PR #20 to `integration/Ammar` as `6d63c7026f6e6b7224a9e463f7139a68e29537ed`; `main` was not changed. Then fast-forwarded the local integration branch from `2d49e11` to `6d63c70` while preserving the pre-existing dirty roadmap/design files.
+- Remaining: shared route wiring for Khaled and Abdullah is local/unpublished; Mohammad S06/S07, the FastAPI journey, integrated accessibility review, and AM-35 mobile remain open.
+
+## 2026-12-12 - AM-44 - Publish connected routes to Ammar integration
+
+- Ammar authorized publication of the reviewed connected-route and design changes. Refreshed `origin/integration/Ammar` at `6d63c70`; committed the 11-file change set as `9a85dde` and pushed it fast-forward to `origin/integration/Ammar`. Fast-forwarded local `integration/Ammar` to the same commit; `main` was not changed.
+- The change connects Khaled S01/S02/S08 and Abdullah S04/S05/S09 through Ammar's router and shell. S06/S07 remain placeholders; live Advisor sending remains disabled. The FE-AM-02 handoff and After-MVP Figma source handoff are recorded.
+- Verification: frontend lint/typecheck/build passed; 41 frontend tests passed; 514 Python tests passed; compileall and `git diff --check` passed. Build has a non-blocking 680.31 kB chunk warning. No GitHub Actions push run was returned.
+- Remaining: FastAPI planner-to-results, Mohammad's S06/S07, desktop/tablet keyboard/screen-reader/200% zoom review, Arabic live graph follow-up, and Khaled's RG08 evidence acceptance gates.
+
+## 2026-12-12 - AM-45 - Connect Advisor API and gateway
+
+- Created local `feat/ammar-advisor-api` from clean `integration/Ammar` at `1a9c100`. Added safe Advisor message/reset/readiness endpoints, a React gateway, and bounded in-memory conversations. Abdullah approved a narrow Arabic syllabus route in his Agent module.
+- Live English content returned a fixed review reply; live Arabic reached the RG08 pipeline and returned a safe review outcome. HTTP readiness and 61-course catalog succeeded. Candidate evidence stayed internal. RG08 release acceptance remains open.
+- A live negative final-semester turn initially misgrounded `yes`; fixed Agent English negation grounding and added an HTTP guard against positive conversational claims. Live rerun used `no` and Core returned `ineligible`.
+- Focused Python 112 passed; full Python 519 passed; frontend 42 passed; lint, typecheck, build, compileall, and diff check passed. The work was later published under AM-46. Next: Abdullah review, S06/S07, and integrated UI checks.
+
+## 2026-12-12 - AM-46 - Publish Advisor integration
+
+- Ammar authorized publication. Refreshed remote integration at `1a9c100`, found no open PR targeting it, and reviewed the 17-file staged change set. No secret, `.env`, dependency, contract, or Khaled-owned source/data edit was staged.
+- Re-ran Python pytest (519), frontend tests (42), lint, typecheck, build, compileall, and diff check: all passed. Committed `1f8e6d1` and pushed it fast-forward to `origin/integration/Ammar`. `main` remains unchanged.
+- Remaining: Abdullah review of the Agent diff and broader grounding, Khaled RG08 content gates, Mohammad S06/S07, and integrated browser accessibility checks.
+
+## 2026-12-12 — AM-47 — Review PR #21 release gate
+
+- Refreshed `origin`; PR #21 head, `origin/integration/Ammar`, and the local integration baseline match at `159b723`. PR #21 targets `main` at `209a86f`, includes 214 files, and has no GitHub reviews, Actions runs, or status checks.
+- Exact-head checks passed: Python pytest 519, frontend unit tests 42, frontend lint/typecheck/build, Python compileall, `npm audit` (0 vulnerabilities), and `git diff --check`. Build warning: 680.99 kB JavaScript chunk.
+- Screen progress by implemented route count: Ammar 2/2, Khaled 3/3, Abdullah 3/3, Mohammad 0/2; total 8/10 (80%). This does not represent release readiness.
+- PR remains unmerged. AM-09 and AM-10 are open; S06/S07, planner-to-results, accessibility, and Khaled's K-1–K-4 evidence acceptance remain blockers. Created local `feat/ammar-pr21-review` for this record only; no push or source-owner changes.
+
+## 2026-12-12 — AM-48 — Confirm PR #21 is already on Ammar integration
+
+- Refreshed `origin`; the PR #21 head, `origin/integration/Ammar`, and local `integration/Ammar` all equal `159b723b5e022bef4e381d4c9a8005ed2147743b`. The ahead/behind count is `0/0` and the PR-head-to-integration diff is empty.
+- No merge was needed for the integration target. PR #21 remains open against `main`; no ref or PR metadata was changed.
+
+## 2026-12-12 — AM-49 — Shared navigation redesign
+
+- Built the navigation-pack direction on `feat/ammar-top-navigation` from integration `88a5f6c`. Scope stayed in Ammar-owned shell, router placeholders, Overview, tests, captures and docs. Planner/Results remain placeholders.
+- Baseline: 42 frontend and 519 Python tests passed. Final: 49 frontend and 519 Python tests passed, plus lint, typecheck, build and compileall. Headless Edge: 82 EN/AR cases, zero horizontal overflow and interaction failures. Live API: 61 courses, synthetic Core `needs_review`, safe Advisor `review`, reset 204.
+- Native zoom and screen-reader checks remain unverified after Windows Computer Use was blocked; 720px reflow proxy passed. No integration/main merge was made. See `docs/frontend/TOP_NAVIGATION_REDESIGN.md` for measurements and screenshots.
+- Published the feature branch and opened draft PR #22 to `integration/Ammar`. The integration and main branches remain unchanged.
+
+## 2026-12-14 — AM-51 — Catalog provenance and Advisor contract review
+
+- Started on clean `integration/Ammar` at `0760c61`; refreshed origin and
+  verified PR #25 as Draft at `1df6d2f` and PR #26 as merged at `9cd6991`.
+- Added optional `name_en_classification` to the Core catalog contract, strict
+  complete-sidecar loading, and paired Catalog API projection. Added 61-row
+  synthetic, invalid-sidecar, and API pairing regressions.
+- Re-reviewed the PR #25 title sidecar against its review matrix (61 rows,
+  zero differences). Adopted the target Advisor request/citation shapes while
+  keeping their public transport disabled pending UI and evidence gates.
+- Verification: focused API tests 14 passed; full Python 532 passed/15 skipped
+  (all skips require PR #25 Knowledge modules); compileall and diff check passed.
+  PR #25 still has no GitHub Actions runs or status checks and remains
+  **DO NOT MERGE YET**.
+- Published implementation commit `d6972e0` fast-forward to
+  `origin/integration/Ammar`; `origin/main` stayed at `209a86f`. GitHub then
+  reported PR #25 as 7 ahead/1 behind and `mergeable: false`, with overlap in
+  the contract, Core catalog, and shared API test. No branch or extra Desktop
+  folder was created.
+- See the roadmap AM-51 entry and current integration gate for source blockers,
+  scope, contract fields, and the branch publication outcome.
+
+## 2026-12-14 — AM-54 — Merge PR #30 into Ammar integration
+
+- Reviewed all nine PR files and merged exact head `7e93cb0` to the existing
+  `integration/Ammar` branch as `e6674c3`; no new branch or Desktop folder.
+- Python suite: 613 passed, 0 skipped. Compileall and `git diff --check`
+  passed. Frontend and dependency checks were not rerun because PR #30 did not
+  change frontend or dependency files; GitHub had no CI checks for this PR.
+- Student-facing answers/citations remain disabled. Six PDF hash discrepancies,
+  four incomplete legacy records, source rights, independent academic review,
+  held-out reviewer evaluation, and release approval remain pending. The
+  `0420134` LF/CRLF metadata fingerprint issue is fixed and content drift is
+  still rejected.
+
+## 2026-12-14 — AM-55 — Add Ammar's release-gated Advisor Gateway receiver
+
+- Added the readiness request and route guard in `App.tsx`: only configured
+  runtime plus approved content release mounts the Gateway. Current runtime
+  reports `review_pending`, so Advisor messaging remains disabled.
+- Added a strict route-state receiver for one seven-digit
+  `{ course_context: { course_id } }` and forwards only that hint to the API.
+  The backend continues validating Catalog membership. Abdullah's S04 caller
+  and Khaled's S08 citation display remain owner actions; neither feature folder
+  was edited.
+- Pushed commit `c06d049` to existing `integration/Ammar`, no new branch or
+  Desktop folder. Frontend tests: 73 passed; lint, typecheck, build, and diff
+  check passed. Build reported the existing large-chunk warning.
+
+## 2026-12-15 — AM-63 — Implement the animated Landing page and interactive guide
+
+- Started `feat/ammar-animated-landing-user-guide` from `integration/Ammar` at
+  `0a38a8a`. Refreshed `origin/integration/Ammar` to `33946ab`, seven commits
+  ahead. The changes were limited to the roadmap and Abdullah's three
+  CourseTree files; no Landing, Tutorial, shell, or app-test source overlapped.
+  PR #31 had already merged at `a1f24b5`.
+- Implemented the bilingual S01 Landing and six-step S02 guide, with local-only
+  guide interactions, reduced-motion support, responsive layouts, tests, and
+  EN/AR screenshots. Fixed a measured 320px Arabic header overflow. No other
+  feature ownership, API, Core, or academic data changed.
+- Verification: focused tests 12 passed; frontend 83 passed across 13 files;
+  lint, typecheck, production build, Python 613 passed, and `git diff --check`
+  passed. Custom Edge QA measured 28 EN/AR viewports from 320–1920px with zero
+  overflow and verified keyboard focus, progression, reset, skip, finish,
+  reduced motion, and that guide practice made no eligibility/Advisor calls.
+- The older navigation QA script has one shared-state failure because its
+  CourseTree selector is stale. Its overflow matrix passed; a current-DOM live
+  synthetic planner-to-results flow passed separately. Do not report the old
+  harness's interaction suite as fully passing.
+- Feature commit `d93d663` was synced with `origin/integration/Ammar` at
+  `33946ab`; the local Integration branch was fast-forwarded to merge commit
+  `25588da`. No push or PR was made. AM-35 accessibility/zoom, AM-58 citation,
+  and AM-60 acceptance evidence/release gates remain separate and open.
+
+## 2026-12-15 — AM-68 — Review PR #34 and verify CourseTree in Edge
+
+- Refreshed origin and GitHub. PR #34 is open against `integration/Ammar`, head
+  `f95e8d6`, 1 ahead / 2 behind, with no Actions runs, reviews, or review
+  threads. The three-file diff is limited to Abdullah's CourseTree component,
+  its tests, and browser runner; no overlap with merged PR #33.
+- Exact PR frontend suite: 84 passed; typecheck, lint, production build, and
+  `git diff --check` passed. Microsoft Edge manual checks on the isolated PR
+  preview passed for English and Arabic: selected 0101221 and 0114150, toggled
+  and restored desired selection, and opened the details route for 0114150.
+- PR base is behind current Integration, so the fix has not been verified on
+  the shared build and the review recommendation is **DO NOT MERGE YET** until
+  Abdullah updates his branch and the exact-head checks are refreshed. The
+  shared 24-case DeepSeek/HTTP acceptance was not run; its latest recorded
+  status remains 5 PASS / 0 FAIL / 19 BLOCKED. No source edits, merge, commit,
+  push, or feature-branch update were performed.
+
+## 2026-12-15 — AM-69 — Record department authorization for project-scope materials
+
+- Ammar confirmed department and department-head authorization to use course
+  materials, identifiers, and related information within the project scope.
+  Recorded that scope in the roadmap, implementation status, known issues, and
+  the integration gate checklist. Khaled should record the confirmation in his
+  K-1 handoff. Independent evidence review and release approval are separate
+  gates.
+- Refreshed Integration is `2b5e0b7`; PR #34 remains at `f95e8d6`, 1 ahead / 3
+  behind, with `mergeable: false` and no Actions runs, reviews, or threads.
+- `git diff --check` passed. Tests were not run for documentation-only edits.
+  No product code or teammate branch was changed; no merge, commit, or push was
+  made.
+
+## 2026-12-15 - AM-70 - Merge Abdullah PR #34 into Integration
+
+- Ammar explicitly authorized the direct merge. Refreshed the PR and reviewed its exact three-file CourseTree diff at head `0391ef079c2424f177188811c7031c7cfd679c5f`.
+- GitHub merged PR #34 as `b0b2bae5ba7f6d5b698bac321467d965beee3349`; local `integration/Ammar` fast-forwarded to the same `origin/integration/Ammar` commit. Working tree was clean immediately after sync.
+- Exact-head checks: frontend tests 84/84 PASS; lint, typecheck, production build, and `git diff --check` PASS. Build emitted the existing 750.27 kB chunk-size advisory.
+- Manual Edge Completed/Desired clicks passed in English and Arabic; temporary state was cleared. Both Edge and Chrome browser automation stopped at checkbox focus before interaction, pan, or zoom automation. Keyboard automation remains unverified.
+- No Python, live Agent/DeepSeek, or 24-case shared run was performed. Latest shared acceptance remains 5 PASS / 0 FAIL / 19 BLOCKED; `content_release` remains `review_pending`. No `main` release was made.
+
+## 2026-12-16 - AM-71 - Merge Khaled PR #35 into Integration
+
+- Refreshed GitHub and reviewed PR #35's exact eight-file diff at `0040200e664d693f659866ffc3e5de1cb155a6b3`. Changes are documentation and the review register only; no runtime code, contract, or dependency changed. GitHub had no CI runs, reviews, or review threads.
+- GitHub merged PR #35 at `ed306dacf3223f9726a254c47fe1b6467a37dd37`; local `integration/Ammar` fast-forwarded to the matching `origin/integration/Ammar`. PR is closed/merged; `origin/main` remains `209a86f`.
+- Verified project-use authorization in all 61 source-register entries, preserved unapproved public/source and academic release fields, and confirmed the rest of the technical register is unchanged. Provisioned index and active selector hashes match their documented values.
+- Re-ran 55 focused RG08 tests and full Python regression: 654 passed, 0 skipped. `git diff --check` passed. PR author reports 85 focused tests/link checks; I did not independently reproduce those exact 85/link checks. No frontend checks were needed for this documentation-only diff.
+- Khaled's K-2 judgment and K-3 held-out procedure is ready, but independent judgments and frozen reviewer inputs are pending. The shared HTTP/DeepSeek acceptance remains 5 PASS / 0 FAIL / 19 BLOCKED; `content_release` remains `review_pending`.
+
+## 2026-12-16 - AM-72 - Record Abdullah's initial nine-case live acceptance
+
+- Verified Abdullah's PR #32 comment, posted at 2026-12-16 00:00:40 Asia/Amman. Initial subset result: 3 PASS (J05/J06/J11), 0 FAIL, 6 BLOCKED (J01/J12/J13/J14/J18/J23).
+- FastAPI returned expected safe response kinds/public fields. J12 used a separate conversation; J13/J14 reused the expected conversation; J14 did not restore omitted context. Positive content turns made no KnowledgeAPI call because the tested environment lacked `RG08_INDEX`, `qwen3:4b`, and `sentence-transformers`. Independent DeepSeek connectivity passed; J23 remains unverified end to end.
+- The full 24-case result remains 5 PASS / 0 FAIL / 19 BLOCKED. No code or test was run/changed for this documentation update. Keep `content_release: review_pending`; next run the blocked cases and full 24 scenarios in the authorized shared environment.
+
+## 2026-12-16 - AM-73 - Final per-owner closeout report
+
+- Refreshed the branch/PR state: Integration and origin are at `7507e3f`, main is `209a86f`, PRs #32 through #35 are merged, and no open PRs were found.
+- Distinguished the separate live results: 24-case acceptance is 5 PASS / 0 FAIL / 19 BLOCKED; Abdullah's initial nine-case subset is 3 PASS / 0 FAIL / 6 BLOCKED.
+- Assigned the immediate runtime/acceptance work to Ammar, Khaled, and Abdullah; documented independent K2/K3 reviewer needs and that Mohammad has no blocking code item currently assigned.
+- Refreshed roadmap, alignment, implementation status, known-issue, and integration checklist documentation.
+- No source code, branch, index, selector, release flag, or PR was changed. `git diff --check` is the documentation verification; application tests were not run.
+
+## 2026-12-16 - AM-74 - Record Knowledge readiness and DeepSeek blocker
+
+- Verified Khaled's PR #32 comment `issuecomment-7750503890` and refreshed Git: local/origin Integration is `d380ef8`, `origin/main` is `209a86f`, no open PRs; the working tree was clean before this documentation update.
+- Knowledge report: index/selector pins matched; Python 3.11.15, sentence-transformers 5.7.0, local E5 486 x 384, Ollama 0.40.22 with `qwen3:4b`; Catalog 61/61; focused tests 159 passed. Local J02/J18 passed; local J23 safe projection and J12-J14 context checks passed.
+- Shared API readiness reports `deepseek=missing`; 11 targeted HTTP requests returned 503. No new 24-case result is claimed; previous 5 PASS / 0 FAIL / 19 BLOCKED remains.
+- Next owner: Ammar configures the already-authorized DeepSeek setting; Abdullah then reruns the blocked HTTP cases and all 24; Khaled verifies Knowledge traces. K2/K3 inputs and source rights remain independent gates.
+- Documentation-only changes to the roadmap, alignment, status, issue, checklist, and session log. `rtk git diff --check` passed; no application tests or code changes, no commit/push/merge.
+
+## 2026-12-16 - AM-75 - Start configured HTTP smoke on Integration
+
+- Confirmed local/origin Integration `5cb389a`, `origin/main` `209a86f`, no open PRs, and an existing loopback API at `127.0.0.1:8000`. Readiness is `configured` / `deepseek=configured` / `knowledge=verified` / `content_release=review_pending`; health 200 and Catalog 61.
+- Sent 11 synthetic HTTP requests from exact manifest inputs: J01-J04, J18, and two inputs each for J12-J14. All returned 200 and only the three allowlisted public fields. J12 new conversation isolation, J13 same-conversation follow-up, and J14 omitted-context clarification matched expectations. No raw text or conversation IDs were saved.
+- This service did not have the test-only Knowledge-call observer, so do not mark the cases fully accepted or claim J23 trace correlation. Full 24-case result remains 5 PASS / 0 FAIL / 19 BLOCKED pending a new run.
+- Updated the roadmap, alignment, status, known issues, checklist, and session log. `rtk git diff --check` passed. No code/config/index/selector change, commit, push, merge, or release-setting change.
+- Next: Abdullah runs the observed HTTP cases and full 24 matrix; Khaled verifies Knowledge traces and locators.
+
+## 2026-12-16 - AM-76 - Run configured local layered acceptance
+
+- Refreshed origin: `origin/integration/Ammar` is `5cb389a`, `origin/main` is `209a86f`, and no open PRs were found. Created local `codex/am76-configured-acceptance` from Integration. Started FastAPI and Vite on loopback; the existing ignored `.env` loaded successfully without printing any credential. Readiness was configured, DeepSeek configured, Knowledge verified, and release `review_pending`; Catalog returned 61 courses. Local Ollama reported 0.40.3 versus Khaled?s reported 0.40.22; `qwen3:4b` worked, but align versions on the shared rerun.
+- Exercised all J01-J18 request bodies through the observed HTTP service. J01-J04 and supported follow-up requests returned three technically verified internal candidates; J18 returned zero. Clarification and malformed-input controls matched expected safe shapes; J08 numeric returned 422 with `detail` only. J09 and J12-J14 conversation relationships matched. One J12 retrieval attempt failed transiently; an observed repeat passed.
+- J15-J17 returned clarification with no Knowledge call; direct Knowledge returned `core_only`. A synthetic Core adapter check matched the direct eligibility HTTP endpoint on course outcome fields. J19 returned three internal candidates with zero technical passes. J20 fallback checks returned `no_index`, `invalid_index`, and `generation_unavailable`, with empty evidence and private responses. J21/J22 fixture checks passed. J23 correlated live calls with the safe public allowlist.
+- J24 passed in headless Chrome in English and Arabic: Enter selected `0114150`, Advisor route context matched, RTL was enabled in Arabic, composer and Send were disabled, no transcript/citations appeared, and zero message POSTs occurred.
+- Separate `CourseTree.browser.mjs` failed checkbox focus after pointer selection in headless Chrome and Edge; direct checkbox focus after search/Enter passed. UI owner review is open to reconcile the sequence with Khaled's Edge report.
+- Verification: Python focused 207/207, RG08 API 18/18, frontend 84/84. No product code or the Khaled-owned evaluation matrix was changed. All 24 IDs have local evidence at their documented layers, but the official results file and team sign-off remain pending; its last recorded total stays 5 PASS / 0 FAIL / 19 BLOCKED. No commit, push, merge, or release promotion. `content_release` remains `review_pending`.
+
+## 2026-12-16 - AM-77 - Integrate reviewed PRs and record technical closeout
+
+- Reviewed Abdullah PR #36 and Khaled PR #37 separately at exact heads, verified their scope/tests, and merged them into `origin/integration/Ammar` as `f3df7dc` and `8fc2c8c`. PR #36 resolved the earlier automated checkbox-focus failure; PR #37 recorded AM-76 while retaining the official 5 PASS / 0 FAIL / 19 BLOCKED pending adoption.
+- A new sanitized configured HTTP observer recorded 23 J01-J18 request slots, 10 Knowledge calls, 10 retrievals, 12 selector calls, 12 reviewer calls, 4 recovery calls, and five J23 correlations. J19/J20 negative controls and J21/J22 87 focused checks passed. The historical AM-76 transient J12 failure remains separate from this successful run.
+- The synthetic Planner-to-Results-to-gated-Advisor journey passed in English and Arabic. Headless Edge measured 144 viewport cases without document overflow or interaction failure after a 320px CourseTree heading wrap. Full Python 654 and frontend 84 passed; lint, typecheck, build, compileall, and diff checks passed.
+- Created and pushed `feat/ammar-release-closeout`; PR #38 merged its exact head `16e64b6` into Integration as `c3c78e7`. The merged tree matches the tested feature content. Native 200% zoom, screen-reader review, independent K2/K3 judgments, team result adoption, and AM-10 remain open; no `main` release or content-gate change occurred.

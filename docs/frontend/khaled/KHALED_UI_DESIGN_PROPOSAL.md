@@ -1,0 +1,32 @@
+# FE-AM-02 — Khaled experience design proposal
+2026-12-11 | S01, S02, S08 | Review draft, not implemented | base e7d0ca480d9d3a97f1ce19456d1033320015a588
+
+## Direction
+Academic Planning Desk: Forest / Paper / Ink. Use actual shared variables `--forest-900 #123a2a`, `--forest-700 #166534`, `--forest-600 #20804c`, `--forest-100 #ddf2e4`, `--paper #f8faf7`, `--surface #fff`, `--ink #16231d`, `--muted #61736a`, `--line #dee7e0`, `--radius 10px`. Inter and IBM Plex Sans Arabic from existing frontend/public/fonts in repository; standalone preview uses system fallback if fonts unavailable. 36/30/24 heading scale, 16 body, 14 small, 1.5 line height (Arabic 1.65), 4/8/12/16/24/32/48/64 spacing, 44px controls. Control borders use muted (hairline alone insufficient); focus 2px + 2px offset. No gradients, fake metrics, testimonials, stock AI robot, dashboard clutter, or additional dependencies. CSS-only 120–180ms hover, 180–240ms reveal if needed; reduced motion disables nonessential movement. Design references per Ammar's handoff: Apple Design Skill (review lens), 58 UI rules (hierarchy/spacing), WCAG 2.2 AA target. No external skill installation or claim of external audit.
+
+## S01 — Landing `/`
+Primary goal: understand benefit and start planning within seconds. Public header/footer requested from Ammar. Hero: “Your next semester starts with a clearer plan.” / “خطط لفصلك القادم بوضوح.” One primary CTA Start planning → `/workspace`; secondary How it works → `/how-it-works`. Course-journey ribbon uses process labels, not real prerequisite edges. Explain pain (unclear requirements), solution (explore, choose, review), limitation (advisory pilot, no seats or official enrollment), About link `/about`. No catalog count or eligibility result required. Desktop hero two columns (copy and ribbon); tablet stack when cramped; mobile one column with full-width CTAs. Components LandingHero, CourseJourney, PlanningSteps (feature-local); shared Button/AdvisoryNotice. Static content has no fake loading; if shell fails, show honest navigation recovery. No user selections modified.
+
+## S02 — Tutorial `/how-it-works`
+Optional 4-step walkthrough, progress as step X of 4 (not degree progress). Steps: explore course tree; mark completed courses; add desired courses; review results. Illustrations use generic process labels, explicitly instructional, no course IDs or actual status claims. Next/back change step; back disabled on first; finish shows completion and Continue → `/workspace`; Skip → `/workspace` without marking completion; restart resets only tutorial. Optional jump links to actual tree/completed/planner/results routes after warning that user is leaving tutorial. In-memory tutorial progress only, restore within mounted/session scope agreed with Ammar; no academic state changes. Keep focus on new step heading after explicit navigation, announce step politely; no auto-advance. Desktop lesson + preview side by side, tablet stacked at 768, mobile one column, progress above lesson, controls wrap. Components TutorialPanel, TutorialProgress, StepIllustration, TutorialNavigation; request shared StepIndicator/Button. Static help link to advisor or About; no fake chatbot. Empty/missing step falls back to step 1; unavailable navigation offers workspace link. No network loading required.
+
+## S08 — Advisor `/workspace/advisor`
+Goal: help students understand planning, not issue decisions. Workspace shell remains Ammar-owned. Main column ≤720px, optional contextual help below at narrow sizes, no permanent right panel. Heading, scope notice, suggested questions, conversation area, labelled composer, clear conversation. At baseline the live gateway is absent: visibly unavailable, composer/send disabled, static help links remain usable. Suggested prompts in unavailable mode route to relevant help (not simulated replies). When approved, suggestions populate editable composer; send nonempty text only, one pending request, no fake delay. Plain text render, auto direction per message, isolate seven-digit IDs. Follow-up uses host-controlled thread. Clear confirmation, focus returns, cancel/ignore stale responses. No eligibility badges or private evidence in chat. Components AdvisorPanel, PromptSuggestion, ChatBubble, MessageComposer, ConversationState; request shared dialog, field, error state. Future safe states:
+
+| State | Display / action |
+|---|---|
+| Empty | Suggested questions and scope; focus composer only on explicit action |
+| Loading | Actual request pending; polite status; disable duplicate send |
+| Clarification | Show safe question; preserve history; accept follow-up |
+| Answer | Safe plain text only; link to Core results rather than calculating status |
+| Review required / limited profile | Fixed safe unavailable/review wording; no hidden evidence |
+| Error | Generic message; retain draft; retry only when meaningful |
+| Unavailable | Honest disabled send, link to planner/tutorial; no fabricated answer |
+| Clear | Confirm; reset local messages; server reset only after contract approval |
+| Long text | Wrap, scroll with user control; no auto-scroll stealing focus |
+
+## Responsive and accessibility gate
+Desktop 1440 and tablet 1024/768 approved direction; 320/375 mobile design and 200% zoom review requested, implementation scope pending Ammar confirmation. Logical CSS properties, document lang/dir, Arabic text wraps, bdi/dir=ltr for IDs, semantic heading/landmark structure, visible focus, no color-only labels, status aria-live, keyboard controls, no horizontal page overflow. Future real AppShell must be tested at all sizes; standalone preview cannot certify shell accessibility.
+
+## Integration and testing
+See KHALED_UI_INTEGRATION.md for owner requests and routes. No React edits until approval. Future tests: CTA routing, tutorial next/back/skip/restart, no mutation of shared selections, locale switch, advisor unavailable/empty/loading/clarification/error/retry/clear/late response, safe allowlist and no inferred status. Run actual package scripts for lint/typecheck/test/build and Python regression per roadmap after implementation, screenshots and keyboard/zoom checks. No tests claimed for application in design stage. Prototype fixtures are instructional labels only; no real student records, no synthetic academic outcome. Uploaded 2023 course tree is reference for Abdullah only; don't derive rules from it. Design approval remains open.

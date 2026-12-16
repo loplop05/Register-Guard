@@ -1,9 +1,9 @@
 # RG08 final engineering delivery — 2026-12-03
 
-**Branch:** `feat/khaled-final-rg08`; baseline `c4422a2c7d349aa1d51a36802eb8b816f743f95f`. Final commit SHA pending commit. **Disposition:** candidate for Ammar's internal integration review, not release approval or completion of all acceptance gates.
+**Branch:** `feat/khaled-final-rg08`; baseline `c4422a2c7d349aa1d51a36802eb8b816f743f95f`. **Historical delivery snapshot.** PR #33 later adopted the AM60 selector on Integration. Use the [current Knowledge handoff](../data/knowledge/RG08_API_HANDOFF.md#2026-12-15--am-69-k1k4-evidence-gates) for the active pin and current acceptance status.
 
 ## K1 — source authorization
-61-record inventory: 46 university adaptations, 1 related-course adaptation, 6 project supplementary, 5 supplied information, 3 limited catalog. Owner attests university syllabi accessible to students and academic use permitted; independent rights-holder verification, redistribution and student-facing permissions are not established. Keep originals, generated index, detailed evidence and private records outside new Git changes; existing tracked sources require coordinator review of visibility/rights. Course 0125220 shared overview only; limited profiles 0142451, 0142453, 0142490, 0142491, 0142492. Inventory and authorization register remain in restricted owner backups. No new source changes.
+61-record inventory: 46 university adaptations, 1 related-course adaptation, 6 project supplementary, 5 supplied information, 3 limited catalog. AM-69 records Ammar's 2026-12-15 confirmation that the AI department and its head authorize course materials, course identifiers, and related information within the project scope. The [source authorization register](../data/knowledge/review/rg08_source_integrity_summary.json) carries this confirmation. Public redistribution and student-facing academic publication require separate approvals. Keep originals, generated index, detailed evidence and private records outside new Git changes; existing tracked sources require coordinator review of visibility/rights. Course 0125220 shared overview only; limited profiles 0142451, 0142453, 0142490, 0142491, 0142492. The full inventory and detailed K-1 register remain in restricted owner backups. No new source changes.
 
 ## K2 — evidence review
 AI-assisted technical triage of 50 historical cases and 41 claims: 41/41 quoted strings located on cited active PDF page; 14/41 provisionally direct topic support. This stratified sample is not a precision estimate for the corpus. Header fragments, irrelevant evidence, Arabic extraction, shared scope and B133 were identified as risks. Independent human review explicitly deferred at owner's request; not satisfied and no reviewer identity invented. No completed semantic review of all final candidates. B133 and H088 rejected in targeted runs; live B133 and mixed case also rejected. No student-facing approval.
@@ -39,7 +39,7 @@ Targeted 51-case selector experiment: 23 to 34 expected status matches, 11 to 19
 - F041 (en, 0420392): attention and perception — no_supported_evidence.
 - F043 (ar, 0420392): attention and perception — no_supported_evidence.
 
-### Reproducibility and artifacts
+### Historical reproducibility and artifacts
 - Index SHA256: `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`
 - Selector SHA256: `f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6`
 - Initial/post-tuning dataset SHA256: `5127259d9ea854d460f55f433faf6a6107c3c752fa8b2a71073d81539aab6424`
@@ -51,4 +51,4 @@ Targeted 51-case selector experiment: 23 to 34 expected status matches, 11 to 19
 - Evidence folders outside Git: `RG08_K3_Baseline_20261203_223621`, `RG08_K3_Targeted_Results_20261203_230052`, `RG08_Final_Install_20261203_231059_581991`, `RG08_K3_Final_API_20261203_231408_190985`, `RG08_Final_Fresh_Results_20261203_233418`, `RG08_Final_Runtime_20261203_233956`. Share detailed reports only through authorized internal transfer. No raw quotations or private records added by this documentation patch.
 
 ## Coordinator decision pending
-Internal engineering candidate only. Preserve `student_facing=False`, empty public answer and fixed action/message boundary. K2 independent human review is not satisfied; source redistribution scope, semantic quality and full graph verification remain open. Ammar must review and accept or reject deviations and coordinate frontend/release decisions. No claim of 100% backend readiness. No merge to main or integration branch by Khaled. Final SHA and PR link to be supplied after push.
+The merged AM60 KnowledgeAPI returns private evidence for review. Independent K-2 judgments, K-3 frozen reviewer inputs, configured joint HTTP acceptance, and applicable public source-use and release approvals remain open. Keep the public academic answer empty and release at `review_pending`.

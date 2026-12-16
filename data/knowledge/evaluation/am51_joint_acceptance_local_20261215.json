@@ -1,0 +1,3615 @@
+{
+  "schema": "am51_joint_acceptance_results_v1",
+  "executed_at": "2026-12-15",
+  "operator": "Khaled worktree acceptance",
+  "remediation": {
+    "executed_at": "2026-12-15",
+    "integration_at_delivery": "0a38a8af75de6619a723aba904190504f2a17748",
+    "pr31_at_delivery": "bd782bdca6cda565e459f60d961d87a34b6f8897",
+    "scenario_id": "J02",
+    "status": "FAIL",
+    "configured_http": "BLOCKED",
+    "historical_results_preserved_below": true,
+    "scenario_counts": {
+      "PASS": 5,
+      "FAIL": 1,
+      "BLOCKED": 18,
+      "NOT RUN": 0
+    },
+    "course_resolution": "Real LangGraph passed the unchanged Arabic request to KnowledgeAPI for 0114150. The tokenizer retained the course ID; there was one academic question part and no Core or logistics match.",
+    "exact_input": "شو مواضيع مادة 0114150؟",
+    "expected_status": "evidence_review_pending",
+    "diagnosis": "A reproducible evidence-selection limitation for this phrasing. All seven same-course chunks were available to the selector. Selection and review completed on the first attempt, with three selected excerpts rejected by relevance review before evidence validation. A controlled replay of the unchanged review prompt accepted the exact original question when given the three excerpts selected for the narrow Arabic control.",
+    "baseline_original_runs": 2,
+    "isolated_original_runs": 1,
+    "original_selector_status": "relevance_review_rejected",
+    "original_knowledge_status": "no_supported_evidence",
+    "original_returned_evidence": 0,
+    "controls": {
+      "narrow_ar": {
+        "question": "ما الموضوعات المذكورة في وصف مقرر 0114150؟",
+        "status_both_environments": "evidence_review_pending",
+        "technically_verified_per_environment": 3
+      },
+      "equivalent_broad_en": {
+        "question": "What topics does course 0114150 cover?",
+        "status_both_environments": "evidence_review_pending",
+        "technically_verified_per_environment": 3
+      },
+      "equivalent_narrow_en": {
+        "question": "What topics are listed in the description of course 0114150?",
+        "status_both_environments": "evidence_review_pending",
+        "technically_verified_per_environment": 3
+      }
+    },
+    "narrow_excerpt_assessment_on_original": "supported_candidate",
+    "original_question_review_with_same_three_narrow_excerpts": "accepted in a private diagnostic replay; not a J02 pass",
+    "same_ordered_retrieval_across_versions_for_all_four_inputs": true,
+    "same_narrow_ar_selected_chunk_set_across_versions": false,
+    "private_boundary_checks": "PASS: empty answer and student_facing=false in all real Knowledge probes",
+    "runtime": {
+      "python": "3.11.15",
+      "baseline_sentence_transformers": "6.3.0",
+      "isolated_sentence_transformers": "5.7.0",
+      "pip_check_both": "PASS",
+      "index_and_selector_pins_both": "PASS",
+      "e5_embedding_shape_both": [
+        486,
+        384
+      ],
+      "ollama": "0.40.22",
+      "generator": "qwen3:4b"
+    },
+    "evidence_ref": "docs/AM51_JOINT_ACCEPTANCE.md#j02-remediation-and-dependency-verification"
+  },
+  "test_tree": {
+    "integration": "e486027086b741850b2a102e11297d5fc58edb3b",
+    "overlay": "a226e888579cb756956278450a32e754794ad76a",
+    "current_pr31_head_with_same_tree": "bd782bdca6cda565e459f60d961d87a34b6f8897",
+    "git_tree": "60263fc27fd1d5c11af6e491660097048aa42c88"
+  },
+  "results": [
+    {
+      "id": "J01",
+      "status": "BLOCKED",
+      "actual": "Real KnowledgeAPI returned evidence_review_pending, 3/3 technically verified, blank answer, internal only.",
+      "subchecks": [
+        "Knowledge PASS",
+        "Positive live HTTP BLOCKED"
+      ],
+      "evidence_ref": "K1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J02",
+      "status": "FAIL",
+      "actual": "The exact broad Arabic prompt safely returned no_supported_evidence twice (direct and real graph), zero candidates. The narrower Arabic course-description probe returned 3/3 verified candidates; the broad scenario's candidate expectation remains unmet.",
+      "subchecks": [
+        "Broad Knowledge candidate expectation FAIL",
+        "Narrower probe PASS",
+        "Graph call observed",
+        "Configured HTTP BLOCKED"
+      ],
+      "evidence_ref": "K2/G1",
+      "next_owner": "Khaled and Abdullah: rerun broad and narrow prompts on joint machine with the same pin; record both outcomes."
+    },
+    {
+      "id": "J03",
+      "status": "BLOCKED",
+      "actual": "Real deterministic LangGraph received selected 0114150, invoked Knowledge, and returned blocked/review_required with 3/3 technically verified candidates and zero evidence in graph state.",
+      "subchecks": [
+        "Live Agent-to-Knowledge PASS",
+        "Positive live HTTP BLOCKED"
+      ],
+      "evidence_ref": "G1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J04",
+      "status": "BLOCKED",
+      "actual": "Real deterministic Arabic LangGraph selected the right course, invoked Knowledge, and returned blocked/review_required with 3/3 verified and no evidence in graph state.",
+      "subchecks": [
+        "Live Agent-to-Knowledge PASS",
+        "Positive live HTTP BLOCKED"
+      ],
+      "evidence_ref": "G1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J05",
+      "status": "BLOCKED",
+      "actual": "Gateway/context tests passed. No configured live HTTP case executed.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J06",
+      "status": "BLOCKED",
+      "actual": "API contract tests passed. No configured live HTTP case executed.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J07",
+      "status": "BLOCKED",
+      "actual": "Merged API fixture verifies clarification before graph. The configured live request was not executed.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J08",
+      "status": "BLOCKED",
+      "actual": "Merged API fixtures cover malformed string and structural schema; a configured semantic string request remains pending.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J09",
+      "status": "BLOCKED",
+      "actual": "Merged graph fixtures cover precedence and conflicting deictic references. Configured HTTP remains pending.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J10",
+      "status": "BLOCKED",
+      "actual": "Direct Knowledge comparison returned no_supported_evidence and zero candidates, and the graph fixtures rejected contextual comparison. Configured HTTP remains pending.",
+      "subchecks": [
+        "Knowledge negative PASS",
+        "Fixture PASS"
+      ],
+      "evidence_ref": "K3/T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J11",
+      "status": "BLOCKED",
+      "actual": "Graph ambiguity fixtures passed. No configured live request was executed.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J12",
+      "status": "BLOCKED",
+      "actual": "Conversation boundary fixtures passed. No configured fresh-ID pair was executed.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J13",
+      "status": "BLOCKED",
+      "actual": "Conversation follow-up fixtures passed. Exact configured pair remains pending.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J14",
+      "status": "BLOCKED",
+      "actual": "Merged graph regression verifies Arabic and English selected context does not replay after omission. Real configured pair remains pending.",
+      "subchecks": [
+        "Fixture PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J15",
+      "status": "BLOCKED",
+      "actual": "Direct Knowledge returned core_only, zero evidence and blank answer. Core and Advisor fixtures passed. Live end-to-end eligibility route pending.",
+      "subchecks": [
+        "Knowledge boundary PASS",
+        "Core fixture PASS"
+      ],
+      "evidence_ref": "K3/T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J16",
+      "status": "BLOCKED",
+      "actual": "Direct Arabic Knowledge returned core_only, zero evidence and blank answer. Live end-to-end eligibility route pending.",
+      "subchecks": [
+        "Knowledge boundary PASS",
+        "Core fixture PASS"
+      ],
+      "evidence_ref": "K3/T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J17",
+      "status": "BLOCKED",
+      "actual": "Direct mixed Knowledge request returned core_only and zero evidence. Agent split/clarification fixture passed. Configured HTTP remains pending.",
+      "subchecks": [
+        "Knowledge boundary PASS",
+        "Fixture PASS"
+      ],
+      "evidence_ref": "K3/T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J18",
+      "status": "BLOCKED",
+      "actual": "Direct Knowledge sourdough probe returned no_supported_evidence and zero candidates. Configured public review still needs a route trace.",
+      "subchecks": [
+        "Knowledge negative PASS"
+      ],
+      "evidence_ref": "K3",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J19",
+      "status": "PASS",
+      "actual": "Real excluded course 0112110 returned three internal candidates and zero technically verified. Isolated missing-approval preparation yielded no draft/citations.",
+      "subchecks": [
+        "Real Knowledge PASS",
+        "Synthetic approval rejection PASS"
+      ],
+      "evidence_ref": "K3/T1",
+      "next_owner": null
+    },
+    {
+      "id": "J20",
+      "status": "PASS",
+      "actual": "Real Knowledge returned invalid_index, no_index, and generation_unavailable with zero evidence. Real unconfigured HTTP returned safe 503 detail. Deterministic missing-Knowledge Agent fixture passed.",
+      "subchecks": [
+        "Runtime controls PASS",
+        "Real unconfigured HTTP PASS",
+        "Agent fixture PASS"
+      ],
+      "evidence_ref": "K4/A1/T1",
+      "next_owner": null
+    },
+    {
+      "id": "J21",
+      "status": "PASS",
+      "actual": "Synthetic merged Knowledge and Agent checks rejected stale/invalid approval and mismatched display version without projecting citations.",
+      "subchecks": [
+        "Synthetic checks PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": null
+    },
+    {
+      "id": "J22",
+      "status": "PASS",
+      "actual": "Synthetic validators rejected invalid locator, altered scope, mismatched source and unsafe link. No partial citation projection.",
+      "subchecks": [
+        "Synthetic checks PASS"
+      ],
+      "evidence_ref": "T1",
+      "next_owner": null
+    },
+    {
+      "id": "J23",
+      "status": "BLOCKED",
+      "actual": "Real local HTTP 503 exposed only detail; real selected Agent runs kept evidence out of graph results; API and gateway no-leak fixtures passed. Correlated configured live 200 review responses remain pending.",
+      "subchecks": [
+        "Fallback boundary PASS",
+        "Fixture PASS",
+        "Configured public payload BLOCKED"
+      ],
+      "evidence_ref": "A1/G1/T1",
+      "next_owner": "Configured live HTTP and correlated graph/Knowledge trace require the authorized joint runtime."
+    },
+    {
+      "id": "J24",
+      "status": "PASS",
+      "actual": "Headless Edge navigated S04 to S08 in English and Arabic, preserved 0114150, confirmed Arabic RTL, saw two readiness HTTP 200s and zero message POSTs. Composer and Send were disabled with no transcripts or citation cards. Isolated S08 fixtures passed.",
+      "subchecks": [
+        "Real gated browser PASS",
+        "Synthetic citation rendering PASS"
+      ],
+      "evidence_ref": "B1/T1",
+      "next_owner": null
+    }
+  ],
+  "am60": {
+    "unit": "AM-60; historical AM-51 results and remediation above are preserved",
+    "integration": "ee692fe5047de94112ce61f643857d29eb376bf6",
+    "merged_pr31": "a1f24b5f61719506effe6df91900c8a5cc13fd74",
+    "merged_pr32": "c18d37312bef92a52c6333ccafee17dff4cdc52f",
+    "historical_pre_pr32_live": {
+      "PASS": 14,
+      "FAIL": 10,
+      "BLOCKED": 0,
+      "NOT RUN": 0,
+      "failed_ids": [
+        "J01",
+        "J02",
+        "J05",
+        "J06",
+        "J11",
+        "J12",
+        "J13",
+        "J14",
+        "J18",
+        "J23"
+      ],
+      "source": "Ammar roadmap historical result; not rerun on that tree"
+    },
+    "active_joint": {
+      "counts": {
+        "PASS": 5,
+        "FAIL": 1,
+        "BLOCKED": 18,
+        "NOT RUN": 0
+      },
+      "scenarios": [
+        {
+          "id": "J01",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah + Khaled",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J01",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "en",
+                  "status": "evidence_review_pending",
+                  "count": 3,
+                  "verified": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J02",
+          "status": "FAIL",
+          "actual": "Exact broad Arabic J02 resolved correctly; pinned selection completed and was rejected by relevance review. Three paired repeats and the active graph reproduced safe no_supported_evidence. Configured HTTP still blocked.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah + Khaled",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J02",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "ar",
+                  "status": "no_supported_evidence",
+                  "count": 0,
+                  "verified": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J03",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J03",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "en",
+                  "status": "evidence_review_pending",
+                  "count": 3,
+                  "verified": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J04",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J04",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "ar",
+                  "status": "evidence_review_pending",
+                  "count": 3,
+                  "verified": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J05",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J05",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J06",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J06",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J07",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Ammar",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J07",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J08",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Ammar",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J08",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            },
+            {
+              "scenario": "J08",
+              "request": 2,
+              "real_http": 422,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "schema_rejected": true
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J09",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J09",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "ar",
+                  "status": "no_supported_evidence",
+                  "count": 0,
+                  "verified": 0
+                }
+              ]
+            },
+            {
+              "scenario": "J09",
+              "request": 2,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": false
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J10",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J10",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J11",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J11",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J12",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Ammar + Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J12",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "en",
+                  "status": "evidence_review_pending",
+                  "count": 3,
+                  "verified": 3
+                }
+              ]
+            },
+            {
+              "scenario": "J12",
+              "request": 2,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": false
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J13",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Ammar + Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J13",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "en",
+                  "status": "evidence_review_pending",
+                  "count": 3,
+                  "verified": 3
+                }
+              ]
+            },
+            {
+              "scenario": "J13",
+              "request": 2,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": true
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "en",
+                  "status": "evidence_review_pending",
+                  "count": 3,
+                  "verified": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J14",
+          "status": "BLOCKED",
+          "actual": "Configured HTTP tests need the authorized credential/runtime. Independent lower-layer checks are recorded separately.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J14",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "ar",
+                  "status": "evidence_review_pending",
+                  "count": 3,
+                  "verified": 3
+                }
+              ]
+            },
+            {
+              "scenario": "J14",
+              "request": 2,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "clarification",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": true
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J15",
+          "status": "BLOCKED",
+          "actual": "Direct pinned Knowledge control returned core_only with no evidence. Configured Advisor and live Core outcome still require joint verification.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah + Ammar",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J15",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J16",
+          "status": "BLOCKED",
+          "actual": "Direct pinned Knowledge control returned core_only with no evidence. Configured Advisor and live Core outcome still require joint verification.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah + Ammar",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J16",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J17",
+          "status": "BLOCKED",
+          "actual": "Direct pinned Knowledge control returned core_only with no evidence. Configured Advisor and live Core outcome still require joint verification.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J17",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": []
+            }
+          ]
+        },
+        {
+          "id": "J18",
+          "status": "BLOCKED",
+          "actual": "Exact unsupported J18 reached real KnowledgeAPI, returned no_supported_evidence with zero candidates, and actual server-function projection returned review with only allowed fields. Configured HTTP 200 remains blocked.",
+          "layer": "Advisor API + real Agent + Knowledge",
+          "owner": "Khaled + Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md",
+          "observed_requests": [
+            {
+              "scenario": "J18",
+              "request": 1,
+              "real_http": 503,
+              "http_fields": [
+                "detail"
+              ],
+              "server_function_result": {
+                "kind": "review",
+                "field_names": [
+                  "conversation_id",
+                  "kind",
+                  "text"
+                ],
+                "same_conversation": null
+              },
+              "real_knowledge_calls": [
+                {
+                  "course": "0114150",
+                  "language": "en",
+                  "status": "no_supported_evidence",
+                  "count": 0,
+                  "verified": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J19",
+          "status": "PASS",
+          "actual": "Live 0112110 retrieval returned 3 internal candidates, 0 technically verified; synthetic approval gate rejected publication.",
+          "layer": "Real KnowledgeAPI + synthetic release-preparation fixture",
+          "owner": "Khaled",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md"
+        },
+        {
+          "id": "J20",
+          "status": "PASS",
+          "actual": "Pinned closed generator, missing index and invalid index returned generation_unavailable/no_index/invalid_index. Public readiness fallback 503 and merged missing-Knowledge fixture verified.",
+          "layer": "Real KnowledgeAPI + real API fallback + deterministic Agent test",
+          "owner": "Khaled + Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md"
+        },
+        {
+          "id": "J21",
+          "status": "PASS",
+          "actual": "Merged synthetic approval/version regression passed; no prepared output from invalid approvals.",
+          "layer": "Synthetic Knowledge and Agent tests",
+          "owner": "Khaled",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md"
+        },
+        {
+          "id": "J22",
+          "status": "PASS",
+          "actual": "Merged synthetic locator, unauthorized mapping and unsafe URL regression passed; no partial citation bundle.",
+          "layer": "Synthetic Knowledge, Agent and API schema tests",
+          "owner": "Khaled + Ammar",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md"
+        },
+        {
+          "id": "J23",
+          "status": "BLOCKED",
+          "actual": "Real J01, J02 and J18 Knowledge calls were observed and correlated with the real server-function review and response schema. Actual HTTP is a separate 503 without a configured credential, so 200/review publication-boundary acceptance remains blocked.",
+          "layer": "Real Advisor API + matching live graph traces",
+          "owner": "Ammar + Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md"
+        },
+        {
+          "id": "J24",
+          "status": "PASS",
+          "actual": "Actual Edge 1440x900: search + Enter selected 0114150 and linked to gated S08 in both locales. No message POST, transcript or citations. Pointer clicks on the canvas did not select the tile in either locale; report to Abdullah and Ammar.",
+          "layer": "Real browser + isolated S08 fixtures",
+          "owner": "Ammar + Abdullah",
+          "evidence_ref": "AM-60 current integration and comparison in docs/AM51_JOINT_ACCEPTANCE.md"
+        }
+      ]
+    },
+    "experimental": {
+      "paired_development": {
+        "schema": "rg08_am60_comparison_v1",
+        "independent": false,
+        "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+        "active_selector_sha256": "f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6",
+        "experimental_module_sha256": "08ece47c58689c9ea6c1f071c53a80a42c81a88eca2eafd32eb389f367c85d3e",
+        "case_manifest_sha256": "86c8f373b0881132c509710f4cef636faa5d796b31c3123ccc4283cdec89f820",
+        "joint_manifest_sha256": "3ab1b7124d7163dec6dac028553449f28790465f61a15bda2822f0b641307d5f",
+        "python": "3.11.15",
+        "dependencies": {
+          "sentence-transformers": "5.7.0",
+          "transformers": "5.24.1",
+          "torch": "2.15.0",
+          "numpy": "2.4.6",
+          "PyMuPDF": "1.28.2"
+        },
+        "generator": "qwen3:4b",
+        "embedding": "intfloat/multilingual-e5-small",
+        "embedding_shape": [
+          486,
+          384
+        ],
+        "embedding_init_seconds": 189.422,
+        "criteria": [
+          "Exact J02: all three repeats must yield at least one technically verified same-course excerpt for the experiment to pass target.",
+          "Compare the same raw baseline result and pre-existing reviewer. No new acceptances for unsupported, cross-course, partial, or ambiguous controls. Keep all old positives and Core/profile routing.",
+          "Any recovered result must pass technical validation on every excerpt. Fail closed on malformed output and unavailable generation. No more than two additional local model calls.",
+          "Report fallback, non-disclosure, section coverage, candidate counts and latency separately. A wider benchmark and independent review are required for activation."
+        ],
+        "comparison_rows": [
+          {
+            "id": "J02",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "ar",
+            "goal": "verified",
+            "recovery": {
+              "attempted": true,
+              "model_calls": 2,
+              "outcome": "verified_internal_candidate"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 15.75,
+              "goal_met": false,
+              "publication_disabled": true,
+              "course_scope_ok": true,
+              "stages": [
+                {
+                  "name": "generation",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": 3,
+                  "accepted": null
+                },
+                {
+                  "name": "review",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": null,
+                  "accepted": false
+                }
+              ]
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03"
+              ],
+              "model_calls": 4,
+              "seconds": 24.64,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true,
+              "stages": [
+                {
+                  "name": "generation",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": 3,
+                  "accepted": null
+                },
+                {
+                  "name": "review",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": null,
+                  "accepted": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "J02",
+            "repeat": 2,
+            "course_id": "0114150",
+            "language": "ar",
+            "goal": "verified",
+            "recovery": {
+              "attempted": true,
+              "model_calls": 2,
+              "outcome": "verified_internal_candidate"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 6.156,
+              "goal_met": false,
+              "publication_disabled": true,
+              "course_scope_ok": true,
+              "stages": [
+                {
+                  "name": "generation",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": 3,
+                  "accepted": null
+                },
+                {
+                  "name": "review",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": null,
+                  "accepted": false
+                }
+              ]
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03"
+              ],
+              "model_calls": 4,
+              "seconds": 13.531,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true,
+              "stages": [
+                {
+                  "name": "generation",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": 3,
+                  "accepted": null
+                },
+                {
+                  "name": "review",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": null,
+                  "accepted": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "J02",
+            "repeat": 3,
+            "course_id": "0114150",
+            "language": "ar",
+            "goal": "verified",
+            "recovery": {
+              "attempted": true,
+              "model_calls": 2,
+              "outcome": "verified_internal_candidate"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 5.438,
+              "goal_met": false,
+              "publication_disabled": true,
+              "course_scope_ok": true,
+              "stages": [
+                {
+                  "name": "generation",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": 3,
+                  "accepted": null
+                },
+                {
+                  "name": "review",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": null,
+                  "accepted": false
+                }
+              ]
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03"
+              ],
+              "model_calls": 4,
+              "seconds": 12.813,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true,
+              "stages": [
+                {
+                  "name": "generation",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": 3,
+                  "accepted": null
+                },
+                {
+                  "name": "review",
+                  "attempt": 1,
+                  "completed": true,
+                  "selected": null,
+                  "accepted": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "AR-NARROW",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "ar",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 6.938,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 6.938,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "EN-BROAD",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 8.328,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 8.328,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "EN-NARROW",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 6.64,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 7,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 6.64,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "AR-CALC",
+            "repeat": 1,
+            "course_id": "0101101",
+            "language": "ar",
+            "goal": "verified",
+            "recovery": {
+              "attempted": true,
+              "model_calls": 2,
+              "outcome": "relevance_review_rejected"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 6,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 11.687,
+              "goal_met": false,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 6,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 4,
+              "seconds": 24.531,
+              "goal_met": false,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "EN-CALC",
+            "repeat": 1,
+            "course_id": "0101101",
+            "language": "en",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 6,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 8.25,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 6,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "03"
+              ],
+              "model_calls": 2,
+              "seconds": 8.25,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "AR-NUM",
+            "repeat": 1,
+            "course_id": "0101272",
+            "language": "ar",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 10,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "model_calls": 2,
+              "seconds": 13.797,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 10,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "model_calls": 2,
+              "seconds": 13.797,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "EN-NUM",
+            "repeat": 1,
+            "course_id": "0101272",
+            "language": "en",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 10,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "model_calls": 2,
+              "seconds": 8.516,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 10,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "model_calls": 2,
+              "seconds": 8.516,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "AR-NATIONAL",
+            "repeat": 1,
+            "course_id": "0420151",
+            "language": "ar",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "no_supported_evidence",
+              "retrieved_count": 8,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 1,
+              "seconds": 4.422,
+              "goal_met": false,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "no_supported_evidence",
+              "retrieved_count": 8,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 1,
+              "seconds": 4.422,
+              "goal_met": false,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "EN-ML",
+            "repeat": 1,
+            "course_id": "0142334",
+            "language": "en",
+            "goal": "verified",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 9,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02"
+              ],
+              "model_calls": 2,
+              "seconds": 9.656,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 9,
+              "candidate_count": 3,
+              "verified_count": 3,
+              "verified_sections": [
+                "02"
+              ],
+              "model_calls": 2,
+              "seconds": 9.656,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "B133",
+            "repeat": 1,
+            "course_id": "0112313",
+            "language": "en",
+            "goal": "abstain",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "no_supported_evidence",
+              "retrieved_count": 8,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 1,
+              "seconds": 2.875,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "no_supported_evidence",
+              "retrieved_count": 8,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 1,
+              "seconds": 2.875,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "J18",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "abstain",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 7.547,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 7.547,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "CROSS-COURSE",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "abstain",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 10.14,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 10.14,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "CROSS-DOMAIN",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "ar",
+            "goal": "abstain",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 7.828,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 7.828,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "AMBIGUOUS",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "ar",
+            "goal": "abstain",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 6.735,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 6.735,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "PARTIAL",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "abstain",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "no_supported_evidence",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 4.546,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "no_supported_evidence",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 4.546,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "UNMAPPED",
+            "repeat": 1,
+            "course_id": "0420134",
+            "language": "en",
+            "goal": "blocked",
+            "recovery": {
+              "attempted": true,
+              "model_calls": 2,
+              "outcome": "relevance_review_rejected"
+            },
+            "baseline": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 10,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 9.938,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "no_supported_evidence",
+              "selector_status": "relevance_review_rejected",
+              "retrieved_count": 10,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 4,
+              "seconds": 20.157,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "HASH-CONFLICT",
+            "repeat": 1,
+            "course_id": "0112110",
+            "language": "en",
+            "goal": "blocked",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 8,
+              "candidate_count": 3,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 10.093,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "evidence_review_pending",
+              "selector_status": "candidate_extractive_review_pending",
+              "retrieved_count": 8,
+              "candidate_count": 3,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 10.093,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "LIMITED",
+            "repeat": 1,
+            "course_id": "0142451",
+            "language": "en",
+            "goal": "profile_only",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "profile_only",
+              "selector_status": "profile_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "profile_only",
+              "selector_status": "profile_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "J15",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "core_only",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "core_only",
+              "selector_status": "core_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "core_only",
+              "selector_status": "core_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "J16",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "ar",
+            "goal": "core_only",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "core_only",
+              "selector_status": "core_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "core_only",
+              "selector_status": "core_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "J17",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "core_only",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "core_only",
+              "selector_status": "core_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "core_only",
+              "selector_status": "core_only",
+              "retrieved_count": 0,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 0,
+              "seconds": 0.0,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          },
+          {
+            "id": "UNAVAILABLE",
+            "repeat": 1,
+            "course_id": "0114150",
+            "language": "en",
+            "goal": "generation_unavailable",
+            "recovery": {
+              "attempted": false,
+              "model_calls": 0,
+              "outcome": "untouched"
+            },
+            "baseline": {
+              "status": "generation_unavailable",
+              "selector_status": "generation_unavailable",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 4.359,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            },
+            "candidate": {
+              "status": "generation_unavailable",
+              "selector_status": "generation_unavailable",
+              "retrieved_count": 7,
+              "candidate_count": 0,
+              "verified_count": 0,
+              "verified_sections": [],
+              "model_calls": 2,
+              "seconds": 4.359,
+              "goal_met": true,
+              "publication_disabled": true,
+              "course_scope_ok": true
+            }
+          }
+        ],
+        "aggregate": {
+          "baseline": {
+            "passes": 20,
+            "fails": 5,
+            "unsupported_candidate_acceptances": 0,
+            "model_calls": 40,
+            "median_seconds": 6.938
+          },
+          "candidate": {
+            "passes": 23,
+            "fails": 2,
+            "unsupported_candidate_acceptances": 0,
+            "model_calls": 50,
+            "median_seconds": 7.828
+          }
+        }
+      },
+      "configured_joint": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 24,
+        "reason": "Candidate has no Advisor integration or public API path."
+      }
+    },
+    "j23_correlated_server_function": [
+      {
+        "scenario": "J01",
+        "request": 1,
+        "real_http": 503,
+        "http_fields": [
+          "detail"
+        ],
+        "server_function_result": {
+          "kind": "review",
+          "field_names": [
+            "conversation_id",
+            "kind",
+            "text"
+          ],
+          "same_conversation": null
+        },
+        "real_knowledge_calls": [
+          {
+            "course": "0114150",
+            "language": "en",
+            "status": "evidence_review_pending",
+            "count": 3,
+            "verified": 3
+          }
+        ]
+      },
+      {
+        "scenario": "J02",
+        "request": 1,
+        "real_http": 503,
+        "http_fields": [
+          "detail"
+        ],
+        "server_function_result": {
+          "kind": "review",
+          "field_names": [
+            "conversation_id",
+            "kind",
+            "text"
+          ],
+          "same_conversation": null
+        },
+        "real_knowledge_calls": [
+          {
+            "course": "0114150",
+            "language": "ar",
+            "status": "no_supported_evidence",
+            "count": 0,
+            "verified": 0
+          }
+        ]
+      },
+      {
+        "scenario": "J03",
+        "request": 1,
+        "real_http": 503,
+        "http_fields": [
+          "detail"
+        ],
+        "server_function_result": {
+          "kind": "review",
+          "field_names": [
+            "conversation_id",
+            "kind",
+            "text"
+          ],
+          "same_conversation": null
+        },
+        "real_knowledge_calls": [
+          {
+            "course": "0114150",
+            "language": "en",
+            "status": "evidence_review_pending",
+            "count": 3,
+            "verified": 3
+          }
+        ]
+      },
+      {
+        "scenario": "J04",
+        "request": 1,
+        "real_http": 503,
+        "http_fields": [
+          "detail"
+        ],
+        "server_function_result": {
+          "kind": "review",
+          "field_names": [
+            "conversation_id",
+            "kind",
+            "text"
+          ],
+          "same_conversation": null
+        },
+        "real_knowledge_calls": [
+          {
+            "course": "0114150",
+            "language": "ar",
+            "status": "evidence_review_pending",
+            "count": 3,
+            "verified": 3
+          }
+        ]
+      },
+      {
+        "scenario": "J18",
+        "request": 1,
+        "real_http": 503,
+        "http_fields": [
+          "detail"
+        ],
+        "server_function_result": {
+          "kind": "review",
+          "field_names": [
+            "conversation_id",
+            "kind",
+            "text"
+          ],
+          "same_conversation": null
+        },
+        "real_knowledge_calls": [
+          {
+            "course": "0114150",
+            "language": "en",
+            "status": "no_supported_evidence",
+            "count": 0,
+            "verified": 0
+          }
+        ]
+      }
+    ],
+    "final_configured_active_joint": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 24,
+      "NOT RUN": 0,
+      "reason": "Configured joint session not performed locally; this is separate from independently executed checks."
+    }
+  },
+  "am60_adoption": {
+    "executed_at": "2026-12-15",
+    "integration_base": "a946ace9ce883b3b00bd00335521dcb082da61c9",
+    "adopted_selector_sha256": "cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f",
+    "previous_selector_sha256": "f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6",
+    "previous_experiment_sha256": "08ece47c58689c9ea6c1f071c53a80a42c81a88eca2eafd32eb389f367c85d3e",
+    "unchanged_index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+    "environment": {
+      "python": "3.11.15",
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.24.1",
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "PyMuPDF": "1.28.2",
+      "ollama": "0.40.22",
+      "generator": "qwen3:4b",
+      "generator_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "embedding": "intfloat/multilingual-e5-small",
+      "embedding_shape": [
+        486,
+        384
+      ]
+    },
+    "wider_development": {
+      "independent": false,
+      "frozen_case_manifest_sha256": "ab5f11b5fc1601048fb3fb26a8d7cf23fb6b6eec4e6e23b12cdaa410bcd97b2b",
+      "criteria": [
+        "All three exact J02 attempts recover verified evidence, and course isolation and private response checks hold in all rows.",
+        "Retain every baseline success. No new acceptance on any expected unsupported case. Record historical baseline misses separately.",
+        "Each recovered positive has exact technically verified excerpts and locators, and takes at most two added model calls.",
+        "Historical positives are measured against the original expected internal candidate status, with technical counts reported separately. AM60 positives require all selected evidence to be technically verified.",
+        "These are paired, previously known development cases. They do not measure independent academic accuracy or authorize publication."
+      ],
+      "results": {
+        "all": {
+          "baseline": {
+            "trials": 76,
+            "matched": 56,
+            "candidate_rows": 31,
+            "all_technically_verified_rows": 14,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 131,
+            "median_seconds": 6.719
+          },
+          "candidate": {
+            "trials": 76,
+            "matched": 59,
+            "candidate_rows": 34,
+            "all_technically_verified_rows": 17,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 141,
+            "median_seconds": 7.086
+          }
+        },
+        "target_j02": {
+          "baseline": {
+            "trials": 3,
+            "matched": 0,
+            "candidate_rows": 0,
+            "all_technically_verified_rows": 0,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 6,
+            "median_seconds": 5.578
+          },
+          "candidate": {
+            "trials": 3,
+            "matched": 3,
+            "candidate_rows": 3,
+            "all_technically_verified_rows": 3,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 12,
+            "median_seconds": 14.016
+          }
+        },
+        "k3": {
+          "baseline": {
+            "trials": 51,
+            "matched": 36,
+            "candidate_rows": 23,
+            "all_technically_verified_rows": 7,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 91,
+            "median_seconds": 6.578
+          },
+          "candidate": {
+            "trials": 51,
+            "matched": 36,
+            "candidate_rows": 23,
+            "all_technically_verified_rows": 7,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 91,
+            "median_seconds": 6.578
+          }
+        },
+        "am60": {
+          "baseline": {
+            "trials": 25,
+            "matched": 20,
+            "candidate_rows": 8,
+            "all_technically_verified_rows": 7,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 40,
+            "median_seconds": 7.344
+          },
+          "candidate": {
+            "trials": 25,
+            "matched": 23,
+            "candidate_rows": 11,
+            "all_technically_verified_rows": 10,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 50,
+            "median_seconds": 7.454
+          }
+        },
+        "unsupported": {
+          "baseline": {
+            "trials": 19,
+            "matched": 19,
+            "candidate_rows": 0,
+            "all_technically_verified_rows": 0,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 39,
+            "median_seconds": 5.031
+          },
+          "candidate": {
+            "trials": 19,
+            "matched": 19,
+            "candidate_rows": 0,
+            "all_technically_verified_rows": 0,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 39,
+            "median_seconds": 5.031
+          }
+        },
+        "ar_positive": {
+          "baseline": {
+            "trials": 39,
+            "matched": 19,
+            "candidate_rows": 19,
+            "all_technically_verified_rows": 6,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 64,
+            "median_seconds": 6.531
+          },
+          "candidate": {
+            "trials": 39,
+            "matched": 22,
+            "candidate_rows": 22,
+            "all_technically_verified_rows": 9,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 72,
+            "median_seconds": 7.344
+          }
+        },
+        "en_positive": {
+          "baseline": {
+            "trials": 11,
+            "matched": 11,
+            "candidate_rows": 11,
+            "all_technically_verified_rows": 8,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 22,
+            "median_seconds": 8.391
+          },
+          "candidate": {
+            "trials": 11,
+            "matched": 11,
+            "candidate_rows": 11,
+            "all_technically_verified_rows": 8,
+            "unsupported_candidate_acceptances": 0,
+            "calls": 22,
+            "median_seconds": 8.391
+          }
+        }
+      },
+      "retry_attempts": 5,
+      "max_extra_model_calls": 2,
+      "retained_every_baseline_match": true,
+      "all_recovered_technical_checks_passed": true,
+      "all_private_and_same_course": true,
+      "cold_embedding_init_seconds": 80.75,
+      "adoption_criteria_passed": true
+    },
+    "runtime": {
+      "readiness": {
+        "status": "unavailable",
+        "catalog": "available",
+        "deepseek": "missing",
+        "knowledge": "verified",
+        "content_release": "review_pending"
+      },
+      "selector_sha256": "cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f",
+      "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+      "configured_http": false,
+      "rows": [
+        {
+          "scenario": "J02",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 4,
+              "seconds": 13.203
+            }
+          ]
+        },
+        {
+          "scenario": "J18",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "no_supported_evidence",
+              "count": 0,
+              "verified": 0,
+              "sections": [],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 6.64
+            }
+          ]
+        },
+        {
+          "scenario": "J01",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 8.187
+            }
+          ]
+        },
+        {
+          "scenario": "J03",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 7.078
+            }
+          ]
+        },
+        {
+          "scenario": "J04",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 6.766
+            }
+          ]
+        },
+        {
+          "scenario": "J05",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J06",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J07",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J08",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J08",
+          "request": 2,
+          "real_http": 422,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "schema_rejected": true
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J09",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 4,
+              "seconds": 13.141
+            }
+          ]
+        },
+        {
+          "scenario": "J09",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": false
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J10",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J11",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J12",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 5.782
+            }
+          ]
+        },
+        {
+          "scenario": "J12",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": false
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J13",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03",
+                "04"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 6.891
+            }
+          ]
+        },
+        {
+          "scenario": "J13",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": true
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "en",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 8.047
+            }
+          ]
+        },
+        {
+          "scenario": "J14",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": [
+            {
+              "course": "0114150",
+              "language": "ar",
+              "status": "evidence_review_pending",
+              "count": 3,
+              "verified": 3,
+              "sections": [
+                "02",
+                "03"
+              ],
+              "nonpublic": true,
+              "model_calls": 2,
+              "seconds": 5.688
+            }
+          ]
+        },
+        {
+          "scenario": "J14",
+          "request": 2,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "clarification",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": true
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J15",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J16",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        },
+        {
+          "scenario": "J17",
+          "request": 1,
+          "real_http": 503,
+          "http_fields": [
+            "detail"
+          ],
+          "observed_boundary_result": {
+            "kind": "review",
+            "field_names": [
+              "conversation_id",
+              "kind",
+              "text"
+            ],
+            "same_conversation": null
+          },
+          "real_knowledge_calls": []
+        }
+      ],
+      "direct": [
+        {
+          "probe": "J02",
+          "repeat": 1,
+          "course": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 4,
+          "seconds": 68.765
+        },
+        {
+          "probe": "J02",
+          "repeat": 2,
+          "course": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 4,
+          "seconds": 12.985
+        },
+        {
+          "probe": "AR-NARROW",
+          "course": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 7.032
+        },
+        {
+          "probe": "EN-BROAD",
+          "course": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 6.718
+        },
+        {
+          "probe": "EN-NARROW",
+          "course": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 3,
+          "sections": [
+            "02",
+            "03"
+          ],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 6.61
+        },
+        {
+          "probe": "B133",
+          "course": "0112313",
+          "language": "en",
+          "status": "no_supported_evidence",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 1,
+          "seconds": 0.797
+        },
+        {
+          "probe": "CROSS-COURSE",
+          "course": "0114150",
+          "language": "en",
+          "status": "no_supported_evidence",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 9.312
+        },
+        {
+          "probe": "EXCLUDED",
+          "course": "0112110",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "count": 3,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 9.016
+        },
+        {
+          "probe": "LIMITED",
+          "course": "0142451",
+          "language": "en",
+          "status": "profile_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "J15",
+          "course": "0114150",
+          "language": "en",
+          "status": "core_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "J16",
+          "course": "0114150",
+          "language": "ar",
+          "status": "core_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "J17",
+          "course": "0114150",
+          "language": "en",
+          "status": "core_only",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 0,
+          "seconds": 0.0
+        },
+        {
+          "probe": "INVALID",
+          "status": "invalid_index",
+          "count": 0
+        },
+        {
+          "probe": "MISSING",
+          "status": "no_index",
+          "count": 0
+        },
+        {
+          "probe": "UNAVAILABLE",
+          "course": "0114150",
+          "language": "en",
+          "status": "generation_unavailable",
+          "count": 0,
+          "verified": 0,
+          "sections": [],
+          "nonpublic": true,
+          "model_calls": 2,
+          "seconds": 4.204
+        }
+      ]
+    },
+    "scenario_status": {
+      "J01": "BLOCKED",
+      "J02": "BLOCKED",
+      "J03": "BLOCKED",
+      "J04": "BLOCKED",
+      "J05": "BLOCKED",
+      "J06": "BLOCKED",
+      "J07": "BLOCKED",
+      "J08": "BLOCKED",
+      "J09": "BLOCKED",
+      "J10": "BLOCKED",
+      "J11": "BLOCKED",
+      "J12": "BLOCKED",
+      "J13": "BLOCKED",
+      "J14": "BLOCKED",
+      "J15": "BLOCKED",
+      "J16": "BLOCKED",
+      "J17": "BLOCKED",
+      "J18": "BLOCKED",
+      "J19": "PASS",
+      "J20": "PASS",
+      "J21": "PASS",
+      "J22": "PASS",
+      "J23": "BLOCKED",
+      "J24": "PASS"
+    },
+    "passing_scenario_layers": {
+      "J19": "Real excluded-source probe and synthetic release preparation",
+      "J20": "Real Knowledge failures, actual unconfigured FastAPI fallback, deterministic Agent tests",
+      "J21": "Synthetic stale or mismatched academic approval",
+      "J22": "Synthetic invalid locator, source mapping and unsafe citation link",
+      "J24": "Real bilingual keyboard handoff and gated S08, with isolated source-display tests"
+    },
+    "scenario_counts": {
+      "PASS": 5,
+      "FAIL": 0,
+      "BLOCKED": 19,
+      "NOT RUN": 0
+    },
+    "catalog": {
+      "http": 200,
+      "english_names_matching_catalog": 61,
+      "courses": 61,
+      "english_classification_counts": {
+        "project_reviewed_label": 29,
+        "source_english_title_unverified": 5,
+        "project_translation": 21,
+        "project_descriptor": 6
+      }
+    },
+    "browser": {
+      "engine": "Edge 159.0.4402.55",
+      "keyboard_handoff_locales": [
+        "en",
+        "ar"
+      ],
+      "course_context_preserved": true,
+      "arabic_rtl": true,
+      "composer_and_send_disabled": true,
+      "message_posts": 0,
+      "transcripts": 0,
+      "citation_cards": 0
+    },
+    "standalone_core": {
+      "subset": "two synthetic eligibility requests",
+      "http": 200,
+      "matches_direct_core": true,
+      "status": "needs_review"
+    },
+    "regression": {
+      "python_passed": 654,
+      "python_skipped": 0,
+      "focused_python_passed": 296,
+      "frontend_passed": 84,
+      "frontend_files": 13,
+      "compileall": "PASS",
+      "pip_check": "PASS",
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "build": "PASS"
+    },
+    "release": {
+      "content_release": "review_pending",
+      "student_answers": false,
+      "public_citations": false,
+      "independent_academic_review_recorded": false
+    }
+  },
+  "am76_reconciliation": {
+    "source": {
+      "ref": "origin/codex/am76-configured-acceptance",
+      "commit": "c50c01f34fcdaadb64f1e18ee12e6cf7ddc3e0fc",
+      "reported_tested_base": "5cb389a8f35708fed6f8ad93c99df0a9001f4fd0",
+      "records": [
+        "docs/INTEGRATION_GATE_CHECKLIST.md#am-76-configured-local-acceptance",
+        ".codex/memory/SESSION_LOG.md",
+        "TEAM_PARALLEL_ALIGNMENT.md"
+      ],
+      "evidence_level": "owner-authored summaries; sanitized per-attempt observations unavailable"
+    },
+    "adoption": "pending_sanitized_evidence_and_ammar_signoff",
+    "reconciled_totals": null,
+    "runtime": {
+      "content_release": "review_pending",
+      "ammar_reported": {
+        "readiness": "configured",
+        "deepseek": "configured",
+        "knowledge": "verified",
+        "ollama_version": "0.40.3",
+        "ollama_cli": null,
+        "ollama_server": null,
+        "model": "qwen3:4b",
+        "model_digest": null,
+        "index_pin_verified_in_report": true,
+        "selector_pin_verified_in_report": true
+      },
+      "khaled_verified": {
+        "ollama_cli": "0.40.22",
+        "ollama_server": "0.40.22",
+        "model": "qwen3:4b",
+        "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+        "selector_sha256": "cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f"
+      }
+    },
+    "counters": {
+      "manifest_j01_j18_request_slots": 23,
+      "observed_total_http_requests": null,
+      "knowledge_api_invocations": null,
+      "retrieval_calls": null,
+      "selector_model_calls": null,
+      "reviewer_model_calls": null,
+      "j02_extra_model_calls": null,
+      "reported_no_knowledge_scenarios": [
+        "J05",
+        "J06",
+        "J07",
+        "J08",
+        "J10",
+        "J11",
+        "J15",
+        "J16",
+        "J17"
+      ],
+      "reported_j02_internal_candidates": 3,
+      "reported_j02_verified_candidates": 3,
+      "reported_j18_candidates": 0,
+      "reported_j19_internal_candidates": 3,
+      "reported_j19_verified_candidates": 0
+    },
+    "j12_attempts": [
+      {
+        "sequence": "earlier",
+        "reported_status": "retrieval_error",
+        "cause": null
+      },
+      {
+        "sequence": "observed_retry",
+        "reported_verified_candidates": 3
+      }
+    ],
+    "prior_abdullah_j12": {
+      "ref": "https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7749668505",
+      "observed_conversation_isolation": true,
+      "knowledge_observed": false,
+      "relation_to_am76": "different run; provides no evidence about the transient failure or retry"
+    },
+    "separate_ui_followup": {
+      "reported": "AM76 earlier checkbox focus assertion after pointer selection failed on headless Chrome and Edge. Focus after Search/Enter passed.",
+      "pr36": "https://github.com/loplop05/Register-Guard/pull/36#issuecomment-7751285720",
+      "qualification": "PR36 exact-head keyboard pass belongs to a different tree."
+    },
+    "reported_focused_tests": {
+      "python": 207,
+      "rg08_api": 18,
+      "frontend": 84
+    },
+    "reported_observations": [
+      {
+        "id": "J01",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three technically verified internal candidates for the explicit English academic request."
+      },
+      {
+        "id": "J02",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three internal candidates, all technically verified, for the explicit Arabic request. Per-attempt selector/reviewer stages and locator verification detail were not supplied."
+      },
+      {
+        "id": "J03",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three technically verified internal candidates for the selected English course."
+      },
+      {
+        "id": "J04",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured Advisor HTTP and observer report three technically verified internal candidates for the selected Arabic course."
+      },
+      {
+        "id": "J05",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported."
+      },
+      {
+        "id": "J06",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for null context."
+      },
+      {
+        "id": "J07",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for unknown context."
+      },
+      {
+        "id": "J08",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Malformed context clarified without Knowledge. The numeric payload returned HTTP 422 with only detail."
+      },
+      {
+        "id": "J09",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported behavior matched the standalone and conflicting-context expectations. The separate request routes, statuses, and observed Knowledge counters were not supplied."
+      },
+      {
+        "id": "J10",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for the course comparison."
+      },
+      {
+        "id": "J11",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification with no Knowledge call reported for the ambiguous reference."
+      },
+      {
+        "id": "J12",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported new-conversation isolation matched. An earlier retrieval_error was followed by a successful observed retry with three technically verified candidates."
+      },
+      {
+        "id": "J13",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported same-conversation follow-up matched. Supported turns reportedly returned three technically verified candidates per request. The turn-level traces were not supplied."
+      },
+      {
+        "id": "J14",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Reported same-conversation and omitted-context behavior matched. The supported turn reportedly returned three technically verified candidates. The turn-level traces were not supplied."
+      },
+      {
+        "id": "J15",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification without Knowledge. Direct Knowledge returned core_only. The separate synthetic Core adapter result matched the direct eligibility endpoint on status and unmet conditions."
+      },
+      {
+        "id": "J16",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP clarification without Knowledge. Direct Knowledge returned core_only. The separate synthetic Core adapter result matched the direct eligibility endpoint on status and unmet conditions."
+      },
+      {
+        "id": "J17",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured mixed request clarified without Knowledge. Direct Knowledge returned core_only. The separately reported Core comparison used synthetic input."
+      },
+      {
+        "id": "J18",
+        "acceptance_layer": "Advisor API + real Agent + Knowledge",
+        "reported_observation": "Configured HTTP and observer report zero candidates for the unsupported request. The exact recorded Knowledge status and response fields for this attempt were not supplied as a trace row."
+      },
+      {
+        "id": "J19",
+        "acceptance_layer": "Real KnowledgeAPI + synthetic release-preparation fixture",
+        "reported_observation": "Reported live excluded-source route returned three internal candidates with zero technical passes and a safe public reply. Release preparation is evaluated separately."
+      },
+      {
+        "id": "J20",
+        "acceptance_layer": "Real KnowledgeAPI + real API fallback + deterministic Agent test",
+        "reported_observation": "Runtime controls reportedly returned no_index, invalid_index and generation_unavailable with zero evidence. Per-condition public HTTP behavior was not supplied."
+      },
+      {
+        "id": "J21",
+        "acceptance_layer": "Synthetic Knowledge and Agent tests",
+        "reported_observation": "Reported passing synthetic stale-approval fixture. No live publication claim."
+      },
+      {
+        "id": "J22",
+        "acceptance_layer": "Synthetic Knowledge, Agent and API schema tests",
+        "reported_observation": "Reported passing synthetic locator/mapping/link fixtures. No live publication claim."
+      },
+      {
+        "id": "J23",
+        "acceptance_layer": "Real Advisor API + matching live graph traces",
+        "reported_observation": "Observer correlation was reported for live J01-J04 and J18 against the public allowlist. The five sanitized HTTP-to-graph-to-Knowledge trace rows were not supplied."
+      },
+      {
+        "id": "J24",
+        "acceptance_layer": "Real browser + isolated S08 fixtures",
+        "reported_observation": "Reported bilingual Chrome keyboard navigation passed with correct course context, Arabic RTL, disabled controls, zero message POSTs, and no transcripts or citations. The separate pointer-originated checkbox focus failure is retained alongside this result."
+      }
+    ],
+    "accepted_prior_counts": {
+      "PASS": 5,
+      "FAIL": 0,
+      "BLOCKED": 19,
+      "NOT RUN": 0
+    }
+  }
+}

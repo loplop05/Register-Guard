@@ -1,0 +1,712 @@
+{
+  "schema": "registerguard_sanitized_joint_trace_v1",
+  "input": "am51_joint_acceptance_cases.json J01-J18",
+  "runtime": {
+    "readiness": {
+      "status": "configured",
+      "catalog": "available",
+      "deepseek": "configured",
+      "knowledge": "verified",
+      "content_release": "review_pending"
+    },
+    "cli": "ollama version is 0.40.3",
+    "server": "0.40.3",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "attempts": [
+    {
+      "case": "J01",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J02",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 2,
+          "reviewer_model_calls": 2,
+          "recovery_model_calls": 2
+        }
+      ]
+    },
+    {
+      "case": "J03",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J04",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J05",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J06",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J07",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J08",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J08",
+      "turn": 2,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 422,
+      "public_fields": [
+        "detail"
+      ],
+      "response_kind": null,
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J09",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 2,
+          "reviewer_model_calls": 2,
+          "recovery_model_calls": 2
+        }
+      ]
+    },
+    {
+      "case": "J09",
+      "turn": 2,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": false,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J10",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J11",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J12",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J12",
+      "turn": 2,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": false,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J13",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J13",
+      "turn": 2,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": true,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J14",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J14",
+      "turn": 2,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": true,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J15",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J16",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J17",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "clarification",
+      "same_conversation_as_first": null,
+      "graph_route": "no KnowledgeAPI.query observed",
+      "knowledge": []
+    },
+    {
+      "case": "J18",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "no_supported_evidence",
+          "candidate_count": 0,
+          "technical_verified_count": 0,
+          "active_locator_verified_count": 0,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    }
+  ],
+  "counters": {
+    "manifest_j01_j18_request_slots": 23,
+    "observed_total_http_requests": 23,
+    "knowledge_api_invocations": 10,
+    "retrieval_calls": 10,
+    "selector_model_calls": 12,
+    "reviewer_model_calls": 12,
+    "recovery_model_calls": 4
+  },
+  "j23_correlation": [
+    {
+      "case": "J01",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J02",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 2,
+          "reviewer_model_calls": 2,
+          "recovery_model_calls": 2
+        }
+      ]
+    },
+    {
+      "case": "J03",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J04",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "ar",
+          "status": "evidence_review_pending",
+          "candidate_count": 3,
+          "technical_verified_count": 3,
+          "active_locator_verified_count": 3,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    },
+    {
+      "case": "J18",
+      "turn": 1,
+      "attempt": 1,
+      "executed_layer": "configured_loopback_http_with_knowledge_observer",
+      "http_status": 200,
+      "public_fields": [
+        "conversation_id",
+        "kind",
+        "text"
+      ],
+      "response_kind": "review",
+      "same_conversation_as_first": null,
+      "graph_route": "KnowledgeAPI.query observed",
+      "knowledge": [
+        {
+          "course_id": "0114150",
+          "language": "en",
+          "status": "no_supported_evidence",
+          "candidate_count": 0,
+          "technical_verified_count": 0,
+          "active_locator_verified_count": 0,
+          "retrieval_calls": 1,
+          "selector_model_calls": 1,
+          "reviewer_model_calls": 1,
+          "recovery_model_calls": 0
+        }
+      ]
+    }
+  ],
+  "disposition": "pending_owner_review_and_independent_release_gates",
+  "j19_j20_controls": {
+    "J19": {
+      "status": "evidence_review_pending",
+      "candidate_count": 3,
+      "answer_empty": true,
+      "student_facing": false,
+      "technical_verified_count": 0,
+      "technical_rejected_count": 3,
+      "layer": "real KnowledgeAPI + technical evidence validation"
+    },
+    "J20": {
+      "missing_index": {
+        "status": "no_index",
+        "candidate_count": 0,
+        "answer_empty": true,
+        "student_facing": false
+      },
+      "invalid_index": {
+        "status": "invalid_index",
+        "candidate_count": 0,
+        "answer_empty": true,
+        "student_facing": false
+      },
+      "closed_loopback_generator": {
+        "status": "generation_unavailable",
+        "candidate_count": 0,
+        "answer_empty": true,
+        "student_facing": false
+      },
+      "configured_api_without_knowledge": {
+        "http_status": 200,
+        "public_fields": [
+          "conversation_id",
+          "kind",
+          "text"
+        ],
+        "response_kind": "review",
+        "knowledge_provider": "disabled_in_test_process"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+"""Public request and response models for the web API."""
+
+from typing import Literal
+from urllib.parse import urlsplit
+
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictInt,
+    StrictStr,
+    field_validator,
+    model_validator,
+)
+
+from src.contracts import DecisionStatus, EnglishNameClassification
+
+
+class AcademicContextInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    completed_passed_credit_hours: int | None = Field(default=None, ge=0, le=300)
+    department_approvals: dict[str, Literal["yes", "no", "unknown"]] = Field(
+        default_factory=dict
+    )
+    is_final_semester: Literal["yes", "no", "unknown"] | None = None
+    placement_exam_scores: dict[str, int | None] = Field(default_factory=dict)
+    exempted_course_ids: list[str] = Field(default_factory=list, max_length=61)
+    target_credit_hours: int | None = Field(default=None, ge=0, le=300)
+    study_level: str | None = Field(default=None, min_length=1, max_length=80)
+
+
+class EligibilityRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    completed_course_ids: list[str] = Field(
+        default_factory=list,
+        max_length=61,
+        validation_alias=AliasChoices("completed_course_ids", "completed"),
+    )
+    desired_course_ids: list[str] = Field(
+        min_length=1,
+        max_length=61,
+        validation_alias=AliasChoices("desired_course_ids", "desired"),
+    )
+    message: str = Field(default="", max_length=500)
+    academic_context: AcademicContextInput | None = None
+
+
+class CourseRecord(BaseModel):
+    course_id: str
+    name_ar: str
+    name_en: str | None = None
+    name_en_classification: EnglishNameClassification | None = None
+    credits: int | None
+    category: str
+    review_status: Literal["verified", "needs_review"]
+    prerequisite_review_status: Literal["verified", "needs_review"]
+    prerequisite_coverage_complete: bool
+    prerequisite_ids: list[str]
+
+
+class CourseCheckRecord(BaseModel):
+    course_id: str
+    status: DecisionStatus
+    reason: str
+    missing_prerequisites: list[str]
+    unmet_conditions: list[dict[str, str]]
+
+
+class AlternativeRecord(BaseModel):
+    course_id: str
+    reason: str
+
+
+class CatalogResponse(BaseModel):
+    courses: list[CourseRecord]
+    catalog_count: int
+    data_source: Literal["project_reviewed_pilot"] = "project_reviewed_pilot"
+    advisory_notice: str
+
+
+class EligibilityResponse(BaseModel):
+    checks: list[CourseCheckRecord]
+    alternatives: list[AlternativeRecord]
+    data_source: Literal["project_reviewed_pilot"] = "project_reviewed_pilot"
+    advisory_notice: str
+
+
+class AdvisorMessageRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message: str = Field(min_length=1, max_length=2000)
+    conversation_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
+    course_context: "CourseContextInput | None" = None
+
+
+class CourseContextInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    # Format and Catalog membership are checked at runtime so invalid references
+    # can receive a safe clarification instead of being treated as a selection.
+    course_id: StrictStr = Field(max_length=32)
+
+
+class ApprovedSourceCitation(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    course_id: StrictStr = Field(min_length=7, max_length=7, pattern=r"^[0-9]{7}$")
+    source_id: StrictStr = Field(min_length=1, max_length=160)
+    source_title: StrictStr = Field(min_length=1, max_length=240)
+    source_classification: StrictStr = Field(min_length=1, max_length=80)
+    document_version: StrictStr = Field(min_length=1, max_length=80)
+    section: StrictStr = Field(min_length=1, max_length=160)
+    page: StrictInt = Field(gt=0, le=10000)
+    excerpt: StrictStr = Field(min_length=1, max_length=1200)
+    url: StrictStr | None = Field(default=None, max_length=2048)
+
+    @field_validator("url")
+    @classmethod
+    def validate_approved_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        try:
+            parsed = urlsplit(value)
+            hostname = parsed.hostname
+            _ = parsed.port  # Accessing the port rejects malformed port syntax.
+        except ValueError as exc:
+            raise ValueError("Citation URL must be a valid HTTPS URL.") from exc
+        if (
+            any(ord(char) <= 0x20 or ord(char) == 0x7f for char in value)
+            or parsed.scheme != "https"
+            or not hostname
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+            raise ValueError("Citation URL must be credential-free HTTPS.")
+        return value
+
+
+class ApprovedSourcesBundle(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    status: Literal["approved"]
+    course_id: StrictStr = Field(min_length=7, max_length=7, pattern=r"^[0-9]{7}$")
+    release_approved: Literal[True]
+    source_use_authorized: Literal[True]
+    independent_academic_review_approved: Literal[True]
+    citations: list[ApprovedSourceCitation] = Field(min_length=1, max_length=10)
+
+    @model_validator(mode="after")
+    def citations_match_course(self) -> "ApprovedSourcesBundle":
+        if any(citation.course_id != self.course_id for citation in self.citations):
+            raise ValueError("Citation course IDs must match the approved bundle.")
+        return self
+
+
+class AdvisorMessageResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    conversation_id: str
+    kind: Literal["answer", "clarification", "review"]
+    text: str
+    approved_sources: ApprovedSourcesBundle | None = None
+
+
+class AdvisorResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    conversation_id: str = Field(pattern=r"^[0-9a-f]{32}$")

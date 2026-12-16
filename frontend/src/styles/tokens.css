@@ -1,0 +1,5 @@
+@font-face{font-family:Inter;src:url('/fonts/Inter-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('/fonts/Inter-SemiBold.ttf') format('truetype');font-weight:600 800;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');font-weight:600 800;font-display:swap}
+:root{font-family:Inter,"IBM Plex Sans Arabic",Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none;text-rendering:optimizeLegibility;--forest-900:#123a2a;--forest-700:#166534;--forest-600:#20804c;--forest-50:#f0f6f1;--forest-100:#ddf2e4;--paper:#f8faf7;--surface:#fff;--ink:#16231d;--muted:#61736a;--line:#dee7e0;--line-strong:#b8cbbd;--focus:#123a2a;--radius:10px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px}

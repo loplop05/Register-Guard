@@ -13,6 +13,7 @@ from .rg08_retriever import Retriever
 
 _BLOCKED_QUESTIONS=[
  r'\b(prerequisite|prerequisites|eligible|eligibility|enroll|register|registration|credit hours|department approval|waiver)\b',
+ r'(?:هل\s*)?(?:أنا|انا)?\s*(?:مؤهل|مؤهلة)\s+(?:للتسجيل|أن\s*(?:أسجل|اسجل))',
  r'(?:ال)?متطلب(?:ات)?\s+(?:ال)?سابق(?:ة)?',
  r'متطلبات\s+التسجيل',r'(?:هل\s+)?(?:بقدر|اقدر|أقدر|يمكنني|بإمكاني|ممكن)\s+(?:أ|ا)?سجل',
  r'مسموح\s+(?:أ|ا)?سجل',r'موافقة\s+القسم',r'كم\s+ساعة\s+مكتملة',

@@ -1,0 +1,41 @@
+[
+  {
+    "case": "tutorial-interactions",
+    "sixSteps": true,
+    "practiceLocal": true,
+    "advisorNote": true,
+    "noAcademicPost": true,
+    "sixthStep": true,
+    "finished": true,
+    "restart": true,
+    "skip": true
+  },
+  {
+    "case": "tutorial-keyboard",
+    "nextWorked": true,
+    "headingFocused": true
+  },
+  {
+    "case": "tutorial-keyboard-language",
+    "rtl": true,
+    "stepCount": 6
+  },
+  {
+    "case": "synthetic-catalog-to-results",
+    "treeReady": true,
+    "completedClicked": true,
+    "desiredClicked": true,
+    "selectionSummary": true,
+    "plannerHasDesired": true,
+    "navigatedToResults": true,
+    "coreEligibleForReview": true,
+    "courseInResult": true,
+    "noAdvisorPost": true,
+    "completedCourse": "0101140",
+    "desiredCourse": "0101221"
+  },
+  {
+    "case": "reduced-motion",
+    "animation": "0s"
+  }
+]

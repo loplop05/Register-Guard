@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-02 (Asia/Amman)
+Updated: 2026-12-16 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -11,10 +11,12 @@ Updated: 2026-12-02 (Asia/Amman)
 ## KI-002 — RG08 evidence is not student-facing
 
 - Status: Open release gate.
-- The exact evaluated index works locally, but source authorization,
-  independent human relevance/coverage/factual review, and a blind benchmark
-  remain incomplete. Candidate answers must stay empty and `student_facing` must
-  remain false.
+- Ammar confirmed on 2026-12-15 that the AI department and its head authorize
+  use of course materials, identifiers, and related information within the
+  project scope. Independent human relevance/coverage/factual review and a blind
+  benchmark remain incomplete. Candidate answers must stay empty and
+  `student_facing` must remain false until the separate evidence and release
+  gates pass.
 
 ## KI-003 — RG08 rebuild hash depends on checkout line endings
 
@@ -22,16 +24,63 @@ Updated: 2026-12-02 (Asia/Amman)
 - The local rebuild has identical chunks but different embedded provenance
   hashes under CRLF. Do not republish or change pins without Khaled's review.
 
-## KI-004 — Frontend transport and ownership are undecided
+## KI-004 - Planner and Results acceptance remains open
 
-- Status: Open AM-09 gate.
-- The backend is a Python library with `AuditRequest`/`AuditReport`; no HTTP
-  transport or web frontend exists. Choose the UI technology, owner, and
-  process boundary before implementation.
+- Status: S06/S07 are implemented in Integration; AM-09 acceptance remains open.
+- The complete Planner-to-Results-to-Advisor journey and integrated desktop/tablet
+  accessibility review (keyboard, screen reader, contrast, native zoom/reflow,
+  and Arabic RTL) have not all passed. Mobile remains AM-35 after desktop/tablet.
+  Do not treat the current branch as release-complete.
 
-## KI-005 — Real Agent-to-RG08 runtime smoke is still missing
+## KI-005 - Correlated bilingual Agent-to-RG08 acceptance awaits adoption
 
-- Status: Open coordination item.
-- The Agent adapter has synthetic coverage and the KnowledgeAPI has a live
-  status-only smoke, but the assembled Agent graph has not yet been verified
-  with the real pinned RG08 runtime.
+- Status: the configured local run exercised J01-J18 HTTP bodies with the
+  test-only observer and safe public schema; J23 correlated the required live
+  routes. J19/J20 were checked at their specified runtime layers, J21/J22
+  fixtures passed, and J24 passed through the local browser in English and Arabic.
+- J01-J04 and J13/J14 supported requests returned three technically verified
+  internal candidates; J18 returned zero candidates. J05-J08 and J10/J11
+  clarified without Knowledge; malformed numeric J08 returned the expected 422.
+  J12 had one transient `retrieval_error`, then passed on an observed repeat.
+- J15-J17 clarified with no student record and made no Knowledge call. Direct
+  KnowledgeAPI returned `core_only`; a synthetic Core adapter/HTTP comparison
+  matched the outcome fields.
+- Khaled's PR #37 has recorded the AM-76 attempts in the Knowledge-owned
+  results file and is integrated. AM-77 adds a separate, sanitized configured
+  HTTP trace with per-attempt counters and J23 correlation. Abdullah's J12/J23
+  reconciliation and team adoption are not recorded. The last official
+  24-case disposition remains 5 PASS / 0 FAIL / 19 BLOCKED. Keep
+  `content_release: review_pending`.
+
+## KI-006 — Catalog provenance display and source acceptance gates remain open
+
+- Status: PR #25 and PR #30 are integrated. The 61-row sidecar and backend
+  name/classification pair are on Ammar integration. Frontend
+  contract/display coordination remains pending. Until the UI can identify a
+  label's classification, it must not imply that an unverified source title
+  has project or university approval.
+- Project-scope source-use permission is confirmed by Ammar on 2026-12-15.
+  Independent academic review, held-out reviewer evaluation, six PDF hash
+  discrepancies, four incomplete legacy records, and release approval remain
+  unresolved. PR #30 fixes the `0420134` line-ending-only
+  metadata fingerprint mismatch; changed metadata content still fails closed.
+- Student-facing answers and citations remain disabled until all source,
+  academic, and release gates are approved.
+
+## KI-007 - Advisor course-context and citation acceptance are incomplete
+
+- Status: Abdullah's S04 caller merged into Integration at `a1f24b5`. AM-76
+  verified the gated Advisor route in English and Arabic: selected course
+  context matched, composer and Send stayed disabled, no transcript/citations
+  appeared, and zero message POSTs occurred.
+- The API still returns only `conversation_id`, `kind`, and `text`; it has no
+  trusted approved-bundle provider. Citations remain unavailable by design while
+  `content_release` is `review_pending`.
+
+## KI-008 - CourseTree checkbox focus after pointer selection resolved
+
+- Status: resolved by Abdullah's PR #36, integrated as `f3df7dc`.
+  Exact-head `CourseTree.browser.mjs` passed in headless Chrome and Edge;
+  84 frontend tests, typecheck, lint, and build passed. This closes the
+  specific pointer-to-checkbox focus failure; the broader manual screen-reader
+  and native-zoom acceptance under AM-09 remains open.

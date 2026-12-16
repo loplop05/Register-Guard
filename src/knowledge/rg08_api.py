@@ -8,7 +8,8 @@ from .rg08_retriever import Retriever
 from .rg08_full_generation_probe import EMBEDDING, EXTRA_CORE, LOGISTICS, is_core_question
 
 INDEX_SHA256 = '5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf'
-PIPELINE_SHA256 = 'f299e258ef2bb4457e5874299bfecf6307695ddf109cb645c42504f3d97512e6'
+_ROOT = Path(__file__).resolve().parents[2]
+PIPELINE_SHA256 = 'cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f'
 
 class KnowledgeAPI:
     """Instantiate once per Agent process; lazy model load, serialized queries."""
@@ -56,7 +57,9 @@ class KnowledgeAPI:
                 if r['status']=='profile_only': return finish('profile_only','Internal availability context only',profile_context=r['profile_context'])
                 if self._retriever is None:
                     self._retriever=Retriever(index['chunks'],embedding_model=EMBEDDING)
-                raw=pipeline.run(index,self._retriever,course_id,question,language)
+                raw = pipeline.run_with_recovery(
+                    _ROOT, index, INDEX_SHA256, self._retriever, course_id, question, language
+                )
                 status=raw['status']
                 if status in ('no_supported_evidence','relevance_review_rejected'):
                     return finish('no_supported_evidence', 'Evidence not selected or review rejected')

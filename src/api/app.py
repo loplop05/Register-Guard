@@ -1,0 +1,214 @@
+"""Local HTTP API that reads the reviewed catalog and delegates decisions to Core."""
+
+from collections import defaultdict
+import re
+from typing import get_args
+
+from fastapi import FastAPI, HTTPException
+
+from src.api.schemas import (
+    AdvisorMessageRequest,
+    AdvisorMessageResponse,
+    AdvisorResetRequest,
+    AlternativeRecord,
+    CatalogResponse,
+    CourseCheckRecord,
+    CourseRecord,
+    EligibilityRequest,
+    EligibilityResponse,
+)
+from src.api import advisor_runtime
+from src.contracts import EnglishNameClassification
+from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
+from src.core.alternatives import find_alternatives
+from src.core.catalog import CatalogValidationError, load_catalog
+from src.core.checker import check_eligibility
+
+COURSE_ID = re.compile(r"^[0-9]{7}$")
+_VALID_ENGLISH_NAME_CLASSIFICATIONS = frozenset(get_args(EnglishNameClassification))
+ADVISORY_NOTICE = (
+    "Advisory only. This project-reviewed pilot catalog is not official "
+    "registration policy and does not check seats or timetable fit."
+)
+
+app = FastAPI(
+    title="RegisterGuard Local API",
+    version="1.0.0",
+    docs_url=None,
+    redoc_url=None,
+)
+
+
+@app.get("/api/v1/advisor/readiness")
+def advisor_readiness() -> dict[str, str]:
+    return advisor_runtime.runtime_readiness()
+
+
+@app.post(
+    "/api/v1/advisor/message",
+    response_model=AdvisorMessageResponse,
+    response_model_exclude_none=True,
+)
+def advisor_message(request: AdvisorMessageRequest) -> AdvisorMessageResponse:
+    message = request.message.strip()
+    if not message:
+        raise HTTPException(status_code=422, detail="Enter a question.")
+    if advisor_runtime.runtime_readiness()["status"] != "configured":
+        raise HTTPException(status_code=503, detail="The advisor is unavailable.")
+    try:
+        selected_course_id = (
+            request.course_context.course_id
+            if request.course_context is not None
+            else None
+        )
+        conversation_id, kind, answer = advisor_runtime.ask(
+            message,
+            request.conversation_id,
+            selected_course_id=selected_course_id,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=410, detail=str(exc)) from exc
+    except OverflowError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="The advisor could not respond safely.") from exc
+    return AdvisorMessageResponse(conversation_id=conversation_id, kind=kind, text=answer)
+
+
+@app.post("/api/v1/advisor/reset", status_code=204)
+def advisor_reset(request: AdvisorResetRequest) -> None:
+    advisor_runtime.conversations.reset(request.conversation_id)
+
+
+@app.get("/api/v1/health")
+def health() -> dict[str, str]:
+    try:
+        load_catalog()
+    except CatalogValidationError as exc:
+        raise HTTPException(status_code=503, detail="The pilot catalog is unavailable.") from exc
+    return {"status": "ok", "catalog": "available"}
+
+
+@app.get("/api/v1/catalog", response_model=CatalogResponse)
+def get_catalog() -> CatalogResponse:
+    try:
+        courses, prerequisites = load_catalog()
+    except CatalogValidationError as exc:
+        raise HTTPException(status_code=503, detail="The pilot catalog is unavailable.") from exc
+
+    prerequisite_ids: dict[str, list[str]] = defaultdict(list)
+    for edge in prerequisites:
+        prerequisite_ids[edge["course_id"]].append(edge["required_course_id"])
+
+    records = []
+    for course_id, course in sorted(courses.items()):
+        name_en = course.get("name_en")
+        classification = course.get("name_en_classification")
+        if (
+            isinstance(name_en, str)
+            and name_en.strip()
+            and isinstance(classification, str)
+            and classification.strip() in _VALID_ENGLISH_NAME_CLASSIFICATIONS
+        ):
+            name_en = name_en.strip()
+            classification = classification.strip()
+        else:
+            # Keep labels and their provenance paired at the HTTP boundary.
+            name_en = None
+            classification = None
+
+        records.append(
+            CourseRecord(
+                course_id=course_id,
+                name_ar=course["name_ar"],
+                name_en=name_en,
+                name_en_classification=classification,
+                credits=course["credits"],
+                category=course["category"],
+                review_status=course["review_status"],
+                prerequisite_review_status=course["prerequisite_review_status"],
+                prerequisite_coverage_complete=bool(
+                    course.get("prerequisite_coverage_complete", False)
+                ),
+                prerequisite_ids=sorted(prerequisite_ids[course_id]),
+            )
+        )
+    return CatalogResponse(
+        courses=records,
+        catalog_count=len(records),
+        advisory_notice=ADVISORY_NOTICE,
+    )
+
+
+@app.post("/api/v1/eligibility/check", response_model=EligibilityResponse)
+def check_courses(request: EligibilityRequest) -> EligibilityResponse:
+    submitted_ids = [*request.completed_course_ids, *request.desired_course_ids]
+    if any(not COURSE_ID.fullmatch(course_id) for course_id in submitted_ids):
+        raise HTTPException(
+            status_code=422,
+            detail="Course IDs must be seven ASCII digits; keep leading zeroes.",
+        )
+    if request.academic_context and any(
+        not COURSE_ID.fullmatch(course_id)
+        for course_id in request.academic_context.exempted_course_ids
+    ):
+        raise HTTPException(status_code=422, detail="Exempted course IDs must be seven digits.")
+
+    payload = request.model_dump(exclude_none=True)
+    if "academic_context" in payload:
+        payload["academic_context"] = request.academic_context.model_dump(exclude_none=True)
+
+    try:
+        courses, prerequisites = load_catalog()
+        rules = load_academic_rules()
+        checks = check_eligibility(
+            payload["completed_course_ids"],
+            payload["desired_course_ids"],
+            courses,
+            prerequisites,
+            academic_context=payload.get("academic_context"),
+            academic_rules=rules,
+        )
+        alternatives = find_alternatives(
+            payload["completed_course_ids"],
+            payload["desired_course_ids"],
+            courses,
+            prerequisites,
+            academic_context=payload.get("academic_context"),
+            academic_rules=rules,
+        )
+    except (CatalogValidationError, AcademicRulesValidationError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="The reviewed course rules are unavailable. No result was calculated.",
+        ) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="The deterministic Core could not produce a result. No result was calculated.",
+        ) from exc
+    if not checks:
+        raise HTTPException(status_code=503, detail="No result was calculated.")
+
+    checks = [
+        CourseCheckRecord(
+            course_id=check["course_id"],
+            status=check["status"],
+            reason=check["reason"],
+            missing_prerequisites=check["missing_prerequisites"],
+            unmet_conditions=[
+                {"code": issue["code"], "status": issue["status"], "reason": issue["reason"]}
+                for issue in check.get("unmet_conditions", [])
+            ],
+        )
+        for check in checks
+    ]
+    alternatives = [
+        AlternativeRecord(course_id=item["course_id"], reason=item["reason"])
+        for item in alternatives
+    ]
+    return EligibilityResponse(
+        checks=checks,
+        alternatives=alternatives,
+        advisory_notice=ADVISORY_NOTICE,
+    )

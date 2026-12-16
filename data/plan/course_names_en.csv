@@ -1,0 +1,62 @@
+course_id,name_en,name_en_classification
+0420101,Military Sciences,project_reviewed_label
+0420115,Communication Skills in Arabic,project_reviewed_label
+0420123,Communication Skills in English,project_translation
+0420151,National Education,project_translation
+0420171,Life Skills,project_translation
+0420241,Leadership and Social Responsibility,project_translation
+0420261,Entrepreneurship and Innovation,project_translation
+0420112,Islamic Culture,project_reviewed_label
+0420134,Sports and Health,project_translation
+0420142,Human Civilization,project_translation
+0420155,Law in Our Lives,project_translation
+0420172,Digital Culture,project_translation
+0420201,First Aid,project_translation
+0420253,Development and Environment,project_translation
+0420341,German Language Fundamentals,project_translation
+0420392,Basics of Psychology,project_translation
+0101101,Calculus 1,project_reviewed_label
+0101140,Statistic and Probability,source_english_title_unverified
+0112110,Discrete Mathematics,project_reviewed_label
+0112120,Programming Principles,source_english_title_unverified
+0112220,Object Oriented Programming,source_english_title_unverified
+0114150,Communication Skills and Professional Ethics,project_reviewed_label
+0125130,Introduction to Information Technology,project_reviewed_label
+0125220,Internet Application Programming (HTML),project_reviewed_label
+0142314,Operations Research,source_english_title_unverified
+0142334,Data Mining,project_reviewed_label
+0142335,Information Retrieval,project_reviewed_label
+0142340,Cognitive and Knowledge Science,project_reviewed_label
+0142351,Robotics,project_reviewed_label
+0142436,Machine Learning Applications,project_descriptor
+0142441,Natural Language Processing,project_reviewed_label
+0142442,Neural Networks and Deep Learning,project_reviewed_label
+0142443,Computer Vision,project_reviewed_label
+0142490,Field Training,project_translation
+0142491,Project Development Methodology,project_translation
+0142492,Graduation Project,project_translation
+0112212,Data Structures,project_reviewed_label
+0112313,Algorithms,project_reviewed_label
+0142210,Computing Systems for Data Science and Artificial Intelligence,project_reviewed_label
+0142211,Probabilities and Statistics for Science and Artificial Intelligence,source_english_title_unverified
+0142220,Data Science and Artificial Intelligence Programming 1,project_reviewed_label
+0142230,Introduction to Data Science,project_reviewed_label
+0142231,Principles of Artificial Intelligence,project_reviewed_label
+0142232,Machine Learning,project_reviewed_label
+0142251,Database,project_reviewed_label
+0142321,Data Science and Artificial Intelligence Programming 2,project_reviewed_label
+0142433,Big Data,project_reviewed_label
+0101221,Linear Algebra (1),project_translation
+0101272,Numerical Analysis (1),project_translation
+0142337,Data Security,project_reviewed_label
+0142338,Digital Image Processing,project_reviewed_label
+0142339,Advanced Databases,project_reviewed_label
+0142410,Game Theory,project_descriptor
+0142411,Internet of Things Applications,project_descriptor
+0142431,Location-Based Systems,project_descriptor
+0142450,Advanced Data Analytics,project_translation
+0142451,Selected Topics in Artificial Intelligence (1),project_descriptor
+0142453,Selected Topics in Artificial Intelligence (2),project_descriptor
+0120001,Remedial Computer Skills,project_translation
+0420001,Remedial Arabic Language,project_translation
+0420002,English 99,project_reviewed_label

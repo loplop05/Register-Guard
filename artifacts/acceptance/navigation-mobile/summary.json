@@ -1,0 +1,10 @@
+{
+  "schema": "registerguard_navigation_qa_summary_v1",
+  "browser": "headless Edge",
+  "locales": ["en", "ar"],
+  "viewport_widths_px": [320, 360, 375, 390, 720, 768, 1024, 1280, 1440, 1920],
+  "measured_cases": 144,
+  "document_horizontal_overflow_cases": 0,
+  "interaction_failures": 0,
+  "note": "CDP viewport checks are not native browser zoom or screen-reader acceptance."
+}

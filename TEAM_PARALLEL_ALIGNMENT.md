@@ -1,14 +1,56 @@
 # RegisterGuard team alignment
 
-**Last verified:** 2026-12-04 (AM-28 PR #14 post-merge backend validation)
-**Working branch:** `integration/Ammar`
-**Runtime verification baseline:** `8a80d1b` (`origin/integration/Ammar` after PR #14)
-**Main base:** `origin/main` at `f3ca81e5`; backend integration is merged for internal engineering
+**Last verified:** 2026-12-16 (AM-77 technical closeout)
+**Working branch:** `docs/ammar-pr38-merge-record`, final merge record
+**Remote Integration:** `origin/integration/Ammar` includes PR #38 merge `c3c78e7`
+**Release branch:** `origin/main` at `209a86f` (not promoted)
+**Open pull requests:** none immediately after PR #38 merged
 
-This is a compact resume reference, not proof that a feature works. Re-run the
-baseline commands and inspect code before relying on any entry.
+Older checkpoints below are history. Use this snapshot for current coordination.
 
-## Branch and PR state
+## Current branch and PR state
+
+| Work | Verified state |
+| --- | --- |
+| Integration | PR #38 is merged as `c3c78e7`, adding Ammar's AM-76 documentation, AM-77 test-only closeout, and one narrow mobile style fix. |
+| `main` | `origin/main` remains `209a86f`; no release promotion has occurred. |
+| PR #32 | Abdullah's Agent remediation is merged at `c18d373`; Khaled's Knowledge report is in [the PR comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890). |
+| PR #33 | J02 selector remediation merged at `0f59cfa`; production KnowledgeAPI uses the reviewed selector and preserves the original index. |
+| PR #34 | CourseTree fix merged at `b0b2bae`; Khaled reported Edge interaction checks passing. |
+| PR #35 | K1-K4 documentation and source-register update merged at `ed306da`; no runtime code changed in that PR. |
+| PR #36 | CourseTree checkbox focus fix merged at `f3df7dc`; exact-head Chrome/Edge browser probe passed. |
+| PR #37 | AM-76 result reconciliation merged at `8fc2c8c`; official 5 PASS / 0 FAIL / 19 BLOCKED retained until adoption. |
+| PR #38 | AM-76/AM-77 closeout merged as `c3c78e7`; no `main` release is proposed. |
+
+## AM-77 technical closeout
+
+- The configured, sanitized HTTP observer recorded all 23 J01-J18 request slots, 10 KnowledgeAPI calls, 10 retrievals, 12 selector calls, 12 reviewer calls, and 4 recovery model calls. J23 correlated J01-J04/J18, with three private verified candidates for each supported route and zero for J18. The earlier AM-76 J12 transient error remains recorded separately from a successful new run.
+- J19/J20 safe controls and J21/J22 focused checks passed. The synthetic Planner-to-Results-to-gated-Advisor journey passed in English and Arabic over the running backend. Headless Edge measured 144 viewport cases after the 320px CourseTree header fix: zero document overflow and zero interaction failures.
+- Full Python: 654 passed. Frontend: 84 passed, plus lint/typecheck/build. This closes the technical browser focus issue and live gated journey, while native browser zoom, screen-reader review, and independent K2/K3 results remain open. `content_release=review_pending`.
+
+## AM-76 configured local acceptance
+
+- Started the local FastAPI and Vite processes on loopback after finding them stopped. The pre-existing ignored `.env` loaded successfully; no credential value was printed. Readiness is `configured`, `deepseek=configured`, `knowledge=verified`, `content_release=review_pending`; Catalog returned 61 courses. Local Ollama is 0.40.3, versus Khaled?s reported 0.40.22; `qwen3:4b` worked, but align versions on the shared rerun.
+- Exercised all J01-J18 HTTP request bodies through the observed local API. Expected safe public fields, clarifications, conversation behavior, and Knowledge call counts were observed. J01-J04 and J13/J14 supported turns returned three technically verified internal candidates; J18 returned zero candidates. J05-J08 and J10/J11 clarified without Knowledge; malformed numeric J08 returned 422 with only `detail`. J09 and J12-J14 conversation relationships matched the manifest. One earlier J12 attempt returned `retrieval_error`; a repeated observed attempt passed with three verified candidates.
+- J15-J17 returned safe clarification with no Knowledge call. Direct KnowledgeAPI checks returned `core_only` with no evidence; a synthetic Core adapter result matched the direct eligibility HTTP endpoint on course status and unmet conditions.
+- J19 reached Knowledge over HTTP and returned three internal candidates with zero technical passes and a safe public reply. J20 returned `no_index`, `invalid_index`, and `generation_unavailable`, each with empty evidence and `student_facing=false`. J21-J22 fixture checks passed in the focused suite. J23 correlated the observed J01-J04/J18 calls with the allowlisted public response shape.
+- J24 passed in headless Chrome in English and Arabic: Enter selected `0114150`, the Advisor route carried that course context, RTL was set in Arabic, composer and Send were disabled, no transcript/citation cards appeared, and no `/advisor/message` POST occurred.
+- The AM-76 CourseTree checkbox-focus failure is historical; Abdullah's PR #36 resolved it and its exact-head browser probe passed in Chrome and Edge.
+- Tests run here: focused Python 207 passed; RG08 API 18 passed; frontend 84 passed. No source, test, index, selector, config, or release-gate file was changed.
+
+All 24 case IDs have local checks at their documented layers. Khaled recorded AM-76 in PR #37; team adoption is still pending, so the official 24-case total remains 5 PASS / 0 FAIL / 19 BLOCKED. Keep `content_release=review_pending`.
+
+## Owner actions to close the project
+
+- **Ammar:** review the local evidence and coordinate final sign-off; keep the public release gate closed until K2/K3, source rights, and UI acceptance are documented.
+- **Abdullah:** reconcile the AM-76 J12 attempt history and J23 logs against the AM-77 trace, then co-sign the joint disposition.
+- **Khaled:** review the AM-77 counters and adopt the new J01-J24 disposition with the team; continue the K2/K3 handoff.
+- **Mohammad / UI owner:** ownership is still pending confirmation. Complete manual accessibility and native zoom review with Ammar.
+- **Independent reviewer and source owners:** provide K2 bilingual judgments, freeze and run K3 with reviewer-authored cases/key, and resolve source-specific display or redistribution rights.
+
+Core alone decides eligibility. Agent and RAG may explain only. Use synthetic student data, preserve the original index, and keep public answers/citations gated until review and release approval. Any `main` promotion needs a separate review and Ammar's explicit approval.
+
+## Historical branch and PR state (verified 2026-12-04; superseded)
 
 | Owner | Ref | Verified state |
 | --- | --- | --- |
@@ -32,7 +74,7 @@ GitHub status: PR #12 is closed and merged into `integration/Ammar` as
 `f3ca81e5`. PR #14 had Devin Review success, no GitHub Actions run, and no
 completed independent human evidence review.
 
-## Verified interfaces and ownership
+## Historical verified interfaces and ownership
 
 - `src/contracts.py` and `src/core/**` are Ammar-owned. The deterministic Core
   alone decides `eligible`, `ineligible`, `already_completed`, and `needs_review`.
@@ -47,7 +89,7 @@ completed independent human evidence review.
 - Team PRs target `integration/Ammar`; only a reviewed release PR may target
   `main`. Ammar approves every merge.
 
-## Compatibility findings
+## Historical compatibility findings
 
 - Current Core/Agent boundary tests cover matched, blocked, `needs_review`,
   unknown-course clarification, full-graph fake models, and rejection of an
@@ -98,7 +140,7 @@ completed independent human evidence review.
   60 profile metadata hashes use CRLF bytes instead of the evaluated LF bytes.
   Replacing only those embedded hash values reproduces the evaluated bytes.
 
-## Current blockers and next action
+## Historical blockers and next action (2026-12-04)
 
 - Khaled: source authorization/redistribution rights, independent semantic
   review, independently authored held-out evaluation, and complete artifact
@@ -117,7 +159,7 @@ when Ammar chooses the technology, owner, and transport. Do not expose RG08
 candidate evidence or treat this merge as official registration approval.
 Do not expose candidate evidence to students.
 
-## Verification and workflow assets
+## Historical verification and workflow assets (through 2026-12-04)
 
 - Baseline checks: `git status --short --branch`, `git branch -vv`,
   `git fetch origin --prune`, `git log --oneline --decorate --graph --all -15`,
@@ -139,7 +181,7 @@ Do not expose candidate evidence to students.
 - GitHub connector was used for PR metadata, reviews and merges. No new MCP
   configuration was made.
 
-**Integration status:** PRs #9, #10, #11, #12, and #14 are MERGED into
+**Historical integration status (through 2026-12-04):** PRs #9, #10, #11, #12, and #14 are MERGED into
 `integration/Ammar`; PR #13 remains open/draft on GitHub but its documentation
 is present in the baseline; PR #15 is MERGED into `main` as `f3ca81e5`. The
 backend is **INTERNAL ENGINEERING READY**. Independent human evidence review,
