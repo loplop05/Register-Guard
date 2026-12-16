@@ -18,7 +18,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const apiClient = {
   getCatalog: () => isPagesDemo ? pagesDemoApi.getCatalog() : request<CatalogResponse>('/api/v1/catalog'),
   getAdvisorReadiness: (signal?: AbortSignal) => isPagesDemo ? pagesDemoApi.getAdvisorReadiness() : request<unknown>(
-    '/api/v1/advisor/readiness', signal ? { signal } : undefined,
+    '/api/v1/advisor/readiness', { signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(10_000)]) : AbortSignal.timeout(10_000), cache: 'no-store' },
   ),
   checkEligibility: (payload: EligibilityRequest) => isPagesDemo ? pagesDemoApi.checkEligibility(payload) : request<BrowserAuditResult>(
     '/api/v1/eligibility/check', { method: 'POST', body: JSON.stringify(payload) },

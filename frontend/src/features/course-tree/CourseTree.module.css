@@ -160,8 +160,8 @@
 .filterSection small{color:var(--muted);font-size:9px}
 .filterChip{cursor:pointer}
 .treeHeader button:disabled{opacity:.45;cursor:not-allowed}
-.mapCanvas:fullscreen,.listCanvas:fullscreen,.universityView:fullscreen{width:100%;height:100vh;min-height:100vh;overflow:auto;background:var(--surface);aspect-ratio:auto!important}
-.mapCanvas:fullscreen{height:100vh;min-height:100vh}
+.tree:fullscreen,.universityView:fullscreen{width:100%;height:100vh;overflow:auto;background:var(--surface)}
+.tree:fullscreen .treeHeader{position:sticky;inset-block-start:0;z-index:10;background:var(--surface)}
 .listCanvas{padding:8px 10px;background:var(--surface-raised)}
 .listGroup{margin:0 0 12px}
 .listGroup:last-child{margin-bottom:0}

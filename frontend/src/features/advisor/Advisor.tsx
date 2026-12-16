@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppState } from '../../app/state/useAppState';
 import { Button } from '../../components/ui/Button';
+import type { AdvisorMessaging } from '../../lib/advisorGateway';
 import { ApprovedSources } from './ApprovedSources';
 import { parseApprovedSourceBundle, type ApprovedSourceBundle } from './sourceBundle';
 import styles from './Advisor.module.css';
@@ -11,10 +13,25 @@ const copy = {
   ar: { title: 'اسأل RegisterGuard', intro: 'إرشاد للتخطيط الأكاديمي منفصل عن فحص الأهلية.', unavailable: 'المساعد المباشر غير متاح بعد.', reason: 'ربط المساعد قيد الانتظار. يمكنك استكشاف فهرس المقررات المراجع وفحص الأهلية من المخطط.', help: 'اعرف خطوتك التالية', links: [['كيف أجد متطلبات المقررات؟', '/workspace/tree'], ['كيف أفحص الأهلية؟', '/workspace/planner'], ['ماذا تعني تحتاج مراجعة؟', '/about']], message: 'سؤالك', placeholder: 'المحادثة المباشرة غير متاحة', send: 'إرسال', notice: 'إرشاد استشاري فقط. الجامعة هي المرجع النهائي.', retry: 'حاول مجددًا', clear: 'مسح المحادثة', confirm: 'هل تريد مسح هذه المحادثة؟', cancel: 'إلغاء', error: 'تعذر الحصول على رد من المساعد. حاول مجددًا.', pending: 'بانتظار رد المساعد…', clarification: 'معلومات إضافية مطلوبة', review: 'تحتاج مراجعة', tooLong: 'أدخل سؤالًا لا يتجاوز 2000 حرف.', user: 'أنت', assistant: 'RegisterGuard' },
 };
 
-// Proposed feature-local port only. No HTTP endpoint, thread identifiers, or raw graph data.
-// Ammar must approve/map the transport before supplying an implementation.
+const messagingCopy = {
+  en: {
+    loading: 'Checking Advisor availability…', unavailable: 'Live advisor is not available yet.',
+    disabled: 'Live messaging is disabled.', missing_configuration: 'The Advisor service is missing configuration.',
+    access_required: 'Advisor messaging requires authorized access.', available: 'Messaging is available.',
+    reviewPending: 'Academic content and citations are awaiting review. You can ask about planning, eligibility, or the reviewed catalog.',
+    unsupported: 'Request not supported', planning: 'How do I plan my courses?', context: 'Selected course',
+  },
+  ar: {
+    loading: 'جارٍ التحقق من توفر المساعد…', unavailable: 'المساعد المباشر غير متاح بعد.',
+    disabled: 'المحادثة المباشرة غير مفعّلة.', missing_configuration: 'إعدادات خدمة المساعد غير مكتملة.',
+    access_required: 'المحادثة تتطلب وصولاً مصرحاً به.', available: 'المحادثة متاحة.',
+    reviewPending: 'المحتوى الأكاديمي والاستشهادات قيد المراجعة. يمكنك السؤال عن التخطيط أو الأهلية أو الفهرس المراجع.',
+    unsupported: 'الطلب غير مدعوم', planning: 'كيف أخطط لمقرراتي؟', context: 'المقرر المحدد',
+  },
+};
+
 export type AdvisorReply = {
-  kind: 'answer' | 'clarification' | 'review';
+  kind: 'answer' | 'clarification' | 'review' | 'unsupported';
   text: string;
   approved_sources?: ApprovedSourceBundle;
 };
@@ -27,7 +44,7 @@ function safeReply(value: unknown, selectedCourseId?: string): AdvisorReply {
   const reply = value as Record<string, unknown>;
   const allowedKeys = ['kind', 'text', 'approved_sources'];
   if (Object.keys(reply).some(key => !allowedKeys.includes(key))) throw new Error('Invalid response');
-  if (reply.kind !== 'answer' && reply.kind !== 'clarification' && reply.kind !== 'review') throw new Error('Invalid response');
+  if (reply.kind !== 'answer' && reply.kind !== 'clarification' && reply.kind !== 'review' && reply.kind !== 'unsupported') throw new Error('Invalid response');
   if (typeof reply.text !== 'string' || !reply.text.trim() || reply.text.length > 16000) throw new Error('Invalid response');
   const hasSourceField = Object.prototype.hasOwnProperty.call(reply, 'approved_sources');
   const hasSources = hasSourceField && reply.approved_sources !== null;
@@ -46,21 +63,31 @@ function safeReply(value: unknown, selectedCourseId?: string): AdvisorReply {
 }
 type Turn = { question: string; reply: AdvisorReply };
 
-// Default route export deliberately has no live gateway.
-export function Advisor({ gateway, selectedCourseId }: { gateway?: AdvisorGateway; selectedCourseId?: string } = {}) {
+export function Advisor({ gateway, selectedCourseId, messaging = gateway ? 'available' : 'unavailable', reviewPending = false, contextControls }: {
+  gateway?: AdvisorGateway | undefined; selectedCourseId?: string | undefined; messaging?: AdvisorMessaging; reviewPending?: boolean;
+  contextControls?: ReactNode;
+} = {}) {
   const { locale } = useAppState();
   const t = copy[locale];
+  const status = messagingCopy[locale];
   const [draft, setDraft] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [previousGateway, setPreviousGateway] = useState(gateway);
   const request = useRef<AbortController | null>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const pending = useRef(false);
   const restoreFocus = useRef(false);
   useEffect(() => { if (!busy && !confirm && restoreFocus.current) { restoreFocus.current = false; composer.current?.focus(); } }, [busy, confirm]);
-  useEffect(() => () => { request.current?.abort(); request.current = null; pending.current = false; }, [gateway]);
+  if (gateway !== previousGateway) {
+    setPreviousGateway(gateway);
+    setDraft(''); setTurns([]); setBusy(false); setError(false); setConfirm(false);
+  }
+  useLayoutEffect(() => () => {
+    request.current?.abort(); request.current = null; pending.current = false;
+  }, [gateway]);
   async function send() {
     const question = draft.trim();
     if (!gateway || !question || question.length > 2000 || pending.current || confirm) return;
@@ -75,22 +102,36 @@ export function Advisor({ gateway, selectedCourseId }: { gateway?: AdvisorGatewa
     } catch {
       if (request.current === controller && !controller.signal.aborted) setError(true);
     } finally {
-      if (request.current === controller) { request.current = null; pending.current = false; setBusy(false); }
+      if (request.current === controller) { request.current = null; pending.current = false; restoreFocus.current = true; setBusy(false); }
     }
   }
   async function clear() {
     if (!gateway || pending.current) return;
+    const controller = new AbortController();
+    request.current = controller;
     pending.current = true; setBusy(true); setConfirm(false); setError(false);
-    try { await gateway.reset(); setTurns([]); setDraft(''); }
-    catch { setError(true); }
-    finally { pending.current = false; restoreFocus.current = true; setBusy(false); }
+    try {
+      await gateway.reset();
+      if (request.current === controller) { setTurns([]); setDraft(''); }
+    } catch {
+      if (request.current === controller) setError(true);
+    } finally {
+      if (request.current === controller) {
+        request.current = null; pending.current = false; restoreFocus.current = true; setBusy(false);
+      }
+    }
   }
   return <div className={styles.page} lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <header><h1>{t.title}</h1><p>{t.intro}</p></header>
     <section className={styles.panel} aria-label={t.title}>
-      {!gateway && <div className={styles.unavailable} role="status"><span className={styles.serviceIcon} aria-hidden="true">ⓘ</span><h2>{t.unavailable}</h2><p>{t.reason}</p></div>}
+      <div className={styles.unavailable} role="status"><span className={styles.serviceIcon} aria-hidden="true">ⓘ</span>
+        <h2>{status[messaging]}</h2>{reviewPending && gateway && <p>{status.reviewPending}</p>}
+      </div>
+      {contextControls ?? (selectedCourseId && <p>{status.context} <bdi dir="ltr">{selectedCourseId}</bdi></p>)}
+      {gateway && turns.length === 0 && <Button type="button" variant="secondary" disabled={busy || confirm}
+        onClick={() => { setDraft(status.planning); composer.current?.focus(); }}>{status.planning}</Button>}
       {turns.length === 0 && <div className={styles.help}><h2>{t.help}</h2><ul>{t.links.map(([label, path]) => <li key={path}><Link to={path}><span>{label}</span><span className={styles.linkArrow} aria-hidden="true">{locale === 'ar' ? '←' : '→'}</span></Link></li>)}</ul></div>}
-      {turns.length > 0 && <div className={styles.transcript} aria-live="polite">{turns.map((turn, i) => <div key={i} className={styles.turn}><div className={styles.question}><strong>{t.user}</strong><p dir="auto">{turn.question}</p></div><div className={styles.answer}><strong>{t.assistant}</strong>{turn.reply.kind !== 'answer' && <p className={styles.kind}>{turn.reply.kind === 'clarification' ? t.clarification : t.review}</p>}<p dir="auto">{turn.reply.text.split(/(\b[0-9]{7}\b)/g).map((part, j) => /^[0-9]{7}$/.test(part) ? <bdi dir="ltr" key={j}>{part}</bdi> : part)}</p>{turn.reply.approved_sources && <ApprovedSources value={turn.reply.approved_sources} locale={locale}/>}</div></div>)}</div>}
+      {turns.length > 0 && <div className={styles.transcript} aria-live="polite">{turns.map((turn, i) => <div key={i} className={styles.turn}><div className={styles.question}><strong>{t.user}</strong><p dir="auto">{turn.question}</p></div><div className={styles.answer}><strong>{t.assistant}</strong>{turn.reply.kind !== 'answer' && <p className={styles.kind}>{({ clarification: t.clarification, review: t.review, unsupported: status.unsupported })[turn.reply.kind]}</p>}<p dir="auto">{turn.reply.text.split(/(\b[0-9]{7}\b)/g).map((part, j) => /^[0-9]{7}$/.test(part) ? <bdi dir="ltr" key={j}>{part}</bdi> : part)}</p>{turn.reply.approved_sources && <ApprovedSources value={turn.reply.approved_sources} locale={locale}/>}</div></div>)}</div>}
       {busy && <p role="status">{t.pending}</p>}
       {error && <p role="alert">{t.error}</p>}
       <form className={styles.form} onSubmit={event => { event.preventDefault(); void send(); }}>

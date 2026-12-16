@@ -1,0 +1,58 @@
+"""Bounded intent classification over public task cues only."""
+
+import re
+import unicodedata
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
+
+from src.agent.llm import get_llm
+
+_WORDS = frozenset("""
+    start new beginner first semester term next plan planning prepare organize arrange
+    list show courses classes modules current already finished finished completed passed
+    earned hours credits selected desired picks suggestions suggest recommend alternatives
+    طالب جديد جاي القادم فصل اول ابدا بلش ابلش ترتيب خطة خطتي الحالي الحالية
+    خلصت مخلصها منتهي انهيت اجتزت ناجح ناجحة ساعة ساعات معي عندي اخترت اخترتها
+    المقررات المواد مواد مقررات بدائل اقترحلي انصحني ترشيح حاب ماخذها ابدأ
+""".split())
+_PRIVATE = re.compile(
+    r"@|(?:https?://\S+)|\b[0-9٠-٩]{8,}\b|\b(?:password|api key|student id|my name|address|phone|"
+    r"i (?:have |had |already )?(?:earned|completed|passed))\b|رقمي|اسمي|عنواني|هويتي|سرية|"
+    r"(?:معي|عندي|خلصت|ناجح)\s*[0-9٠-٩]|(?:[0-9٠-٩]+)\s*(?:ساع|credits?)",
+    re.IGNORECASE,
+)
+
+
+class IntentDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    intent: Literal["planning", "completed", "desired", "passed_hours", "recommendations", "unknown"]
+
+
+def contains_private_details(question: str) -> bool:
+    return bool(_PRIVATE.search(question))
+
+
+def classify_intent(question: str) -> str | None:
+    normalized = re.sub(r"[أإآ]", "ا", unicodedata.normalize("NFKC", question).casefold())
+    cues = [word for word in re.findall(r"[^\W\d_]+", normalized) if word in _WORDS][:20]
+    if len(cues) < 2:
+        return None
+    try:
+        # Override the shared client's request budget for this optional, single classification.
+        model = get_llm()
+        bounded = type(model)(model=model.model_name, api_key=model.openai_api_key,
+                              timeout=8, max_retries=0, temperature=0)
+        classifier = bounded.with_structured_output(IntentDecision).bind(
+            extra_body={"thinking": {"type": "disabled"}}
+        )
+        result = classifier.invoke([
+            ("system", "Classify the public task words into one of the permitted academic planning intents. "
+             "Use unknown unless the cues are sufficient. Return only the structured intent. Never infer student facts."),
+            ("human", " ".join(cues)),
+        ])
+        decision = IntentDecision.model_validate(result)
+    except Exception:
+        return None
+    return None if decision.intent == "unknown" else decision.intent
