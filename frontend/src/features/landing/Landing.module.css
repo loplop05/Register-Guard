@@ -33,18 +33,18 @@
 .actions button { min-block-size: 48px; }
 .scopeLine { margin-block: 16px 0!important; font-size: 13px; }
 
-.treeFigure { min-inline-size: 0; margin: 0; padding: 20px 22px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 18px 50px rgb(18 58 42 / 7%); }
+.treeFigure { min-inline-size: 0; margin: 0; padding: 20px 22px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 18px 50px var(--control-shadow); }
 .treeTopline { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; font-weight: 600; }
-.treeCanvas { position: relative; min-block-size: 276px; margin-block: 14px 10px; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, var(--paper), #fff 82%); }
+.treeCanvas { position: relative; min-block-size: 276px; margin-block: 14px 10px; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, var(--paper), var(--surface) 82%); }
 .connections { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
 .connections path { fill: none; stroke: var(--forest-600); stroke-width: 2; stroke-dasharray: 7 6; vector-effect: non-scaling-stroke; }
-.courseNode { position: absolute; display: flex; align-items: center; gap: 9px; max-inline-size: 46%; min-block-size: 42px; padding: 8px 11px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; box-shadow: 0 4px 12px rgb(18 58 42 / 5%); }
+.courseNode { position: absolute; display: flex; align-items: center; gap: 9px; max-inline-size: 46%; min-block-size: 42px; padding: 8px 11px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; box-shadow: 0 4px 12px var(--control-shadow); }
 .nodeOne { inset-block-start: 9%; inset-inline-start: 2%; }
 .nodeTwo { inset-block-start: 9%; inset-inline-end: 2%; }
 .nodeThree { inset-block-start: 48%; inset-inline-start: 50%; transform: translateX(-50%); border-color: var(--forest-700); background: var(--forest-50); }
 .nodeFour { inset-block-end: 5%; inset-inline-end: 2%; }
 .nodeDot { flex: none; inline-size: 10px; block-size: 10px; border: 2px solid var(--forest-700); border-radius: 50%; background: var(--surface); }
-.nodeThree .nodeDot { background: var(--forest-700); }
+.nodeThree .nodeDot { background: var(--brand-fill); }
 .treeFigure figcaption { color: var(--muted); font-size: 12px; line-height: 1.45; }
 
 .section { padding-block: clamp(48px, 7vw, 88px); border-block-start: 1px solid var(--line); }
@@ -73,7 +73,7 @@
 .featureGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
 .feature { grid-column: span 2; display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 318px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit; text-decoration: none; transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
 .featureWide { grid-column: span 3; }
-.feature:hover { transform: translateY(-3px); border-color: var(--forest-600); box-shadow: 0 12px 30px rgb(18 58 42 / 8%); }
+.feature:hover { transform: translateY(-3px); border-color: var(--forest-600); box-shadow: 0 12px 30px var(--control-shadow); }
 .feature:focus-visible, .textLink:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .featureTop { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .featureIcon { display: grid; place-items: center; inline-size: 42px; block-size: 42px; border-radius: 9px; background: var(--forest-50); color: var(--forest-700); }
@@ -88,7 +88,7 @@
 .visualLine > span:last-child:not(.visualState) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .visualMark { display: grid; flex: none; place-items: center; inline-size: 17px; block-size: 17px; color: var(--forest-700); }
 .visualMark svg { inline-size: 16px; block-size: 16px; }
-.visualMark > span { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--forest-600); }
+.visualMark > span { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--brand-fill-bright); }
 .visualState { margin-inline-start: auto; color: var(--forest-700); font-size: 10px; font-weight: 700; }
 
 .audience { display: grid; grid-template-columns: minmax(240px, .82fr) minmax(0, 1.18fr); gap: clamp(32px, 8vw, 112px); align-items: start; padding: clamp(42px, 7vw, 84px) clamp(8px, 2vw, 24px); border-block-start: 1px solid var(--line); }
@@ -115,16 +115,16 @@
 .textLink svg { inline-size: 17px; block-size: 17px; }
 .page[dir='rtl'] :is(.flowArrow svg, .featureLink svg, .textLink svg) { transform: scaleX(-1); }
 
-.finalCta { margin-block-start: clamp(48px, 8vw, 96px); padding: clamp(30px, 6vw, 72px); border-radius: 14px; background: var(--forest-900); color: var(--surface); }
-.finalCta h2 { max-inline-size: 16ch; color: var(--surface); font-size: clamp(30px, 4vw, 48px); }
+.finalCta { margin-block-start: clamp(48px, 8vw, 96px); padding: clamp(30px, 6vw, 72px); border-radius: 14px; background: var(--brand-fill-hover); color: var(--on-brand); }
+.finalCta h2 { max-inline-size: 16ch; color: var(--on-brand); font-size: clamp(30px, 4vw, 48px); }
 .finalCta > p:not(.kicker) { max-inline-size: 52ch; color: #e1ece4; }
 .finalCta .kicker { color: #c7e2d0!important; }
 .finalCta .actions { margin-block-start: 22px; }
 .finalCta .actions button:first-child { background: var(--surface); color: var(--forest-900); }
 .finalCta .actions button:first-child:hover { background: var(--forest-50); }
-.finalCta .actions button:nth-child(2) { border-color: #b4cdbb; background-color: transparent; color: var(--surface); }
+.finalCta .actions button:nth-child(2) { border-color: var(--line-strong); background-color: transparent; color: var(--on-brand); }
 .finalCta .actions button:nth-child(2):hover { background: rgb(255 255 255 / 10%); }
-.finalCta .textLink { color: var(--surface); }
+.finalCta .textLink { color: var(--on-brand); }
 .finalCta small { display: block; margin-block-start: 24px; color: #d3e0d6; font-size: 12px; line-height: 1.5; }
 
 @media (max-width: 1050px) {

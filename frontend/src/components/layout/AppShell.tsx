@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAppState } from '../../app/state/useAppState';
 import { screenRoutes } from '../../app/router/routes';
 import { Icon } from '../ui/Icon';
+import { ThemeControl } from './ThemeControl';
 import styles from './AppShell.module.css';
 
 type RouteId = typeof screenRoutes[number]['id'];
@@ -110,6 +111,7 @@ export function AppShell() {
           <span className={styles.wideOnly}>{routeLink('S08')}</span>
         </nav>}
         <div className={styles.actions}>
+          <ThemeControl locale={locale}/>
           <button type="button" className={styles.language} onClick={() => { setOpenMenu(null); setLocale(locale === 'ar' ? 'en' : 'ar'); }} lang={locale === 'ar' ? 'en' : 'ar'}>
             {locale === 'ar' ? 'English' : 'العربية'}
           </button>
