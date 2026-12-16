@@ -39,16 +39,49 @@ AM-35. The navigation implementation plan,
 browser measurements and before/after captures are in
 `docs/frontend/TOP_NAVIGATION_REDESIGN.md` and
 `frontend/artifacts/screenshots/navigation/`.
-For Advisor questions, set `DEEPSEEK_API_KEY` in the process environment or a
-local root `.env`. Set `RG08_INDEX` to the exact evaluated index. Local course
-content retrieval also needs Ollama serving `qwen3:4b`. The Advisor can return
-safe review or clarification messages when content is unavailable; RG08
-candidate evidence is not approved for student display.
+Advisor messaging defaults to disabled. For an authorized local full-stack
+session, keep `DEEPSEEK_API_KEY` in the backend process or the ignored root
+`.env`. Set `RG08_INDEX` to the evaluated index and start Ollama with
+`qwen3:4b`. Set these variables in the API PowerShell session before starting
+Uvicorn:
+
+```powershell
+$env:RG_ADVISOR_MESSAGING = 'local'
+$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4180'
+python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
+```
+
+Use the same loopback origin in the browser. Set the origin to your actual
+Vite port if it differs. Readiness starts an HttpOnly, same-site local
+conversation session. The backend requires that session and the exact
+browser origin for message and reset requests. GitHub Pages keeps messaging
+disabled. RG08 candidate evidence remains private under `review_pending`.
 Conversational positive eligibility claims are held for review while Agent
 fact grounding receives broader validation. Use the structured Core check for
 course status based on explicitly entered facts.
-Run the API on loopback only; this local service does not provide sign-in or
-production deployment controls.
+### Authenticated full-stack deployment
+
+Leave messaging disabled until the team approves the deployment. For an
+approved deployment, serve the frontend and API on the same HTTPS origin.
+Keep the API on a private listener behind an identity-aware proxy. The proxy
+must authenticate and authorize each user, strip inbound
+`X-RG-Advisor-Subject` and `X-RG-Proxy-Secret`, then inject the authenticated
+subject and a separate server-to-server secret. Configure
+`RG_ADVISOR_MESSAGING=proxy`, the exact HTTPS `RG_ADVISOR_ORIGIN`, and the
+matching random `RG_ADVISOR_PROXY_SECRET` (at least 32 ASCII characters) in
+backend and proxy secret storage. Keep both secrets out of browser code,
+build variables, and logs.
+
+Deploy as one API worker until shared quotas and conversation storage are
+available. Admission allows six messages per minute per identity and 30
+total, with two concurrent jobs. An HTTP request expires after 180 seconds
+while its job remains counted until completion. Enforce additional ingress
+rate and body-size limits, access revocation, TLS and log redaction at the
+proxy. Verify header stripping and direct-access prevention, run an
+authenticated acceptance test, and resolve production dependency findings
+before public operation. Academic release remains a separate approval.
+[OWASP REST security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+[OWASP CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 
 ## API and shared state
 
@@ -56,12 +89,12 @@ production deployment controls.
 - `GET /api/v1/catalog` returns browser-safe course data from `data/plan/`.
 - `POST /api/v1/eligibility/check` calls the deterministic Core and returns
   its exact course status values plus safe alternatives.
-- `GET /api/v1/advisor/readiness` reports local configuration, not an external
-  model ping or content release approval.
+- `GET /api/v1/advisor/readiness` reports runtime configuration, caller
+  messaging availability, and academic publication separately.
 - `POST /api/v1/advisor/message` accepts a question and optional conversation
   ID; it returns only a reply kind, text, and opaque conversation ID.
-- `POST /api/v1/advisor/reset` clears a conversation. Sessions expire after 30
-  minutes, are capped at 20 turns, and stay in process memory.
+- `POST /api/v1/advisor/reset` clears a conversation owned by the caller.
+  Conversations expire after 30 minutes, allow 20 turns, and stay in process memory.
 - `src/lib/apiClient.ts` is the browser transport boundary.
 - `AppStateProvider` shares the loaded catalog, in-memory course selection,
   request state, and Core result across feature screens.

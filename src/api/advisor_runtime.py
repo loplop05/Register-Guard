@@ -80,6 +80,7 @@ def _knowledge_api():
 class Conversation:
     graph: object
     touched: float
+    owner: str
     turns: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -89,7 +90,7 @@ class ConversationStore:
         self._items: dict[str, Conversation] = {}
         self._lock = threading.Lock()
 
-    def get(self, conversation_id: str | None) -> tuple[str, Conversation]:
+    def get(self, conversation_id: str | None, owner: str) -> tuple[str, Conversation]:
         now = time.monotonic()
         with self._lock:
             self._items = {
@@ -98,7 +99,7 @@ class ConversationStore:
             }
             if conversation_id is not None:
                 session = self._items.get(conversation_id)
-                if session is None:
+                if session is None or session.owner != owner:
                     raise KeyError("Conversation expired or was cleared.")
                 session.touched = now
                 return conversation_id, session
@@ -106,14 +107,16 @@ class ConversationStore:
                 raise OverflowError("The advisor is busy. Try again later.")
             new_id = uuid4().hex
             session = Conversation(
-                graph=build_advisor_graph(knowledge=_knowledge_api()), touched=now
+                graph=build_advisor_graph(knowledge=_knowledge_api()), touched=now, owner=owner
             )
             self._items[new_id] = session
             return new_id, session
 
-    def reset(self, conversation_id: str) -> None:
+    def reset(self, conversation_id: str, owner: str) -> None:
         with self._lock:
-            self._items.pop(conversation_id, None)
+            session = self._items.get(conversation_id)
+            if session is not None and session.owner == owner:
+                del self._items[conversation_id]
 
 
 conversations = ConversationStore()
@@ -136,35 +139,96 @@ def _reply(state: dict, question: str) -> tuple[str, str]:
             "محتوى المادة قيد المراجعة ولا يمكن عرضه الآن."
             if arabic else "Course content is under review and cannot be shown yet.",
         )
+    if any(item.get("reason_code") == "unavailable" for item in outcomes):
+        return "unsupported", (
+            "لا تتوفر معلومات معتمدة تدعم هذا الطلب."
+            if arabic else "No approved information is available for this request."
+        )
     if state.get("needs_clarification"):
-        prompt = state.get("clarification_question")
-        if isinstance(prompt, str) and 0 < len(prompt.strip()) <= 2000:
-            return "clarification", prompt.strip()
         return "clarification", (
             "يرجى توضيح سؤالك وذكر رمز المادة المكوّن من سبعة أرقام."
             if arabic else "Please clarify your question and include the seven-digit course code."
         )
-    answer = state.get("answer")
-    if state.get("advisor_status") == "ready" and isinstance(answer, str) and answer.strip():
+    if state.get("advisor_intent") == "out_of_scope":
+        return "unsupported", (
+            "يمكنني المساعدة في تخطيط المقررات وفهم الفهرس والأهلية."
+            if arabic else "I can help with course planning, catalog information, and eligibility."
+        )
+    if state.get("advisor_status") == "ready":
         if state.get("checks") and not is_core_result_fresh(state):
-            return "review", "The course result needs review. Please try a fresh eligibility check."
-        return "answer", answer.strip()[:16000]
+            return "review", (
+                "أعد فحص الأهلية للحصول على نتيجة حديثة."
+                if arabic else "Please run a fresh eligibility check."
+            )
+        answer = _public_guidance(state, arabic)
+        if answer:
+            return "answer", answer
     return "review", (
         "تعذّر تقديم إرشاد موثوق الآن. حاول مرة أخرى."
         if arabic else "Reliable guidance is unavailable now. Please try again."
     )
 
 
+def _public_guidance(state: dict, arabic: bool) -> str:
+    """Project reviewed catalog and fresh Core fields, without rendered source references."""
+    intent = state.get("advisor_intent")
+    lines: list[str] = []
+    if intent in {"eligibility", "mixed"}:
+        statuses = {
+            "ineligible": ("غير مؤهل وفق القواعد المراجعة", "Not eligible under the reviewed rules"),
+            "needs_review": ("تحتاج مراجعة", "Needs review"),
+        }
+        for check in state.get("checks") or []:
+            labels = statuses.get(check.get("status"))
+            if labels:
+                lines.append(f'{check["course_id"]}: {labels[0 if arabic else 1]}.')
+                missing = check.get("missing_prerequisites") or []
+                if missing:
+                    heading = "المتطلبات السابقة غير المستوفاة" if arabic else "Missing verified prerequisites"
+                    lines.append(f'{heading}: {", ".join(missing)}.')
+                else:
+                    lines.append("راجع نتيجة الفحص في المخطط لمعرفة الشروط." if arabic else
+                                 "Check the planner result for rule details and conditions.")
+    if intent in {"course_information", "mixed"}:
+        courses, _ = load_catalog()
+        for operation in state.get("resolved_course_operations") or []:
+            if operation.get("operation") != "course_information":
+                continue
+            course_id = operation.get("canonical_course_id")
+            course = courses.get(course_id)
+            if course is None:
+                continue
+            name = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
+            lines.append(f"{name} ({course_id}).")
+            if course.get("credits") is not None:
+                label = "الساعات المسجلة في الخطة" if arabic else "Credits recorded in the plan"
+                lines.append(f'{label}: {course["credits"]}.')
+            lines.append("راجع شجرة المقررات لمزيد من التفاصيل." if arabic else
+                         "See the course tree for prerequisite details.")
+    return "\n".join(lines)
+
+
 def ask(
     question: str,
     conversation_id: str | None,
     selected_course_id: str | None = None,
+    *,
+    owner: str,
 ) -> tuple[str, str, str]:
-    identifier, session = conversations.get(conversation_id)
+    identifier, session = conversations.get(conversation_id, owner)
     with session.lock:
         if session.turns >= MAX_TURNS:
-            conversations.reset(identifier)
+            conversations.reset(identifier, owner)
             raise KeyError("Conversation limit reached. Start a new conversation.")
+
+        planning = question.casefold().strip().rstrip("?؟")
+        if planning in {"how do i plan my courses", "كيف أخطط لمقرراتي"}:
+            session.turns += 1
+            return identifier, "answer", (
+                "حدد مقرراتك المكتملة، ثم أضف المقررات المرغوبة في المخطط وشغّل فحص الأهلية. راجع المتطلبات السابقة في شجرة المقررات."
+                if planning.startswith("كيف") else
+                "Mark completed courses, add desired courses in the planner, and run the eligibility check. Review prerequisites in the course tree."
+            )
 
         if selected_course_id is not None:
             courses, _ = load_catalog()

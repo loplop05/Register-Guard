@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
   createAdvisorGateway,
-  isAdvisorReleaseApproved,
+  advisorMessaging,
   readAdvisorCourseContext,
 } from './advisorGateway';
 
@@ -67,8 +67,8 @@ it('forwards only the approved-source bundle and drops raw evidence fields', asy
     }),
   });
   vi.stubGlobal('fetch', fetchMock);
-  const gateway = createAdvisorGateway();
-
+  await expect(createAdvisorGateway().send('Course question', new AbortController().signal)).rejects.toThrow('Unexpected sources');
+  const gateway = createAdvisorGateway(undefined, true);
   expect(await gateway.send('Course question', new AbortController().signal)).toEqual({
     kind: 'answer',
     text: 'Reviewed answer.',
@@ -85,9 +85,9 @@ it('reads only an exact seven-digit course context from router state', () => {
   expect(readAdvisorCourseContext({ course_context: { course_id: 114150 } })).toBeUndefined();
 });
 
-it('requires runtime configuration and approved content release to enable the Advisor', () => {
-  expect(isAdvisorReleaseApproved({ status: 'configured', content_release: 'approved' })).toBe(true);
-  expect(isAdvisorReleaseApproved({ status: 'configured', content_release: 'review_pending' })).toBe(false);
-  expect(isAdvisorReleaseApproved({ status: 'unavailable', content_release: 'approved' })).toBe(false);
-  expect(isAdvisorReleaseApproved({ status: 'configured' })).toBe(false);
+it('opens messaging only when explicitly available, independently of academic publication', () => {
+  expect(advisorMessaging({ status: 'configured', messaging: 'available', content_release: 'review_pending' })).toBe('available');
+  expect(advisorMessaging({ status: 'configured', messaging: 'disabled', content_release: 'approved' })).toBe('disabled');
+  expect(advisorMessaging({ status: 'unavailable', messaging: 'available' })).toBe('unavailable');
+  expect(advisorMessaging({ status: 'configured' })).toBe('unavailable');
 });
