@@ -175,7 +175,7 @@ def check_courses(request: EligibilityRequest) -> EligibilityResponse:
 
     payload = request.model_dump(exclude_none=True)
     if "academic_context" in payload:
-        payload["academic_context"] = request.academic_context.model_dump(exclude_none=True)
+        payload["academic_context"] = request.academic_context.model_dump(exclude_none=True, exclude_unset=True)
 
     try:
         courses, prerequisites = load_catalog()

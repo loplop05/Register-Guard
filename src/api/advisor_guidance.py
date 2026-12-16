@@ -124,7 +124,7 @@ def _catalog_lines(ids, courses, rules, flags, arabic):
 def _checked_plan(plan, courses):
     if plan is None:
         return None
-    facts = plan.academic_context.model_dump(exclude_none=True) if plan.academic_context else {}
+    facts = plan.academic_context.model_dump(exclude_none=True, exclude_unset=True) if plan.academic_context else {}
     references = (
         plan.completed_course_ids + plan.desired_course_ids + facts.get("exempted_course_ids", [])
         + list(facts.get("department_approvals", {}))
@@ -142,6 +142,11 @@ def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_al
         status = check["status"]
         if status == "eligible":
             yield f'{course}: ' + _say(arabic, "Use the planner to view the Core result. Chat does not confirm a positive eligibility decision.", "اعرض نتيجة النواة في المخطط. المحادثة لا تؤكد قرار أهلية إيجابياً.")
+            continue
+        if status == "already_completed" and check["course_id"] not in completed:
+            yield f'{course}: ' + _say(arabic,
+                "A reviewed placement exemption satisfies this requirement. It adds no passed credit hours.",
+                "يحقق إعفاء موثق من امتحان المستوى هذا المتطلب ولا يضيف ساعات ناجحة.")
             continue
         labels = {
             "already_completed": ("Already marked completed", "محدد كمكتمل"),
