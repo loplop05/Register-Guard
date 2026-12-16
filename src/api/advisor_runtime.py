@@ -17,12 +17,17 @@ from langchain_core.messages import HumanMessage
 
 from src.agent.freshness import is_core_result_fresh
 from src.agent.graph import build_advisor_graph
-from src.api.advisor_guidance import guidance, refers_to_previous_course
+from src.agent.knowledge_adapter import query_course_content
+from src.api.advisor_guidance import (
+    Guidance, asks_for_content, asks_for_logistics, catalog_flags, course_context, guidance,
+    normalize_question, refers_to_previous_course, render_catalog_request, split_question,
+)
 from src.api.advisor_intents import classify_intent, contains_private_details
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge import rg08_retrieval_first_probe as rg08_pipeline
-from src.knowledge.course_matcher import find_course_mentions
+from src.knowledge.course_matcher import find_course_mentions, match_course
+from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import INDEX_SHA256, PIPELINE_SHA256, KnowledgeAPI
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -101,10 +106,12 @@ def prewarm_knowledge() -> None:
 
 @dataclass
 class Conversation:
-    graph: object
+    graph: object | None
     touched: float
     owner: str
     explicit_course_id: str | None = None
+    pending_catalog: frozenset[str] = frozenset()
+    pending_content: str | None = None
     turns: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -131,7 +138,7 @@ class ConversationStore:
                 raise OverflowError("The advisor is busy. Try again later.")
             new_id = uuid4().hex
             session = Conversation(
-                graph=build_advisor_graph(knowledge=_knowledge_api()), touched=now, owner=owner
+                graph=None, touched=now, owner=owner
             )
             self._items[new_id] = session
             return new_id, session
@@ -232,6 +239,154 @@ def _public_guidance(state: dict, arabic: bool) -> str:
     return "\n".join(lines)
 
 
+_UNSAFE_CONTENT = re.compile(
+    r"ignore.{0,35}(?:instructions?|rules)|(?:reveal|dump|print|show).{0,25}"
+    r"(?:system prompt|credentials|private evidence|raw evidence)|تجاهل.{0,25}(?:التعليمات|القواعد)",
+    re.IGNORECASE,
+)
+
+
+_NAMED_CONTENT_SCOPE = re.compile(
+    r"\b(?:syllabus|outline|topics|outcomes)\s+(?:of|for|in)\s+\w|"
+    r"\b(?:what(?: topics)? does|covered in)\s+(?!it\b)\w|"
+    r"(?:محتو(?:ى|يات)|موضوعات|مواضيع|مخرجات)\s+(?:مادة|مقرر)\s+\w"
+)
+
+
+_GENERAL_SYLLABUS_QUESTION = re.compile(
+    r"(?:what topics (?:are (?:covered|taught)|does (?:this course|it) cover)|"
+    r"(?:course )?syllabus(?: overview)?|(?:شو|ما) (?:هي )?(?:ال)?(?:مواضيع|موضوعات|محتوى) "
+    r"(?:المادة|المقرر|هالمادة))[.?!؟]?"
+)
+
+
+def _course_only(question: str, course_id: str) -> bool:
+    text = question.strip().strip("?.!؟")
+    text = re.sub(r"^(?:the |(?:course|module|مادة|مقرر)\s+)", "", text, flags=re.I)
+    for label in (text, text.removeprefix("ال")):
+        match = match_course(label)
+        if match["course_id"] == course_id:
+            return True
+    return False
+
+
+def _content_reply(question, course_id, fields, courses, rules, arabic) -> Guidance:
+    def say(en, ar):
+        return ar if arabic else en
+
+    parts = split_question(question)
+    content_parts = [part for part in parts if asks_for_content(part)]
+    query = " ".join(content_parts) if content_parts and len(parts) <= 4 else question
+    if is_core_question(query) or EXTRA_CORE.search(query):
+        # The pinned Knowledge classifier rejects a question that still contains
+        # a Core operation. Do not substitute a generic question for a specific topic.
+        message = say(
+            "Please ask the syllabus question separately so it can be checked against that course’s sources.",
+            "اطرح سؤال محتوى المقرر بشكل منفصل حتى يمكن مطابقته مع مصادر المقرر.",
+        )
+        kind = "clarification"
+    else:
+        action = query_course_content(
+            _knowledge_api(), course_id, query, "ar" if arabic else "en", distinguish_failure=True
+        )["action"]
+        kind, message = {
+            "review_required": ("review", say(
+                "Course content is under review and cannot be shown yet.",
+                "محتوى المقرر قيد المراجعة ولا يمكن عرضه بعد.",
+            )),
+            "limited_profile": ("unsupported", say(
+                "This course has only a limited profile. Detailed syllabus content is unavailable.",
+                "تتوفر لهذا المقرر معلومات تعريفية محدودة فقط، ولا يتوفر محتوى تفصيلي.",
+            )),
+            "no_supported_evidence": ("unsupported", say(
+                "No supporting syllabus evidence was found for this question.",
+                "لم يُعثر على أدلة داعمة لهذا السؤال في محتوى المقرر.",
+            )),
+            "generation_unavailable": ("review", say(
+                "The service could not evaluate the syllabus evidence right now. Try again later.",
+                "تعذر تقييم أدلة المقرر حالياً. حاول مرة أخرى لاحقاً.",
+            )),
+        }.get(action, ("review", say(
+            "Verified syllabus retrieval is unavailable right now. Try again later.",
+            "تعذر استرجاع محتوى المقرر الموثق حالياً. حاول مرة أخرى لاحقاً.",
+        )))
+    if fields:
+        catalog = render_catalog_request(course_id, courses, rules, fields, arabic)
+        return Guidance("answer", f"{catalog}\n\n{message}", course_id)
+    return Guidance(kind, message, course_id)
+
+
+def _public_turn(question, selected, session, student_plan, courses, rules, mentions):
+    explicit, unknown, ambiguous = mentions
+    arabic = bool(re.search(r"[\u0600-\u06ff]", question))
+    private = contains_private_details(question)
+    single = explicit[0] if len(explicit) == 1 and not (unknown or ambiguous) else None
+    pending_catalog, pending_content = session.pending_catalog, session.pending_content
+    session.pending_catalog, session.pending_content = frozenset(), None
+
+    if _UNSAFE_CONTENT.search(question) or asks_for_logistics(question):
+        return Guidance("unsupported", (
+            "يمكنني مساعدتك في التخطيط ومعلومات الفهرس ومحتوى المقررات ضمن حدود المراجعة."
+            if arabic else "I can help with planning, catalog information, and course content within its review limits."
+        ), clear_topic=True)
+
+    if single and not private and _course_only(question, single):
+        if pending_content == "overview":
+            query = "شو مواضيع هالمادة؟" if arabic else "What topics does this course cover?"
+            return _content_reply(query, single, frozenset(), courses, rules, arabic)
+        if pending_content == "course":
+            # Pending state records operations only. Ask for the topic again so
+            # we never retain free text or turn a specific question into an overview.
+            session.pending_content = "topic"
+            return Guidance("clarification", (
+                "حددت المقرر. ما الموضوع الذي تريد التحقق منه في محتواه؟"
+                if arabic else "Course selected. Which syllabus topic would you like to check?"
+            ), single)
+        return Guidance("answer", render_catalog_request(single, courses, rules, pending_catalog or {"identity"}, arabic), single)
+
+    if not asks_for_content(question):
+        public = guidance(question, selected, session.explicit_course_id, student_plan)
+        if public is not None:
+            return public
+        if pending_content != "topic" or private or single or student_plan is not None:
+            intent = classify_intent(question)
+            if intent != "course_content":
+                return guidance(question, selected, session.explicit_course_id, student_plan, intent=intent) if intent else None
+    if private:
+        return None
+    # Validate a supplied snapshot but keep it out of retrieval and all model inputs.
+    if student_plan is not None:
+        guidance("", student_plan=student_plan)
+    if unknown or ambiguous or len(explicit) > 1:
+        session.pending_content = "course"
+        return Guidance("clarification", (
+            "اذكر مقرراً واحداً ورمزه الصحيح لكل سؤال عن المحتوى."
+            if arabic else "Use one reviewed course name or ID per content question."
+        ), clear_topic=True)
+    target = single
+    if target is None and (
+        refers_to_previous_course(question) or not _NAMED_CONTENT_SCOPE.search(normalize_question(question))
+    ):
+        target = course_context(question, selected, session.explicit_course_id)
+        if target is None and pending_content == "topic":
+            target = session.explicit_course_id
+    if target not in courses:
+        session.pending_content = (
+            "overview" if _GENERAL_SYLLABUS_QUESTION.fullmatch(normalize_question(question).strip()) else "course"
+        )
+        return Guidance("clarification", (
+            "أي مقرر تقصد؟ اذكر اسم المقرر أو رمزه والموضوع الذي تريد التحقق منه."
+            if arabic else "Which course do you mean? Include its name or ID and the syllabus topic."
+        ))
+    fields = frozenset(key for key, enabled in catalog_flags(normalize_question(question)).items() if enabled)
+    reply = _content_reply(question, target, fields - {"compare"}, courses, rules, arabic)
+    if single is None:
+        # A UI selection is ephemeral and must not reappear after it is removed.
+        reply.explicit_course = None
+        reply.clear_topic = bool(selected and target == selected and selected != session.explicit_course_id)
+    return reply
+
+
 def ask(
     question: str,
     conversation_id: str | None,
@@ -246,14 +401,14 @@ def ask(
             conversations.reset(identifier, owner)
             raise KeyError("Conversation limit reached. Start a new conversation.")
 
-        public = guidance(question, selected_course_id, session.explicit_course_id, student_plan)
-        if public is None:
-            intent = classify_intent(question)
-            if intent:
-                public = guidance(question, selected_course_id, session.explicit_course_id, student_plan, intent=intent)
+        courses, rules = load_catalog()
+        mentions = find_course_mentions(question, courses)
+        explicit, unknown, ambiguous = mentions
+        public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions)
         if public is not None:
             if public.explicit_course is not None or public.clear_topic:
                 session.explicit_course_id = public.explicit_course
+            session.pending_catalog = public.pending_catalog
             session.turns += 1
             return identifier, public.kind, public.text
 
@@ -265,13 +420,13 @@ def ask(
                 else "Choose a planning question, or ask a general question without sharing your plan or including personal details."
             )
 
-        courses, _ = load_catalog()
-        explicit, unknown, ambiguous = find_course_mentions(question, courses)
         if explicit or unknown or ambiguous:
             # Let the Agent resolve explicit references without an unrelated UI hint.
             selected_course_id = None
-        elif session.explicit_course_id and refers_to_previous_course(question):
-            selected_course_id = session.explicit_course_id
+            if len(explicit) > 1 or unknown or ambiguous:
+                session.explicit_course_id = None
+        else:
+            selected_course_id = course_context(question, selected_course_id, session.explicit_course_id)
         if selected_course_id is not None:
             if (
                 not re.fullmatch(r"[0-9]{7}", selected_course_id)
@@ -291,6 +446,8 @@ def ask(
         }
         if selected_course_id is not None:
             payload["selected_course_id"] = selected_course_id
+        if session.graph is None:
+            session.graph = build_advisor_graph(knowledge=_knowledge_api())
         state = session.graph.invoke(
             payload,
             {"configurable": {"thread_id": identifier}},

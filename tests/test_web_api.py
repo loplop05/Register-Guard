@@ -314,9 +314,19 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
                 "retrieved_evidence": [{"quote": "PRIVATE_RG08_SENTINEL"}],
             }
 
+    class FakeKnowledge:
+        calls = []
+
+        def query(self, course_id, question, language):
+            self.calls.append(course_id)
+            return {"api_version": "rg08_internal_v1", "course_id": course_id,
+                    "student_facing": False, "answer": "", "status": "evidence_review_pending",
+                    "evidence": [{"quote": "PRIVATE_RG08_SENTINEL"}]}
+
+    knowledge = FakeKnowledge()
     graph = FakeGraph()
     monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: graph)
-    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: object())
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: knowledge)
     monkeypatch.setattr(
         advisor_runtime,
         "runtime_readiness",
@@ -337,7 +347,7 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
     assert payload["kind"] == "review"
     assert "PRIVATE_RG08_SENTINEL" not in first.text
     identifier = payload["conversation_id"]
-    assert graph.calls[0][0]["selected_course_id"] == "0114150"
+    assert knowledge.calls == ["0114150"]
 
     second = client.post("/api/v1/advisor/message", json={"message": "And this course?", "conversation_id": identifier})
     assert second.status_code == 200
@@ -348,9 +358,9 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
     )
     assert third.status_code == 200
     assert third.json()["conversation_id"] == identifier
-    assert len(graph.calls) == 3
-    assert "selected_course_id" not in graph.calls[1][0]
-    assert "selected_course_id" not in graph.calls[2][0]
+    assert len(graph.calls) == 2
+    assert all("selected_course_id" not in call[0] for call in graph.calls)
+    assert knowledge.calls == ["0114150"]
     assert all(call[1]["configurable"]["thread_id"] == identifier for call in graph.calls)
 
     assert client.post("/api/v1/advisor/reset", json={"conversation_id": identifier}).status_code == 204

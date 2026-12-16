@@ -38,9 +38,19 @@ _FACT_ASSERTION = (
     r"\bi (?:am|have)\b.{0,35}(?:semester|credits)|انا.{0,35}(?:نجحت|خلصت|ساعات|فصل)|"
     r"(?:ما|مش) (?:خلصت|نجحت|اكملت)"
 )
-_CONTENT = r"\b(?:syllabus|topics|excerpts?|citations?)\b|\bwhat.{0,20}(?:covers?|teach)\b|مواضيع|محتوى|استشهاد"
+_CONTENT = (
+    r"(?<![a-z])(?:syllab(?:us|i)|topics?|learning (?:outcomes?|objectives?)|"
+    r"course (?:content|outline)|excerpts?|citations?)(?![a-z])|"
+    r"\bwhat\b.{0,50}\b(?:cover(?:s|ed)?|teach(?:es)?|learn|study)\b|"
+    r"مواضيع|موضوعات|محتو(?:ى|يات)|استشهاد|(?:مخرجات|نواتج|اهداف) التعلم|"
+    r"شو.{0,30}(?:بغطي|بتغطي|ادرس|بندرس|بنتعلم)"
+)
 _LOGISTICS = r"\b(?:available seats?|seat availability|room number|class schedule|timetable|instructor|teachers?|who teaches|tuition)\b|مقاعد|مدرس|جدول الدوام|رسوم"
-_FOLLOWUP = r"\b(?:its|this course|that course|it|those)\b|(?:هذا المقرر|هذه المادة|هالمادة|شو متطلباتها)"
+_SELECTED_REFERENCE = r"\b(?:this|selected) (?:course|module)\b|(?:هذا المقرر|هذه المادة|هاي المادة|هالمادة|هالمقرر)"
+_FOLLOWUP = (
+    rf"{_SELECTED_REFERENCE}|\b(?:its|that course|it|those)\b|"
+    r"(?:متطلباتها|ساعاتها|رمزها|رقمها|فيها|عنها|منها|اياها|بتفتحلي|بتفتحها|بتغطيها|ساعة هي)"
+)
 _NEXT_PART = re.compile(
     r"[;؛\n]+|[?؟]\s+(?=(?:what |which |how |can i |does |شو |ما |كم |هل |كيف ))"
     r"|\s+(?:and\s+(?=(?:what|which|how many|can i|does)\b)|و(?=(?:شو|ما |كم|هل|كيف)))",
@@ -52,8 +62,38 @@ def _has(pattern: str, text: str) -> bool:
     return bool(re.search(pattern, text))
 
 
+def normalize_question(question: str) -> str:
+    return re.sub(r"[أإآٱ]", "ا", question.casefold().replace("ـ", ""))
+
+
 def refers_to_previous_course(question: str) -> bool:
-    return _has(_FOLLOWUP, question.casefold())
+    return _has(_FOLLOWUP, normalize_question(question))
+
+
+def course_context(question: str, selected: str | None, previous: str | None) -> str | None:
+    if selected and _has(_SELECTED_REFERENCE, normalize_question(question)):
+        return selected
+    return (previous if refers_to_previous_course(question) else None) or selected
+
+
+def asks_for_content(question: str) -> bool:
+    return _has(_CONTENT, normalize_question(question))
+
+
+def asks_for_logistics(question: str) -> bool:
+    return _has(_LOGISTICS, normalize_question(question))
+
+
+def split_question(question: str) -> list[str]:
+    return [part.strip() for part in _NEXT_PART.split(question) if part.strip()]
+
+
+def catalog_flags(text: str) -> dict[str, bool]:
+    return {key: _has(pattern, text) for key, pattern in {
+        "credits": _CREDITS, "category": _CATEGORY, "identity": _IDENTITY,
+        "prerequisites": _PREREQUISITES, "dependents": _DEPENDENTS,
+        "indirect": _INDIRECT, "compare": _COMPARE,
+    }.items()}
 
 
 def _say(arabic: bool, english: str, arabic_text: str) -> str:
@@ -66,6 +106,7 @@ class Guidance:
     text: str
     explicit_course: str | None = None
     clear_topic: bool = False
+    pending_catalog: frozenset[str] = frozenset()
 
 
 class InvalidStudentPlan(ValueError):
@@ -245,18 +286,28 @@ def _hypothetical_changes(desired, completed, assumed, facts, courses, rules, ar
     yield _say(arabic, "Chat does not confirm a positive eligibility decision.", "المحادثة لا تؤكد قرار أهلية إيجابياً.")
 
 
+def render_catalog_request(course_id, courses, rules, fields, arabic) -> str:
+    flags = {key: key in fields for key in catalog_flags("")}
+    return "\n".join(_catalog_lines([course_id], courses, rules, flags, arabic))
+
+
 def guidance(question, selected_course_id=None, previous_course_id=None, student_plan=None, *, intent=None) -> Guidance | None:
-    parts = [part.strip() for part in _NEXT_PART.split(question) if part.strip()]
+    parts = split_question(question)
     if intent is None and 1 < len(parts) <= 4:
         replies = []
         explicit_topic = None
         clear_topic = False
+        pending_catalog = frozenset()
         for part in parts:
             reply = guidance(part, selected_course_id, previous_course_id, student_plan)
             replies.append(reply)
+            if reply:
+                pending_catalog |= reply.pending_catalog
             if reply and reply.explicit_course:
-                explicit_topic = previous_course_id = reply.explicit_course
+                explicit_topic = previous_course_id = selected_course_id = reply.explicit_course
                 clear_topic = False
+            elif reply and reply.kind == "answer" and refers_to_previous_course(part):
+                selected_course_id = course_context(part, selected_course_id, previous_course_id)
             elif reply and reply.clear_topic:
                 explicit_topic = previous_course_id = selected_course_id = None
                 clear_topic = True
@@ -265,13 +316,11 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
             pending = _say(arabic, "That part requires a separate question or remains under academic review.",
                            "هذا الجزء يحتاج إلى سؤال منفصل أو ما زال قيد المراجعة الأكاديمية.")
             kind = "answer" if any(reply and reply.kind == "answer" for reply in replies) else "clarification"
-            return Guidance(kind, "\n\n".join(reply.text if reply else pending for reply in replies), explicit_topic, clear_topic)
+            paragraphs = dict.fromkeys(reply.text if reply else pending for reply in replies)
+            return Guidance(kind, "\n\n".join(paragraphs), explicit_topic, clear_topic, pending_catalog)
     arabic = bool(re.search(r"[\u0600-\u06ff]", question))
-    text = re.sub(r"[أإآ]", "ا", question.casefold())
-    flags = {key: _has(pattern, text) for key, pattern in {
-        "credits": _CREDITS, "category": _CATEGORY, "identity": _IDENTITY,
-        "prerequisites": _PREREQUISITES, "dependents": _DEPENDENTS, "indirect": _INDIRECT, "compare": _COMPARE,
-    }.items()}
+    text = normalize_question(question)
+    flags = catalog_flags(text)
     intro, planning, eligibility = (_has(pattern, text) for pattern in (_INTRO, _PLANNING, _ELIGIBILITY))
     first_term = _has(_FIRST_TERM, text)
     planning |= intent == "planning" or (first_term and _has(r"محتار|انزل|ابدا|ساعد|recommend|where|start", text))
@@ -295,7 +344,7 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
     if not (catalog_question or intro or planning or eligibility or plan_question):
         return None
     explicit, unknown, ambiguous = find_course_mentions(text, courses)
-    current = (previous_course_id if refers_to_previous_course(text) else None) or selected_course_id
+    current = course_context(text, selected_course_id, previous_course_id)
     targets = explicit or ([current] if current in courses and not (unknown or ambiguous) else [])
     single_explicit = explicit[0] if len(explicit) == 1 and not (unknown or ambiguous) else None
     lines = []
@@ -377,4 +426,7 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
     if not lines:
         return None
     kind = "clarification" if (unknown or ambiguous or (catalog_question and not targets and not (plan and missing_plan)) or (personalized and plan is None)) else "answer"
-    return Guidance(kind, "\n".join(lines), single_explicit, bool(len(explicit) > 1 or unknown or ambiguous))
+    pending = frozenset(key for key, value in flags.items() if value) if (
+        catalog_question and not targets and not (personalized or planning or plan_question)
+    ) else frozenset()
+    return Guidance(kind, "\n".join(lines), single_explicit, bool(len(explicit) > 1 or unknown or ambiguous), pending)

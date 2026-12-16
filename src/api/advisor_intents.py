@@ -12,6 +12,8 @@ _WORDS = frozenset("""
     start new beginner first semester term next plan planning prepare organize arrange
     list show courses classes modules current already finished finished completed passed
     earned hours credits selected desired picks suggestions suggest recommend alternatives
+    learn study studying taught learnable instruction instructional subject material module units focuses focus teaches covers
+    تعلم اتعلم بندرس ادرس شرح بتناول موضوع محاور مادة مقرر
     طالب جديد جاي القادم فصل اول ابدا بلش ابلش ترتيب خطة خطتي الحالي الحالية
     خلصت مخلصها منتهي انهيت اجتزت ناجح ناجحة ساعة ساعات معي عندي اخترت اخترتها
     المقررات المواد مواد مقررات بدائل اقترحلي انصحني ترشيح حاب ماخذها ابدأ
@@ -19,7 +21,8 @@ _WORDS = frozenset("""
 _PRIVATE = re.compile(
     r"@|(?:https?://\S+)|\b[0-9٠-٩]{8,}\b|\b(?:password|api key|student id|my name|address|phone|"
     r"i (?:have |had |already )?(?:earned|completed|passed))\b|رقمي|اسمي|عنواني|هويتي|سرية|"
-    r"(?:معي|عندي|خلصت|ناجح)\s*[0-9٠-٩]|(?:[0-9٠-٩]+)\s*(?:ساع|credits?)",
+    r"(?:معي|عندي|خلصت|ناجح|جبت|معدلي)\s*[0-9٠-٩]|(?:[0-9٠-٩]+)\s*(?:ساع|credits?)|"
+    r"\b(?:my (?:gpa|grade)|i (?:got|scored|received)\s+\d)\b",
     re.IGNORECASE,
 )
 
@@ -27,7 +30,7 @@ _PRIVATE = re.compile(
 class IntentDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    intent: Literal["planning", "completed", "desired", "passed_hours", "recommendations", "unknown"]
+    intent: Literal["planning", "completed", "desired", "passed_hours", "recommendations", "course_content", "unknown"]
 
 
 def contains_private_details(question: str) -> bool:
@@ -48,11 +51,17 @@ def classify_intent(question: str) -> str | None:
             extra_body={"thinking": {"type": "disabled"}}
         )
         result = classifier.invoke([
-            ("system", "Classify the public task words into one of the permitted academic planning intents. "
+            ("system", "Classify the public task words into one of the permitted planning or course content intents. "
              "Use unknown unless the cues are sufficient. Return only the structured intent. Never infer student facts."),
             ("human", " ".join(cues)),
         ])
         decision = IntentDecision.model_validate(result)
     except Exception:
+        return None
+    if decision.intent == "course_content" and not set(cues).intersection({
+        "learn", "study", "studying", "taught", "learnable", "instruction", "instructional",
+        "material", "units", "focuses", "focus", "teaches", "covers",
+        "تعلم", "اتعلم", "بندرس", "ادرس", "شرح", "بتناول", "موضوع", "محاور",
+    }):
         return None
     return None if decision.intent == "unknown" else decision.intent

@@ -5,7 +5,7 @@ import re
 
 def query_course_content(
     knowledge, course_id: str, question: str, language: str = "ar", *,
-    review_candidate=None,
+    review_candidate=None, distinguish_failure=False,
 ) -> dict[str, str | None]:
     """Query an injected KnowledgeAPI for an already-resolved course ID."""
     english = isinstance(language, str) and language == "en"
@@ -73,6 +73,9 @@ def query_course_content(
                 }
             case "invalid_course_id" | "invalid_question" | "unknown_course":
                 return clarify
+            case "no_supported_evidence" | "generation_unavailable" | "invalid_generated_evidence" | "retrieval_error" as status:
+                if distinguish_failure:
+                    return {"action": status, "message": None}
     except Exception:
         return unavailable
 
