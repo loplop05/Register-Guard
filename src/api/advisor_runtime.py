@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MAX_SESSIONS = 100
 SESSION_SECONDS = 30 * 60
 MAX_TURNS = 20
+_knowledge_instance_lock = threading.Lock()
 
 
 def runtime_readiness() -> dict[str, str]:
@@ -79,10 +80,22 @@ def _knowledge_api():
             == PIPELINE_SHA256
         )
         if index_valid and pipeline_valid:
-            return _shared_knowledge_api(index_path)
+            # lru_cache alone may evaluate the factory twice on concurrent cache misses.
+            with _knowledge_instance_lock:
+                return _shared_knowledge_api(index_path)
     except OSError:
         pass
     return None
+
+
+def prewarm_knowledge() -> None:
+    """Warm the shared encoder; the normal request path can recover from failure."""
+    try:
+        knowledge = _knowledge_api()
+        if knowledge is not None:
+            knowledge.prepare()
+    except (OSError, ValueError, RuntimeError):
+        return
 
 
 @dataclass
@@ -234,7 +247,7 @@ def ask(
 
         public = guidance(question, selected_course_id, session.explicit_course_id, student_plan)
         if public is not None:
-            if public.explicit_course is not None:
+            if public.explicit_course is not None or public.clear_topic:
                 session.explicit_course_id = public.explicit_course
             session.turns += 1
             return identifier, public.kind, public.text

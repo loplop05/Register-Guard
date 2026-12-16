@@ -710,3 +710,18 @@ def test_advisor_checks_placement_without_inventing_an_exemption_list(monkeypatc
         },
     })
     assert reply.status_code == 200 and "exempt" in reply.json()["text"].lower()
+
+
+def test_advisor_passed_hours_are_not_reused_after_opt_out(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    path = "/api/v1/advisor/message"
+    question = {"message": "How many credits have I earned so far?"}
+    first = advisor_client.post(path, json={**question, "student_plan": {
+        "completed_course_ids": ["0112120"], "desired_course_ids": [],
+        "academic_context": {"completed_passed_credit_hours": 27},
+    }}).json()
+    assert "reported" in first["text"] and "27" in first["text"]
+    opted_out = advisor_client.post(path, json={**question, "conversation_id": first["conversation_id"]}).json()
+    assert opted_out["kind"] == "clarification"
+    assert "Share your current plan" in opted_out["text"] and "27" not in opted_out["text"]

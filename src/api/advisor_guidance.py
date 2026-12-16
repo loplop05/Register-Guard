@@ -13,6 +13,11 @@ _PREREQUISITES = r"\bprerequisites?\b|requires? before|before (?:i |taking)|مت
 _DEPENDENTS = r"\bunlocks?\b|\bdependents?\b|courses? (?:need|require) (?:it|this)|بتفتح|يفتح|تفتح|تعتمد على"
 _INDIRECT = r"\bindirect\b|\btransitive\b|prerequisite chain|سلسلة|غير مباشر"
 _CREDITS = r"\bcredits?\b|\bcredit hours?\b|كم ساع|ساعات"
+_PASSED_HOURS = (
+    r"\b(?:my|reported) (?:completed |earned |passed )?credit(?: hours|s)\b|"
+    r"\bcredit(?: hours|s)\b.{0,30}\bi (?:have )?(?:earned|passed|completed)\b|"
+    r"\b(?:earned|passed|completed) credit(?: hours|s) (?:do|have) i\b|ساعات.{0,18}(?:ناجح|خلصت|معي)|(?:معي|خلصت).{0,18}ساع"
+)
 _CATEGORY = r"\bcategory\b|\btype of course\b|تصنيف|فئة"
 _IDENTITY = r"\bcourse (?:code|id|number)\b|رقمها|رمزها|رقم المقرر|\bwhat about\b|وماذا عن|طيب و"
 _COMPARE = r"\bcompare\b|\bdifference\b|\bversus\b|قارن|الفرق"
@@ -22,14 +27,22 @@ _PLANNING = r"\bplan(?:ning)?\b.{0,45}\b(?:semester|courses)\b|\bhelp me plan\b|
 _INTRO = r"\b(?:what is|what does|how can).{0,36}\bregisterguard\b|ما هو registerguard|كيف.*registerguard"
 _COMPLETED = r"\b(?:which|what|list|show).{0,32}(?:i completed|i have completed|have i completed|completed courses)\b|(?:شو|ما).{0,25}(?:خلصت|اكملت|المكتملة)"
 _DESIRED = r"\b(?:which|what|list|show).{0,32}(?:i selected|did i select|desired courses|selected courses)\b|(?:شو|ما).{0,25}(?:اخترت|رغباتي|المرغوبة)"
-_ALTERNATIVES = r"\balternatives?\b|بديل|بدائل"
+_ALTERNATIVES = (
+    r"\balternatives?\b|\b(?:courses|classes|modules)\b.{0,35}\b(?:recommend|suggest)\b|"
+    r"\bwhat should i take\b|بديل|بدائل|(?:بتنصح|تنصح|اقترح).{0,30}(?:اخذ|انزل|مقررات|مواد)"
+)
 _HYPOTHETICAL = r"\bwhat if i (?:complete|pass)\b|\bif i (?:complete|pass)\b|لو (?:اكملت|خلصت|نجحت)"
-_FACT_ASSERTION = r"\bi (?:have |already )?(?:completed|passed)\b|\bi (?:am|have)\b.{0,35}(?:semester|credits)|انا.{0,35}(?:نجحت|خلصت|ساعات|فصل)"
+_FACT_ASSERTION = (
+    r"\bi (?:(?:have|haven.t|already|did not|didn.t|never) )?(?:complete[ds]?|pass(?:ed)?)\b|"
+    r"\bi (?:am|have)\b.{0,35}(?:semester|credits)|انا.{0,35}(?:نجحت|خلصت|ساعات|فصل)|"
+    r"(?:ما|مش) (?:خلصت|نجحت|اكملت)"
+)
 _CONTENT = r"\b(?:syllabus|topics|excerpts?|citations?)\b|\bwhat.{0,20}(?:covers?|teach)\b|مواضيع|محتوى|استشهاد"
 _LOGISTICS = r"\b(?:available seats?|seat availability|room number|class schedule|timetable|instructor|teachers?|who teaches|tuition)\b|مقاعد|مدرس|جدول الدوام|رسوم"
 _FOLLOWUP = r"\b(?:its|this course|that course|it|those)\b|(?:هذا المقرر|هذه المادة|هالمادة|شو متطلباتها)"
 _NEXT_PART = re.compile(
-    r"[;؛\n]+|\s+(?:and\s+(?=(?:what|which|how many|can i|does)\b)|و(?=(?:شو|ما |كم|هل|كيف)))",
+    r"[;؛\n]+|[?؟]\s+(?=(?:what |which |how |can i |does |شو |ما |كم |هل |كيف ))"
+    r"|\s+(?:and\s+(?=(?:what|which|how many|can i|does)\b)|و(?=(?:شو|ما |كم|هل|كيف)))",
     re.IGNORECASE,
 )
 
@@ -51,6 +64,7 @@ class Guidance:
     kind: str
     text: str
     explicit_course: str | None = None
+    clear_topic: bool = False
 
 
 class InvalidStudentPlan(ValueError):
@@ -181,12 +195,24 @@ def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_al
 def guidance(question, selected_course_id=None, previous_course_id=None, student_plan=None) -> Guidance | None:
     parts = [part.strip() for part in _NEXT_PART.split(question) if part.strip()]
     if 1 < len(parts) <= 4:
-        replies = [guidance(part, selected_course_id, previous_course_id, student_plan) for part in parts]
+        replies = []
+        explicit_topic = None
+        clear_topic = False
+        for part in parts:
+            reply = guidance(part, selected_course_id, previous_course_id, student_plan)
+            replies.append(reply)
+            if reply and reply.explicit_course:
+                explicit_topic = previous_course_id = reply.explicit_course
+                clear_topic = False
+            elif reply and reply.clear_topic:
+                explicit_topic = previous_course_id = selected_course_id = None
+                clear_topic = True
         if any(replies):
             arabic = bool(re.search(r"[\u0600-\u06ff]", question))
             pending = _say(arabic, "That part requires a separate question or remains under academic review.",
                            "هذا الجزء يحتاج إلى سؤال منفصل أو ما زال قيد المراجعة الأكاديمية.")
-            return Guidance("answer", "\n\n".join(reply.text if reply else pending for reply in replies))
+            kind = "answer" if any(reply and reply.kind == "answer" for reply in replies) else "clarification"
+            return Guidance(kind, "\n\n".join(reply.text if reply else pending for reply in replies), explicit_topic, clear_topic)
     arabic = bool(re.search(r"[\u0600-\u06ff]", question))
     text = re.sub(r"[أإآ]", "ا", question.casefold())
     flags = {key: _has(pattern, text) for key, pattern in {
@@ -197,7 +223,10 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
     completed_request, desired_request, alternatives, hypothetical = (
         _has(pattern, text) for pattern in (_COMPLETED, _DESIRED, _ALTERNATIVES, _HYPOTHETICAL)
     )
-    plan_question = completed_request or desired_request or alternatives or hypothetical
+    passed_hours = _has(_PASSED_HOURS, text)
+    if passed_hours:
+        flags["credits"] = False
+    plan_question = completed_request or desired_request or alternatives or hypothetical or passed_hours
     catalog_question = any(flags.values())
     if not (catalog_question or intro or planning or eligibility or plan_question or student_plan):
         return None
@@ -255,6 +284,11 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
             lines.append(_say(arabic, "Update the shared plan to change a current fact, or ask a separate hypothetical question.", "حدّث الخطة المشتركة لتغيير معلوماتك الحالية، أو اطرح سؤالاً افتراضياً منفصلاً."))
         elif not (unknown or ambiguous):
             completed, desired, facts = plan
+            if passed_hours:
+                hours = facts.get("completed_passed_credit_hours")
+                lines.append(_say(arabic, "Your reported completed and passed credit hours", "الساعات المكتملة والناجحة المصرح بها") + ": " + (
+                    str(hours) if hours is not None else _say(arabic, "unknown. Enter the verified total in the planner", "غير معروفة. أدخل المجموع الموثق في المخطط")
+                ) + ".")
             if completed_request:
                 lines.append(_say(arabic, "Marked completed", "المقررات المحددة كمكتملة") + ": " + (_labels(completed, courses, arabic) or _say(arabic, "none", "لا يوجد")) + ".")
             if desired_request:
@@ -279,5 +313,5 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
         lines.append(_say(arabic, "Live registration, schedules, and seats are outside this tool.", "التسجيل الفعلي والجداول والمقاعد خارج نطاق الأداة."))
     if not lines:
         return None
-    kind = "clarification" if (unknown or ambiguous or (catalog_question and not targets) or (eligibility and plan is None)) else "answer"
-    return Guidance(kind, "\n".join(lines), single_explicit)
+    kind = "clarification" if (unknown or ambiguous or (catalog_question and not targets) or (personalized and plan is None)) else "answer"
+    return Guidance(kind, "\n".join(lines), single_explicit, bool(len(explicit) > 1 or unknown or ambiguous))

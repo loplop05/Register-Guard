@@ -24,6 +24,7 @@ From the final worktree, use two PowerShell terminals:
 # Terminal 1 — backend
 $python = (Resolve-Path '..\RegisterGuard-Runtime\Scripts\python.exe').Path
 $env:RG08_INDEX = (Resolve-Path '..\RG08_Backups\RG08_Full_Index_20261127_145013_381330\rg08_full_index.json').Path
+$env:RG08_PREWARM = '1'
 $env:RG_ADVISOR_MESSAGING = 'local'
 $env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4180'
 & $python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
@@ -36,3 +37,8 @@ npm --prefix frontend run preview -- --host 127.0.0.1 --port 4180 --strictPort
 ```
 
 Visit [the local workspace](http://127.0.0.1:4180/). Check `/api/v1/health` and `/api/v1/advisor/readiness` on the same origin. Expect `configured`, `knowledge=verified`, `messaging=available`, and `content_release=review_pending`. Public activation and Pages behavior remain governed by the [frontend runtime documentation](../../../frontend/README.md) and [joint acceptance record](../../AM51_JOINT_ACCEPTANCE.md). Stop each terminal with Ctrl+C. The Ollama service can stay running if another project uses it.
+
+`RG08_PREWARM=1` initializes the verified retrieval encoder in the background
+once per API worker. It does not send a question, call the generator, or
+publish evidence. Readiness still describes configuration. A syllabus
+question sent before warm-up completes can still wait for initialization.

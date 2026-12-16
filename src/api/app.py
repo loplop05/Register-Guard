@@ -1,11 +1,15 @@
 """Local HTTP API that reads the reviewed catalog and delegates decisions to Core."""
 
 from collections import defaultdict
+from contextlib import asynccontextmanager
 from functools import partial
+import os
 import re
+from threading import Thread
 from typing import get_args
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from starlette.concurrency import run_in_threadpool
 
 from src.api.schemas import (
     AdvisorMessageRequest,
@@ -33,11 +37,19 @@ ADVISORY_NOTICE = (
     "registration policy and does not check seats or timetable fit."
 )
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if os.getenv("RG08_PREWARM") == "1":
+        Thread(target=advisor_runtime.prewarm_knowledge, name="rg08-prewarm", daemon=True).start()
+    yield
+
+
 app = FastAPI(
     title="RegisterGuard Local API",
     version="1.0.0",
     docs_url=None,
     redoc_url=None,
+    lifespan=lifespan,
 )
 
 
@@ -63,7 +75,7 @@ async def advisor_message(http: Request, response: Response) -> AdvisorMessageRe
     message = request.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Enter a question.")
-    if advisor_runtime.runtime_readiness()["status"] != "configured":
+    if (await run_in_threadpool(advisor_runtime.runtime_readiness))["status"] != "configured":
         raise HTTPException(status_code=503, detail="The advisor is unavailable.")
     try:
         selected_course_id = (
