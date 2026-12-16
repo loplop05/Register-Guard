@@ -152,6 +152,8 @@ function CourseTile({ course, locale, selected, completed, desired, exempted, hi
 type CourseNodeData = TileProps;
 type CourseNode = Node<CourseNodeData, 'course'>;
 
+const handleSize = 7; // Matches the handle dimensions in CourseTree.module.css.
+
 function CourseGraphNode({ data }: NodeProps<CourseNode>) {
   const sourceSide = data.locale === 'ar' ? Position.Left : Position.Right;
   const targetSide = data.locale === 'ar' ? Position.Right : Position.Left;
@@ -323,13 +325,30 @@ export function CourseTreePage() {
     return { ...edge, className: focusEdge ? styles.edgeFocused : activeFocusId || filterEdge ? styles.edgeDimmed : styles.edge };
   }), [partition.studyPlan, focusedId, activeFocusId, hasFilters, filterContextIds]);
 
+  const sourcePosition = ar ? Position.Left : Position.Right;
+  const targetPosition = ar ? Position.Right : Position.Left;
+  // The tiles are fixed-size. Supply their geometry so controlled updates can draw before ResizeObserver runs.
+  const measured = { width: COURSE_NODE_WIDTH, height: COURSE_NODE_HEIGHT };
+  const handles: CourseNode['handles'] = (['source', 'target'] as const).map((type) => {
+    const position = type === 'source' ? sourcePosition : targetPosition;
+    return {
+      type,
+      position,
+      x: (position === Position.Left ? 0 : measured.width) - handleSize / 2,
+      y: (measured.height - handleSize) / 2,
+      width: handleSize,
+      height: handleSize,
+    };
+  });
   const studyNodes: CourseNode[] = positions.map(({ id, position }) => ({
     id,
     type: 'course',
     position,
     data: { ...tileProps(byId.get(id) as CatalogCourse), graphNode: true, onSelect: (courseId) => onSelect(courseId, false) },
-    sourcePosition: ar ? Position.Left : Position.Right,
-    targetPosition: ar ? Position.Right : Position.Left,
+    measured,
+    handles,
+    sourcePosition,
+    targetPosition,
   }));
 
   const crossViewRelationships = useMemo<Relationship[]>(() => courses.flatMap((dependent) => dependent.prerequisite_ids.flatMap((prerequisiteId) => {

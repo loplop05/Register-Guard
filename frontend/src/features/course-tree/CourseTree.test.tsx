@@ -5,11 +5,13 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import type { Node } from '@xyflow/react';
 import type { BrowserAuditResult, CatalogCourse, CatalogResponse, Locale } from '../../lib/contracts';
 import { buildCourseEdges, COURSE_NODE_HEIGHT, COURSE_NODE_WIDTH, courseName, filterCourses, getCourseConnections, layoutCourses, partitionCourses, prerequisiteCoverageLabel } from './courseTreeModel';
 import { CourseTreePage } from './CourseTree';
 
 const flowMock = vi.hoisted(() => ({ fitView: vi.fn(), setCenter: vi.fn() }));
+const graphNodes = vi.hoisted(() => vi.fn());
 
 vi.mock('@xyflow/react', () => ({
   Background: () => null,
@@ -17,11 +19,12 @@ vi.mock('@xyflow/react', () => ({
   Handle: () => null,
   MiniMap: () => null,
   ReactFlow: ({ nodes, edges, onInit, onNodeClick }: {
-    nodes: Array<{ id: string; position: { x: number; y: number }; data?: { selected?: boolean; completed?: boolean; desired?: boolean; highlighted?: boolean; dimmed?: boolean; onCompleted?: (id: string) => void; onDesired?: (id: string) => void; onHover?: (id: string | null) => void; onKeyboardFocus?: (id: string | null) => void } }>;
+    nodes: Array<Node & { data?: { selected?: boolean; completed?: boolean; desired?: boolean; highlighted?: boolean; dimmed?: boolean; onCompleted?: (id: string) => void; onDesired?: (id: string) => void; onHover?: (id: string | null) => void; onKeyboardFocus?: (id: string | null) => void } }>;
     edges: Array<{ source: string; target: string; className?: string }>;
     onInit?: (flow: typeof flowMock) => void;
     onNodeClick?: (event: unknown, node: { id: string }) => void;
   }) => {
+    graphNodes(nodes);
     useEffect(() => onInit?.(flowMock), [onInit]);
     return <div data-testid="react-flow" data-edge-count={edges.length}>
       {edges.map((edge) => <i data-testid="flow-edge" data-source={edge.source} data-target={edge.target} data-edge-class={edge.className} key={`${edge.source}-${edge.target}`} />)}
@@ -95,6 +98,25 @@ function mount(catalog = fixture) {
   state.catalog = catalog;
   return render(<MemoryRouter><CourseTreePage /></MemoryRouter>);
 }
+
+it('supplies node and handle measurements on mount and after switching to RTL', () => {
+  const page = mount();
+  const assertGeometry = (source: string, target: string) => {
+    const [nodes] = graphNodes.mock.lastCall!;
+    expect(nodes.length).toBeGreaterThan(0);
+    for (const node of nodes) {
+      expect(node.measured).toEqual({ width: COURSE_NODE_WIDTH, height: COURSE_NODE_HEIGHT });
+      expect(node.handles).toEqual([
+        expect.objectContaining({ type: 'source', position: source }),
+        expect.objectContaining({ type: 'target', position: target }),
+      ]);
+    }
+  };
+  assertGeometry('right', 'left');
+  state.locale = 'ar';
+  page.rerender(<MemoryRouter><CourseTreePage /></MemoryRouter>);
+  assertGeometry('left', 'right');
+});
 
 afterEach(() => {
   cleanup();
