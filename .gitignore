@@ -8,3 +8,4 @@ __pycache__/
 artifacts/acceptance/**/*.png
 artifacts/acceptance/navigation-current/
 artifacts/acceptance/navigation-mobile/measurements.json
+frontend/public/demo/

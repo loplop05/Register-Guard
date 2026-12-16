@@ -146,6 +146,9 @@ export function AppShell() {
       </nav>
     </header>
     <main id="main" tabIndex={-1} className={`${isPublic ? styles.publicMain : styles.main} ${widePage ? styles.mainWide : ''}`}>
+      {import.meta.env.MODE === 'pages' && <p className={styles.demoBanner} role="note">{locale === 'ar'
+        ? 'نسخة عرض للمادة: الفهرس والنتائج الثابتة من Core لمدخلات اصطناعية. افحص مقررًا واحدًا دون مقررات مكتملة أو معلومات إضافية. المساعد الذكي مغلق، ولا يوجد تسجيل رسمي.'
+        : 'Course demo: catalog and saved Core results for synthetic input. Check one course with no completed courses or extra facts. AI Advisor is closed; this is not official registration.'}</p>}
       <Outlet />
       {!isPublic && <p className={styles.catalogContext}>{t.catalog}</p>}
     </main>

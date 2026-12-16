@@ -6,6 +6,7 @@ Eligibility remains owned by the deterministic Core.
 
 ## Current snapshot
 
+- AM-78 is a separately scoped **course presentation** explicitly requested by Ammar. A GitHub Pages build may be reviewed for `main` only if it exports Core-generated synthetic snapshots, rejects unsupported input, keeps the AI Advisor and citations closed, and passes the static browser/demo checks. It does not change `content_release=review_pending` or close independent K2/K3 and full accessibility gates for student-facing use.
 - Checked 2026-12-16 (Asia/Amman): PR #36 was reviewed and merged into Integration as `f3df7dc`; PR #37 was reviewed separately and merged as `8fc2c8c`; PR #38 carried the AM-76/AM-77 closeout and merged as `c3c78e7`. `origin/main` remains `209a86f`.
 - AM-51/AM-52/AM-54/AM-55 and PRs #34-#38 are integrated on `integration/Ammar`. The closeout adds one narrow CourseTree mobile style plus test-only scripts and sanitized reports.
 - Integration is not a release to `main`.
