@@ -380,3 +380,11 @@
 - A new sanitized configured HTTP observer recorded 23 J01-J18 request slots, 10 Knowledge calls, 10 retrievals, 12 selector calls, 12 reviewer calls, 4 recovery calls, and five J23 correlations. J19/J20 negative controls and J21/J22 87 focused checks passed. The historical AM-76 transient J12 failure remains separate from this successful run.
 - The synthetic Planner-to-Results-to-gated-Advisor journey passed in English and Arabic. Headless Edge measured 144 viewport cases without document overflow or interaction failure after a 320px CourseTree heading wrap. Full Python 654 and frontend 84 passed; lint, typecheck, build, compileall, and diff checks passed.
 - Created and pushed `feat/ammar-release-closeout`; PR #38 merged its exact head `16e64b6` into Integration as `c3c78e7`. The merged tree matches the tested feature content. Native 200% zoom, screen-reader review, independent K2/K3 judgments, team result adoption, and AM-10 remain open; no `main` release or content-gate change occurred.
+
+## 2026-12-16 - AM-78 - Publish and verify the scoped GitHub Pages demo
+
+- PR #42 released the scoped static course demo to `main`. Its first Pages workflow failed during pytest collection because root `requirements.txt` omitted PyMuPDF, required by seven RG08 test modules.
+- Added `pymupdf==1.28.2` on `fix/ammar-pages-ci-pymupdf`; local Python 654, frontend 86, Core export of 61 results, Pages build, bilingual browser QA, lint, and compileall passed. PR #43 merged the fix at `2d578e7`.
+- Actions run `49683410256` passed dependency installation, all Python tests and export, frontend build, Pages artifact upload, and deploy. The live URL returned HTTP 200; JS/CSS assets and both catalog/eligibility JSON files returned HTTP 200 and matched local generated snapshots.
+- The deployed site remains a static course presentation with no Python API or Advisor. K2/K3, team adoption, source-specific publication approval, native zoom/screen-reader review, and broader student-facing release approval remain open; no course status or release gate changed.
+- Updated roadmap, implementation status, integration checklist, team alignment, and this log on `docs/ammar-am78-pages-deployment-record`. This documentation-only follow-up uses `git diff --check`; no application tests were rerun for documentation.
