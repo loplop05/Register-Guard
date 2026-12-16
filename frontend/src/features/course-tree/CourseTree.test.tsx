@@ -99,6 +99,15 @@ function mount(catalog = fixture) {
   return render(<MemoryRouter><CourseTreePage /></MemoryRouter>);
 }
 
+it('requests fullscreen on the study region that contains its own exit control', async () => {
+  mount();
+  const region = screen.getByRole('region', { name: 'Recorded prerequisite tree' });
+  const requestFullscreen = vi.fn().mockResolvedValue(undefined);
+  Object.defineProperty(region, 'requestFullscreen', { value: requestFullscreen });
+  fireEvent.click(within(region).getByRole('button', { name: 'Full screen' }));
+  await waitFor(() => expect(requestFullscreen).toHaveBeenCalledOnce());
+});
+
 it('supplies node and handle measurements on mount and after switching to RTL', () => {
   const page = mount();
   const assertGeometry = (source: string, target: string) => {

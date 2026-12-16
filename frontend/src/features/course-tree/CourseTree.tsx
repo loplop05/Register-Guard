@@ -183,7 +183,7 @@ export function CourseTreePage() {
   const [undoMessage, setUndoMessage] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [resetVersion, setResetVersion] = useState(0);
-  const viewAreaRef = useRef<HTMLDivElement | null>(null);
+  const viewAreaRef = useRef<HTMLElement | null>(null);
   const graphFlow = useRef<ReactFlowInstance<CourseNode, Edge> | null>(null);
   const paneAction = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const centerSelection = useRef(true);
@@ -232,7 +232,7 @@ export function CourseTreePage() {
     : new Set<string>(), [hasFilters, filterMatches, partition.studyPlan]);
 
   useEffect(() => {
-    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === viewAreaRef.current);
+    const syncFullscreen = () => setIsFullscreen(!!viewAreaRef.current && document.fullscreenElement === viewAreaRef.current);
     document.addEventListener('fullscreenchange', syncFullscreen);
     return () => document.removeEventListener('fullscreenchange', syncFullscreen);
   }, []);
@@ -487,7 +487,7 @@ export function CourseTreePage() {
       <div className={styles.sectionHead}><h2>{ar ? 'نتائج البحث' : 'Search results'}</h2><span>{searchResults.length}</span></div>
       {searchResults.length ? displayMode === 'list' ? renderGroupedList(searchResults, false) : renderTiles(searchResults) : <p className={styles.emptyLine}>{ar ? 'لا توجد نتائج مطابقة.' : 'No matching courses.'}</p>}
     </section> : view === 'study' ? <>
-      <section className={styles.tree} aria-label={ar ? 'شجرة المتطلبات المسجلة' : 'Recorded prerequisite tree'}>
+      <section ref={viewAreaRef} className={styles.tree} aria-label={ar ? 'شجرة المتطلبات المسجلة' : 'Recorded prerequisite tree'}>
         <div className={styles.treeHeader}>
           <span className={styles.legend}><i aria-hidden="true">{ar ? '←' : '→'}</i>{ar ? 'المتطلب السابق إلى المقرر التابع' : 'Prerequisite to dependent course'}</span>
           <span className={styles.treeCount}>{displayMode === 'tree' ? partition.studyPlan.length : filterMatches.length} {ar ? 'مقررًا' : 'courses'}</span>
@@ -495,7 +495,7 @@ export function CourseTreePage() {
           {selectedId && <button type="button" onClick={() => { setSelectedId(null); setHoveredId(null); setKeyboardFocusedId(null); }}>{ar ? 'إنهاء التركيز' : 'Clear focus'}</button>}
           <button type="button" disabled={Boolean(query.trim())} onClick={() => void toggleFullscreen()}>{isFullscreen ? (ar ? 'إنهاء ملء الشاشة' : 'Exit full screen') : (ar ? 'ملء الشاشة' : 'Full screen')}</button>
         </div>
-        {displayMode === 'tree' ? <div ref={viewAreaRef} className={styles.mapCanvas} style={{ aspectRatio: `${graphWidth} / ${graphHeight}` }}
+        {displayMode === 'tree' ? <div className={styles.mapCanvas} style={{ aspectRatio: `${graphWidth} / ${graphHeight}` }}
           onPointerDownCapture={(event) => {
             paneAction.current = null;
             if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element) || !event.target.matches('.react-flow__pane')) return;
@@ -549,7 +549,7 @@ export function CourseTreePage() {
             <Controls showInteractive={false} position={ar ? 'bottom-left' : 'bottom-right'} />
             <Background bgColor="#fbfdfb" color="#e3ebe5" gap={22} size={1} />
           </ReactFlow>
-        </div> : <div ref={viewAreaRef} className={styles.listCanvas}>{renderGroupedList(filterMatches)}{hasFilters && filterMatches.length === 0 && <p className={styles.emptyLine}>{ar ? 'لا توجد مقررات مطابقة لهذه الفلاتر.' : 'No courses match these filters.'}</p>}</div>}
+        </div> : <div className={styles.listCanvas}>{renderGroupedList(filterMatches)}{hasFilters && filterMatches.length === 0 && <p className={styles.emptyLine}>{ar ? 'لا توجد مقررات مطابقة لهذه الفلاتر.' : 'No courses match these filters.'}</p>}</div>}
         {crossViewRelationships.length > 0 && <section className={styles.crossViewSection} aria-label={ar ? 'علاقات بين الخطة الشجرية والمواد الحرة' : 'Recorded links across the two views'}>
           <h2>{ar ? 'روابط مسجلة مع المواد الحرة' : 'Recorded links to University Courses'}</h2>
           <div>{crossViewRelationships.map(({ prerequisite, dependent }) => <div className={styles.crossViewRow} data-testid="cross-view-edge" key={`${prerequisite.course_id}-${dependent.course_id}`}>
