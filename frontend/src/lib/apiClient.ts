@@ -1,4 +1,7 @@
 import type { BrowserAuditResult, CatalogResponse, EligibilityRequest } from './contracts';
+import { pagesDemoApi } from './pagesDemo';
+
+const isPagesDemo = import.meta.env.MODE === 'pages';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
@@ -13,11 +16,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const apiClient = {
-  getCatalog: () => request<CatalogResponse>('/api/v1/catalog'),
-  getAdvisorReadiness: (signal?: AbortSignal) => request<unknown>(
+  getCatalog: () => isPagesDemo ? pagesDemoApi.getCatalog() : request<CatalogResponse>('/api/v1/catalog'),
+  getAdvisorReadiness: (signal?: AbortSignal) => isPagesDemo ? pagesDemoApi.getAdvisorReadiness() : request<unknown>(
     '/api/v1/advisor/readiness', signal ? { signal } : undefined,
   ),
-  checkEligibility: (payload: EligibilityRequest) => request<BrowserAuditResult>(
+  checkEligibility: (payload: EligibilityRequest) => isPagesDemo ? pagesDemoApi.checkEligibility(payload) : request<BrowserAuditResult>(
     '/api/v1/eligibility/check', { method: 'POST', body: JSON.stringify(payload) },
   ),
 };
