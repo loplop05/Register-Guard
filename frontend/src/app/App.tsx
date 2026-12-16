@@ -13,14 +13,16 @@ import { ResultsPage } from '../features/results/Results';
 import { Tutorial } from '../features/tutorial/Tutorial';
 import {
   createAdvisorGateway,
-  isAdvisorReleaseApproved,
+  advisorMessaging,
   readAdvisorCourseContext,
+  type AdvisorMessaging,
 } from '../lib/advisorGateway';
 import { apiClient } from '../lib/apiClient';
 
 function AdvisorRoute() {
   const { state } = useLocation();
   const courseContext = useMemo(() => readAdvisorCourseContext(state), [state]);
+  const [messaging, setMessaging] = useState<AdvisorMessaging>('loading');
   const [releaseApproved, setReleaseApproved] = useState(false);
 
   useEffect(() => {
@@ -28,10 +30,13 @@ function AdvisorRoute() {
     let active = true;
     void apiClient.getAdvisorReadiness(controller.signal)
       .then((readiness) => {
-        if (active) setReleaseApproved(isAdvisorReleaseApproved(readiness));
+        if (!active) return;
+        setMessaging(advisorMessaging(readiness));
+        setReleaseApproved(Boolean(readiness && typeof readiness === 'object'
+          && 'content_release' in readiness && readiness.content_release === 'approved'));
       })
       .catch(() => {
-        if (active) setReleaseApproved(false);
+        if (active) setMessaging('unavailable');
       });
     return () => {
       active = false;
@@ -40,10 +45,11 @@ function AdvisorRoute() {
   }, []);
 
   const gateway = useMemo(
-    () => releaseApproved ? createAdvisorGateway(courseContext) : undefined,
-    [courseContext, releaseApproved],
+    () => messaging === 'available' ? createAdvisorGateway(courseContext, releaseApproved) : undefined,
+    [courseContext, messaging, releaseApproved],
   );
-  return <Advisor {...(gateway ? { gateway, selectedCourseId: courseContext?.course_id } : {})}/>;
+  return <Advisor key={courseContext?.course_id ?? ''} gateway={gateway} selectedCourseId={courseContext?.course_id}
+    messaging={messaging} reviewPending={!releaseApproved}/>;
 }
 
 export function App() {

@@ -160,7 +160,7 @@ class AdvisorMessageResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     conversation_id: str
-    kind: Literal["answer", "clarification", "review"]
+    kind: Literal["answer", "clarification", "review", "unsupported"]
     text: str
     approved_sources: ApprovedSourcesBundle | None = None
 

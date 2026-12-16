@@ -1,10 +1,11 @@
 """Local HTTP API that reads the reviewed catalog and delegates decisions to Core."""
 
 from collections import defaultdict
+from functools import partial
 import re
 from typing import get_args
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 
 from src.api.schemas import (
     AdvisorMessageRequest,
@@ -17,7 +18,7 @@ from src.api.schemas import (
     EligibilityRequest,
     EligibilityResponse,
 )
-from src.api import advisor_runtime
+from src.api import advisor_access, advisor_runtime
 from src.contracts import EnglishNameClassification
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
 from src.core.alternatives import find_alternatives
@@ -40,8 +41,13 @@ app = FastAPI(
 
 
 @app.get("/api/v1/advisor/readiness")
-def advisor_readiness() -> dict[str, str]:
-    return advisor_runtime.runtime_readiness()
+def advisor_readiness(request: Request, response: Response) -> dict[str, str]:
+    runtime = advisor_runtime.runtime_readiness()
+    response.headers["Cache-Control"] = "no-store"
+    messaging, _ = advisor_access.access(request, response)
+    if runtime["status"] != "configured":
+        messaging = "unavailable" if runtime.get("catalog") == "unavailable" else "missing_configuration"
+    return {**runtime, "messaging": messaging}
 
 
 @app.post(
@@ -49,7 +55,10 @@ def advisor_readiness() -> dict[str, str]:
     response_model=AdvisorMessageResponse,
     response_model_exclude_none=True,
 )
-def advisor_message(request: AdvisorMessageRequest) -> AdvisorMessageResponse:
+async def advisor_message(http: Request, response: Response) -> AdvisorMessageResponse:
+    actor = advisor_access.require_access(http)
+    request = await advisor_access.read_json(http, AdvisorMessageRequest)
+    response.headers["Cache-Control"] = "no-store"
     message = request.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Enter a question.")
@@ -61,11 +70,15 @@ def advisor_message(request: AdvisorMessageRequest) -> AdvisorMessageResponse:
             if request.course_context is not None
             else None
         )
-        conversation_id, kind, answer = advisor_runtime.ask(
+        conversation_id, kind, answer = await advisor_access.run_message(actor, partial(
+            advisor_runtime.ask,
             message,
             request.conversation_id,
             selected_course_id=selected_course_id,
-        )
+            owner=actor,
+        ))
+    except HTTPException:
+        raise
     except KeyError as exc:
         raise HTTPException(status_code=410, detail=str(exc)) from exc
     except OverflowError as exc:
@@ -76,8 +89,10 @@ def advisor_message(request: AdvisorMessageRequest) -> AdvisorMessageResponse:
 
 
 @app.post("/api/v1/advisor/reset", status_code=204)
-def advisor_reset(request: AdvisorResetRequest) -> None:
-    advisor_runtime.conversations.reset(request.conversation_id)
+async def advisor_reset(http: Request) -> None:
+    actor = advisor_access.require_access(http)
+    request = await advisor_access.read_json(http, AdvisorResetRequest)
+    advisor_runtime.conversations.reset(request.conversation_id, actor)
 
 
 @app.get("/api/v1/health")
