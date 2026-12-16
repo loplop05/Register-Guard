@@ -68,15 +68,20 @@ def find_course_mentions(text: str, courses: dict) -> tuple[list[str], list[str]
     Longer reviewed names take precedence over overlapping short aliases.
     Return separate known IDs, unknown IDs and ambiguous names.
     """
-    normalized = _normalize_name(text)
+    def mention_key(value: str) -> str:
+        # Fold the definite article only for whole Arabic tokens. Keep all
+        # owners of a folded name so collisions remain ambiguous.
+        return re.sub(r"(?<!\w)ال(?=[\u0621-\u064a]{3,}(?!\w))", "", _normalize_name(value))
+
+    normalized = mention_key(text)
     explicit = re.findall(r"(?<!\w)[0-9]{7}(?!\w)", normalized)
     forms: dict[str, set[str]] = {}
     for course_id, course in courses.items():
         for field in ("name_ar", "name_en"):
             if course.get(field):
-                forms.setdefault(_normalize_name(course[field]), set()).add(course_id)
+                forms.setdefault(mention_key(course[field]), set()).add(course_id)
     for alias in _load_aliases(_DEFAULT_ALIASES, courses, explicitly_provided=False):
-        forms.setdefault(_normalize_name(alias["alias"]), set()).add(alias["course_id"])
+        forms.setdefault(mention_key(alias["alias"]), set()).add(alias["course_id"])
 
     matches = []
     for form, ids in forms.items():

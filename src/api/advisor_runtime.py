@@ -18,6 +18,7 @@ from langchain_core.messages import HumanMessage
 from src.agent.freshness import is_core_result_fresh
 from src.agent.graph import build_advisor_graph
 from src.api.advisor_guidance import guidance, refers_to_previous_course
+from src.api.advisor_intents import classify_intent, contains_private_details
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge import rg08_retrieval_first_probe as rg08_pipeline
@@ -246,11 +247,23 @@ def ask(
             raise KeyError("Conversation limit reached. Start a new conversation.")
 
         public = guidance(question, selected_course_id, session.explicit_course_id, student_plan)
+        if public is None:
+            intent = classify_intent(question)
+            if intent:
+                public = guidance(question, selected_course_id, session.explicit_course_id, student_plan, intent=intent)
         if public is not None:
             if public.explicit_course is not None or public.clear_topic:
                 session.explicit_course_id = public.explicit_course
             session.turns += 1
             return identifier, public.kind, public.text
+
+        if student_plan is not None or contains_private_details(question):
+            session.turns += 1
+            return identifier, "clarification", (
+                "اختر سؤالاً عن الخطة، أو اكتب السؤال العام دون مشاركة الخطة أو إرفاق معلومات شخصية."
+                if re.search(r"[\u0600-\u06ff]", question)
+                else "Choose a planning question, or ask a general question without sharing your plan or including personal details."
+            )
 
         courses, _ = load_catalog()
         explicit, unknown, ambiguous = find_course_mentions(question, courses)

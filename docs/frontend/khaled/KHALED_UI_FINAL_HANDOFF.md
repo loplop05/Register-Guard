@@ -251,3 +251,18 @@ The new timing run used the exact J02 question over real loopback HTTP. A fresh 
 With background warm-up, initialization took 27.49 seconds before the first request. J02 took 11.90 seconds for the first request and 11.48 seconds for the next. Retrieval took 0.043 and 0.016 seconds. Ollama calls took 11.75 and 11.41 seconds, and technical validation took under 0.02 seconds each. This moves initialization out of the first request once warm-up has finished. It does not materially speed up warm generation. Both runs returned `200/review` with the public field allowlist. Neither pin or evidence-validation rule changed.
 
 The unseen development set initially passed 1 of 11 tests. The follow-up adds self-reported passed hours, broader recommendation phrasing, and guarded topic carry-over between clauses. Missing hours remain unknown. Opting out omits the snapshot. Contradictory statements prompt the student to update the shared plan. The structured Core path can render independently of the model, but a positive conversational response still needs team approval and separate grounding sign-off. Use direct Planner results for positive eligibility. This remains development evidence, separate from K2 and K3.
+
+## Final human acceptance corrections
+
+The replay used the exact seven personalized prompts and the reported general failure. All eight passed through authenticated loopback HTTP with the reported synthetic plan. The fast path took 15–47 ms and called no model. An unseen first-term paraphrase exercised the new semantic fallback once and returned in 2.49 s. The fallback sends only recognized public task words to a closed-enum classifier. Course references and plan facts remain local. Unhandled opted-in turns do not forward the raw question to the Agent.
+
+| Finding | Before | After |
+| --- | --- | --- |
+| First-semester planning | Generic clarification | Planner steps and questions about placement, exemptions and intended load |
+| Completed courses | Generic clarification | The exact five completed IDs from the snapshot |
+| Passed hours | Requests a course | Reports the provided 12 or states that hours are unknown |
+| Missing prerequisites | Correct prerequisites under a clarification label | Answer with missing prerequisites and separately labeled unknown or unmet conditions |
+| Recommendations | Repeated checks and unexplained list | Additional Core-screened options with credits, direct prerequisites and recorded completion context |
+| Hypothetical completion | Requests the name despite the stated course | Models completion of 0112220 and identifies the satisfied prerequisite for 0112212. Saved facts stay the same. |
+
+The other two personalized prompts still returned the exact desired-course list and explained the missing 0112220 prerequisite for 0112212. In an Edge replay, the entered 12 hours and explicit No reached the Core request and the Advisor sharing summary. Military Sciences returned ineligible. The original human session payload was unavailable, so its unknown value cannot be attributed to state loss or an omitted input with certainty.
