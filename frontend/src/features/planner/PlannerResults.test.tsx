@@ -57,6 +57,37 @@ describe('planner to results', () => {
     expect(validateAuditResult({ ...result, checks: [{ ...result.checks[0], course_id: '9999999' }] }, ['0420101'])).toBe(false);
   });
 
+  it.each(['0420101', '0101101', '0101221'])('returns from course %s to the same results', async (courseId) => {
+    const linkedCourses = [
+      { ...catalog.courses[0], course_id: '0101101', name_en: 'First prerequisite' },
+      { ...catalog.courses[0], course_id: '0101221', name_en: 'Suggested alternative' },
+    ];
+    const expandedCatalog = { ...catalog, catalog_count: 3, courses: [...catalog.courses, ...linkedCourses] };
+    const expandedResult = {
+      ...result,
+      checks: [{ ...result.checks[0], missing_prerequisites: ['0101101'] }],
+      alternatives: [{ course_id: '0101221', reason: 'A course to consider.' }],
+    };
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async (path: string) => ({
+      ok: true, json: async () => path === '/api/v1/catalog' ? expandedCatalog : expandedResult,
+    })));
+    render(<MemoryRouter initialEntries={['/workspace/planner']}><AppStateProvider><App/></AppStateProvider></MemoryRouter>);
+
+    const addButtons = await screen.findAllByRole('button', { name: 'Add' });
+    const militaryScience = addButtons.find((button) => button.parentElement?.textContent?.includes('0420101'));
+    expect(militaryScience).toBeDefined();
+    fireEvent.click(militaryScience!);
+    fireEvent.click(screen.getByRole('button', { name: 'Check eligibility' }));
+    await screen.findByRole('heading', { name: 'Eligibility results' });
+    const detailsLink = screen.getAllByRole('link').find((link) => link.getAttribute('href') === `/workspace/course/${courseId}`);
+    expect(detailsLink).toBeDefined();
+    fireEvent.click(detailsLink!);
+    fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
+
+    expect(await screen.findByRole('heading', { name: 'Eligibility results' })).toBeTruthy();
+    expect(screen.getByText('Needs review')).toBeTruthy();
+  });
+
   it('hides a result when the plan changes', async () => {
     vi.stubGlobal('fetch', vi.fn().mockImplementation(async (path: string) => ({
       ok: true, json: async () => path === '/api/v1/catalog' ? catalog : result,

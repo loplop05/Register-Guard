@@ -6,6 +6,8 @@ import type { CatalogCourse, CourseCheck, Locale } from '../../lib/contracts';
 import { courseName } from '../course-tree/courseTreeModel';
 import styles from './Results.module.css';
 
+const detailsReturnState = { from: '/workspace/results' };
+
 export function ResultsPage() {
   const {
     locale, selection, catalog, auditResult, isAuditResultFresh,
@@ -26,7 +28,7 @@ export function ResultsPage() {
 
     {hasResults && <>
       <section aria-labelledby="checks-title"><div className={styles.sectionHead}><h2 id="checks-title">{ar ? 'المقررات المطلوبة' : 'Requested courses'}</h2><span>{checks.length}</span></div><div className={styles.checks}>{checks.map((check) => <ResultCard key={check.course_id} check={check} course={names.get(check.course_id)} names={names} locale={locale}/>)}</div></section>
-      <section className={styles.alternatives} aria-labelledby="alternatives-title"><div className={styles.sectionHead}><h2 id="alternatives-title">{ar ? 'بدائل مقترحة للمراجعة' : 'Alternatives to review'}</h2><span>{alternatives.length}</span></div><p>{ar ? 'هذه اقتراحات من الـCore، وليست موافقة تسجيل. افحص أي بديل قبل إضافته إلى خطتك.' : 'These are Core suggestions, not registration approval. Check any alternative before adding it to your plan.'}</p>{alternatives.length === 0 ? <p className={styles.muted}>{ar ? 'لا توجد بدائل في هذه النتيجة.' : 'No alternatives in this result.'}</p> : <ul>{alternatives.map((item) => <li key={item.course_id}><div><CourseLabel id={item.course_id} course={names.get(item.course_id)} locale={locale}/><p lang="en" dir="ltr">{item.reason}</p></div><Link to={`/workspace/course/${item.course_id}`}>{ar ? 'تفاصيل' : 'Details'}</Link></li>)}</ul>}</section>
+      <section className={styles.alternatives} aria-labelledby="alternatives-title"><div className={styles.sectionHead}><h2 id="alternatives-title">{ar ? 'بدائل مقترحة للمراجعة' : 'Alternatives to review'}</h2><span>{alternatives.length}</span></div><p>{ar ? 'هذه اقتراحات من الـCore، وليست موافقة تسجيل. افحص أي بديل قبل إضافته إلى خطتك.' : 'These are Core suggestions, not registration approval. Check any alternative before adding it to your plan.'}</p>{alternatives.length === 0 ? <p className={styles.muted}>{ar ? 'لا توجد بدائل في هذه النتيجة.' : 'No alternatives in this result.'}</p> : <ul>{alternatives.map((item) => <li key={item.course_id}><div><CourseLabel id={item.course_id} course={names.get(item.course_id)} locale={locale}/><p lang="en" dir="ltr">{item.reason}</p></div><Link to={`/workspace/course/${item.course_id}`} state={detailsReturnState}>{ar ? 'تفاصيل' : 'Details'}</Link></li>)}</ul>}</section>
       <p className={styles.source} lang="en" dir="ltr">{auditResult.advisory_notice}</p>
     </>}
 
@@ -40,9 +42,9 @@ function ResultCard({ check, course, names, locale }: { check: CourseCheck; cour
   return <article className={styles.card}>
     <div className={styles.cardHead}><CourseLabel id={check.course_id} course={course} locale={locale}/><StatusBadge status={check.status} locale={locale}/></div>
     <p className={styles.reason} lang="en" dir="ltr">{check.reason}</p>
-    {check.missing_prerequisites.length > 0 && <section className={styles.detail}><h3>{ar ? 'متطلبات سابقة غير مستوفاة' : 'Missing prerequisites'}</h3><ul>{check.missing_prerequisites.map((id) => <li key={id}><Link to={`/workspace/course/${id}`}><bdi dir="ltr">{id}</bdi> · {names.has(id) ? courseName(names.get(id)!, locale) : (ar ? 'مقرر غير موجود في الفهرس الحالي' : 'Course not in current catalog')}</Link></li>)}</ul></section>}
+    {check.missing_prerequisites.length > 0 && <section className={styles.detail}><h3>{ar ? 'متطلبات سابقة غير مستوفاة' : 'Missing prerequisites'}</h3><ul>{check.missing_prerequisites.map((id) => <li key={id}><Link to={`/workspace/course/${id}`} state={detailsReturnState}><bdi dir="ltr">{id}</bdi> · {names.has(id) ? courseName(names.get(id)!, locale) : (ar ? 'مقرر غير موجود في الفهرس الحالي' : 'Course not in current catalog')}</Link></li>)}</ul></section>}
     {(check.unmet_conditions?.length ?? 0) > 0 && <section className={styles.detail}><h3>{ar ? 'شروط تحتاج انتباهك' : 'Conditions to review'}</h3><ul>{check.unmet_conditions?.map((condition, index) => <li key={`${condition.code}-${index}`}><span className={condition.status === 'failed' ? styles.failed : styles.unknown}>{condition.status === 'failed' ? (ar ? 'غير مستوفى' : 'Not met') : (ar ? 'غير معروف' : 'Unknown')}</span><span lang="en" dir="ltr">{condition.reason}</span></li>)}</ul></section>}
-    <Link className={styles.detailsLink} to={`/workspace/course/${check.course_id}`}>{ar ? 'تفاصيل المقرر' : 'Course details'}</Link>
+    <Link className={styles.detailsLink} to={`/workspace/course/${check.course_id}`} state={detailsReturnState}>{ar ? 'تفاصيل المقرر' : 'Course details'}</Link>
   </article>;
 }
 
