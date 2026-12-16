@@ -18,10 +18,29 @@ import {
   type AdvisorMessaging,
 } from '../lib/advisorGateway';
 import { apiClient } from '../lib/apiClient';
+import { useAppState } from './state/useAppState';
+import { AdvisorContext } from '../features/advisor/AdvisorContext';
 
 function AdvisorRoute() {
-  const { state } = useLocation();
-  const courseContext = useMemo(() => readAdvisorCourseContext(state), [state]);
+  const location = useLocation();
+  return <AdvisorSession key={location.key} initialCourseId={readAdvisorCourseContext(location.state)?.course_id}/>;
+}
+
+function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefined }) {
+  const { catalog, locale, selection, academicRecord } = useAppState();
+  const [courseId, setCourseId] = useState(initialCourseId ?? '');
+  const [sharePlan, setSharePlan] = useState(false);
+  const studentPlan = useMemo(() => {
+    if (!sharePlan) return undefined;
+    const { completed_passed_credit_hours, department_approvals, is_final_semester, placement_exam_scores, exempted_course_ids } = academicRecord.context;
+    return {
+      completed_course_ids: selection.completed,
+      desired_course_ids: selection.desired,
+      ...(academicRecord.status === 'user_entered' ? { academic_context: {
+        completed_passed_credit_hours, department_approvals, is_final_semester, placement_exam_scores, exempted_course_ids,
+      } } : {}),
+    };
+  }, [academicRecord, selection, sharePlan]);
   const [messaging, setMessaging] = useState<AdvisorMessaging>('loading');
   const [releaseApproved, setReleaseApproved] = useState(false);
 
@@ -45,11 +64,13 @@ function AdvisorRoute() {
   }, []);
 
   const gateway = useMemo(
-    () => messaging === 'available' ? createAdvisorGateway(courseContext, releaseApproved) : undefined,
-    [courseContext, messaging, releaseApproved],
+    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan) : undefined,
+    [courseId, messaging, releaseApproved, studentPlan],
   );
-  return <Advisor key={courseContext?.course_id ?? ''} gateway={gateway} selectedCourseId={courseContext?.course_id}
-    messaging={messaging} reviewPending={!releaseApproved}/>;
+  return <Advisor gateway={gateway}
+    messaging={messaging} reviewPending={!releaseApproved} selectedCourseId={courseId || undefined}
+    {...(gateway ? { contextControls: <AdvisorContext locale={locale} courses={catalog?.courses ?? []}
+      courseId={courseId} onCourseChange={setCourseId} plan={studentPlan} onSharePlan={setSharePlan}/> } : {})}/>;
 }
 
 export function App() {

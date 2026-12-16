@@ -8,6 +8,7 @@ import re
 import threading
 import time
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from uuid import uuid4
 
@@ -16,9 +17,11 @@ from langchain_core.messages import HumanMessage
 
 from src.agent.freshness import is_core_result_fresh
 from src.agent.graph import build_advisor_graph
+from src.api.advisor_guidance import guidance, refers_to_previous_course
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge import rg08_retrieval_first_probe as rg08_pipeline
+from src.knowledge.course_matcher import find_course_mentions
 from src.knowledge.rg08_api import INDEX_SHA256, PIPELINE_SHA256, KnowledgeAPI
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +62,12 @@ def runtime_readiness() -> dict[str, str]:
     }
 
 
+@lru_cache(maxsize=1)
+def _shared_knowledge_api(index_path: str) -> KnowledgeAPI:
+    # The verified retriever stores only source data. KnowledgeAPI serializes its queries.
+    return KnowledgeAPI(index_path)
+
+
 def _knowledge_api():
     index_path = os.getenv("RG08_INDEX")
     if not index_path:
@@ -70,7 +79,7 @@ def _knowledge_api():
             == PIPELINE_SHA256
         )
         if index_valid and pipeline_valid:
-            return KnowledgeAPI(index_path)
+            return _shared_knowledge_api(index_path)
     except OSError:
         pass
     return None
@@ -81,6 +90,7 @@ class Conversation:
     graph: object
     touched: float
     owner: str
+    explicit_course_id: str | None = None
     turns: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -146,8 +156,8 @@ def _reply(state: dict, question: str) -> tuple[str, str]:
         )
     if state.get("needs_clarification"):
         return "clarification", (
-            "يرجى توضيح سؤالك وذكر رمز المادة المكوّن من سبعة أرقام."
-            if arabic else "Please clarify your question and include the seven-digit course code."
+            "وضّح ما تريد معرفته. إذا كان السؤال عن مقرر، يمكنك ذكر اسمه أو رمزه."
+            if arabic else "Please clarify what you want to know. For a course question, its name or ID works."
         )
     if state.get("advisor_intent") == "out_of_scope":
         return "unsupported", (
@@ -214,6 +224,7 @@ def ask(
     selected_course_id: str | None = None,
     *,
     owner: str,
+    student_plan=None,
 ) -> tuple[str, str, str]:
     identifier, session = conversations.get(conversation_id, owner)
     with session.lock:
@@ -221,17 +232,21 @@ def ask(
             conversations.reset(identifier, owner)
             raise KeyError("Conversation limit reached. Start a new conversation.")
 
-        planning = question.casefold().strip().rstrip("?؟")
-        if planning in {"how do i plan my courses", "كيف أخطط لمقرراتي"}:
+        public = guidance(question, selected_course_id, session.explicit_course_id, student_plan)
+        if public is not None:
+            if public.explicit_course is not None:
+                session.explicit_course_id = public.explicit_course
             session.turns += 1
-            return identifier, "answer", (
-                "حدد مقرراتك المكتملة، ثم أضف المقررات المرغوبة في المخطط وشغّل فحص الأهلية. راجع المتطلبات السابقة في شجرة المقررات."
-                if planning.startswith("كيف") else
-                "Mark completed courses, add desired courses in the planner, and run the eligibility check. Review prerequisites in the course tree."
-            )
+            return identifier, public.kind, public.text
 
+        courses, _ = load_catalog()
+        explicit, unknown, ambiguous = find_course_mentions(question, courses)
+        if explicit or unknown or ambiguous:
+            # Let the Agent resolve explicit references without an unrelated UI hint.
+            selected_course_id = None
+        elif session.explicit_course_id and refers_to_previous_course(question):
+            selected_course_id = session.explicit_course_id
         if selected_course_id is not None:
-            courses, _ = load_catalog()
             if (
                 not re.fullmatch(r"[0-9]{7}", selected_course_id)
                 or selected_course_id not in courses
@@ -254,6 +269,10 @@ def ask(
             payload,
             {"configurable": {"thread_id": identifier}},
         )
+        if len(explicit) == 1 and not (unknown or ambiguous) and any(
+            item.get("canonical_course_id") == explicit[0] for item in state.get("resolved_course_operations") or []
+        ):
+            session.explicit_course_id = explicit[0]
         session.turns += 1
         kind, text = _reply(state, question)
         return identifier, kind, text

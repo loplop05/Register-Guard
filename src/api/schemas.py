@@ -1,6 +1,6 @@
 """Public request and response models for the web API."""
 
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 from pydantic import (
@@ -88,12 +88,41 @@ class EligibilityResponse(BaseModel):
     advisory_notice: str
 
 
+AdvisorCourseID = Annotated[StrictStr, Field(pattern=r"^[0-9]{7}$")]
+
+
+class AdvisorAcademicFacts(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    completed_passed_credit_hours: int | None = Field(default=None, ge=0, le=300)
+    department_approvals: dict[AdvisorCourseID, Literal["yes", "no", "unknown"]] = Field(default_factory=dict, max_length=61)
+    is_final_semester: Literal["yes", "no", "unknown"] | None = None
+    placement_exam_scores: dict[Literal["computer", "arabic", "english"], Annotated[int, Field(ge=0, le=100)] | None] = Field(default_factory=dict)
+    exempted_course_ids: list[AdvisorCourseID] = Field(default_factory=list, max_length=61)
+
+
+class AdvisorStudentPlan(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    completed_course_ids: list[AdvisorCourseID] = Field(max_length=61)
+    desired_course_ids: list[AdvisorCourseID] = Field(max_length=61)
+    academic_context: AdvisorAcademicFacts | None = None
+
+    @model_validator(mode="after")
+    def require_distinct_selections(self):
+        ids = self.completed_course_ids + self.desired_course_ids
+        if len(ids) != len(set(ids)):
+            raise ValueError("Course selections must be distinct.")
+        return self
+
+
 class AdvisorMessageRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     message: str = Field(min_length=1, max_length=2000)
     conversation_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
     course_context: "CourseContextInput | None" = None
+    student_plan: AdvisorStudentPlan | None = None
 
 
 class CourseContextInput(BaseModel):

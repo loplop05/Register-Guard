@@ -223,3 +223,19 @@ Final regression: PASSED.
 Integrated product acceptance: PENDING.
 Integration lead approval: PENDING.
 Commit, push and PR: Subject to authorized review.
+## Context-aware Advisor acceptance (2026-12-16)
+
+The [Advisor guide](ADVISOR_USER_GUIDE.md) covers the local runtime and General and Personalized modes. The [G01–G11 fixture](../../../data/demo/advisor_product_cases.json) is a development regression set. The previous manual baseline was 1 pass, 2 partial, and 8 fail. The combined candidate passed all eleven over authenticated loopback HTTP using the real catalog. These cases are separate from K2 and K3.
+
+| Case | Baseline failure layer | Verified change |
+| --- | --- | --- |
+| G01 | Project introduction routed out of scope. Reproduced through HTTP. | Explains reviewed catalog, planner, eligibility and registration limits. |
+| G02, G03, G05, G06 | Correct course resolution followed by generic catalog projection. G02 was reproduced through HTTP. | Projects verified direct prerequisites or dependents for each resolved course. |
+| G04 | Earlier credit and identification result passed. | Retains canonical Machine Learning ID and three credits. |
+| G07 | Manual clarification. The baseline rerun resolved the ID but returned a generic card. | Uses prerequisite coverage to explain the verified absence. |
+| G08 | Manual generic clarification instead of the applicable rule. | Explains the verified final-semester requirement for 0420101. |
+| G09 | Manual generic clarification and no current plan on the wire. | Resolves Machine Learning, shows its prerequisite, and requests the current plan or missing facts. |
+| G10 | Unknown ID fell through to generic clarification. | Identifies the supplied ID as absent from the reviewed catalog. |
+| G11 | General planning supported only literal shortcut wording. | Provides planning guidance for a new student without asking for an ID. |
+
+The general route recognizes reviewed catalog names, IDs, and aliases and renders trusted facts. The personalized route uses a strict per-turn snapshot, never browser-supplied decisions. Core recomputes each check. Positive conversational eligibility stays gated. Plan facts stay out of model prompts and conversation storage. Remaining requests use the existing LangGraph and Knowledge path with the same release projection. Public messaging remains disabled and academic content stays at `review_pending`.

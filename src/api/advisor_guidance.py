@@ -1,0 +1,278 @@
+"""Answer supported questions using the public Catalog and deterministic Core."""
+
+from dataclasses import dataclass
+import re
+
+from src.core.academic_rules import load_academic_rules
+from src.core.alternatives import find_alternatives
+from src.core.catalog import load_catalog
+from src.core.checker import check_eligibility
+from src.knowledge.course_matcher import find_course_mentions
+
+_PREREQUISITES = r"\bprerequisites?\b|requires? before|before (?:i |taking)|متطلب|لازم.*قبل|مخلص قبل"
+_DEPENDENTS = r"\bunlocks?\b|\bdependents?\b|courses? (?:need|require) (?:it|this)|بتفتح|يفتح|تفتح|تعتمد على"
+_INDIRECT = r"\bindirect\b|\btransitive\b|prerequisite chain|سلسلة|غير مباشر"
+_CREDITS = r"\bcredits?\b|\bcredit hours?\b|كم ساع|ساعات"
+_CATEGORY = r"\bcategory\b|\btype of course\b|تصنيف|فئة"
+_IDENTITY = r"\bcourse (?:code|id|number)\b|رقمها|رمزها|رقم المقرر|\bwhat about\b|وماذا عن|طيب و"
+_COMPARE = r"\bcompare\b|\bdifference\b|\bversus\b|قارن|الفرق"
+_ELIGIBILITY = r"\beligib|\bineligible\b|\bcan i (?:take|enroll|register)\b|\bwhy (?:can.t|am i)\b|conditions? (?:need|require) review|بقدر.*(?:انزل|اسجل)|اهلية|مؤهل|اسجلها|الشروط.{0,20}مراجعة"
+_FINAL_SEMESTER = r"final semester|last semester|فصلي الاخير|الفصل الاخير"
+_PLANNING = r"\bplan(?:ning)?\b.{0,45}\b(?:semester|courses)\b|\bhelp me plan\b|\bplan my courses\b|اخطط|خطط لمواد|تخطيط"
+_INTRO = r"\b(?:what is|what does|how can).{0,36}\bregisterguard\b|ما هو registerguard|كيف.*registerguard"
+_COMPLETED = r"\b(?:which|what|list|show).{0,32}(?:i completed|i have completed|have i completed|completed courses)\b|(?:شو|ما).{0,25}(?:خلصت|اكملت|المكتملة)"
+_DESIRED = r"\b(?:which|what|list|show).{0,32}(?:i selected|did i select|desired courses|selected courses)\b|(?:شو|ما).{0,25}(?:اخترت|رغباتي|المرغوبة)"
+_ALTERNATIVES = r"\balternatives?\b|بديل|بدائل"
+_HYPOTHETICAL = r"\bwhat if i (?:complete|pass)\b|\bif i (?:complete|pass)\b|لو (?:اكملت|خلصت|نجحت)"
+_FACT_ASSERTION = r"\bi (?:have |already )?(?:completed|passed)\b|\bi (?:am|have)\b.{0,35}(?:semester|credits)|انا.{0,35}(?:نجحت|خلصت|ساعات|فصل)"
+_CONTENT = r"\b(?:syllabus|topics|excerpts?|citations?)\b|\bwhat.{0,20}(?:covers?|teach)\b|مواضيع|محتوى|استشهاد"
+_LOGISTICS = r"\b(?:available seats?|seat availability|room number|class schedule|timetable|instructor|teachers?|who teaches|tuition)\b|مقاعد|مدرس|جدول الدوام|رسوم"
+_FOLLOWUP = r"\b(?:its|this course|that course|it|those)\b|(?:هذا المقرر|هذه المادة|هالمادة|شو متطلباتها)"
+_NEXT_PART = re.compile(
+    r"[;؛\n]+|\s+(?:and\s+(?=(?:what|which|how many|can i|does)\b)|و(?=(?:شو|ما |كم|هل|كيف)))",
+    re.IGNORECASE,
+)
+
+
+def _has(pattern: str, text: str) -> bool:
+    return bool(re.search(pattern, text))
+
+
+def refers_to_previous_course(question: str) -> bool:
+    return _has(_FOLLOWUP, question.casefold())
+
+
+def _say(arabic: bool, english: str, arabic_text: str) -> str:
+    return arabic_text if arabic else english
+
+
+@dataclass
+class Guidance:
+    kind: str
+    text: str
+    explicit_course: str | None = None
+
+
+class InvalidStudentPlan(ValueError):
+    """The submitted snapshot contains invalid or unknown course references."""
+
+
+def _labels(ids, courses, arabic: bool) -> str:
+    return ", ".join(
+        f'{courses[cid]["name_ar"] if arabic else courses[cid].get("name_en") or courses[cid]["name_ar"]} ({cid})'
+        for cid in ids if cid in courses
+    )
+
+
+def _related(course_id, rules, reverse=False, indirect=False):
+    index: dict[str, list[str]] = {}
+    keys = ("required_course_id", "course_id") if reverse else ("course_id", "required_course_id")
+    for rule in rules:
+        if rule["review_status"] == "verified":
+            index.setdefault(rule[keys[0]], []).append(rule[keys[1]])
+    direct = sorted(set(index.get(course_id, [])))
+    if not indirect:
+        return direct
+    seen = {course_id, *direct}
+    ancestors = []
+    pending = list(direct)
+    while pending:
+        for related in index.get(pending.pop(), []):
+            if related not in seen:
+                seen.add(related)
+                ancestors.append(related)
+                pending.append(related)
+    return sorted(ancestors)
+
+
+def _catalog_lines(ids, courses, rules, flags, arabic):
+    for course_id in ids:
+        course = courses[course_id]
+        yield _labels([course_id], courses, arabic)
+        if flags["credits"] or flags["compare"]:
+            label = _say(arabic, "Recorded credits", "الساعات المعتمدة المسجلة")
+            credits = course.get("credits")
+            yield f'{label}: {credits if credits is not None else _say(arabic, "unknown", "غير معروفة")}.'
+        if flags["category"] or flags["compare"]:
+            category = course["category"]
+            labels = {
+                "university_required": "متطلبات الجامعة الإجبارية", "university_elective": "متطلبات الجامعة الاختيارية",
+                "college_required": "متطلبات الكلية", "major_required": "متطلبات التخصص",
+                "major_family_required": "متطلبات حزمة التخصص", "major_elective": "اختياري التخصص",
+                "supporting_required": "متطلبات مساندة", "remedial": "استدراكي",
+            }
+            yield f'{_say(arabic, "Catalog category", "تصنيف الفهرس")}: {labels.get(category, category) if arabic else category.replace("_", " ")}.'
+        complete = course.get("prerequisite_coverage_complete") and course["prerequisite_review_status"] == "verified"
+        if flags["prerequisites"] or flags["compare"]:
+            direct = _related(course_id, rules)
+            if direct:
+                yield f'{_say(arabic, "Verified direct prerequisites", "المتطلبات السابقة المباشرة الموثقة")}: {_labels(direct, courses, arabic)}.'
+            elif complete:
+                yield _say(arabic, "No prerequisites are recorded in the reviewed catalog.", "لا توجد متطلبات سابقة مسجلة في الفهرس المراجع.")
+            if not complete:
+                yield _say(arabic, "Prerequisite coverage is incomplete. More requirements may apply.", "تغطية المتطلبات السابقة غير مكتملة، وقد توجد متطلبات أخرى.")
+        if flags["indirect"]:
+            indirect = _related(course_id, rules, indirect=True)
+            heading = _say(arabic, "Recorded indirect prerequisites", "المتطلبات السابقة غير المباشرة المسجلة")
+            yield f'{heading}: {_labels(indirect, courses, arabic) or _say(arabic, "none found in the verified links", "لا يوجد ضمن الروابط الموثقة")}.'
+        if flags["dependents"]:
+            dependents = _related(course_id, rules, reverse=True)
+            heading = _say(arabic, "Verified direct dependent courses", "المقررات التي تعتمد عليه مباشرة وفق الفهرس")
+            yield f'{heading}: {_labels(dependents, courses, arabic) or _say(arabic, "none recorded", "لا يوجد مسجل")}.'
+
+
+def _checked_plan(plan, courses):
+    if plan is None:
+        return None
+    facts = plan.academic_context.model_dump(exclude_none=True) if plan.academic_context else {}
+    references = (
+        plan.completed_course_ids + plan.desired_course_ids + facts.get("exempted_course_ids", [])
+        + list(facts.get("department_approvals", {}))
+    )
+    if any(course_id not in courses for course_id in references):
+        raise InvalidStudentPlan
+    return plan.completed_course_ids, plan.desired_course_ids, facts
+
+
+def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_alternatives):
+    academic_rules = load_academic_rules()
+    checks = check_eligibility(completed, targets, courses, rules, academic_context=facts, academic_rules=academic_rules)
+    for check in checks:
+        course = _labels([check["course_id"]], courses, arabic)
+        status = check["status"]
+        if status == "eligible":
+            yield f'{course}: ' + _say(arabic, "Use the planner to view the Core result. Chat does not confirm a positive eligibility decision.", "اعرض نتيجة النواة في المخطط. المحادثة لا تؤكد قرار أهلية إيجابياً.")
+            continue
+        labels = {
+            "already_completed": ("Already marked completed", "محدد كمكتمل"),
+            "ineligible": ("Not eligible under the reviewed rules", "غير مؤهل وفق القواعد المراجعة"),
+            "needs_review": ("Needs review", "تحتاج مراجعة"),
+        }
+        yield f'{course}: {_say(arabic, *labels[status])}.'
+        if not arabic:
+            yield check["reason"]
+        if check["missing_prerequisites"]:
+            heading = _say(arabic, "Missing verified prerequisites", "المتطلبات السابقة الموثقة غير المستوفاة")
+            yield f'{heading}: {_labels(check["missing_prerequisites"], courses, arabic)}.'
+        if arabic and check.get("unmet_conditions"):
+            labels_ar = {
+                "academic_context": "البيانات الدراسية", "course_review": "مراجعة المقرر",
+                "prerequisite_coverage": "تغطية المتطلبات السابقة", "prerequisite_rule": "حكم المتطلب السابق",
+                "missing_prerequisite": "المتطلبات السابقة", "completed_passed_credit_hours": "الساعات المكتملة والناجحة",
+                "department_approval": "موافقة القسم", "final_semester": "الفصل الأخير",
+                "placement_exam_score": "علامة امتحان المستوى", "placement_exam_exemption": "إعفاء امتحان المستوى",
+                "major_elective_limit": "الحد الأقصى لمقررات اختياري التخصص",
+            }
+            conditions = dict.fromkeys(labels_ar.get(item["code"], "شروط المقرر") for item in check["unmet_conditions"])
+            yield "شروط تحتاج انتباهك: " + "، ".join(conditions) + "."
+    if include_alternatives:
+        alternatives = find_alternatives(completed, targets, courses, rules, academic_context=facts, academic_rules=academic_rules)
+        yield _say(arabic, "Options to review in the planner", "خيارات للمراجعة في المخطط") + ": " + (
+            _labels([item["course_id"] for item in alternatives], courses, arabic)
+            or _say(arabic, "none found under the reviewed rules", "لم تُوجد حسب القواعد المراجعة")
+        ) + "."
+
+
+def guidance(question, selected_course_id=None, previous_course_id=None, student_plan=None) -> Guidance | None:
+    parts = [part.strip() for part in _NEXT_PART.split(question) if part.strip()]
+    if 1 < len(parts) <= 4:
+        replies = [guidance(part, selected_course_id, previous_course_id, student_plan) for part in parts]
+        if any(replies):
+            arabic = bool(re.search(r"[\u0600-\u06ff]", question))
+            pending = _say(arabic, "That part requires a separate question or remains under academic review.",
+                           "هذا الجزء يحتاج إلى سؤال منفصل أو ما زال قيد المراجعة الأكاديمية.")
+            return Guidance("answer", "\n\n".join(reply.text if reply else pending for reply in replies))
+    arabic = bool(re.search(r"[\u0600-\u06ff]", question))
+    text = re.sub(r"[أإآ]", "ا", question.casefold())
+    flags = {key: _has(pattern, text) for key, pattern in {
+        "credits": _CREDITS, "category": _CATEGORY, "identity": _IDENTITY,
+        "prerequisites": _PREREQUISITES, "dependents": _DEPENDENTS, "indirect": _INDIRECT, "compare": _COMPARE,
+    }.items()}
+    intro, planning, eligibility = (_has(pattern, text) for pattern in (_INTRO, _PLANNING, _ELIGIBILITY))
+    completed_request, desired_request, alternatives, hypothetical = (
+        _has(pattern, text) for pattern in (_COMPLETED, _DESIRED, _ALTERNATIVES, _HYPOTHETICAL)
+    )
+    plan_question = completed_request or desired_request or alternatives or hypothetical
+    catalog_question = any(flags.values())
+    if not (catalog_question or intro or planning or eligibility or plan_question or student_plan):
+        return None
+    courses, rules = load_catalog()
+    plan = _checked_plan(student_plan, courses)
+    if not (catalog_question or intro or planning or eligibility or plan_question):
+        return None
+    explicit, unknown, ambiguous = find_course_mentions(text, courses)
+    current = (previous_course_id if refers_to_previous_course(text) else None) or selected_course_id
+    targets = explicit or ([current] if current in courses and not (unknown or ambiguous) else [])
+    single_explicit = explicit[0] if len(explicit) == 1 and not (unknown or ambiguous) else None
+    lines = []
+    if intro:
+        lines.append(_say(arabic,
+            "RegisterGuard helps you explore the reviewed pilot catalog and prerequisite tree, plan courses, and check eligibility using verified rules. It does not register courses.",
+            "يساعدك RegisterGuard على استكشاف الفهرس التجريبي المراجع وشجرة المتطلبات وتخطيط المقررات وفحص الأهلية وفق قواعد موثقة. لا يسجّل المقررات."))
+    if planning:
+        lines.append(_say(arabic,
+            "Mark completed courses, add desired courses in the planner, and run the eligibility check. Review prerequisites in the course tree.",
+            "حدد مقرراتك المكتملة، ثم أضف المقررات المرغوبة في المخطط وشغّل فحص الأهلية. راجع المتطلبات السابقة في شجرة المقررات."))
+        if _has(r"new student|first semester|طالب جديد|اول فصل", text):
+            lines.append(_say(arabic,
+                "Start with requirements appropriate to your study plan. Add documented placement results or exemptions only if you have them.",
+                "ابدأ بمتطلبات خطتك الدراسية. أدخل نتائج المستوى أو الإعفاءات الموثقة فقط إذا كانت لديك."))
+    if len(targets) > 6:
+        return Guidance("clarification", _say(arabic, "Please ask about up to six courses at a time.", "اسأل عن ستة مقررات على الأكثر في كل رسالة."))
+    if flags["compare"] and len(targets) < 2 and not (unknown or ambiguous):
+        return Guidance("clarification", _say(arabic, "Which two courses do you want to compare?", "أي مقررين تريد مقارنتهما؟"))
+    missing_plan = bool(flags["prerequisites"] and _has(r"\bmissing\b|ناقص", text))
+    if catalog_question and targets and not missing_plan:
+        lines.extend(_catalog_lines(targets, courses, rules, flags, arabic))
+    if unknown or ambiguous:
+        if unknown:
+            lines.append(_say(arabic, "These IDs are not in the reviewed catalog", "هذه الرموز غير موجودة في الفهرس المراجع") + ": " + ", ".join(unknown) + ".")
+        if ambiguous:
+            lines.append(_say(arabic, "A course name matches more than one record. Which course do you mean?", "اسم المقرر يطابق أكثر من سجل. أي مقرر تقصد؟"))
+    if eligibility and targets and _has(_FINAL_SEMESTER, text):
+        final_semester = load_academic_rules().final_semester_course_ids
+        for course_id in targets:
+            if course_id in final_semester:
+                lines.append(_labels([course_id], courses, arabic) + ": " + _say(arabic, "The reviewed rule requires final-semester status. If you are not in your final semester, that condition is unmet.", "يشترط الحكم المراجع أن تكون في فصلك الأخير. إذا لم تكن في الفصل الأخير فلا يتحقق هذا الشرط."))
+        if plan is None and any(course_id in final_semester for course_id in targets):
+            eligibility = False
+    personalized = eligibility or plan_question or missing_plan or (plan and planning)
+    if personalized:
+        if plan is None:
+            if targets and eligibility:
+                lines.append(_labels(targets, courses, arabic))
+                for course_id in targets:
+                    direct = _related(course_id, rules)
+                    if direct:
+                        lines.append(_say(arabic, "Verified prerequisite", "متطلب سابق موثق") + ": " + _labels(direct, courses, arabic) + ".")
+            lines.append(_say(arabic, "Share your current plan or use the planner to check your completed courses and required academic facts.", "شارك خطتك الحالية أو استخدم المخطط لفحص المقررات المكتملة والبيانات الدراسية المطلوبة."))
+        elif _has(_FACT_ASSERTION, text) and not (hypothetical or completed_request):
+            lines.append(_say(arabic, "Update the shared plan to change a current fact, or ask a separate hypothetical question.", "حدّث الخطة المشتركة لتغيير معلوماتك الحالية، أو اطرح سؤالاً افتراضياً منفصلاً."))
+        elif not (unknown or ambiguous):
+            completed, desired, facts = plan
+            if completed_request:
+                lines.append(_say(arabic, "Marked completed", "المقررات المحددة كمكتملة") + ": " + (_labels(completed, courses, arabic) or _say(arabic, "none", "لا يوجد")) + ".")
+            if desired_request:
+                lines.append(_say(arabic, "Selected desired courses", "المقررات المرغوبة المحددة") + ": " + (_labels(desired, courses, arabic) or _say(arabic, "none", "لا يوجد")) + ".")
+            if hypothetical:
+                if len(explicit) != 1:
+                    return Guidance("clarification", _say(arabic, "Name one prerequisite you want to assume completed.", "اذكر مقرراً واحداً تريد افتراض إكماله."))
+                completed = list(dict.fromkeys([*completed, explicit[0]]))
+                targets = []
+                lines.append(_say(arabic, "Hypothetical only. The saved plan and credit hours are unchanged.", "هذا افتراض فقط. لم تتغير الخطة المحفوظة ولا الساعات المعتمدة."))
+            if eligibility or planning or hypothetical or alternatives or missing_plan:
+                checked = targets or desired
+                if checked or alternatives:
+                    lines.extend(_evaluate_plan(checked, completed, facts, courses, rules, arabic, alternatives or planning))
+                else:
+                    lines.append(_say(arabic, "Select a desired course in the planner or name one here.", "حدد مقرراً مرغوباً في المخطط أو اذكره هنا."))
+    if (catalog_question or eligibility) and not targets and not (plan and (eligibility or missing_plan)) and not (unknown or ambiguous):
+        lines.append(_say(arabic, "Which course do you mean? A name or seven-digit ID works.", "أي مقرر تقصد؟ يمكنك ذكر اسمه أو رمزه المكوّن من سبعة أرقام."))
+    if _has(_CONTENT, text) and lines:
+        lines.append(_say(arabic, "Syllabus content and citations remain under academic review.", "محتوى المقرر والاستشهادات قيد المراجعة الأكاديمية."))
+    if _has(_LOGISTICS, text) and lines:
+        lines.append(_say(arabic, "Live registration, schedules, and seats are outside this tool.", "التسجيل الفعلي والجداول والمقاعد خارج نطاق الأداة."))
+    if not lines:
+        return None
+    kind = "clarification" if (unknown or ambiguous or (catalog_question and not targets) or (eligibility and plan is None)) else "answer"
+    return Guidance(kind, "\n".join(lines), single_explicit)

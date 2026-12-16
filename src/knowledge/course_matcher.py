@@ -62,6 +62,46 @@ def _normalize_name(value: str) -> str:
     return " ".join(value.split())
 
 
+def find_course_mentions(text: str, courses: dict) -> tuple[list[str], list[str], list[str]]:
+    """Resolve whole reviewed names/aliases and explicit IDs in a question.
+
+    Longer reviewed names take precedence over overlapping short aliases.
+    Return separate known IDs, unknown IDs and ambiguous names.
+    """
+    normalized = _normalize_name(text)
+    explicit = re.findall(r"(?<!\w)[0-9]{7}(?!\w)", normalized)
+    forms: dict[str, set[str]] = {}
+    for course_id, course in courses.items():
+        for field in ("name_ar", "name_en"):
+            if course.get(field):
+                forms.setdefault(_normalize_name(course[field]), set()).add(course_id)
+    for alias in _load_aliases(_DEFAULT_ALIASES, courses, explicitly_provided=False):
+        forms.setdefault(_normalize_name(alias["alias"]), set()).add(alias["course_id"])
+
+    matches = []
+    for form, ids in forms.items():
+        if not form or _ID_PATTERN.fullmatch(form):
+            continue
+        matches.extend((m.start(), m.end(), form, ids) for m in re.finditer(
+            rf"(?<!\w){re.escape(form)}(?!\w)", normalized
+        ))
+    chosen = []
+    for match in sorted(matches, key=lambda m: (m[0] - m[1], m[0])):
+        if not any(match[0] < end and start < match[1] for start, end, *_ in chosen):
+            chosen.append(match)
+
+    known = [course_id for course_id in explicit if course_id in courses]
+    ambiguous = []
+    for _, _, form, ids in sorted(chosen):
+        if len(ids) == 1:
+            known.extend(ids)
+        elif not set(explicit).intersection(ids):
+            ambiguous.append(form)
+    return list(dict.fromkeys(known)), list(dict.fromkeys(
+        course_id for course_id in explicit if course_id not in courses
+    )), list(dict.fromkeys(ambiguous))
+
+
 def _read_csv(path: Path, required: set[str]) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)

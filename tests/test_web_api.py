@@ -651,3 +651,34 @@ def test_advisor_projects_catalog_fields_without_rendered_sources():
         "resolved_course_operations": [{"operation": "course_information", "canonical_course_id": "0114150"}],
     }, "What are the credits for course 0114150?")
     assert kind == "answer" and "0114150" in text and "PRIVATE_SOURCE_REF" not in text
+
+
+def test_advisor_validates_and_recomputes_each_opted_in_snapshot(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+
+    class RejectModel:
+        def invoke(self, *args, **kwargs):
+            raise AssertionError("A personalized Core check needs no model call")
+
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: RejectModel())
+    path = "/api/v1/advisor/message"
+    question = {"message": "Can I take OOP?"}
+    previous = {"completed_course_ids": [], "desired_course_ids": ["0112220"]}
+    response = advisor_client.post(path, json={**question, "student_plan": previous})
+    assert response.status_code == 200
+    first = response.json()
+    assert "0112120" in first["text"] and "Missing verified prerequisites" in first["text"]
+    current = {**previous, "completed_course_ids": ["0112120"]}
+    followup = {**question, "conversation_id": first["conversation_id"]}
+    second = advisor_client.post(path, json={**followup, "student_plan": current}).json()
+    assert "0112120" not in second["text"] and "does not confirm" in second["text"]
+    assert advisor_client.post(path, json=followup).json()["kind"] == "clarification"
+    for invalid in (
+        {**current, "audit_result": {"status": "eligible"}},
+        {**current, "completed_course_ids": ["9999999"]},
+        {**current, "desired_course_ids": ["0112120"]},
+        {**current, "academic_context": {"placement_exam_scores": {"computer": 101}}},
+    ):
+        result = advisor_client.post(path, json={**question, "student_plan": invalid})
+        assert result.status_code == 422 and set(result.json()) == {"detail"}

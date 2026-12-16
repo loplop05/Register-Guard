@@ -19,6 +19,7 @@ from src.api.schemas import (
     EligibilityResponse,
 )
 from src.api import advisor_access, advisor_runtime
+from src.api.advisor_guidance import InvalidStudentPlan
 from src.contracts import EnglishNameClassification
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
 from src.core.alternatives import find_alternatives
@@ -76,9 +77,12 @@ async def advisor_message(http: Request, response: Response) -> AdvisorMessageRe
             request.conversation_id,
             selected_course_id=selected_course_id,
             owner=actor,
+            student_plan=request.student_plan,
         ))
     except HTTPException:
         raise
+    except InvalidStudentPlan as exc:
+        raise HTTPException(status_code=422, detail="The shared plan contains an unknown course.") from exc
     except KeyError as exc:
         raise HTTPException(status_code=410, detail=str(exc)) from exc
     except OverflowError as exc:

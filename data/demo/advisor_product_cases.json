@@ -1,0 +1,101 @@
+[
+  [
+    "G01",
+    "What is RegisterGuard and how can it help me?",
+    "answer",
+    [
+      "pilot catalog",
+      "eligibility"
+    ]
+  ],
+  [
+    "G02",
+    "What is the prerequisite for Object-Oriented Programming (0112220)?",
+    "answer",
+    [
+      "0112120"
+    ]
+  ],
+  [
+    "G03",
+    "شو لازم أكون مخلص قبل ما أنزل مادة تراكيب البيانات؟",
+    "answer",
+    [
+      "0112220"
+    ]
+  ],
+  [
+    "G04",
+    "كم ساعة مادة التعلم الآلي وشو رقمها؟",
+    "answer",
+    [
+      "0142232",
+      ": 3"
+    ]
+  ],
+  [
+    "G05",
+    "What are the direct prerequisites of Machine Learning and Deep Learning?",
+    "answer",
+    [
+      "0142232",
+      "0142210",
+      "0142442"
+    ]
+  ],
+  [
+    "G06",
+    "شو المواد اللي بتفتحلي إياها مبادئ البرمجة بشكل مباشر؟",
+    "answer",
+    [
+      "0112220",
+      "0125220",
+      "0142220"
+    ]
+  ],
+  [
+    "G07",
+    "Does Calculus I (0101101) have any prerequisites?",
+    "answer",
+    [
+      "No prerequisites are recorded"
+    ]
+  ],
+  [
+    "G08",
+    "هل بقدر أنزل العلوم العسكرية إذا مش فصلي الأخير؟",
+    "answer",
+    [
+      "0420101",
+      "الفصل الأخير"
+    ]
+  ],
+  [
+    "G09",
+    "Can I take Machine Learning next semester?",
+    "clarification",
+    [
+      "0142232",
+      "0142210",
+      "Share your current plan"
+    ]
+  ],
+  [
+    "G10",
+    "What are the prerequisites for course 9999999?",
+    "clarification",
+    [
+      "9999999",
+      "not in the reviewed catalog"
+    ]
+  ],
+  [
+    "G11",
+    "كيف أخطط لمواد الفصل الجاي إذا أنا طالب جديد؟",
+    "answer",
+    [
+      "المخطط",
+      "نتائج المستوى"
+    ]
+  ]
+]
