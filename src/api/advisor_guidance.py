@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import re
+import unicodedata
 
 from src.core.academic_rules import load_academic_rules
 from src.core.alternatives import find_alternatives
@@ -9,8 +10,14 @@ from src.core.catalog import load_catalog
 from src.core.checker import check_eligibility
 from src.knowledge.course_matcher import find_course_mentions
 
-_PREREQUISITES = r"\bprerequisites?\b|requires? before|before (?:i |taking)|متطلب|لازم.*قبل|مخلص قبل"
-_DEPENDENTS = r"\bunlocks?\b|\bdependents?\b|courses? (?:need|require) (?:it|this)|بتفتح|يفتح|تفتح|تعتمد على"
+_PREREQUISITES = (
+    r"\bprerequisites?\b|requires? before|before (?:i |taking)|متطلب|لازم.*قبل|مخلص قبل|"
+    r"\bwhat does (?:it|this course) depend on\b|(?:شو|ما) (?:اللي |الذي )?(?:بتعتمد|تعتمد) عليه"
+)
+_DEPENDENTS = (
+    r"\bunlocks?\b|\bdependents?\b|\b(?:courses?|modules?)\b.{0,36}\b(?:depend on|rely on|(?:need|require) (?:it|this))\b|"
+    r"بتفتح|يفتح|تفتح|(?:مواد|مقررات).{0,35}(?:بتعتمد|تعتمد|يعتمد|مبنية) (?:عل[ىي](?:ها|ه)?|عليها|عليه)"
+)
 _INDIRECT = r"\bindirect\b|\btransitive\b|prerequisite chain|سلسلة|غير مباشر"
 _CREDITS = r"\bcredits?\b|\bcredit hours?\b|كم ساع|ساعات"
 _PASSED_HOURS = (
@@ -42,14 +49,18 @@ _CONTENT = (
     r"(?<![a-z])(?:syllab(?:us|i)|topics?|learning (?:outcomes?|objectives?)|"
     r"course (?:content|outline)|excerpts?|citations?)(?![a-z])|"
     r"\bwhat\b.{0,50}\b(?:cover(?:s|ed)?|teach(?:es)?|learn|study)\b|"
-    r"مواضيع|موضوعات|محتو(?:ى|يات)|استشهاد|(?:مخرجات|نواتج|اهداف) التعلم|"
-    r"شو.{0,30}(?:بغطي|بتغطي|ادرس|بندرس|بنتعلم)"
+    r"\b(?:does|do|is|are)\b.{0,70}\bcover(?:s|ed)?\b|"
+    r"\b(?:skills|competenc(?:y|ies)) (?:will|does|are|in|from)\b|"
+    r"(?:بتغطي|بغطي|يتناول|بتناول|تتناول) (?:هذا|هالمادة|هاي|مادة|مقرر)|"
+    r"مواضيع|موضوعات|محتو(?:ى|يات)|استشهاد|(?:مخرجات|نواتج|اهداف) (?:التعلم|المقرر|المادة|مقرر|مادة|هالمادة)|"
+    r"(?:شو|هل).{0,30}(?:بغطي|بتغطي|يتناول|تشمل|ادرس|بندرس|بنتعلم)"
 )
 _LOGISTICS = r"\b(?:available seats?|seat availability|room number|class schedule|timetable|instructor|teachers?|who teaches|tuition)\b|مقاعد|مدرس|جدول الدوام|رسوم"
 _SELECTED_REFERENCE = r"\b(?:this|selected) (?:course|module)\b|(?:هذا المقرر|هذه المادة|هاي المادة|هالمادة|هالمقرر)"
 _FOLLOWUP = (
     rf"{_SELECTED_REFERENCE}|\b(?:its|that course|it|those)\b|"
-    r"(?:متطلباتها|ساعاتها|رمزها|رقمها|فيها|عنها|منها|اياها|بتفتحلي|بتفتحها|بتغطيها|ساعة هي)"
+    r"^(?:شو|ايش) (?:بتغطي|بتدر.س)[؟?]?\s*$|"
+    r"(?:متطلباتها|ساعاتها|رمزها|رقمها|فيها|عنها|منها|اياها|بتفتحلي|بتفتحها|بتغطيها|عليها|عليه|تبعونها|تبعها|ساعة هي)"
 )
 _NEXT_PART = re.compile(
     r"[;؛\n]+|[?؟]\s+(?=(?:what |which |how |can i |does |شو |ما |كم |هل |كيف ))"
@@ -63,7 +74,9 @@ def _has(pattern: str, text: str) -> bool:
 
 
 def normalize_question(question: str) -> str:
-    return re.sub(r"[أإآٱ]", "ا", question.casefold().replace("ـ", ""))
+    text = unicodedata.normalize("NFKC", question).casefold()
+    text = re.sub(r"[\u064b-\u065f\u0670\u06d6-\u06edـ]", "", text)
+    return re.sub(r"[أإآٱ]", "ا", text)
 
 
 def refers_to_previous_course(question: str) -> bool:
@@ -316,8 +329,8 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
             pending = _say(arabic, "That part requires a separate question or remains under academic review.",
                            "هذا الجزء يحتاج إلى سؤال منفصل أو ما زال قيد المراجعة الأكاديمية.")
             kind = "answer" if any(reply and reply.kind == "answer" for reply in replies) else "clarification"
-            paragraphs = dict.fromkeys(reply.text if reply else pending for reply in replies)
-            return Guidance(kind, "\n\n".join(paragraphs), explicit_topic, clear_topic, pending_catalog)
+            lines = dict.fromkeys(line for reply in replies for line in (reply.text if reply else pending).splitlines())
+            return Guidance(kind, "\n".join(lines), explicit_topic, clear_topic, pending_catalog)
     arabic = bool(re.search(r"[\u0600-\u06ff]", question))
     text = normalize_question(question)
     flags = catalog_flags(text)
@@ -406,9 +419,14 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
             if desired_request:
                 lines.append(_say(arabic, "Selected desired courses", "المقررات المرغوبة المحددة") + ": " + (_labels(desired, courses, arabic) or _say(arabic, "none", "لا يوجد")) + ".")
             if hypothetical:
-                if len(explicit) != 1:
+                assumptions = explicit
+                if not explicit and flags["prerequisites"] and refers_to_previous_course(text) and len(targets) == 1:
+                    target = courses[targets[0]]
+                    if target["prerequisite_coverage_complete"] and target["prerequisite_review_status"] == "verified":
+                        assumptions = _related(targets[0], rules)
+                if len(assumptions) != 1:
                     return Guidance("clarification", _say(arabic, "Name one prerequisite you want to assume completed.", "اذكر مقرراً واحداً تريد افتراض إكماله."))
-                lines.extend(_hypothetical_changes(desired, completed, explicit[0], facts, courses, rules, arabic))
+                lines.extend(_hypothetical_changes(desired, completed, assumptions[0], facts, courses, rules, arabic))
             elif alternatives and not (eligibility or missing_plan):
                 lines.extend(_recommendations(desired, completed, facts, courses, rules, arabic))
             elif eligibility or planning or missing_plan:

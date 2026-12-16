@@ -29,3 +29,40 @@ Authenticated HTTP on Integration `62a703a` reproduced two OOP follow-up failure
 The exact index and selector pins in the API handoff matched. Focused topic checks used the authorized active PDFs and verified their hashes and physical page locators. At least one selected span matched the asked topic for each of Machine Learning, OOP, and `0114150`. Two of nine spans did not directly mention the requested topic and coverage remains unverified. Machine Learning still uses a related-source adaptation. The unrelated baking question returned zero supported evidence and `0142490` returned a limited profile with no retrieval or generation. The sampled HTTP responses exposed only conversation ID, kind, and text.
 
 Hybrid retrieval took 16–87 ms in the sampled live calls. Warm observed model stages for the three topic checks took about 2–6 s per stage, with greater cold startup overhead. A separate DeepSeek planning classification took 0.763 s. Edge J02 completed in 35.95 s with public content gated. These are local engineering checks. The model remains latency-sensitive on cold start. K2/K3, redistribution, academic publication, and production activation retain their existing approval requirements.
+
+## 2026-12-17 Advisor follow-up and private candidate review
+
+PR #51 follow-up scope. The English Machine Learning prerequisite turn already resolved `0142232`. The Arabic dependent-course turn missed both the reverse-requisite operation and the attached pronoun. The fix normalizes Arabic marks, recognizes direction and course references, and keeps a single course heading across compound answers. The exact authenticated exchange now returns `0142410`, `0142436`, `0142442`, and `0142443`. A fresh exchange asks once and accepts the reviewed Arabic alias on the next turn. A topic named in a follow-up gets its own scoped retrieval. When a follow-up only says “that topic,” the Advisor requests the topic rather than carrying private evidence or guessing. Cross-course content questions receive a request to ask separately. Public responses preserve their existing schema. Temporary failures give their specific message without the generic review badge.
+
+### Real evaluation
+
+The [frozen engineering cases](evaluation/advisor_master_engineering.json) contain two development cases, four held-aside educational cases, and two held-aside controls. The held-aside cases were used for measurement, independently of K2 or K3. All eight invoked the pinned local KnowledgeAPI. Six returned internal candidates. Review checked exact text, the active PDF and physical page, source mapping and course identity before model assessment. Anchor checks measure explicit term coverage on the verified topic question. They do not establish academic accuracy or completeness for broader questions.
+
+| Case | Course and scope | Pinned / usable evidence | Result | Knowledge seconds |
+| --- | --- | --- | --- | ---: |
+| D1 | `0142232` classification, related-source adaptation | 3 / 0, selected spans also missed the named topic | BLOCKED, source identity and section mapping | 13.363 |
+| D2 | `0112220` polymorphism, project adaptation | 3 / 0 | BLOCKED, metadata hashes | 8.975 |
+| H1 | `0112212` binary search trees, project adaptation | 3 / 0 | BLOCKED, hash, source identity and section mapping | 7.035 |
+| H2 | `0142442` gradient descent, related-source adaptation | 3 / 0 | BLOCKED, source identity and scope | 9.320 |
+| H3 | `0112120` loops, project adaptation | 2 / 0 | BLOCKED, metadata hashes | 6.958 |
+| H4 | `0114150` intellectual property in learning outcomes, project adaptation | 3 / 3 technically verified, 2 name the topic | PARTIAL, automated relevance review retained an extra excerpt | 6.055 |
+| H5 | `0112212` violin tuning control | 0 / 0 | PASS, no supporting evidence | 1.713 |
+| H6 | `0142490` limited profile | 0 / 0 | PASS, limited profile | <0.001 |
+
+The matrix totals are 2 PASS, 1 PARTIAL and 5 BLOCKED. Hybrid and dense retrieval each returned an anchor in the top three for 6/6 educational questions. BM25 did so for 3/6. The D1 selector miss occurred after retrieval. These results do not justify changing the pinned retrieval pipeline.
+
+In the restricted H4 follow-up experiment, a stricter proposition check rejected all three excerpts because the model supplied an inconsistent support verdict. Scoping the review to the verified learning-outcomes section retained one of three excerpts. That excerpt directly names the topic and has a verified active-PDF page and section locator. The local extractive candidate is available for Khaled's inspection, without a student-facing answer or citation. This targeted result leaves the original matrix disposition unchanged.
+
+Cold E5 preparation took 126.927 s in the isolated review process while other checks were active. Prewarmed browser content returned in 7.62 s. Deterministic HTTP turns took 0.048–0.116 s, and the exact synthetic Core check took 0.018 s. The configured public service retains prewarming. No claim of cold-start improvement was made. Neither evaluated fingerprint was changed.
+
+### Restricted review and release handoff
+
+Use Python 3.11 with the existing runtime from the repository root. Set `RG08_INDEX` to the authorized pinned artifact. Use a new folder outside the checkout accessible only to authorized reviewers and keep all generated evidence there.
+
+```powershell
+python -m src.knowledge.rg08_review_candidate --index $env:RG08_INDEX --cases data/knowledge/evaluation/advisor_master_engineering.json --private-output "$env:TEMP\rg08-master-review.json"
+```
+
+For an internal follow-up of the H4 experiment, use a local case manifest with `"sections":["03"]` in H4. The private output contains the verified excerpts, active project PDF locators, model decisions and rejected items. A `scope_claim` field optionally requires the model to verify a reviewer-specified proposition in addition to the excerpt. The command refuses output inside the checkout and existing files. Store the output in an access-controlled local folder.
+
+The source owners must reconcile the exact hashes for `0112220` and `0112120`, confirm identity and section binding for `0112212`, and verify or exclude the related-course mappings for `0142232` and `0142442`. Keep exclusions in effect. The academic reviewer must complete K2 and supply frozen independent K3 cases and judgments. Obtain version-bound display and redistribution permissions, then the release owner's scoped approval and Ammar's production security sign-off. Use the existing version-bound [release preparation workflow](RG08_API_HANDOFF.md) after approvals. No new public endpoint or release switch was added.

@@ -1,5 +1,7 @@
 """Routing regressions against the reviewed catalog with a private Knowledge double."""
 
+import re
+
 import pytest
 
 from src.api import advisor_runtime
@@ -38,6 +40,7 @@ def ask(question, conversation=None, selected=None, *, owner="synthetic-actor", 
     ("Explain the topics covered in Object-Oriented Programming (0112220) according to its syllabus.", None, "0112220", "en"),
     ("شو الـlearning outcomes لمشين ون؟", "0112220", "0142232", "ar"),
     ("Walk me through what students learn in OOP.", None, "0112220", "en"),
+    ("ما مخرجات مقرر تراكيب البيانات؟", None, "0112212", "ar"),
 ])
 def test_content_scope_reaches_knowledge(probe, question, selected, code, language):
     _, kind, text = ask(question, selected=selected)
@@ -119,7 +122,7 @@ def test_plan_is_not_retained_or_sent_for_content(probe):
     ("no_supported_evidence", "unsupported", "No supporting"),
     ("generation_unavailable", "review", "could not evaluate"),
     ("retrieval_error", "review", "retrieval is unavailable"),
-    ("invalid_generated_evidence", "review", "retrieval is unavailable"),
+    ("invalid_generated_evidence", "review", "could not be validated"),
 ])
 def test_private_knowledge_outcomes_have_distinct_safe_states(probe, status, kind, reason):
     probe.status = status
@@ -141,3 +144,43 @@ def test_course_name_resolves_pending_generic_overview(probe):
     assert kind == "clarification" and not probe.calls
     _, kind, _ = ask("OOP", turn)
     assert kind == "review" and probe.calls == [("0112220", "What topics does this course cover?", "en")]
+
+
+@pytest.mark.parametrize("followup", [
+    "طيب شو المواد اللي بتعتمد عليها مباشرة؟",
+    "ما المُقَرَّراتُ التي تعتمد عليها؟",
+    "Which modules rely on it?",
+])
+def test_arabic_and_english_dependents_followup(probe, followup):
+    turn, _, text = ask("And what are the prerequisites for Machine Learning?")
+    assert "0142210" in text
+    _, kind, text = ask(followup, turn)
+    assert kind == "answer"
+    assert set(re.findall(r"\b[0-9]{7}\b", text)) == {
+        "0142232", "0142410", "0142436", "0142442", "0142443",
+    }
+    assert not probe.calls
+
+
+def test_followup_direction_and_deduplicated_catalog_heading(probe):
+    turn, _, _ = ask("Give me the course code for ٠١٤٢٢٣٢")
+    _, kind, text = ask("What does it depend on; how many credits?", turn)
+    assert kind == "answer" and "0142210" in text and "Recorded credits: 3" in text
+    assert text.count("Machine Learning (0142232)") == 1
+
+
+def test_content_followup_uses_explicit_topic_and_keeps_courses_separate(probe):
+    turn, kind, _ = ask("What are the Machine Learning syllabus topics?")
+    assert kind == "review"
+    _, kind, _ = ask("Which of those topics involve classification?", turn)
+    assert kind == "review"
+    assert probe.calls[-1] == ("0142232", "Which syllabus excerpts explicitly cover classification?", "en")
+    _, kind, _ = ask("Is that also covered in Neural Networks and Deep Learning?", turn)
+    assert kind == "clarification" and len(probe.calls) == 2
+    _, kind, _ = ask("classification", turn)
+    assert kind == "review" and probe.calls[-1][0] == "0142442"
+    _, kind, _ = ask("شو بتغطي؟", turn)
+    assert kind == "review" and probe.calls[-1][0] == "0142442"
+    count = len(probe.calls)
+    _, kind, _ = ask("Explain the concept mentioned in the previous answer.", turn)
+    assert kind == "clarification" and len(probe.calls) == count

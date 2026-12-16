@@ -42,3 +42,17 @@ Visit [the local workspace](http://127.0.0.1:4180/). Check `/api/v1/health` and 
 once per API worker. It does not send a question, call the generator, or
 publish evidence. Readiness still describes configuration. A syllabus
 question sent before warm-up completes can still wait for initialization.
+
+## Hands-on acceptance
+
+| Ask or do | Expected result |
+| --- | --- |
+| “I’m new. How do I plan my first semester?” | Planning steps and questions about placement or documented exemptions. |
+| Ask for Machine Learning prerequisites, then “طيب شو المواد اللي بتعتمد عليها مباشرة؟” | `0142210` first. The follow-up lists four direct dependents with a single Machine Learning heading. |
+| Ask the follow-up in a fresh thread, then reply “مشين ون” | One clarification, followed by the same dependents. |
+| Opt in to a synthetic plan with 12 passed hours, then ask “قديش معي ساعات ناجحة؟” | The reply uses 12 only while the plan is shared. The Planner remains the source of eligibility decisions. |
+| Select Machine Learning and ask “شو رح أدرس بهاي المادة؟” | A review, unsupported, or temporary failure message depending on the private result. The browser displays no academic evidence. |
+| Ask about intellectual property in the learning outcomes of `0114150`. Then ask “Which of those topics involve intellectual property?” | The first request targets the stated course. The second uses the same course and checks the named topic. |
+| Ask for a syllabus comparison between OOP and Data Structures | The Advisor asks for separate content questions to keep source scopes separate. |
+| Ask whether Data Structures covers violin tuning | No supporting evidence. |
+| Ask an authorized reviewer to inspect the `0114150` candidate | Use the restricted [Knowledge review command](../../../data/knowledge/RG08_WORKLOG.md#restricted-review-and-release-handoff) to inspect the exact quotation, active page, and section. |

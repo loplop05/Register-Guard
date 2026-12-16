@@ -260,6 +260,21 @@ _GENERAL_SYLLABUS_QUESTION = re.compile(
 )
 
 
+_UNRESOLVED_CONTENT_TOPIC = re.compile(
+    r"(?:(?:and )?(?:is|was) (?:that|it) (?:also )?covered(?: in .+)?|"
+    r"(?:explain|expand on) (?:that|it|the (?:first |last )?(?:concept|topic)(?: mentioned(?: above| before| earlier| in (?:the )?(?:previous|last) (?:answer|reply))?)?)|"
+    r"(?:اشرح|وضح) (?:هاي الفكرة|هالموضوع|المفهوم (?:السابق|المذكور)))[.?!؟]?"
+)
+
+
+_TOPIC_FOLLOWUP = re.compile(
+    r"(?:which of (?:those|these) topics (?:involve|cover|include)|"
+    r"(?:which|what) parts (?:discuss|cover|address)|"
+    r"(?:اي|أي|شو) (?:من )?(?:هاي|هذي) المواضيع (?:بتحكي عن|بتغطي|بتشمل))\s+(.+?)[?؟]?$",
+    re.IGNORECASE,
+)
+
+
 def _course_only(question: str, course_id: str) -> bool:
     text = question.strip().strip("?.!؟")
     text = re.sub(r"^(?:the |(?:course|module|مادة|مقرر)\s+)", "", text, flags=re.I)
@@ -277,6 +292,10 @@ def _content_reply(question, course_id, fields, courses, rules, arabic) -> Guida
     parts = split_question(question)
     content_parts = [part for part in parts if asks_for_content(part)]
     query = " ".join(content_parts) if content_parts and len(parts) <= 4 else question
+    followup = _TOPIC_FOLLOWUP.fullmatch(query)
+    if followup:
+        topic = followup[1]
+        query = say(f"Which syllabus excerpts explicitly cover {topic}?", f"أي مقتطفات في وصف المقرر تتناول {topic}؟")
     if is_core_question(query) or EXTRA_CORE.search(query):
         # The pinned Knowledge classifier rejects a question that still contains
         # a Core operation. Do not substitute a generic question for a specific topic.
@@ -301,6 +320,10 @@ def _content_reply(question, course_id, fields, courses, rules, arabic) -> Guida
             "no_supported_evidence": ("unsupported", say(
                 "No supporting syllabus evidence was found for this question.",
                 "لم يُعثر على أدلة داعمة لهذا السؤال في محتوى المقرر.",
+            )),
+            "invalid_generated_evidence": ("review", say(
+                "The syllabus evidence could not be validated. Try again later.",
+                "تعذّر التحقق من أدلة المقرر. حاول مرة أخرى لاحقاً.",
             )),
             "generation_unavailable": ("review", say(
                 "The service could not evaluate the syllabus evidence right now. Try again later.",
@@ -344,7 +367,9 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             ), single)
         return Guidance("answer", render_catalog_request(single, courses, rules, pending_catalog or {"identity"}, arabic), single)
 
-    if not asks_for_content(question):
+    normalized = normalize_question(question).strip()
+    unresolved_topic = _UNRESOLVED_CONTENT_TOPIC.fullmatch(normalized)
+    if not (asks_for_content(question) or (session.explicit_course_id and unresolved_topic)):
         public = guidance(question, selected, session.explicit_course_id, student_plan)
         if public is not None:
             return public
@@ -359,13 +384,19 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
         guidance("", student_plan=student_plan)
     if unknown or ambiguous or len(explicit) > 1:
         session.pending_content = "course"
-        return Guidance("clarification", (
-            "اذكر مقرراً واحداً ورمزه الصحيح لكل سؤال عن المحتوى."
-            if arabic else "Use one reviewed course name or ID per content question."
-        ), clear_topic=True)
+        if unknown:
+            notice = ("الرمز غير موجود في الفهرس المراجع." if arabic
+                      else "The course ID is outside the reviewed catalog.")
+        elif ambiguous:
+            notice = ("الاسم يطابق أكثر من مقرر. اذكر الرمز الصحيح." if arabic
+                      else "The name matches multiple courses. Include the exact course ID.")
+        else:
+            notice = ("اطرح سؤالاً منفصلاً عن محتوى كل مقرر لكي تبقى مصادره منفصلة." if arabic
+                      else "Ask a separate content question for each course so each answer uses its own sources.")
+        return Guidance("clarification", notice, clear_topic=True)
     target = single
     if target is None and (
-        refers_to_previous_course(question) or not _NAMED_CONTENT_SCOPE.search(normalize_question(question))
+        refers_to_previous_course(question) or not _NAMED_CONTENT_SCOPE.search(normalized)
     ):
         target = course_context(question, selected, session.explicit_course_id)
         if target is None and pending_content == "topic":
@@ -378,7 +409,13 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             "أي مقرر تقصد؟ اذكر اسم المقرر أو رمزه والموضوع الذي تريد التحقق منه."
             if arabic else "Which course do you mean? Include its name or ID and the syllabus topic."
         ))
-    fields = frozenset(key for key, enabled in catalog_flags(normalize_question(question)).items() if enabled)
+    if unresolved_topic:
+        session.pending_content = "topic"
+        return Guidance("clarification", (
+            "ما الموضوع الذي تريد التحقق منه في محتوى المقرر؟"
+            if arabic else "Which topic do you want to check in the course material?"
+        ), single)
+    fields = frozenset(key for key, enabled in catalog_flags(normalized).items() if enabled)
     reply = _content_reply(question, target, fields - {"compare"}, courses, rules, arabic)
     if single is None:
         # A UI selection is ephemeral and must not reappear after it is removed.
