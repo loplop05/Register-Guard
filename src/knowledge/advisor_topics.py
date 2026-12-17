@@ -106,6 +106,10 @@ _PATHS = (
      ("programming", "mathematics", "learning")),
     (r"\bdata scientist\b|data science career|عالم بيانات|تحليل البيانات|محلل بيانات",
      ("data", "mathematics", "learning")),
+    (r"machine learning engineer|deep learning|مهندس تعلم (?:الي|عميق)|التعلم العميق",
+     ("learning", "mathematics", "data")),
+    (r"software engineer|هندسة البرمجيات|مهندس برمجيات",
+     ("programming", "algorithms", "systems")),
     (r"\bnlp\b|natural language processing|اللغة الطبيعية",
      ("language", "learning", "programming")),
     (r"computer vision|رؤية الحاسوب|الرؤية الحاسوبية|معالجة الصور",
@@ -120,6 +124,7 @@ _DISCOVERY = re.compile(
 
 def study_path(question: str) -> tuple[str, ...]:
     text = academic_text(question)
+    text = re.sub(r"(?<=[\u0600-\u06ff])(?=[a-z])", " ", text)
     if not _DISCOVERY.search(text):
         return ()
     return next((topics for pattern, topics in _PATHS if re.search(pattern, text)), ())

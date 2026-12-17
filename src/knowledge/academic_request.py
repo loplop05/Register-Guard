@@ -37,6 +37,10 @@ _TOPICS = re.compile(
     r"مواضيع|موضوعات|مفاهيم|محاور|"
     r"(?:شو|ايش|ماذا).{0,32}(?:بغطي|بتغطي|بتشرح|ادرس|بندرس|بنتعلم|بتعلم|اتعلم|راح اتعلم|رح اتعلم)"
 )
+_ACTIVITIES = re.compile(
+    r"\b(?:labs?|practical activities|hands-on activities|course projects|assignments)\b"
+    r"|مختبر|انشطة عملي|تطبيقات عملي|مشاريع المقرر|مشاريع المادة"
+)
 _NARROW = re.compile(
     r"^\s*(?:and )?(?:does|do|is|are|can|could|how|explain how)\b|"
     r"\b(?:whether|with regard to|regarding|with respect to|specifically|"
@@ -55,7 +59,7 @@ def academic_operation(question: str) -> AcademicOperation | None:
     topics = _TOPICS.search(text)
     coverage = _COVERAGE.search(text)
     mixed_review = _MIXED_REVIEW.search(text)
-    if outcomes or description or topics or coverage or mixed_review:
+    if outcomes or description or topics or coverage or mixed_review or _ACTIVITIES.search(text):
         if _NARROW.search(text) or mixed_review or (coverage and not (outcomes or description or topics)):
             return AcademicOperation.FOCUSED
         if outcomes:

@@ -5,6 +5,7 @@ import argparse
 from collections import Counter
 from functools import lru_cache
 from hashlib import sha256
+from itertools import zip_longest
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,7 @@ import re
 
 from . import rg08_project_kb as kb
 from .academic_request import AcademicOperation, academic_text, broad_sections
-from .rg08_academic_answer import _broad_quotes, _EXPLANATION
+from .rg08_academic_answer import _broad_quotes, _EXPLANATION, _focus_phrase
 from .rg08_full_index import encode
 from .rg08_semantic_validation import _INSTRUCTION_LIKE
 from .rg08_source_verification import check_private_path
@@ -21,6 +22,21 @@ POLICY = Path("data/knowledge/metadata/rg08_project_information_scope.json")
 SECTIONS = {"02", "03", "04", "06"}
 _PRIVATE = re.compile(r"[a-f0-9]{64}|file://|(?:^|\s)[a-z]:[\\/]", re.I)
 ELIGIBLE_SCOPES = {"project_adapted_content", "project_authored_supplementary"}
+_PRACTICAL = re.compile(r"\b(?:labs?|practical activities|hands-on|projects|assignments)\b|مختبر|انشطة عملي|تطبيقات عملي|مشاريع")
+_DESCRIPTION = re.compile(r"course description|وصف (?:المقرر|المادة|المساق)|نبذة")
+_SENTENCE_END = re.compile(r"(?<=[.!؟؛;])\s+(?=[^\d])")
+_ARABIC_COVERAGE = re.compile(r"(?:يغطي|بتغطي|يتناول|بتتناول|يشمل|بتشمل)\s+(.+?)\s*[؟?]?$")
+# Reviewed query terminology. Matches still require an exact phrase in a
+# bound excerpt. These pairs are query aliases, not translations of claims.
+_TOPIC_ALIASES = (
+    ("linked lists", "القوائم المترابطة", "القوائم المرتبطة"),
+    ("binary search trees", "اشجار البحث الثنائية"),
+    ("graph traversal", "اجتياز الرسوم البيانية"),
+    ("gradient descent", "الانحدار التدرجي"),
+    ("search engines", "محركات البحث"),
+    ("relational databases", "قواعد البيانات العلائقية"),
+    ("object-oriented programming", "البرمجة الكينونية", "البرمجة كائنية التوجه"),
+)
 
 
 def _admission(chunk, meta, holds):
@@ -124,41 +140,65 @@ def course_chunks(root, index, course_id):
     return [chunk for chunk in index["chunks"] if chunk["course_id"] == course_id]
 
 
-def answer(chunks, question, operation, arabic, *, limit=12):
+def requested_sections(question, operation):
+    text = academic_text(question)
+    if operation == AcademicOperation.OUTCOMES:
+        return tuple(("04", scope) if section == "02" else (section, scope)
+                     for section, scope in broad_sections(question, operation))
+    if _PRACTICAL.search(text):
+        return (("06", operation),)
+    if _DESCRIPTION.search(text):
+        return (("02", operation),)
+    return ((("04" if operation == AcademicOperation.TOPICS else "02"), operation),)
+
+
+def _answer_rows(chunks, question, operation, arabic):
+    language = "ar" if arabic else "en"
     if operation == AcademicOperation.FOCUSED:
-        # A mere concept mention cannot answer requests for explanation or steps.
+        # A concept mention does not establish how to perform a procedure.
         if _EXPLANATION.search(question):
             return []
-        focus = re.search(r"(?:\b(?:cover|teach|include)\s+|(?:عن|بخصوص|موضوع)\s+)([^؟?]+)", academic_text(question))
-        if not focus:
-            return []
-        wanted = focus[1].strip()
+        phrase = _focus_phrase(question, language) or _focus_phrase(question, "en")
+        if not phrase and arabic:
+            match = _ARABIC_COVERAGE.search(academic_text(question))
+            phrase = match[1] if match else ""
+        wanted = academic_text(phrase).strip(" .؟?").removeprefix("the ")
         if len(wanted) < 5:
             return []
-        rows = [(c, c["text"]) for c in chunks if re.search(
-            r"(?<!\w)" + re.escape(wanted) + r"(?!\w)", academic_text(c["text"])
-        )]
-    else:
-        rows = [
-            (c, quote) for section, scoped in broad_sections(question, operation)
-            for c in chunks if c["section_id"] == section
-            for quote in _broad_quotes(c, scoped, question, "ar" if arabic else "en")
-        ]
-    if arabic:
-        rows.sort(key=lambda row: -len(re.findall(r"[\u0621-\u064a]", row[1])))
+        aliases = next((group for group in _TOPIC_ALIASES if wanted in group), (wanted,))
+        focus = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, aliases)) + r")(?!\w)")
+        return [(c, line) for c in chunks for line in _SENTENCE_END.split(c["text"])
+                if focus.search(academic_text(line))]
+    groups = []
+    for section, scoped in requested_sections(question, operation):
+        selected = [c for c in chunks if c["section_id"] == section]
+        # A broad topics/overview question can use the other academic summary
+        # section when the requested section is absent in the admitted material.
+        if not selected and section in {"02", "04"} and not _DESCRIPTION.search(academic_text(question)):
+            selected = [c for c in chunks if c["section_id"] == ("04" if section == "02" else "02")]
+        quotes = [(c, quote) for c in selected for quote in _broad_quotes(c, scoped, question, language)]
+        if arabic:
+            quotes.sort(key=lambda row: -len(re.findall(r"[\u0621-\u064a]", row[1])))
+        groups.append(iter(quotes))
+    return [row for turn in zip_longest(*groups) for row in turn if row is not None]
+
+
+def answer(chunks, question, operation, arabic, *, limit=12, excerpt_pattern=None):
     seen = set()
     lines = []
     length = 0
-    for chunk, quote in rows:
+    for chunk, quote in _answer_rows(chunks, question, operation, arabic):
         excerpt = " ".join(quote.split())
         if not 10 <= len(excerpt) <= 1200 or excerpt in seen:
+            continue
+        if excerpt_pattern and not excerpt_pattern.search(academic_text(excerpt)):
             continue
         seen.add(excerpt)
         source = (f"معرفة المشروع، مقرر {chunk['course_id']}، قسم {chunk['section_id']}، صفحة المشروع {chunk['active_pdf_page']}"
                   if arabic else f"Project KB, course {chunk['course_id']}, section {chunk['section_id']}, project page {chunk['active_pdf_page']}")
         line = f"- {excerpt} [{source}]"
         if length + len(line) > 4200:
-            break
+            continue
         lines.append(line)
         length += len(line)
         if len(lines) == limit:

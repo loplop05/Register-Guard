@@ -441,3 +441,15 @@ def test_two_course_overview_establishes_relationship_context(probe):
         None, owner="local", presentation_mode="local_pilot",
     )
     assert reply.kind == "clarification"
+
+
+def test_jordanian_followups_keep_course_and_require_consent_for_compared_fit(probe):
+    turn, _, _ = ask("What does Machine Learning cover?")
+    _, kind, content = ask("طيب شو المهارات اللي بكتسبها؟", turn)
+    assert kind == "review" and probe.calls[-1][0] == "0142232"
+    _, kind, text = ask("وكم ساعة؟", turn)
+    assert kind == "answer" and "0142232" in text and "3" in text
+    _, kind, text = ask("شو الفرق بينها وبين Deep Learning؟", turn)
+    assert kind == "answer" and "0142232" in text and "0142442" in text
+    _, kind, text = ask("طيب أي وحدة أنسب إلي؟", turn)
+    assert kind == "clarification" and "خطتك" in text
