@@ -150,3 +150,5 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 4185 --strictPort --con
 For research frontend startup use the same proxy command with backend port 8013, frontend port 4183, and a separate untracked config filename.
 
 The five-course Core and Planner scenario was replayed in Edge through the projected research runtime. All expected statuses, prerequisite gaps, recommendations and hypothetical completion were returned. The opt-out request omitted the plan snapshot. The browser helper needed to wait for the Results cards to render after the URL changed. The retry completed after that wait was added.
+
+The final warm retry passed in Edge. The unsupported-topic question abstained in 13.929 s with zero local references and zero public citations.
