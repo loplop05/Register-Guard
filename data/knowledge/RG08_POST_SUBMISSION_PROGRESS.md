@@ -43,3 +43,25 @@ npm ci --prefix frontend
 Use the [Advisor startup guide](../../docs/frontend/khaled/ADVISOR_USER_GUIDE.md#start-the-combined-local-candidate) for both local services, health and readiness. Set the website's `RG08_INDEX` to the evaluated index. Keep the release manifest unset. Rollback is a separate checkout of the submitted checkpoint with the evaluated artifacts. The changed branch was exercised through an isolated loopback origin and a temporary same-origin proxy on this device.
 
 For academic acceptance, follow the [K2 and K3 review workflow](../../docs/RG08_EVIDENCE_REVIEW.md) using the existing evaluated pins. Reviewers must provide independent source-bound support/locator decisions and previously untuned frozen bilingual cases, key and judgments. Production requires course-specific rights, release-owner approval and Ammar's security sign-off.
+
+### Isolated loopback demonstration
+
+In the backend terminal from the branch worktree, set the local origin to the frontend port. Leave the operator pilot settings unset unless you have the recorded original and verified local decision.
+
+```powershell
+$env:RG08_INDEX = $env:REGISTERGUARD_EVALUATED_INDEX
+$env:RG08_PREWARM = '1'
+$env:RG_ADVISOR_MESSAGING = 'local'
+$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4182'
+& $env:REGISTERGUARD_PYTHON -m uvicorn src.api.app:app --host 127.0.0.1 --port 8012 --env-file $env:REGISTERGUARD_BACKEND_ENV --no-proxy-headers --no-access-log
+```
+
+In the frontend terminal from the same worktree:
+
+```powershell
+(Get-Content frontend/vite.config.ts -Raw).Replace('127.0.0.1:8000','127.0.0.1:8012') |
+  Set-Content frontend/vite.rg08.local.config.ts
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 4182 --strictPort --config vite.rg08.local.config.ts
+```
+
+Open the loopback frontend. Request `/api/v1/health` and `/api/v1/advisor/readiness` through port 4182 to verify proxy and session setup. Keep the temporary Vite config untracked. On the final checkpoint smoke, the unsupported-topic probe initially got the content-service startup notice. After encoder initialization, the same probe abstained with zero academic references. Catalog questions and the bilingual prerequisite follow-up answered during startup.
