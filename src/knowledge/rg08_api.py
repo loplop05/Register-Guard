@@ -13,6 +13,8 @@ PIPELINE_SHA256 = 'cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62
 
 class KnowledgeAPI:
     """Instantiate once per Agent process; lazy model load, serialized queries."""
+    index_sha256 = INDEX_SHA256
+
     def __init__(self, index_path):
         self._path = Path(index_path)
         self._index = None
@@ -22,7 +24,7 @@ class KnowledgeAPI:
     def _load(self):
         if self._index is None:
             raw = self._path.read_bytes()
-            if hashlib.sha256(raw).hexdigest() != INDEX_SHA256:
+            if hashlib.sha256(raw).hexdigest() != self.index_sha256:
                 raise ValueError('Index differs from evaluated version')
             if hashlib.sha256(Path(pipeline.__file__).read_bytes()).hexdigest() != PIPELINE_SHA256:
                 raise ValueError('Pipeline differs from evaluated version')
@@ -66,7 +68,7 @@ class KnowledgeAPI:
                 if r['status']=='profile_only': return finish('profile_only','Internal availability context only',profile_context=r['profile_context'])
                 self._prepare_retriever(index)
                 raw = pipeline.run_with_recovery(
-                    _ROOT, index, INDEX_SHA256, self._retriever, course_id, question, language
+                    _ROOT, index, self.index_sha256, self._retriever, course_id, question, language
                 )
                 status=raw['status']
                 if status in ('no_supported_evidence','relevance_review_rejected'):

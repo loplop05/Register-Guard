@@ -74,7 +74,9 @@ def _bound_scope(root: Path, entry: dict) -> LocalDisplayScope | None:
         return None
     kb = root / "data" / "knowledge"
     metadata = json.loads((kb / "metadata" / f"{course_id}.json").read_text(encoding="utf-8-sig"))
-    source, original, adaptation = (metadata[key] for key in ("source", "original_source", "project_adaptation"))
+    source = metadata.get("source") or {}
+    original = metadata.get("original_source") or {}
+    adaptation = metadata["project_adaptation"]
     original_id = source.get("original_course_id") or original.get("original_course_id")
     filename = source.get("original_filename") or original.get("filename")
     equivalent = (metadata.get("source_alignment") or {}).get("source_to_catalog_equivalence_established") is True
