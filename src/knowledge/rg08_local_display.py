@@ -74,8 +74,10 @@ def _bound_scope(root: Path, entry: dict) -> LocalDisplayScope | None:
         return None
     kb = root / "data" / "knowledge"
     metadata = json.loads((kb / "metadata" / f"{course_id}.json").read_text(encoding="utf-8-sig"))
-    source = metadata.get("source") or {}
-    original = metadata.get("original_source") or {}
+    source = metadata.get("source", {})
+    original = metadata.get("original_source", {})
+    if not isinstance(source, dict) or not isinstance(original, dict):
+        return None
     adaptation = metadata["project_adaptation"]
     original_id = source.get("original_course_id") or original.get("original_course_id")
     filename = source.get("original_filename") or original.get("filename")
@@ -83,6 +85,7 @@ def _bound_scope(root: Path, entry: dict) -> LocalDisplayScope | None:
     recorded_hash = source.get("sha256") or original.get("sha256")
     if (metadata["course_id"] != course_id or metadata.get("canonical_course_id", course_id) != course_id
             or (original_id != course_id and not equivalent)
+            or original.get("original_course_id") not in (None, original_id)
             or not filename or recorded_hash != original_sha or original.get("sha256") not in (None, original_sha)
             or adaptation["active_pdf_sha256"] != active_sha or adaptation["not_official_syllabus"] is not True):
         return None

@@ -1,0 +1,45 @@
+# RG08 post-submission checkpoint
+
+Branch: `feat/khaled-rg08-full-coverage`. Submitted base: `db11eafd30acf285f469426eefadfc954a6a0dbb`. See the [30-task tracker](evaluation/rg08_post_submission_progress.json).
+
+## Index recovery and evidence
+
+| Artifact | SHA256 |
+| --- | --- |
+| Evaluated index | `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf` |
+| Selector | `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f` |
+| Recovered index | `33a45ecde0c581ca687ea8d60561995cbaa78b4e7321f854d660bb5796f27c2c` |
+
+Both indexes have the same 486 chunks across 61 profiles. Checkout metadata matches the recovered index exactly and the evaluated index either exactly (1) or after line ending normalization (60). All 14 preserved rollback records match both versions under the same rules. Each index yielded 133 technically verified chunks across 15 courses.
+
+The local display parser accepts the existing single-source metadata format in 0142334, 0142335 and 0142340. Their available originals matched their recorded fingerprints and sections 02 and 03 contain technically verified chunks. Display still requires a genuine active course-specific decision and exact source and page bindings. The recovered index is selectable only through the private reviewer. Normal web runtime uses the evaluated pins.
+
+Priority exclusions remain: 0112220 and 0112120 need authoritative versions and reconciled active and root hashes. 0112212 needs the active hash, canonical source identity and section binding. 0142232 and 0142442 need authoritative historical equivalence and independently mappable permitted sections. The configured 0114150 original path was missing. Its fingerprint did not match any of 793 workspace and protected-backup PDFs checked. The owner's earlier pilot result remains historical.
+
+## Technical and quality measurements
+
+- The live catalog returned 61 distinct bilingual courses. A private 244-case source-section sweep covered every profile in both languages. Per language: 30 complete topic/outcome source sections, 82 cases without verified technical sections, and 10 limited-profile abstentions. Source section coverage is separate from composed answer quality.
+- Recovered-index replay of 24 frozen engineering cases: 10 full, 6 partial and 8 with no accepted answer by the reviewer's coverage labels. English: 10 full, 5 partial, 3 none. Arabic: 0 full, 1 partial, 5 none. All four controls returned zero claims. Across the 39 composed checks, no course mismatch appeared in evidence. Nine held-aside diagnostics: 3 full, 6 none. Six reported prompts: 2 full, 4 none.
+- The historical scored baseline was 13 PASS, 7 PARTIAL and 4 FAIL, with 9/20 full educational answers and 4 PASS / 5 FAIL on held-aside cases. The new automated coverage labels have not been scored under the same rubric. A quality gain and the 90% target remain unverified.
+- Cold retriever prepare took 29.163 s in one sample. Five warm hybrid calls ranged from 0.014 to 0.039 s, median 0.015 s. Frozen private response times were 0.554 s median and 10.318 s p95 by nearest rank. The 244 source-only checks took 0.915 s after index load. Broad section extraction now avoids loading the encoder or ranking unrelated sections. Focused retrieval keeps the scoped hybrid path.
+- Edge verified Catalog, the five-course Core scenario, shared prerequisites, recommendations, hypothetical completion, opt-out, English-to-Arabic context and unsupported-topic abstention with no academic references. Readiness reported verified Knowledge, available messaging and `review_pending`. The current runtime has zero local display scopes.
+
+Backend regression: 780 passed plus 354 subtests. Frontend regression: 97 passed across 15 files. Lint, typecheck, production and Pages builds, Python compilation and dependency consistency passed. Both builds reported the existing chunk-size warning.
+
+## Reproduce
+
+Use an authorized Python 3.11 environment with the project requirements and the existing E5 and Ollama models. Set the variables below to authorized absolute paths. The new output must be outside all repository worktrees.
+
+```powershell
+$python = $env:REGISTERGUARD_PYTHON
+$index = $env:REGISTERGUARD_EVALUATED_INDEX
+$candidate = $env:REGISTERGUARD_RECOVERED_INDEX
+$selector = 'cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f'
+& $python -m src.knowledge.rg08_artifact_audit --index $index --index-sha256 '5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf' --selector-sha256 $selector
+& $python -m src.knowledge.rg08_academic_review --index $candidate --recovered-index --all-courses --private-output $env:REGISTERGUARD_NEW_PRIVATE_REPORT
+npm ci --prefix frontend
+```
+
+Use the [Advisor startup guide](../../docs/frontend/khaled/ADVISOR_USER_GUIDE.md#start-the-combined-local-candidate) for both local services, health and readiness. Set the website's `RG08_INDEX` to the evaluated index. Keep the release manifest unset. Rollback is a separate checkout of the submitted checkpoint with the evaluated artifacts. The changed branch was exercised through an isolated loopback origin and a temporary same-origin proxy on this device.
+
+For academic acceptance, follow the [K2 and K3 review workflow](../../docs/RG08_EVIDENCE_REVIEW.md) using the existing evaluated pins. Reviewers must provide independent source-bound support/locator decisions and previously untuned frozen bilingual cases, key and judgments. Production requires course-specific rights, release-owner approval and Ammar's security sign-off.

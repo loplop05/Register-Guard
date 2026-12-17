@@ -25,7 +25,7 @@ _OUTCOMES = re.compile(
     r"will (?:i|students|we) be able to do)(?![a-z])|"
     r"(?:مخرجات|نواتج|اهداف) (?:التعلم|المقرر|المادة|مقرر|مادة|هالمادة)|"
     r"(?:مهارات|كفاءات).{0,50}(?:اكتسب|اتعلم|بطلع|اخلص|المادة|المقرر|مساق|مادة)|"
-    r"(?:بطلع فاهم|بتعلم اعمل|مهاراتها|كفاءاتها)"
+    r"(?:بطلع فاهم|بتعلم اعمل|مهاراتها|كفاءاتها|مخرجاتها|نواتجها|اهدافها)"
 )
 _DESCRIPTION = re.compile(
     r"(?<![a-z])(?:syllabus|syllabi|overview|course (?:content|outline|description))(?![a-z])|"
@@ -64,6 +64,20 @@ def academic_operation(question: str) -> AcademicOperation | None:
             return AcademicOperation.TOPICS
         return AcademicOperation.OVERVIEW
     return None
+
+
+def broad_sections(question: str, operation: AcademicOperation) -> tuple[tuple[str, AcademicOperation], ...]:
+    """Keep separately requested topic and outcome sections in scope."""
+    if operation == AcademicOperation.OUTCOMES:
+        text = academic_text(question)
+        topics, outcomes = _EXPLICIT_TOPICS.search(text), _OUTCOMES.search(text)
+        if topics and outcomes:
+            first, second = sorted((topics, outcomes), key=lambda match: match.start())
+            gap = text[first.end():second.start()]
+            if re.fullmatch(r"\s*(?:and(?:\s+(?:the|its))?|و)\s*", gap):
+                return (("02", AcademicOperation.TOPICS), ("03", AcademicOperation.OUTCOMES))
+        return (("03", operation),)
+    return (("02", operation),)
 
 
 def syllabus_query(question: str, operation: AcademicOperation, language: str) -> str:

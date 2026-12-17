@@ -11,8 +11,8 @@ import unicodedata
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .academic_request import AcademicOperation, academic_operation, academic_text
-from .rg08_api import INDEX_SHA256, KnowledgeAPI
+from .academic_request import AcademicOperation, broad_sections, academic_operation, academic_text
+from .rg08_api import KnowledgeAPI
 from .rg08_evidence_validation import validate_evidence
 from .rg08_full_generation_probe import EXTRA_CORE, LOGISTICS, is_core_question
 from .rg08_retrieval_first_probe import call, evidence_units
@@ -312,10 +312,12 @@ class AcademicReviewer:
         self.api.prepare()
 
     def _verify(self,course,chunk,quote):
+        if chunk["course_id"] != course:
+            return None
         key=chunk["chunk_id"]
         if key not in self.verified_chunks:
             full=_candidate_evidence(chunk,chunk["text"])
-            self.verified_chunks[key]=validate_evidence(self.root,self.index,course,full,index_sha256=INDEX_SHA256)
+            self.verified_chunks[key]=validate_evidence(self.root,self.index,course,full,index_sha256=self.api.index_sha256)
         if (self.verified_chunks[key]["technical_integrity"]=="verified" and chunk["course_id"]==course
                 and quote.strip() and quote in chunk["text"]
                 and not any(pattern.search(chunk["text"]) for pattern in _INSTRUCTION_LIKE)):
@@ -324,17 +326,28 @@ class AcademicReviewer:
 
     def _scope(self,question,pinned,allowed_sections):
         course=question.course_id
-        self.prepare()
-        with self.api._lock:
-            hits = self.api._retriever.retrieve(course, question.text, method="hybrid", top_k=10)
-        if any(hit.course_id!=course or hit.chunk_id not in self.chunks for hit in hits):
-            raise ValueError("Course isolation failed")
+        hits = []
+        required_sections = set()
         if question.operation in _BROAD:
-            section="03" if question.operation==AcademicOperation.OUTCOMES else "02"
-            chunks=[c for c in self.chunks.values() if c["course_id"]==course and c["section_id"]==section and section in allowed_sections]
-            pairs=[(c,q) for c in chunks if len(c["text"].split())>=9 or section=="03" and _OUTCOME.search(c["text"])
-                   for q in _broad_quotes(c, question.operation, question.text, question.language)]
+            # Broad answers read their entire bound section, irrespective of ranking.
+            pairs = []
+            for section, operation in broad_sections(question.text, question.operation):
+                required_sections.add(section)
+                if section not in allowed_sections:
+                    continue
+                for chunk in self.chunks.values():
+                    if chunk["course_id"] != course or chunk["section_id"] != section:
+                        continue
+                    if len(chunk["text"].split()) >= 9 or (section == "03" and _OUTCOME.search(chunk["text"])):
+                        pairs.extend((chunk, quote) for quote in _broad_quotes(
+                            chunk, operation, question.text, question.language,
+                        ))
         else:
+            self.prepare()
+            with self.api._lock:
+                hits = self.api._retriever.retrieve(course, question.text, method="hybrid", top_k=10)
+            if any(hit.course_id != course or hit.chunk_id not in self.chunks for hit in hits):
+                raise ValueError("Course isolation failed")
             pairs=[(self.chunks[row["chunk_id"]],row["quote"]) for row in pinned
                    if row["section_id"] in allowed_sections and row["course_id"]==course]
             scoped=[self.chunks[h.chunk_id] for h in hits if self.chunks[h.chunk_id]["section_id"] in allowed_sections]
@@ -360,6 +373,7 @@ class AcademicReviewer:
                 complete=False
                 break
             evidence.append(item)
+        complete = complete and required_sections <= {item["section_id"] for item in evidence}
         return evidence,[hit.chunk_id for hit in hits],complete
 
     def review(self, question: Question, *, include_pinned: bool = True, source_only: bool = False, allowed_sections=_EDUCATIONAL):

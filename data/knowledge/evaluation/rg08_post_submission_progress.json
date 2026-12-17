@@ -1,0 +1,693 @@
+[
+  {
+    "id": "P1-T1",
+    "title": "Preserve stable and candidate artifacts",
+    "status": "COMPLETED",
+    "implementation": [
+      "Verified three fingerprints and both 61-profile inventories; preserved originals."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Artifact audit"
+    ],
+    "evidence": [
+      "Artifact audit"
+    ],
+    "blockers": [],
+    "next_action": "Use the evaluated pins for rollback.",
+    "checkpoint": "d5e6861"
+  },
+  {
+    "id": "P1-T2",
+    "title": "Recover the metadata backup",
+    "status": "COMPLETED",
+    "implementation": [
+      "Compared 14 rollback copies with both indexes. All match exactly or with line ending normalization; no restore was needed."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Artifact audit"
+    ],
+    "evidence": [
+      "Artifact audit"
+    ],
+    "blockers": [],
+    "next_action": "Retain the preserved versions independently.",
+    "checkpoint": "d5e6861"
+  },
+  {
+    "id": "P1-T3",
+    "title": "Resolve the three preserved binding failures",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Fixed the single-source parser failure for 0142334, 0142335 and 0142340. Original hashes and technical section evidence match."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Synthetic local display tests and real artifact audit"
+    ],
+    "evidence": [
+      "Synthetic local display tests and real artifact audit"
+    ],
+    "blockers": [
+      "Obtain verified course-specific decisions before a live display test."
+    ],
+    "next_action": "Obtain verified course-specific decisions before a live display test.",
+    "checkpoint": "d5e6861"
+  },
+  {
+    "id": "P1-T4",
+    "title": "Complete version-aware runtime",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Bound the recovered SHA to the private reviewer. Normal web runtime rejects the candidate; both use the evaluated selector."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Version rejection test and real private revision load"
+    ],
+    "evidence": [
+      "Version rejection test and real private revision load"
+    ],
+    "blockers": [
+      "Bind future revisions to compatible reviewed metadata and separate operator decisions."
+    ],
+    "next_action": "Bind future revisions to compatible reviewed metadata and separate operator decisions.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P1-T5",
+    "title": "Validate the 15 technically verified courses",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Topics and outcomes evaluated in both languages for all 15 technically supported courses."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "60 technically complete source-section cases"
+    ],
+    "evidence": [
+      "60 technically complete source-section cases"
+    ],
+    "blockers": [
+      "Complete scored composed and authorized website checks for each course."
+    ],
+    "next_action": "Complete scored composed and authorized website checks for each course.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P2-T1",
+    "title": "Audit original academic sources",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Audited all 61 project profiles, bound chunks and metadata. Checked available originals for three recovered courses and searched 793 PDFs for the pilot original."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Paired artifact audits"
+    ],
+    "evidence": [
+      "Paired artifact audits"
+    ],
+    "blockers": [
+      "Obtain complete authoritative originals and source-rights inventory."
+    ],
+    "next_action": "Obtain complete authoritative originals and source-rights inventory.",
+    "checkpoint": "d5e6861"
+  },
+  {
+    "id": "P2-T2",
+    "title": "Resolve hash and metadata inconsistencies",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Distinguished line-ending variance from real active-source mismatches. Preserved exclusions."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Paired artifact audits"
+    ],
+    "evidence": [
+      "Paired artifact audits"
+    ],
+    "blockers": [
+      "Source owner must supply authoritative active versions for 0112220, 0112120 and 0112212."
+    ],
+    "next_action": "Source owner must supply authoritative active versions for 0112220, 0112120 and 0112212.",
+    "checkpoint": "d5e6861"
+  },
+  {
+    "id": "P2-T3",
+    "title": "Reconcile old and new course identifiers",
+    "status": "BLOCKED",
+    "implementation": [
+      "Kept historical ID mismatches excluded."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Technical validator reports identity mismatch"
+    ],
+    "evidence": [
+      "Technical validator reports identity mismatch"
+    ],
+    "blockers": [
+      "Obtain authoritative canonical equivalence for 0142232 and 0142442, plus source identity for 0112212."
+    ],
+    "next_action": "Obtain authoritative canonical equivalence for 0142232 and 0142442, plus source identity for 0112212.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P2-T4",
+    "title": "Verify academic source identity",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Rechecked exact project PDF provenance and three original hashes."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "133 technical chunks verified per index"
+    ],
+    "evidence": [
+      "133 technical chunks verified per index"
+    ],
+    "blockers": [
+      "Reconcile unverified identities and withheld originals."
+    ],
+    "next_action": "Reconcile unverified identities and withheld originals.",
+    "checkpoint": "d5e6861"
+  },
+  {
+    "id": "P2-T5",
+    "title": "Correct sections and page mappings",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Validated active page locators via the existing evidence checker and retained the verified section records."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Paired artifact audits"
+    ],
+    "evidence": [
+      "Paired artifact audits"
+    ],
+    "blockers": [
+      "Source owner must confirm missing original page mappings."
+    ],
+    "next_action": "Source owner must confirm missing original page mappings.",
+    "checkpoint": "d5e6861"
+  },
+  {
+    "id": "P2-T6",
+    "title": "Reconcile genuine authorization records",
+    "status": "BLOCKED",
+    "implementation": [
+      "Kept project-use authorization, refused missing pilot file and retained display restrictions."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "Runtime readiness has no active pilot scopes"
+    ],
+    "evidence": [
+      "Runtime readiness has no active pilot scopes"
+    ],
+    "blockers": [
+      "Restore the exact authorized pilot original and supply any additional authentic decisions."
+    ],
+    "next_action": "Restore the exact authorized pilot original and supply any additional authentic decisions.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P2-T7",
+    "title": "Build a final technical index candidate",
+    "status": "BLOCKED",
+    "implementation": [
+      "Verified recovered index independently. Comparison found no new chunks or source evidence requiring a replacement."
+    ],
+    "files": [
+      "src/knowledge/rg08_artifact_audit.py",
+      "src/knowledge/rg08_local_display.py"
+    ],
+    "tests": [
+      "486 identical chunks in both versions"
+    ],
+    "evidence": [
+      "486 identical chunks in both versions"
+    ],
+    "blockers": [
+      "Rebuild a separate version only after authoritative source and metadata reconciliation."
+    ],
+    "next_action": "Rebuild a separate version only after authoritative source and metadata reconciliation.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P3-T1",
+    "title": "Support all 56 educational-content courses",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Private sweep exercised all 56 educational profiles in both languages."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "15 with verified sections; 41 with no verified source for tested operations"
+    ],
+    "evidence": [
+      "15 with verified sections; 41 with no verified source for tested operations"
+    ],
+    "blockers": [
+      "Review sources and authorized display scope for remaining profiles."
+    ],
+    "next_action": "Review sources and authorized display scope for remaining profiles.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P3-T2",
+    "title": "Support the five limited-content courses",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Verified both operations abstain safely for all five limited profiles in both languages."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "20 limited-profile checks"
+    ],
+    "evidence": [
+      "20 limited-profile checks"
+    ],
+    "blockers": [
+      "Expose additional documented information only through verified and authorized scope."
+    ],
+    "next_action": "Expose additional documented information only through verified and authorized scope.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P3-T3",
+    "title": "Test all 61 courses inside the website",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Live Catalog returned 61 bilingual records. Browser acceptance covered representative Core and Advisor flows."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "61 HTTP catalog records and Edge smoke"
+    ],
+    "evidence": [
+      "61 HTTP catalog records and Edge smoke"
+    ],
+    "blockers": [
+      "Run full per-course website matrix when course-specific test scope is available."
+    ],
+    "next_action": "Run full per-course website matrix when course-specific test scope is available.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P3-T4",
+    "title": "Validate academic operation coverage",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Verified topic and outcome operations and composed focused and negative probes."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "244 section probes and 39 composed probes"
+    ],
+    "evidence": [
+      "244 section probes and 39 composed probes"
+    ],
+    "blockers": [
+      "Expand objectives, skills and compound operation scoring."
+    ],
+    "next_action": "Expand objectives, skills and compound operation scoring.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P3-T5",
+    "title": "Validate citations and source isolation",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Verified same-course private evidence and zero academic references on sampled public responses."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "39 composed cases and Edge abstention"
+    ],
+    "evidence": [
+      "39 composed cases and Edge abstention"
+    ],
+    "blockers": [
+      "Complete per-claim citation checks and approved local display tests with genuine originals."
+    ],
+    "next_action": "Complete per-claim citation checks and approved local display tests with genuine originals.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P4-T1",
+    "title": "Improve Arabic answer quality",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Measured Arabic acceptance gaps while retaining technically verified sources."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "Frozen Arabic: 0 full, 1 partial, 5 none"
+    ],
+    "evidence": [
+      "Frozen Arabic: 0 full, 1 partial, 5 none"
+    ],
+    "blockers": [
+      "Improve native verified material and validate translations with reviewers."
+    ],
+    "next_action": "Improve native verified material and validate translations with reviewers.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P4-T2",
+    "title": "Improve Jordanian dialect understanding",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Recognized possessive outcome and objective terms; verified bilingual conversational Core follow-up."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "Targeted regression and Edge follow-up"
+    ],
+    "evidence": [
+      "Targeted regression and Edge follow-up"
+    ],
+    "blockers": [
+      "Test broader unseen Jordanian academic and planning paraphrases."
+    ],
+    "next_action": "Test broader unseen Jordanian academic and planning paraphrases.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P4-T3",
+    "title": "Improve translation and academic terminology",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Kept model translations separate; measured translation-review bottleneck."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "11 translation-review cases in composed replay"
+    ],
+    "evidence": [
+      "11 translation-review cases in composed replay"
+    ],
+    "blockers": [
+      "Obtain reviewed bilingual terminology and claim judgments."
+    ],
+    "next_action": "Obtain reviewed bilingual terminology and claim judgments.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P4-T4",
+    "title": "Improve compound questions and conversation",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Combined explicit topic and outcome requests consider both sections. Missing section prevents full coverage."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "Synthetic section and coverage tests; Edge context switch smoke"
+    ],
+    "evidence": [
+      "Synthetic section and coverage tests; Edge context switch smoke",
+      "Live private index: both languages used sections 02 and 03; restricting scope to 03 reduced both to partial."
+    ],
+    "blockers": [
+      "Evaluate remaining compound intents and conversations at the website layer."
+    ],
+    "next_action": "Evaluate remaining compound intents and conversations at the website layer.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P4-T5",
+    "title": "Improve retrieval and answer coverage",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Broad section paths skip unused embedding and ranking. Focused paths preserve course-scoped hybrid retrieval."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "244-case source sweep, measured warm hybrid calls"
+    ],
+    "evidence": [
+      "244-case source sweep, measured warm hybrid calls"
+    ],
+    "blockers": [
+      "Investigate missed focused Arabic anchors and semantic coverage."
+    ],
+    "next_action": "Investigate missed focused Arabic anchors and semantic coverage.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P4-T6",
+    "title": "Achieve at least 90% engineering quality",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Replayed frozen and held-aside prompts; retained prior scored baseline."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "24 coverage diagnoses and 9 held-aside diagnoses"
+    ],
+    "evidence": [
+      "24 coverage diagnoses and 9 held-aside diagnoses"
+    ],
+    "blockers": [
+      "Apply the unchanged scoring rubric and improve remaining Arabic outcomes."
+    ],
+    "next_action": "Apply the unchanged scoring rubric and improve remaining Arabic outcomes.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P4-T7",
+    "title": "Prepare independent academic evaluation",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Reused K2/K3 review workflow and produced private version-bound evaluation artifacts."
+    ],
+    "files": [
+      "src/knowledge/academic_request.py",
+      "src/knowledge/rg08_academic_answer.py",
+      "src/knowledge/rg08_academic_review.py"
+    ],
+    "tests": [
+      "Review guide and private reviewer outputs"
+    ],
+    "evidence": [
+      "Review guide and private reviewer outputs"
+    ],
+    "blockers": [
+      "Independent reviewers must supply judgments, a frozen bilingual set and key."
+    ],
+    "next_action": "Independent reviewers must supply judgments, a frozen bilingual set and key.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P5-T1",
+    "title": "Run comprehensive regression testing",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Ran combined regression and live representative workflows."
+    ],
+    "files": [
+      "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
+    ],
+    "tests": [
+      "780 Python tests, 354 subtests, 97 frontend tests; lint, typecheck and both builds passed"
+    ],
+    "evidence": [
+      "780 Python tests, 354 subtests, 97 frontend tests; lint, typecheck and both builds passed"
+    ],
+    "blockers": [
+      "Complete live pilot and all-course browser matrix."
+    ],
+    "next_action": "Complete live pilot and all-course browser matrix.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P5-T2",
+    "title": "Optimize response speed",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Removed unnecessary broad retrieval and measured cold prepare and warm scoped hybrid latency."
+    ],
+    "files": [
+      "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
+    ],
+    "tests": [
+      "Cold 29.163 s; warm median 0.015 s; frozen response median 0.554 s"
+    ],
+    "evidence": [
+      "Cold 29.163 s; warm median 0.015 s; frozen response median 0.554 s"
+    ],
+    "blockers": [
+      "Measure composition and translation tails on a larger controlled sample."
+    ],
+    "next_action": "Measure composition and translation tails on a larger controlled sample.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P5-T3",
+    "title": "Security and privacy review",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Protected private batch output across all Git worktrees; exercised release, candidate, course and consent boundaries."
+    ],
+    "files": [
+      "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
+    ],
+    "tests": [
+      "Targeted/full regression and live smoke"
+    ],
+    "evidence": [
+      "Targeted/full regression and live smoke"
+    ],
+    "blockers": [
+      "Complete dedicated production security review with Ammar."
+    ],
+    "next_action": "Complete dedicated production security review with Ammar.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P5-T4",
+    "title": "Academic publication readiness",
+    "status": "BLOCKED",
+    "implementation": [
+      "Verified review_pending and checked publication gates."
+    ],
+    "files": [
+      "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
+    ],
+    "tests": [
+      "Live readiness and release regressions"
+    ],
+    "evidence": [
+      "Live readiness and release regressions"
+    ],
+    "blockers": [
+      "K2/K3, scoped rights, release-owner approval and production sign-off."
+    ],
+    "next_action": "K2/K3, scoped rights, release-owner approval and production sign-off.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P5-T5",
+    "title": "Team-device reproducibility",
+    "status": "PARTIALLY_COMPLETED",
+    "implementation": [
+      "Documented configurable paths, audit, startup, model reuse and rollback."
+    ],
+    "files": [
+      "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
+    ],
+    "tests": [
+      "Ran on this machine through separate loopback services"
+    ],
+    "evidence": [
+      "Ran on this machine through separate loopback services"
+    ],
+    "blockers": [
+      "Repeat on another authorized team device."
+    ],
+    "next_action": "Repeat on another authorized team device.",
+    "checkpoint": "post-submission progress checkpoint"
+  },
+  {
+    "id": "P5-T6",
+    "title": "Final technical documentation",
+    "status": "COMPLETED",
+    "implementation": [
+      "Recorded actual implementation, measurements, runtime, open gates and reproduction."
+    ],
+    "files": [
+      "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
+    ],
+    "tests": [
+      "Post-submission report and tracker"
+    ],
+    "evidence": [
+      "Post-submission report and tracker"
+    ],
+    "blockers": [],
+    "next_action": "Update after the next approved source or reviewer handoff.",
+    "checkpoint": "post-submission progress checkpoint"
+  }
+]

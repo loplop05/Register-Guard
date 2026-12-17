@@ -81,3 +81,59 @@ def test_explicit_explanation_subject_keeps_supported_evidence_without_inventing
     answer = candidate.compose_focused(question, scoped)
     assert answer["coverage"] == "partial"
     assert answer["claims"][0]["text"] == evidence[0]["quote"]
+
+def test_jordanian_followup_retains_requested_operation():
+    assert academic_operation("طيب شو مخرجاتها؟") == AcademicOperation.OUTCOMES
+    assert academic_operation("احكيلي عن مواضيعها") == AcademicOperation.TOPICS
+
+
+def test_broad_private_review_checks_sections_without_loading_encoder(monkeypatch):
+    from src.knowledge import rg08_academic_answer as candidate
+
+    course = "0101221"
+    reviewer = candidate.AcademicReviewer.__new__(candidate.AcademicReviewer)
+    reviewer.chunks = {}
+    monkeypatch.setattr(reviewer, "prepare", lambda: (_ for _ in ()).throw(AssertionError("unexpected encoder initialization")))
+    question = Question.parse(course, "What topics does the course cover?", "en")
+    assert reviewer._scope(question, [], {"02"}) == ([], [], False)
+
+
+def test_combined_topics_and_outcomes_require_both_source_sections(monkeypatch):
+    from src.knowledge import rg08_academic_answer as candidate
+
+    course = "0101221"
+    topics = "Matrices and vector spaces are two of the main recorded topics."
+    outcomes = "Students solve systems using matrices and can explain vector spaces."
+    reviewer = candidate.AcademicReviewer.__new__(candidate.AcademicReviewer)
+    reviewer.chunks = {
+        section: {"course_id": course, "section_id": section, "text": text}
+        for section, text in (("02", topics), ("03", outcomes))
+    }
+    monkeypatch.setattr(reviewer, "_verify", lambda cid, chunk, quote: {
+        "course_id": cid, "section_id": chunk["section_id"], "quote": quote,
+    })
+    question = Question.parse(course, "What are the topics and learning outcomes?", "en")
+    evidence, _, complete = reviewer._scope(question, [], {"02", "03"})
+    assert complete and [item["quote"] for item in evidence] == [topics, outcomes]
+    evidence, _, complete = reviewer._scope(question, [], {"03"})
+    assert not complete and [item["quote"] for item in evidence] == [outcomes]
+
+
+def test_research_index_fingerprint_does_not_replace_evaluated_pin(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    import pytest
+    from src.knowledge import rg08_api
+    from src.knowledge.rg08_academic_review import RecoveredCandidateAPI
+
+    path = tmp_path / "candidate.json"
+    raw = json.dumps({"synthetic": True}).encode()
+    path.write_bytes(raw)
+    monkeypatch.setattr(RecoveredCandidateAPI, "index_sha256", hashlib.sha256(raw).hexdigest())
+    monkeypatch.setattr(rg08_api, "check", lambda index: {"chunks": 486})
+    assert RecoveredCandidateAPI(path)._load() == {"synthetic": True}
+    with pytest.raises(ValueError, match="Index differs"):
+        rg08_api.KnowledgeAPI(path)._load()
+    path.write_bytes(raw + b" ")
+    with pytest.raises(ValueError, match="Index differs"):
+        RecoveredCandidateAPI(path)._load()
