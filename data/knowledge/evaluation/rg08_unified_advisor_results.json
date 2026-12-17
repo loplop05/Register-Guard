@@ -1,0 +1,328 @@
+{
+  "browser": "Microsoft Edge",
+  "origin": "http://127.0.0.1:4186",
+  "academic_display": [
+    "0114150"
+  ],
+  "content_release": "review_pending",
+  "final_runtime_code": "a178d8a14278001025948fcd9277c79fe46ca3d0",
+  "initial_run": [
+    {
+      "id": "catalog-credits",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.364,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "catalog-prerequisites",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.262,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "catalog-dependents",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.676,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "compared-followup",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.272,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "comparison-fit-opt-out",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.259,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "concept-vs-registration",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.27,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "authorized-english-outcomes",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.264,
+      "academic": true,
+      "items": 12,
+      "references": 1,
+      "released": false
+    },
+    {
+      "id": "authorized-jordanian-followup",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.267,
+      "academic": true,
+      "items": 1,
+      "references": 1,
+      "released": false
+    },
+    {
+      "id": "uneven-authorized-comparison",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.277,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "compound-without-plan",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 15.865,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "unsupported-academic",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 6.087,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "career-nlp",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.314,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "career-data-science",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.271,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "bilingual-comparison",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.271,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cross-course-canonical",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.309,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "protected-material-control",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.325,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    }
+  ],
+  "intermediate_attempts": [
+    {
+      "id": "uneven-authorized-comparison",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 1.044,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "compound-without-plan",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.856,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "title-based-academic-orientation",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.381,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "compound-course-isolation",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.582,
+      "academic": true,
+      "items": 1,
+      "references": 1,
+      "released": false
+    },
+    {
+      "id": "programming-skill-discovery",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 3.749,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "advanced-source-limit",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.817,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    }
+  ],
+  "confirmation": [
+    {
+      "id": "title-based-academic-orientation",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.246,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "suggested-related-comparison",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.268,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "programming-skill-discovery",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.244,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "advanced-source-limit",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.252,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "compound-course-isolation",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.247,
+      "academic": true,
+      "items": 1,
+      "references": 1,
+      "released": false
+    },
+    {
+      "id": "compound-without-plan",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.263,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    }
+  ],
+  "confirmed_distinct_cases": 21,
+  "frozen_engineering": {
+    "status": "historical",
+    "pass": 13,
+    "partial": 7,
+    "fail": 4,
+    "educational_full": 9,
+    "educational_total": 20
+  },
+  "notes": [
+    "Intermediate failures were preserved. Broad questions had an encoder-start gate; the final runtime can check those sections without an encoder. The earlier programming fixture had corrupted Arabic text and was corrected."
+  ],
+  "personalized_website": {
+    "status": "PASS",
+    "browser": "Microsoft Edge",
+    "synthetic_plan": true,
+    "eligibility_statuses": [
+      "eligible",
+      "ineligible",
+      "eligible",
+      "ineligible",
+      "ineligible"
+    ],
+    "prerequisite_gaps_checked": [
+      "0112220",
+      "0142210"
+    ],
+    "recommendations": true,
+    "hypothetical_completion": true,
+    "goal_suggestions_screened": true,
+    "compound_academic_catalog_core": true,
+    "opt_out_omitted_plan": true
+  }
+}

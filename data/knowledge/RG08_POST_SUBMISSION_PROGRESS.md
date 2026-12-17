@@ -152,3 +152,54 @@ For research frontend startup use the same proxy command with backend port 8013,
 The five-course Core and Planner scenario was replayed in Edge through the projected research runtime. All expected statuses, prerequisite gaps, recommendations and hypothetical completion were returned. The opt-out request omitted the plan snapshot. The browser helper needed to wait for the Results cards to render after the URL changed. The retry completed after that wait was added.
 
 The final warm retry passed in Edge. The unsupported-topic question abstained in 13.929 s with zero local references and zero public citations.
+
+## Unified Advisor checkpoint
+
+Initial HEAD: `0afafc4`. Final code: `a178d8a` on `feat/khaled-rg08-full-coverage`. The 30-task tracker remains at 5 complete, 23 partial and 2 blocked. It records additional verified Unified Advisor subtasks.
+
+| Capability | Verified behavior |
+| --- | --- |
+| Course information | Catalog credits, prerequisites and dependents, including an English-to-Arabic follow-up. |
+| Course content | Direct section availability checks without model calls. Only 0114150 had local display. The English outcomes case rendered 12 items. The Jordanian topic follow-up rendered authorized evidence and references. |
+| Comparison and relationships | Two- and three-course bounds, one-course pronoun resolution, a suggested adjacent course, distinct course sections, reviewed links and separate educational context. In the live uneven-scope comparison only the authorized course contributed excerpts. |
+| Academic and career guidance | General study guidance authored for RegisterGuard. Title matching is available for 46/61 profiles. English NLP and Jordanian Arabic programming/data guidance passed. Title matches are orientation and do not establish syllabus content. |
+| Personalized Advisor | Plan-aware career suggestions use deterministic eligibility checks for individual courses, with the existing Planner confirmation boundary. Compared-course follow-up asks for consent when the plan has not been shared. |
+| Compound questions | Single-turn content, credits, prerequisites and Core. Separate explicitly named courses stay in their own clauses. With no plan, the reply gives the available components and asks for consent. |
+| Citation and privacy controls | Local excerpts carry their course and project/original page locators. Comparison text can include a bounded local excerpt and cannot promote private state or public citations. Public release remains `review_pending`. |
+
+The [capabilities matrix](evaluation/rg08_unified_capabilities.csv) covers all 61 Catalog profiles. The previous 61-course website sweep verified gates. The new [case definitions](evaluation/rg08_unified_advisor_cases.json) and [sanitized observations](evaluation/rg08_unified_advisor_results.json) record 21 distinct confirmed Edge checks across initial and confirmation batches. A cold-start orientation gate and an Arabic fixture encoding error surfaced on the intermediate run. Both were corrected and passed on the confirmation run.
+
+Artifact scope remains 133 verified chunks out of 486 across 15 of 56 educational courses. No new source versions, independently mappable sections, or authority records justified a new index. General study notes are independently authored and use the reviewed title to identify a subject. They do not derive claims from excluded PDFs. The [source-owner actions](evaluation/rg08_source_owner_actions.csv) identify each missing original, course mapping, locator or display decision. The protected decision handoff for the 14 additional technically verified courses remains available. Public academic display stays at 0/61.
+
+The comparable historical score remains 13 PASS, 7 PARTIAL and 4 FAIL (9/20 full educational answers). The operation check found no scope changes in the 24 frozen prompts. The held-aside engineering replay remains historical. The new website set measures routing, actual approved display and safety. It does not change the historical academic answer score. Reviewed Arabic sources/translations, source-owner dispositions, independent K2/K3 review and release authorization remain required.
+
+One measured verified-projection preparation took 20.144 seconds from a new process. Five warm hybrid calls across separate courses ranged from 0.011 to 0.024 seconds, median 0.012. In Edge, bypassing the model for broad availability reduced the measured no-plan compound request from 15.865 seconds in the initial run to 0.263 seconds in the confirmation run. These are individual samples. The final backend passed 803 tests and 354 subtests. The frontend passed 97 tests in 15 files, lint, typecheck, production and Pages builds. Compilation, dependency consistency and Git whitespace checks passed.
+
+### Run the Unified Advisor
+
+Use the isolated worktree and protected settings below. Supply the already verified pilot original via `REGISTERGUARD_PILOT_ORIGINAL` in the authorized environment.
+
+```powershell
+$env:RG08_INDEX = $env:REGISTERGUARD_EVALUATED_INDEX
+$env:RG08_INDEX_VERSION = 'evaluated'
+$env:RG08_LOCAL_PILOT = '0114150'
+$env:RG08_LOCAL_PILOT_ORIGINAL = $env:REGISTERGUARD_PILOT_ORIGINAL
+$env:RG08_PREWARM = '1'
+$env:RG_ADVISOR_MESSAGING = 'local'
+$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4186'
+& $env:REGISTERGUARD_PYTHON -m uvicorn src.api.app:app --host 127.0.0.1 --port 8016 --env-file $env:REGISTERGUARD_BACKEND_ENV --no-proxy-headers --no-access-log
+```
+
+In a separate terminal in the same worktree:
+
+```powershell
+if (!(Test-Path frontend/vite.rg08.unified.local.config.ts)) {
+    (Get-Content frontend/vite.config.ts -Raw).Replace('127.0.0.1:8000','127.0.0.1:8016') |
+      Set-Content frontend/vite.rg08.unified.local.config.ts
+}
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 4186 --strictPort --config vite.rg08.unified.local.config.ts
+```
+
+Request `/api/v1/health` and `/api/v1/advisor/readiness` via the frontend port. For ingestion, fingerprint verification and rollback, use the preceding evaluated and verified projection instructions. For evaluation, replay the tracked case definitions on the local site. A `follows` case is run in the same conversation as its named predecessor. The local request limit remains six Advisor turns per minute.
+
+The final paced Edge plan journey passed five exact Core statuses, two prerequisite gaps, current recommendations, hypothetical OOP completion, individually screened career suggestions, a combined academic/Catalog/Core reply, and plan opt-out with no plan snapshot in the next browser POST. An earlier browser attempt did not wait long enough at the compound turn. The final run waited for the rendered reply and met the existing per-actor rate limit.

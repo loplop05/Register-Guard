@@ -177,6 +177,18 @@
     "academic": false
   },
   {
+    "id": "suggested-related-comparison",
+    "fresh": false,
+    "question": "Compare it with another relevant course.",
+    "text": [
+      "0142232",
+      "0142210",
+      "Verified registration link"
+    ],
+    "academic": false,
+    "follows": "title-based-academic-orientation"
+  },
+  {
     "id": "compound-course-isolation",
     "fresh": true,
     "question": "What does Professional Ethics cover and how many credits is Linear Algebra?",
