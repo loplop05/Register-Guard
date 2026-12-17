@@ -337,11 +337,21 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
         excerpts = _project_lines(index, course_id, query, operation, arabic)
         if excerpts:
             header = say(
+                "RegisterGuard study notes based on the cited publisher edition. Catalog and Core supply current registration facts.",
+                "ملخصات دراسية من RegisterGuard مبنية على نسخة المرجع المذكورة. معلومات التسجيل الحالية من الفهرس والقواعد المراجعة.",
+            ) if course_id in index.get("reference_bindings", {}) else say(
                 "RegisterGuard project Knowledge Base excerpts. References identify project PDF pages. Some source excerpts may be in their original language.",
                 "مقتطفات من قاعدة معرفة مشروع RegisterGuard. تشير المراجع إلى صفحات نسخة المشروع، وقد تُعرض بعض المقتطفات بلغتها الأصلية.",
             )
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
             return Guidance("answer", "\n".join([heading, header, *excerpts]), course_id)
+        if index and course_id in index.get("reference_bindings", {}) and operation != AcademicOperation.FOCUSED:
+            heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
+            limitation = say(
+                "No verified project study note is available for this section or request.",
+                "لا تتوفر مذكرة مشروع موثقة لهذا القسم أو لهذا الطلب.",
+            )
+            return Guidance("answer" if fields else "review", heading + "\n\n" + limitation, course_id)
         if (index and course_id != "0114150" and operation == AcademicOperation.FOCUSED
                 and any(chunk["course_id"] == course_id for chunk in index["chunks"])):
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
@@ -388,6 +398,8 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
             if presentation is not None:
                 message = (render_catalog_request(course_id, courses, rules, fields, arabic) if fields else
                            say("Course content from the reviewed project material.", "محتوى المقرر من المواد المراجَعة في المشروع."))
+                if arabic and presentation.academic["scope"] == "local_pilot":
+                    message += "\nيعرض هذا الاستخدام المحلي ترجمات المشروع عند توفرها مع مراجع المقتطفات الأصلية."
                 return Guidance("answer", message, course_id, presentation=presentation)
         inspect_sections = getattr(knowledge, "inspect_sections", None)
         if warming and (inspect_sections is None or has_focus):

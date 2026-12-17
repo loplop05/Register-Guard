@@ -87,6 +87,27 @@ def test_jordanian_followup_retains_requested_operation():
     assert academic_operation("احكيلي عن مواضيعها") == AcademicOperation.TOPICS
 
 
+def test_arabic_rendering_maps_exact_evidence_instead_of_generic_translation(monkeypatch):
+    from src.knowledge import rg08_academic_answer as candidate
+
+    question = Question.parse("0114150", "ما مخرجات التعلم؟", "ar")
+    item = {"course_id": "0114150", "section_id": "03",
+            "active_pdf_sha256": "fdc8b0d3b97e74fc8a7df18b8ca57d6b1ed57311539a8a0871bb09f449f3ccb9",
+            "original_source_sha256": "2befce79dbd0073c8f29448634c75467d1ccf1dd1fa66ca727ce89b0572e3aba",
+            "quote": "K3 Understand copyright/intellectual property and the consequences of infringement."}
+    monkeypatch.setattr(candidate, "_translate_group", lambda *_: [])
+    translated = candidate.compose_section(question, [item])
+    assert translated["coverage"] == "full"
+    assert translated["claims"] == [
+        {"text": "K3 فهم حقوق النشر والملكية الفكرية وتبعات انتهاكها.", "evidence": [1],
+         "kind": "project_translation"},
+    ]
+    assert candidate.compose_section(question, [item | {"quote": "Changed English evidence."}])["coverage"] == "none"
+    assert candidate.compose_section(question, [item | {"course_id": "0142441"}])["coverage"] == "none"
+    focus = Question.parse("0114150", "هل يشمل المقرر موضوع الملكية الفكرية؟", "ar")
+    assert candidate._focused_scope(focus, [item], model=lambda *_args, **_kwargs: pytest.fail("no model needed")) == [item]
+
+
 def test_broad_private_review_checks_sections_without_loading_encoder(monkeypatch):
     from src.knowledge import rg08_academic_answer as candidate
 

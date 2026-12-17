@@ -71,7 +71,9 @@ def find_course_mentions(text: str, courses: dict) -> tuple[list[str], list[str]
     def mention_key(value: str) -> str:
         # Fold the definite article only for whole Arabic tokens. Keep all
         # owners of a folded name so collisions remain ambiguous.
-        return re.sub(r"(?<!\w)ال(?=[\u0621-\u064a]{3,}(?!\w))", "", _normalize_name(value))
+        normalized = _normalize_name(value)
+        normalized = re.sub(r"(?<=[\u0621-\u064a])(?=[a-z])", " ", normalized)
+        return re.sub(r"(?<!\w)ال(?=[\u0621-\u064a]{3,}(?!\w))", "", normalized)
 
     # A joined Arabic conjunction can introduce an English alias or course ID.
     text = re.sub(r"(?<!\w)و(?=[A-Za-z0-9٠-٩۰-۹])", "و ", text)

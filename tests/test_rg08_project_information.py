@@ -1,7 +1,9 @@
 import csv
 import hashlib
+import json
 from pathlib import Path
 
+import pymupdf
 import pytest
 
 from scripts.audit_rg08_project_sources import preflight
@@ -94,3 +96,48 @@ def test_real_replacement_preflight_preserves_approval_boundary():
 
 def test_mixed_script_career_goal_with_an_attached_arabic_prefix():
     assert study_path("شو المواد اللي بتنصحني فيها إذا بدي أشتغل بالـNLP؟")[0] == "language"
+
+
+def test_reference_note_uses_only_its_bound_source_and_requested_language(tmp_path, monkeypatch):
+    from src.knowledge import rg08_reference_notes as reference
+
+    root = tmp_path / "repo"
+    manifest = root / reference.MANIFEST
+    manifest.parent.mkdir(parents=True)
+    refs = tmp_path / "references"
+    refs.mkdir()
+    course = "0142232"
+    source = refs / f"{course}.pdf"
+    with pymupdf.open() as document:
+        document.new_page().insert_text((45, 45), "Course No. 0142232 Course name Machine Learning")
+        document[0].insert_text((45, 65), "The lab compares model predictions with real labels.")
+        document.save(source)
+    decision = {"schema": "rg08_reference_notes_v1", "scope": "local_informational_project_authored",
+                "courses": {course: {
+                    "url": "https://www.zuj.edu.jo/example.pdf",
+                    "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                    "version": "2021/2022", "identity_page": 1, "identity_title": "Machine Learning",
+                    "notes": [{"kind": "description", "page": 1, "anchors": ["model predictions"],
+                               "en": "Learners compare predicted labels with known labels.",
+                               "ar": "يقارن المتعلمون الوسوم المتوقعة بالوسوم المعروفة."}],
+                }}}
+    manifest.write_text(json.dumps(decision), encoding="utf8")
+    metadata = root / f"data/knowledge/metadata/{course}.json"
+    metadata.write_text("{}", encoding="utf8")
+    profiles = {course: {"status": "candidate_content",
+                         "metadata_sha256": hashlib.sha256(metadata.read_bytes()).hexdigest()}}
+    rows, bindings = reference.build(root, refs, profiles, {course: {}})
+    index = {"chunks": rows, "reference_bindings": bindings, "profiles": profiles}
+    monkeypatch.setenv("RG08_PROJECT_REFERENCE_DIR", str(refs))
+    chunks = project.course_chunks(root, index, course)
+    answering = project.answer(chunks, "شو المواضيع؟", AcademicOperation.TOPICS, True)
+    assert len(answering) == 1 and "يقارن المتعلمون" in answering[0]
+    assert "جامعة الزيتونة 2021/2022، الصفحة 1" in answering[0]
+    assert not project.course_chunks(root, index, "0142442")
+    denied = {course: {"source_use_authorization": {"informational_display": False}}}
+    with pytest.raises(ValueError, match="outside the permitted"):
+        reference.build(root, refs, profiles, denied)
+    source.write_bytes(b"tampered")
+    assert not project.course_chunks(root, index, course)
+    with pytest.raises(ValueError, match="Unverified publisher reference"):
+        reference.build(root, refs, profiles, {course: {}})

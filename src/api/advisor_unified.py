@@ -18,6 +18,7 @@ from src.knowledge.academic_request import AcademicOperation, academic_text
 _COMPARE = re.compile(r"\bcompare\b|\bdifferences?\b|\bversus\b|\bin common\b|\bsimilarities\b|قارن|الفرق|اوجه الشبه")
 _RELATION = re.compile(
     r"\b(?:relationship|complement)\b|\bhow (?:does|can|is|are)\b.{0,160}\b(?:support|help|prepare|relate|related|connected)\b"
+    r"|\bexplain how\b.{0,130}\b(?:support|helps?|prepares?|relates?)\b"
     r"|علاق(?:ة|تها)|كيف.{0,100}(?:بتساعد|بتفيد|بساعد|بفيد)|(?:ليش|لماذا).{0,60}مهم"
 )
 _COMPARISON_PRONOUN = re.compile(r"\b(?:it|that course)\b|بينها وبين|بينه وبين")
@@ -109,6 +110,7 @@ def compare_courses(
     lines = [_say(arabic, "Reviewed Catalog comparison", "مقارنة من الفهرس المراجع")]
     prerequisites = {cid: set(_related(cid, rules)) for cid in ids}
     documented = {}
+    documented_text = {}
     for cid in ids:
         lines += ["", *_catalog_lines([cid], courses, rules, flags, arabic)]
         topics = title_topics(courses[cid])
@@ -122,6 +124,7 @@ def compare_courses(
             lines.extend(project)
             excerpts = academic_text(" ".join(line.rsplit(" [", 1)[0] for line in project))
             documented[cid] = {key for key, topic in TOPICS.items() if re.search(topic.titles, excerpts)}
+            documented_text[cid] = excerpts
         elif display:
             lines.append(_say(arabic, "Authorized local course excerpts", "مقتطفات المقرر ضمن العرض المحلي المصرح"))
             lines.extend(display)
@@ -137,6 +140,18 @@ def compare_courses(
             lines.extend(["", _say(arabic, "Areas mentioned in all displayed project excerpts",
                                    "مجالات مذكورة في مقتطفات المشروع لكل المقررات")
                           + ": " + _topic_labels(common, arabic) + "."])
+        if relationship and len(ids) == 2:
+            for foundational, applied in (ids, ids[::-1]):
+                if (re.search(r"\bmatri(?:x|ces)\b|مصفوف", documented_text[foundational])
+                        and re.search(r"\bvectoriz|الحساب المتجهي", documented_text[applied])):
+                    lines.extend(["", _say(
+                        arabic,
+                        "Conceptual connection: working with vectors and matrices prepares you to understand "
+                        "vectorized computation, where operations are applied across arrays.",
+                        "الصلة المفاهيمية: يساعدك التعامل مع المتجهات والمصفوفات على فهم الحساب المتجهي، "
+                        "حيث تُطبّق العمليات على المصفوفات بدلاً من معالجة كل عنصر على حدة.",
+                    )])
+                    break
     shared = sorted(set.intersection(*prerequisites.values()))
     if shared:
         lines += ["", _say(arabic, "Shared recorded prerequisites", "متطلبات سابقة مشتركة مسجلة")

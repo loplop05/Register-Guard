@@ -10,6 +10,7 @@ param(
     [string]$BackendEnvironment = '',
     [string]$EvaluatedIndex = '',
     [string]$ProjectIndex = '',
+    [string]$ReferenceDirectory = '',
     [string]$DisplayManifest = '',
     [switch]$WithoutProjectInformation
 )
@@ -63,6 +64,9 @@ try {
     }
     if (!$ProjectIndex) { $ProjectIndex = Join-Path $private 'rg08-project-information-v2.json' }
     if (!$DisplayManifest) { $DisplayManifest = Join-Path $private 'local-display-manifest.json' }
+    if ($ReferenceDirectory) {
+        $env:RG08_PROJECT_REFERENCE_DIR = (Resolve-Path -LiteralPath $ReferenceDirectory).Path
+    }
 
     $runtimePaths = @($PythonPath, $BackendEnvironment, $EvaluatedIndex)
     if (!$WithoutProjectInformation) { $runtimePaths += $ProjectIndex }

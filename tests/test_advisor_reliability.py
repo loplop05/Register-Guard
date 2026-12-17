@@ -453,3 +453,13 @@ def test_jordanian_followups_keep_course_and_require_consent_for_compared_fit(pr
     assert kind == "answer" and "0142232" in text and "0142442" in text
     _, kind, text = ask("طيب أي وحدة أنسب إلي؟", turn)
     assert kind == "clarification" and "خطتك" in text
+
+
+def test_reviewed_english_alias_after_attached_arabic_prefix(probe):
+    _, kind, _ = ask("شو المواضيع اللي بندرسها بالـDeep Learning؟")
+    assert kind == "review"
+    assert probe.calls[-1][0] == "0142442"
+    turn, _, _ = ask("What does Big Data cover?")
+    _, kind, _ = ask("شو مواضيع برمجة تطبيقات الانترنت؟", turn)
+    assert kind == "review"
+    assert probe.calls[-1][0] == "0125220"

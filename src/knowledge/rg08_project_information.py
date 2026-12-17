@@ -12,8 +12,9 @@ from pathlib import Path
 import re
 
 from . import rg08_project_kb as kb
+from . import rg08_reference_notes as reference_notes
 from .academic_request import AcademicOperation, academic_text, broad_sections
-from .rg08_academic_answer import _broad_quotes, _EXPLANATION, _focus_phrase
+from .rg08_academic_answer import _broad_quotes, _EXPLANATION, _focus_phrase, _outcome_kinds
 from .rg08_full_index import encode
 from .rg08_semantic_validation import _INSTRUCTION_LIKE
 from .rg08_source_verification import check_private_path
@@ -36,6 +37,9 @@ _TOPIC_ALIASES = (
     ("search engines", "محركات البحث"),
     ("relational databases", "قواعد البيانات العلائقية"),
     ("object-oriented programming", "البرمجة الكينونية", "البرمجة كائنية التوجه"),
+    ("logistic regression", "الانحدار اللوجستي"),
+    ("eigenvalues", "القيم الذاتية"),
+    ("polymorphism", "تعدد الاشكال"),
 )
 
 
@@ -59,7 +63,7 @@ def _admission(chunk, meta, holds):
     return None
 
 
-def build(root: Path) -> dict:
+def build(root: Path, reference_dir: Path | None = None) -> dict:
     policy = json.loads((root / POLICY).read_bytes())
     report, candidates = kb.scan(root, kb.read_json(root / kb.BASELINE))
     metadata = {row["course_id"]: json.loads((root / "data/knowledge/metadata" /
@@ -83,16 +87,26 @@ def build(root: Path) -> dict:
         accepted.append({**chunk, "text_sha256": sha256(text.encode()).hexdigest(),
                          "language": "ar" if len(re.findall(r"[\u0621-\u064a]", text)) >
                          len(re.findall(r"[A-Za-z]", text)) else "en"})
-    return {"schema": "rg08_project_information_v1", "decision": policy["decision"],
+    index = {"schema": "rg08_project_information_v1", "decision": policy["decision"],
             "policy_sha256": sha256((root / POLICY).read_bytes()).hexdigest(),
             "anchors_sha256": sha256((root / kb.MAP_PATH).read_bytes()).hexdigest(),
             "profiles": profiles, "chunks": accepted, "candidate_count": len(candidates),
             "exclusions": dict(counts), "course_exclusions": {k: sorted(v) for k,v in exclusions.items()}}
+    if reference_dir is not None:
+        notes, bindings = reference_notes.build(root, reference_dir, profiles, metadata)
+        index["schema"] = "rg08_project_information_v2"
+        index["reference_notes_sha256"] = sha256((root / reference_notes.MANIFEST).read_bytes()).hexdigest()
+        index["reference_bindings"] = bindings
+        index["chunks"] += notes
+    return index
 
 
 @lru_cache(maxsize=1)
-def _verified_projection(root: Path, raw: bytes) -> dict:
-    index = build(root)
+def _verified_projection(root: Path, raw: bytes, reference_dir: Path | None) -> dict:
+    has_notes = json.loads(raw).get("schema") == "rg08_project_information_v2"
+    if has_notes and reference_dir is None:
+        raise ValueError("Missing publisher reference directory")
+    index = build(root, reference_dir if has_notes else None)
     if raw != encode(index):
         raise ValueError("Project information projection differs from current source admission")
     return index
@@ -111,18 +125,38 @@ def configured_projection(root: Path) -> dict | None:
             raw = source.read(4_000_001)
         if len(raw) > 4_000_000:
             return None
-        index = _verified_projection(root, raw)
+        references = os.getenv("RG08_PROJECT_REFERENCE_DIR")
+        reference_dir = Path(references).resolve() if references and Path(references).is_absolute() else None
+        index = _verified_projection(root, raw, reference_dir)
         for file, key in ((POLICY, "policy_sha256"), (kb.MAP_PATH, "anchors_sha256")):
             if sha256((root / file).read_bytes()).hexdigest() != index[key]:
                 return None
+        if "reference_notes_sha256" in index and (
+            sha256((root / reference_notes.MANIFEST).read_bytes()).hexdigest() != index["reference_notes_sha256"]
+        ):
+            return None
         return index
-    except (OSError, ValueError, KeyError, RuntimeError):
+    except (OSError, ValueError, KeyError, AttributeError, TypeError, RuntimeError):
         return None
 
 
-def course_chunks(root, index, course_id):
+def course_chunks(root, index, course_id, *, reference_dir=None):
     if not re.fullmatch(r"[0-9]{7}", course_id) or course_id not in index["profiles"]:
         return []
+    if course_id in index.get("reference_bindings", {}):
+        references = reference_dir or os.getenv("RG08_PROJECT_REFERENCE_DIR")
+        try:
+            metadata = root / "data/knowledge/metadata" / f"{course_id}.json"
+            if (not references or not Path(references).is_absolute()
+                    or not metadata.resolve().is_relative_to(root.resolve())
+                    or sha256(metadata.read_bytes()).hexdigest() != index["profiles"][course_id]["metadata_sha256"]
+                    or not reference_notes.matches_file(Path(references).resolve(), course_id,
+                                                        index["reference_bindings"][course_id])):
+                return []
+        except OSError:
+            return []
+        return [chunk for chunk in index["chunks"] if chunk["course_id"] == course_id
+                and "reference_page" in chunk]
     binding = index["profiles"][course_id]
     try:
         pdf = root / "data/knowledge/raw" / f"{course_id}.pdf"
@@ -167,7 +201,8 @@ def _answer_rows(chunks, question, operation, arabic):
             return []
         aliases = next((group for group in _TOPIC_ALIASES if wanted in group), (wanted,))
         focus = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, aliases)) + r")(?!\w)")
-        return [(c, line) for c in chunks for line in _SENTENCE_END.split(c["text"])
+        return [(c, line) for c in chunks if "reference_page" not in c or c["language"] == language
+                for line in _SENTENCE_END.split(c["text"])
                 if focus.search(academic_text(line))]
     groups = []
     for section, scoped in requested_sections(question, operation):
@@ -176,7 +211,20 @@ def _answer_rows(chunks, question, operation, arabic):
         # section when the requested section is absent in the admitted material.
         if not selected and section in {"02", "04"} and not _DESCRIPTION.search(academic_text(question)):
             selected = [c for c in chunks if c["section_id"] == ("04" if section == "02" else "02")]
-        quotes = [(c, quote) for c in selected for quote in _broad_quotes(c, scoped, question, language)]
+        quotes = []
+        has_skills = any(chunk.get("note_kind") == "skills" for chunk in selected)
+        for chunk in selected:
+            if "reference_page" in chunk:
+                if chunk["language"] != language:
+                    continue
+                if scoped == AcademicOperation.OUTCOMES:
+                    requested = _outcome_kinds(question)
+                    kind = chunk["note_kind"]
+                    if requested == {"objective"} or (requested == {"s"} and has_skills and kind != "skills"):
+                        continue
+                quotes.append((chunk, chunk["text"]))
+            else:
+                quotes.extend((chunk, quote) for quote in _broad_quotes(chunk, scoped, question, language))
         if arabic:
             quotes.sort(key=lambda row: -len(re.findall(r"[\u0621-\u064a]", row[1])))
         groups.append(iter(quotes))
@@ -194,8 +242,15 @@ def answer(chunks, question, operation, arabic, *, limit=12, excerpt_pattern=Non
         if excerpt_pattern and not excerpt_pattern.search(academic_text(excerpt)):
             continue
         seen.add(excerpt)
-        source = (f"معرفة المشروع، مقرر {chunk['course_id']}، قسم {chunk['section_id']}، صفحة المشروع {chunk['active_pdf_page']}"
-                  if arabic else f"Project KB, course {chunk['course_id']}, section {chunk['section_id']}, project page {chunk['active_pdf_page']}")
+        cid, section = chunk["course_id"], chunk["section_id"]
+        if "reference_page" in chunk:
+            year, page = chunk["reference_version"], chunk["reference_page"]
+            source = (f"ملخص المشروع، مقرر {cid}، قسم {section}، مرجع جامعة الزيتونة {year}، الصفحة {page}"
+                      if arabic else f"RegisterGuard study note, course {cid}, section {section}, ZUJ {year} reference PDF p. {page}")
+        else:
+            page = chunk["active_pdf_page"]
+            source = (f"معرفة المشروع، مقرر {cid}، قسم {section}، صفحة المشروع {page}"
+                      if arabic else f"Project KB, course {cid}, section {section}, project page {page}")
         line = f"- {excerpt} [{source}]"
         if length + len(line) > 4200:
             continue
@@ -209,10 +264,11 @@ def answer(chunks, question, operation, arabic, *, limit=12, excerpt_pattern=Non
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--publisher-references", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     check_private_path(args.out, root, new=True)
-    index = build(root)
+    index = build(root, args.publisher_references)
     raw = encode(index)
     with args.out.open("xb") as output:
         output.write(raw)
