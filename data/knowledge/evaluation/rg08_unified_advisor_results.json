@@ -668,5 +668,278 @@
         "opt-out request omitted plan snapshot"
       ]
     }
+  },
+  "reconciliation": {
+    "origin": "http://127.0.0.1:4192",
+    "content_release": "review_pending",
+    "priority_attempts": [
+      {
+        "id": "ml-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 13.158,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "dl-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_0",
+        "seconds": 0.681,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-vs-dl-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.99,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-vs-ip-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.404,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "nlp-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.292,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "oop-skills",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.465,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "programming-vs-oop",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.929,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ai-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.802,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "data-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 7.865,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-compound",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 2.337,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-outcomes",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.271,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-vs-ip-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.055,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "linear-dl",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.933,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "big-data-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 6.342,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "skills-follow-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 2.919,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "course-switch-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_0",
+        "seconds": 1.274,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ethi-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.642,
+        "academic": true,
+        "items": 12,
+        "references": 1,
+        "released": false
+      },
+      {
+        "id": "unsupported-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.161,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      }
+    ],
+    "priority_retries": [
+      {
+        "id": "dl-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 4.876,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "big-data-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.555,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "course-switch-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.628,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ethi-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.753,
+        "academic": true,
+        "items": 12,
+        "references": 1,
+        "released": false
+      }
+    ],
+    "final_status_by_case": {
+      "ml-ar": "PASS",
+      "dl-ar": "PASS",
+      "ml-vs-dl-ar": "PASS",
+      "cv-vs-ip-ar": "PASS",
+      "nlp-ar": "PASS",
+      "oop-skills": "PASS",
+      "programming-vs-oop": "PASS",
+      "ai-career": "PASS",
+      "data-career": "PASS",
+      "ml-compound": "PASS",
+      "ml-outcomes": "PASS",
+      "cv-vs-ip-en": "PASS",
+      "linear-dl": "PASS",
+      "big-data-en": "PASS",
+      "skills-follow-ar": "PASS",
+      "course-switch-ar": "PASS",
+      "ethi-ar": "PASS",
+      "unsupported-en": "PASS"
+    },
+    "planner": {
+      "status": "PASS",
+      "origin": "http://127.0.0.1:4191",
+      "checks": [
+        "five exact Core eligibilities",
+        "two prerequisite gaps",
+        "recommended courses",
+        "hypothetical OOP completion",
+        "shared-plan career screening",
+        "Machine Learning evidence plus Catalog and Core",
+        "opt-out request omitted plan"
+      ]
+    },
+    "performance": {
+      "rollback_verified": true,
+      "cold_projection_seconds": 3.228,
+      "warm_course_retrieval_median_ms": 3.53,
+      "warm_course_retrieval_p95_ms": 5.7
+    },
+    "latest_runtime_code": "9096aee880bc224ca4b6d871c186eca98be465f5",
+    "security": {
+      "cross_origin_status": 403,
+      "missing_cookie_status": 403,
+      "wrong_host_status": 403
+    }
   }
 }

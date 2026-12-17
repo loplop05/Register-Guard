@@ -295,3 +295,47 @@ The [frozen comparison](evaluation/rg08_frozen_engineering_results.json) reports
 - Real same-origin local messaging and the pilot remained available with `review_pending`. Cross-origin, missing-session and wrong-host message requests returned 403. The rollback instance served the same-origin Advisor without project excerpts and retained pilot readiness. The evaluated, recovered, selector, verified-projection and current project-projection fingerprints matched their earlier pins.
 
 The [30-task tracker](evaluation/rg08_post_submission_progress.json) is now at eight complete, 20 partial and two blocked. The local Advisor is ready for hands-on acceptance within its verified content scope. Full language and operation coverage, independent review, testing on a second authorized device, and public production approval remain open.
+
+## Exact-code publisher reconciliation
+
+Nine previously held profiles now have separately authored bilingual project notes tied to exact-code university editions. Each note is checked against the source PDF SHA-256, printed code and title, physical page, and section anchors. The runtime returns a project note with its dated publisher reference. No mismatched historical adaptation was activated, and the original strict selector and index are unchanged.
+
+| Course | Scope of newly available notes | Independent publisher reference |
+| --- | --- | --- |
+| 0101221 Linear Algebra | Course topics, outcomes and skills | [2021/2022 mathematics course plan](https://www.zuj.edu.jo/wp-content/uploads/2022/11/Linear-algebra-1.pdf) |
+| 0112120 Programming Principles | Java foundations, outcomes and skills | [2020/2021 course plan](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638681334233399384.pdf) |
+| 0112220 Object-Oriented Programming | Java classes, relationships, outcomes and skills | [2020/2021 course plan](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638681333877773035.pdf) |
+| 0125220 Internet Application Programming | HTML5, CSS, JavaScript and front-end skills | [2021/2022 exact-code plan](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638682222047500044.pdf) |
+| 0142232 Machine Learning | Learning paradigms, outcomes and model evaluation skills | [2021/2022 exact-code plan](https://www.zuj.edu.jo/wp-content/uploads/2022/11/Machine-Learning.pdf) |
+| 0142411 Internet of Things Applications | Course description and topics | [Department course descriptions, p. 4](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_2_638681179356157372.pdf#page=4) |
+| 0142433 Big Data | Topics and documented outcomes | [2021/2022 exact-code plan](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_2_638681331866046884.pdf) |
+| 0142441 Natural Language Processing | Language analysis, learning outcomes and skills | [2021/2022 exact-code plan](https://www.zuj.edu.jo/wp-content/uploads/2022/11/Natural-Langauge-Processing.pdf) |
+| 0142442 Neural Networks and Deep Learning | Classification, neural networks, outcomes and skills | [2020/2021 exact-code plan](https://www.zuj.edu.jo/wp-content/uploads/2022/11/Artificial-Neural-Networks-and-Deep-Learning.pdf) |
+
+The [reconciliation inventory](evaluation/rg08_project_source_reconciliation.csv) distinguishes each new reference decision from its historical adaptation gate. For Computer Vision the department's [current published course plan](https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/CoursePlan_639051115138717331.pdf) still prints 0135326 and includes the suspect robotics activities. The historical [AI study plan](https://www.zuj.edu.jo/wp-content/uploads/2022/11/Study-Plan-for-Bachelor-program-AI-2021-2022.pdf#page=4) identifies the canonical Computer Vision, Digital Image Processing, Data Security and Machine Learning Applications codes without providing educational descriptions or a crosswalk to the later documents. Those courses retain their content holds.
+
+The v3 protected projection adds 48 bilingual note records to 241 existing verified project chunks. Its SHA-256 is `e14dd090b5ab01cc0866bebcc4d3842bea3573fd69d32846c9d347a517ec6ea0`. It retains the 486-candidate accounting for the historical PDF scan and separates the new authored records. The exact-code publisher PDFs are kept in the protected `rg08-publisher-references-v1` directory by course code. The reference manifest records URLs and fingerprints so an authorized teammate can obtain and verify the same editions.
+
+From the PostSubmission worktree, run these in separate terminals.
+
+```powershell
+$rgPrivate = Join-Path $env:LOCALAPPDATA 'RegisterGuard-Private-RAG-1797458080721'
+$rgReferences = Join-Path $rgPrivate 'rg08-publisher-references-v1'
+$rgProjection = Join-Path $rgPrivate 'rg08-project-information-v3.json'
+.\scripts\start-registerguard-local.ps1 backend -BackendPort 8022 -FrontendPort 4192 -ProjectIndex $rgProjection -ReferenceDirectory $rgReferences
+.\scripts\start-registerguard-local.ps1 frontend -BackendPort 8022 -FrontendPort 4192
+.\scripts\start-registerguard-local.ps1 verify -BackendPort 8022 -FrontendPort 4192
+```
+
+Use `--publisher-references $rgReferences` with `python -m src.knowledge.rg08_project_information --out $newPrivateProjection` to rebuild into a new file. Roll back to the v2 projection by omitting both new path arguments, or add `-WithoutProjectInformation` to run only the evaluated route and existing authorized pilot.
+
+Arabic renderings are bound to exact, technically verified quote fingerprints. The Professional Ethics local pilot still requires its original decision and approved pages. The reviewed public PDF matched the original SHA-256 used in that decision. The study-note comparisons label general mathematical connections explicitly and keep Catalog and Core registration facts separate.
+
+### Reconciliation acceptance
+
+- The [61-course Edge sweep](evaluation/rg08_project_information_browser_results.json) verified 43 grounded educational replies, five limited profiles and 13 holds. This is one operation per course. The [operation/language inventory](evaluation/rg08_project_information_coverage.csv) records six extractive operations in three prompt-language variants and preserves the separate website scope.
+- The [priority and Planner checks](evaluation/rg08_unified_advisor_results.json) show final passes on 18 distinct priority prompts. Initial failures for attached Deep Learning spelling and the Arabic Internet Application Programming course switch passed after correction. The actual Planner journey covered five eligibility statuses, two prerequisite gaps, recommendations, hypothetical OOP completion, a Machine Learning compound reply and plan opt-out.
+- The [frozen engineering record](evaluation/rg08_frozen_engineering_results.json) records an unchanged 24-case rubric replay with 15 PASS, seven PARTIAL and two FAIL, or 11/20 full educational passes. After replaying the three affected cases on the revised deterministic source paths, the reconciled disposition is 17 PASS and seven PARTIAL across the same 24 cases, or 13/20 full educational passes. The four negative controls passed. Arabic Ethics outcomes and intellectual-property lookup, Linear Algebra topics, and the Information Retrieval overview passed. The Arabic inverted-index explanation retained a directly relevant translated excerpt with partial coverage.
+- The held-aside negative H05 took 0.001 seconds on its new bounded lexical path. Its earlier candidate-only run took 122.702 seconds. The new cold projection check took 3.228 seconds. Warm course retrieval measured 3.53 ms median and 5.70 ms p95. The 60 warm browser probes measured 0.740 seconds median and 1.329 seconds p95 during concurrent local checks. The focused Arabic and translated source paths remain separately timed in the private engineering artifacts.
+- Rollback suppressed project notes while keeping the approved Ethics pilot ready. Cross-origin, missing-session and wrong-host requests returned 403. The evaluated and recovered indexes, evaluated selector, verified projection, v2 and v3 SHA-256 checks passed. The 133 strict chunks remain unchanged. Independent K2/K3 and publication approval remain pending.
+- Final regression passed 816 backend tests and 355 subtests, compilation and dependency checks. The serialized frontend rerun passed all 97 tests across 15 files after the two earlier runs hit Planner DOM waits and test timeouts. Lint, typecheck, production build, and Pages build with 61 exported static results passed. Vite reported a bundle over 500 kB.
