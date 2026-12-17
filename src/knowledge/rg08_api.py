@@ -1,6 +1,6 @@
 """RG08 v1 internal integration contract. No student-facing academic answers."""
 from __future__ import annotations
-import hashlib, json, re, threading
+import hashlib, json, os, re, threading
 from pathlib import Path
 from . import rg08_retrieval_first_probe as pipeline
 from .rg08_full_index import check, route
@@ -114,13 +114,17 @@ class RecoveredCandidateAPI(KnowledgeAPI):
     def _prepare_retriever(self, index):
         if self._retriever is not None:
             return
-        from .rg08_evidence_validation import validate_evidence
+        from .rg08_verified_snapshot import snapshot_bytes, verified_chunks
 
-        chunks = [chunk for chunk in index["chunks"] if validate_evidence(
-            _ROOT, index, chunk["course_id"],
-            {"chunk_id": chunk["chunk_id"], "quote": chunk["text"]},
-            index_sha256=self.index_sha256,
-        )["technical_integrity"] == "verified"]
+        chunks = verified_chunks(_ROOT, index, self.index_sha256)
+        projection = os.getenv("RG08_VERIFIED_SNAPSHOT")
+        if projection:
+            # Recreate the allowlist from current source bytes before using it.
+            # An operator-supplied list cannot add evidence or override a rejection.
+            path = Path(projection)
+            expected = snapshot_bytes(index, self.index_sha256, chunks)
+            if not path.is_absolute() or path.read_bytes() != expected:
+                raise ValueError("Verified retrieval projection does not match the current sources")
         self._retriever = Retriever(chunks, embedding_model=EMBEDDING)
 
     def query(self, course_id, question, language="ar"):

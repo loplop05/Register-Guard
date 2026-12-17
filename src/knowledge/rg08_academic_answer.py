@@ -28,7 +28,40 @@ _LOCATORS = (
     "provenance_is_original_page_exact", "recorded_original_course_id",
 )
 _OUTCOME = re.compile(r"\b(?:ILO|CEO|[KSC])[0-9]+(?:-[ksc])?\b", re.IGNORECASE)
-_SKILLS = re.compile(r"\bskills\b|مهارات", re.IGNORECASE)
+_OUTCOME_REQUESTS = {
+    "s": re.compile(r"\bskills\b|مهارات"),
+    "k": re.compile(r"\bknowledge\b|معارف|معرفة"),
+    "c": re.compile(r"\bcompetenc(?:e|es|y|ies)\b|كفاءات"),
+    "objective": re.compile(r"\bobjectives?\b|اهداف"),
+}
+
+
+_OUTCOME_COURSE_TAIL = re.compile(
+    r"\b(?:of|for|in)\s+(?:the\s+)?(?:course|module)\s+|"
+    r"(?:^|\s)(?:ل?(?:مادة|مقرر|مساق))\s+"
+)
+_GENERAL_OUTCOMES = re.compile(
+    r"\blearning outcomes?\b|(?:مخرجات|نواتج) (?:التعلم|المقرر|المادة)|(?:مخرجاتها|نواتجها)"
+)
+
+
+def _outcome_kinds(question):
+    request = _OUTCOME_COURSE_TAIL.split(academic_text(question), maxsplit=1)[0]
+    requested = {kind for kind, pattern in _OUTCOME_REQUESTS.items() if pattern.search(request)}
+    if requested and _GENERAL_OUTCOMES.search(request):
+        requested.add("outcome")
+    return requested
+
+
+def _outcome_kind(label):
+    label = label.casefold()
+    if label.startswith("ceo"):
+        return "objective"
+    if re.fullmatch(r"[ksc][0-9]+", label):
+        return label[0]
+    if re.fullmatch(r"ilo[0-9]+-[ksc]", label):
+        return label[-1]
+    return None
 _PLO = re.compile(r"\s+M[KSC]\d+\s*$", re.IGNORECASE)
 _PARALLEL_SUMMARY = re.compile(r"(?=\s+ملخ[ّ]?ص تحريري|\s*:\s*يتناول)")
 _EXPLANATION_SUBJECT = re.compile(r"\bhow (?:are|is) (.+?) (?:used|applied|taught)\b", re.I)
@@ -280,14 +313,14 @@ def _broad_quotes(chunk, operation, question, language):
             # in scope when the parallel summary is shorter.
             quotes.insert(0, sections[1].strip())
         return quotes
-    skills=bool(_SKILLS.search(question))
+    requested = _outcome_kinds(question)
     markers=list(_OUTCOME.finditer(text))
     if not markers:
-        return [] if skills or len(text.split())<9 else [text]
+        return [] if requested or len(text.split())<9 else [text]
     units=[]
     for n,marker in enumerate(markers):
-        label=marker[0].casefold()
-        if skills and not (label.endswith("-s") or label.startswith("s") and label[1:].isdigit()):
+        kind = _outcome_kind(marker[0])
+        if requested and kind not in requested and not ("outcome" in requested and kind != "objective"):
             continue
         end=markers[n+1].start() if n+1<len(markers) else len(text)
         unit=text[marker.start():end].strip()
@@ -382,6 +415,16 @@ class AcademicReviewer:
                 break
             evidence.append(item)
         complete = complete and required_sections <= {item["section_id"] for item in evidence}
+        if "03" in required_sections:
+            requested = _outcome_kinds(question.text)
+            observed = {
+                _outcome_kind(match[0])
+                for item in evidence if item["section_id"] == "03"
+                if (match := _OUTCOME.match(item["quote"]))
+            }
+            if observed - {"objective"}:
+                observed.add("outcome")
+            complete = complete and requested <= observed
         return evidence,[hit.chunk_id for hit in hits],complete
 
     def review(self, question: Question, *, include_pinned: bool = True, source_only: bool = False, allowed_sections=_EDUCATIONAL):

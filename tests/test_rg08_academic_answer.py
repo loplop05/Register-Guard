@@ -181,3 +181,67 @@ def test_recovered_retrieval_pool_excludes_rejected_chunks(monkeypatch):
     api = rg08_api.RecoveredCandidateAPI("synthetic")
     api._prepare_retriever({"chunks": [valid, invalid]})
     assert api._retriever == [valid]
+
+
+def test_objective_and_combined_knowledge_skill_scopes_are_exact():
+    from src.knowledge.rg08_academic_answer import _broad_quotes
+
+    chunk = {"text": "CEO1 Introduce documented techniques. K1 Explain core concepts. S1 Apply relevant methods. C1 Work in teams."}
+    operation = AcademicOperation.OUTCOMES
+    assert _broad_quotes(chunk, operation, "اشرحلي أهداف المادة", "ar") == ["CEO1 Introduce documented techniques."]
+    assert _broad_quotes(chunk, operation, "What are the knowledge and skills?", "en") == [
+        "K1 Explain core concepts.", "S1 Apply relevant methods.",
+    ]
+    assert _broad_quotes({"text": "K1 Explain core concepts."}, operation, "Course objectives", "en") == []
+    assert academic_operation("شو رح أتعلم فيها؟") == AcademicOperation.OVERVIEW
+
+
+def test_missing_knowledge_category_cannot_report_complete_skill_and_knowledge_scope(monkeypatch):
+    from src.knowledge.rg08_academic_answer import AcademicReviewer, Question
+
+    reviewer = AcademicReviewer.__new__(AcademicReviewer)
+    chunk = {"course_id": "0114150", "section_id": "03", "text": "S1 Apply relevant methods."}
+    reviewer.chunks = {"example": chunk}
+    monkeypatch.setattr(reviewer, "_verify", lambda cid, row, quote: {"section_id": "03", "quote": quote})
+    question = Question.parse("0114150", "What are the knowledge and skills?", "en")
+    evidence, _, complete = reviewer._scope(question, [], {"03"})
+    assert evidence and not complete
+
+
+def test_recovered_snapshot_cannot_insert_or_remove_scope(monkeypatch, tmp_path):
+    import pytest
+    from src.knowledge import rg08_api, rg08_verified_snapshot as snapshot
+
+    row = {"course_id": "0114150", "chunk_id": "verified"}
+    index = {"chunks": [row], "course_profiles": {"0114150": {}}}
+    api = rg08_api.RecoveredCandidateAPI("synthetic")
+    projection = tmp_path / "candidate-projection.json"
+    monkeypatch.setenv("RG08_VERIFIED_SNAPSHOT", str(projection))
+    monkeypatch.setattr(snapshot, "verified_chunks", lambda *args: [row])
+    monkeypatch.setattr(rg08_api, "Retriever", lambda chunks, **kwargs: chunks)
+    projection.write_bytes(snapshot.snapshot_bytes(index, api.index_sha256, []))
+    with pytest.raises(ValueError, match="does not match"):
+        api._prepare_retriever(index)
+    projection.write_bytes(snapshot.snapshot_bytes(index, api.index_sha256, [row]))
+    api._prepare_retriever(index)
+    assert api._retriever == [row]
+
+
+def test_course_title_skill_word_does_not_narrow_outcomes():
+    from src.knowledge.rg08_academic_answer import _broad_quotes
+
+    chunk = {"text": "K1 Explain key concepts. S1 Apply appropriate guidance."}
+    question = "ما مخرجات التعلم لمادة مهارات الاتصال وأخلاقيات المهنة؟"
+    assert _broad_quotes(chunk, AcademicOperation.OUTCOMES, question, "ar") == [
+        "K1 Explain key concepts.", "S1 Apply appropriate guidance.",
+    ]
+
+
+def test_explicit_objectives_and_outcomes_keep_both_types():
+    from src.knowledge.rg08_academic_answer import _broad_quotes
+
+    chunk = {"text": "CEO1 Introduce professional practice. K1 Explain key concepts."}
+    question = "What are the course objectives and learning outcomes?"
+    assert _broad_quotes(chunk, AcademicOperation.OUTCOMES, question, "en") == [
+        "CEO1 Introduce professional practice.", "K1 Explain key concepts.",
+    ]

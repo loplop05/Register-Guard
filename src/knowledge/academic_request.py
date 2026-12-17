@@ -22,10 +22,10 @@ def academic_text(text: str) -> str:
 _OUTCOMES = re.compile(
     r"(?<![a-z])(?:learning (?:outcomes?|objectives?)|(?:academic|course) objectives?|"
     r"(?:skills|competenc(?:y|ies)) (?:will|would|can|does|are|do|in|from)|"
-    r"will (?:i|students|we) be able to do)(?![a-z])|"
+    r"will (?:i|students|we) be able to do|knowledge and skills|(?:the|its) objectives?)(?![a-z])|"
     r"(?:مخرجات|نواتج|اهداف) (?:التعلم|المقرر|المادة|مقرر|مادة|هالمادة)|"
     r"(?:مهارات|كفاءات).{0,50}(?:اكتسب|اتعلم|بطلع|اخلص|المادة|المقرر|مساق|مادة)|"
-    r"(?:بطلع فاهم|بتعلم اعمل|مهاراتها|كفاءاتها|مخرجاتها|نواتجها|اهدافها)"
+    r"(?:بطلع فاهم|بتعلم اعمل|مهاراتها|كفاءاتها|مخرجاتها|نواتجها|اهدافها|المعارف والمهارات|المعرفة والمهارات|المهارات والمعارف)"
 )
 _DESCRIPTION = re.compile(
     r"(?<![a-z])(?:syllabus|syllabi|overview|course (?:content|outline|description))(?![a-z])|"
@@ -35,7 +35,7 @@ _TOPICS = re.compile(
     r"\b(?:topics?|concepts?|subject matter)\b|"
     r"\bwhat\b.{0,60}\b(?:cover(?:s|ed)?|teach(?:es)?|taught|learn|study)\b|"
     r"مواضيع|موضوعات|مفاهيم|محاور|"
-    r"(?:شو|ايش|ماذا).{0,32}(?:بغطي|بتغطي|بتشرح|ادرس|بندرس|بنتعلم|اتعلم)"
+    r"(?:شو|ايش|ماذا).{0,32}(?:بغطي|بتغطي|بتشرح|ادرس|بندرس|بنتعلم|بتعلم|اتعلم|راح اتعلم|رح اتعلم)"
 )
 _NARROW = re.compile(
     r"^\s*(?:and )?(?:does|do|is|are|can|could|how|explain how)\b|"
