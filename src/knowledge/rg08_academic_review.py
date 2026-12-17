@@ -11,13 +11,8 @@ from src.core.catalog import load_catalog
 
 from .course_matcher import find_course_mentions, match_course
 from .rg08_academic_answer import AcademicReviewer, Question
-from .rg08_api import KnowledgeAPI, PIPELINE_SHA256
+from .rg08_api import KnowledgeAPI, PIPELINE_SHA256, RecoveredCandidateAPI
 from .rg08_source_verification import check_private_path
-
-
-class RecoveredCandidateAPI(KnowledgeAPI):
-    """Explicit research-only entry point for the preserved candidate."""
-    index_sha256 = "33a45ecde0c581ca687ea8d60561995cbaa78b4e7321f854d660bb5796f27c2c"
 
 
 def resolve(text, selected, catalog):

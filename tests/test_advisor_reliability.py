@@ -230,3 +230,42 @@ def test_specific_teaching_question_abstains_through_knowledge(probe):
     _, kind, text = ask("Does Professional Ethics teach violin tuning?")
     assert kind == "unsupported" and "No supporting syllabus evidence" in text
     assert probe.calls == [("0114150", "Does Professional Ethics teach violin tuning?", "en")]
+
+
+def test_recovered_runtime_is_local_only_and_cannot_advertise_display(monkeypatch):
+    from src.api import advisor_runtime
+
+    monkeypatch.delenv("RG08_INDEX_VERSION", raising=False)
+    assert advisor_runtime._knowledge_type() is advisor_runtime.KnowledgeAPI
+    assert advisor_runtime.academic_display_enabled()
+    monkeypatch.setenv("RG08_INDEX_VERSION", "recovered-review")
+    monkeypatch.setenv("RG_ADVISOR_MESSAGING", "proxy")
+    assert advisor_runtime._knowledge_type() is None
+    assert not advisor_runtime.academic_display_enabled()
+    monkeypatch.setenv("RG_ADVISOR_MESSAGING", "local")
+    assert advisor_runtime._knowledge_type() is advisor_runtime.RecoveredCandidateAPI
+    assert not advisor_runtime.academic_display_enabled()
+    monkeypatch.setenv("RG08_INDEX_VERSION", "unknown")
+    assert advisor_runtime._knowledge_type() is None
+
+
+def test_authorized_outcomes_can_use_direct_sections_during_encoder_warmup(monkeypatch):
+    from src.api import advisor_runtime
+    from src.core.catalog import load_catalog
+    from src.knowledge.rg08_web_release import Presentation
+
+    courses, _ = load_catalog()
+    warming = threading.Event()
+    warming.set()
+    expected = Presentation({"course_id": "0114150", "scope": "local_pilot"})
+    monkeypatch.setattr(advisor_runtime, "_knowledge_warming", warming)
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: object())
+    monkeypatch.setattr(advisor_runtime, "prepare_released_answer", lambda *args: None)
+    monkeypatch.setattr(advisor_runtime, "prepare_pilot_answer", lambda *args: expected)
+
+    result = advisor_runtime._content_reply("What are the learning outcomes?", "0114150",
+                                            frozenset(), courses, {}, False, "local_pilot")
+    assert result.presentation is expected
+    focused = advisor_runtime._content_reply("Does the syllabus cover privacy?", "0114150",
+                                             frozenset(), courses, {}, False, "local_pilot")
+    assert focused.kind == "review" and "starting" in focused.text

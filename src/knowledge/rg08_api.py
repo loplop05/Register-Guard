@@ -11,6 +11,13 @@ INDEX_SHA256 = '5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf
 _ROOT = Path(__file__).resolve().parents[2]
 PIPELINE_SHA256 = 'cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f'
 
+
+def matches_runtime_artifacts(index_path, expected_sha256):
+    with Path(index_path).open("rb") as source:
+        index_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
+    selector_sha256 = hashlib.sha256(Path(pipeline.__file__).read_bytes()).hexdigest()
+    return index_sha256 == expected_sha256 and selector_sha256 == PIPELINE_SHA256
+
 class KnowledgeAPI:
     """Instantiate once per Agent process; lazy model load, serialized queries."""
     index_sha256 = INDEX_SHA256
@@ -98,3 +105,42 @@ class KnowledgeAPI:
                 return finish('evidence_review_pending','Internal candidate; relevance and coverage not independently verified',evidence=evidence,source_versions=sorted({e['active_pdf_sha256'] for e in evidence}),review_required=True)
             except Exception:
                 return finish('retrieval_error','Internal evidence validation or runtime failure')
+
+
+class RecoveredCandidateAPI(KnowledgeAPI):
+    """Pinned research index. Web evaluation can only use the gated local mode."""
+    index_sha256 = "33a45ecde0c581ca687ea8d60561995cbaa78b4e7321f854d660bb5796f27c2c"
+
+    def _prepare_retriever(self, index):
+        if self._retriever is not None:
+            return
+        from .rg08_evidence_validation import validate_evidence
+
+        chunks = [chunk for chunk in index["chunks"] if validate_evidence(
+            _ROOT, index, chunk["course_id"],
+            {"chunk_id": chunk["chunk_id"], "quote": chunk["text"]},
+            index_sha256=self.index_sha256,
+        )["technical_integrity"] == "verified"]
+        self._retriever = Retriever(chunks, embedding_model=EMBEDDING)
+
+    def query(self, course_id, question, language="ar"):
+        from .rg08_evidence_validation import validate_evidence
+
+        result = super().query(course_id, question, language)
+        if result["status"] != "evidence_review_pending":
+            return result
+
+        # Never pass a selector claim to the review layer without checking the
+        # bound PDF and metadata for this revision. A review decision is separate.
+        index = self._load()
+        checked = [item for item in result["evidence"] if validate_evidence(
+            _ROOT, index, course_id, item, index_sha256=self.index_sha256,
+        )["technical_integrity"] == "verified"]
+        if not checked:
+            return result | {
+                "status": "no_supported_evidence", "reason": "No evidence passed technical validation",
+                "evidence": [], "source_versions": [], "review_required": False,
+            }
+        return result | {
+            "evidence": checked, "source_versions": sorted({item["active_pdf_sha256"] for item in checked}),
+        }

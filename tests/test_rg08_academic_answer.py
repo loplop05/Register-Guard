@@ -137,3 +137,47 @@ def test_research_index_fingerprint_does_not_replace_evaluated_pin(tmp_path, mon
     path.write_bytes(raw + b" ")
     with pytest.raises(ValueError, match="Index differs"):
         RecoveredCandidateAPI(path)._load()
+
+
+def test_native_arabic_topic_recovers_only_supported_partial_reference(monkeypatch):
+    from src.knowledge import rg08_academic_answer as candidate
+
+    q = Question.parse("0114150", "شو بتغطي المادة بشأن الملكية الفكرية؟", "ar")
+    monkeypatch.setattr(candidate, "compose", lambda *args: {"claims": [], "coverage": "none"})
+    quotes = [{"quote": "يدرس المقرر الملكية الفكرية ضمن أخلاقيات المهنة."},
+              {"quote": "يتناول المقرر حماية البيانات والخصوصية."}]
+    result = candidate.compose_focused(q, quotes)
+    assert result["coverage"] == "partial"
+    assert [claim["evidence"] for claim in result["claims"]] == [[1]]
+
+
+def test_recovered_reviewer_drops_technically_invalid_selector_claims(monkeypatch):
+    from src.knowledge.rg08_api import KnowledgeAPI, RecoveredCandidateAPI
+    from src.knowledge import rg08_evidence_validation
+
+    valid = {"chunk_id": "valid", "active_pdf_sha256": "verified"}
+    wrong = {"chunk_id": "wrong", "active_pdf_sha256": "rejected"}
+    monkeypatch.setattr(KnowledgeAPI, "query", lambda *args: {
+        "status": "evidence_review_pending", "evidence": [valid, wrong],
+    })
+    monkeypatch.setattr(RecoveredCandidateAPI, "_load", lambda _: {})
+    monkeypatch.setattr(rg08_evidence_validation, "validate_evidence", lambda *args, **kwargs: {
+        "technical_integrity": "verified" if args[3] is valid else "rejected",
+    })
+    result = RecoveredCandidateAPI("synthetic").query("0101221", "What topics are covered?", "en")
+    assert result["evidence"] == [valid]
+    assert result["source_versions"] == ["verified"]
+
+
+def test_recovered_retrieval_pool_excludes_rejected_chunks(monkeypatch):
+    from src.knowledge import rg08_api, rg08_evidence_validation
+
+    valid = {"course_id": "0101221", "chunk_id": "verified", "text": "Source A"}
+    invalid = {"course_id": "0101221", "chunk_id": "rejected", "text": "Source B"}
+    monkeypatch.setattr(rg08_evidence_validation, "validate_evidence", lambda *args, **kwargs: {
+        "technical_integrity": "verified" if args[3]["chunk_id"] == "verified" else "rejected",
+    })
+    monkeypatch.setattr(rg08_api, "Retriever", lambda chunks, **kwargs: chunks)
+    api = rg08_api.RecoveredCandidateAPI("synthetic")
+    api._prepare_retriever({"chunks": [valid, invalid]})
+    assert api._retriever == [valid]

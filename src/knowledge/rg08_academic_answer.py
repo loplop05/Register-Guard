@@ -38,7 +38,7 @@ _FOCUS_TAIL = re.compile(
     r"\b(?:cover(?:s|ed)?|include(?:s|d)?|teach(?:es)?|explain(?:s)?|discuss(?:es)?|"
     r"relat(?:e[ds]?|ing) to|involv(?:e[ds]?|ing)|about)\s+(.+?)\s*[?؟.!]?$", re.I,
 )
-_ARABIC_TOPIC = re.compile(r"(?:بخصوص|عن|موضوع|بشان|حول)\s+(.+?)\s*[?؟.!]?$")
+_ARABIC_TOPIC = re.compile(r"(?:^|\s)(?:بخصوص|عن|موضوع|بشان|حول|(?:الها|اله|له) علاقة ب(?:ـ)?)\s+(.+?)\s*[?؟.!]?$")
 _NOISE = frozenset("""
     the and does how why when where has have are can teaches included topics concepts course
     syllabus show any some information methods approach which what after about using use used
@@ -112,7 +112,7 @@ def _scope_terms(text):
 
 def _focus_phrase(text, language):
     if language == "ar":
-        match = _ARABIC_TOPIC.search(text)
+        match = _ARABIC_TOPIC.search(academic_text(text))
     else:
         match = _EXPLANATION_SUBJECT.search(text) or _FOCUS_TAIL.search(text)
     return match[1] if match else ""
@@ -250,6 +250,14 @@ def compose_focused(question,evidence):
             if proposals:
                 return {"claims": grounded, "translation_proposals": proposals,
                         "coverage": "partial" if grounded else "none", "reason": "translation_review_needed"}
+        if question.language == "ar" and not answer["claims"]:
+            topic = _scope_terms(_focus_phrase(question.text, "ar"))
+            extracts = [
+                claim for _, claim in _source_extracts(question, evidence)
+                if len(topic) >= 2 and topic <= _scope_terms(claim["text"])
+            ]
+            if extracts:
+                return {"claims": extracts, "coverage": "partial", "reason": "concept_reference_only"}
         return answer
     extracts=list(dict(_source_extracts(question,evidence)).values())
     return {"claims":extracts,"coverage":"partial" if extracts else "none","reason":"concept_reference_only"}

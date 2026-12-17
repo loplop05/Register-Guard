@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import os
 import re
 import threading
@@ -25,11 +24,10 @@ from src.api.advisor_guidance import (
 from src.api.advisor_intents import classify_intent, contains_private_details
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
-from src.knowledge import rg08_retrieval_first_probe as rg08_pipeline
 from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query
 from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
-from src.knowledge.rg08_api import INDEX_SHA256, PIPELINE_SHA256, KnowledgeAPI
+from src.knowledge.rg08_api import KnowledgeAPI, RecoveredCandidateAPI, matches_runtime_artifacts
 from src.knowledge.rg08_academic_answer import Question
 from src.knowledge.rg08_web_release import has_approved_release, prepare_pilot_answer, prepare_released_answer
 
@@ -39,6 +37,19 @@ SESSION_SECONDS = 30 * 60
 MAX_TURNS = 20
 _knowledge_instance_lock = threading.Lock()
 _knowledge_warming = threading.Event()
+
+
+def _knowledge_type():
+    version = os.getenv("RG08_INDEX_VERSION", "evaluated")
+    if version == "evaluated":
+        return KnowledgeAPI
+    if version == "recovered-review" and os.getenv("RG_ADVISOR_MESSAGING") == "local":
+        return RecoveredCandidateAPI
+    return None
+
+
+def academic_display_enabled() -> bool:
+    return _knowledge_type() is KnowledgeAPI
 
 
 def runtime_readiness() -> dict[str, str]:
@@ -55,13 +66,9 @@ def runtime_readiness() -> dict[str, str]:
     knowledge = "missing"
     if index_path:
         try:
-            digest = hashlib.sha256(Path(index_path).read_bytes()).hexdigest()
-            pipeline_digest = hashlib.sha256(Path(rg08_pipeline.__file__).read_bytes()).hexdigest()
-            knowledge = (
-                "verified"
-                if digest == INDEX_SHA256 and pipeline_digest == PIPELINE_SHA256
-                else "invalid"
-            )
+            api_type = _knowledge_type()
+            valid = api_type is not None and matches_runtime_artifacts(index_path, api_type.index_sha256)
+            knowledge = "verified" if valid else "invalid"
         except OSError:
             knowledge = "missing"
     return {
@@ -69,14 +76,14 @@ def runtime_readiness() -> dict[str, str]:
         "catalog": catalog,
         "deepseek": deepseek,
         "knowledge": knowledge,
-        "content_release": "approved" if knowledge == "verified" and has_approved_release(ROOT, index_path) else "review_pending",
+        "content_release": "approved" if knowledge == "verified" and academic_display_enabled() and has_approved_release(ROOT, index_path) else "review_pending",
     }
 
 
 @lru_cache(maxsize=1)
-def _shared_knowledge_api(index_path: str) -> KnowledgeAPI:
+def _shared_knowledge_api(index_path: str, api_type: type[KnowledgeAPI]) -> KnowledgeAPI:
     # The verified retriever stores only source data. KnowledgeAPI serializes its queries.
-    return KnowledgeAPI(index_path)
+    return api_type(index_path)
 
 
 def _knowledge_api():
@@ -84,15 +91,11 @@ def _knowledge_api():
     if not index_path:
         return None
     try:
-        index_valid = hashlib.sha256(Path(index_path).read_bytes()).hexdigest() == INDEX_SHA256
-        pipeline_valid = (
-            hashlib.sha256(Path(rg08_pipeline.__file__).read_bytes()).hexdigest()
-            == PIPELINE_SHA256
-        )
-        if index_valid and pipeline_valid:
+        api_type = _knowledge_type()
+        if api_type is not None and matches_runtime_artifacts(index_path, api_type.index_sha256):
             # lru_cache alone may evaluate the factory twice on concurrent cache misses.
             with _knowledge_instance_lock:
-                return _shared_knowledge_api(index_path)
+                return _shared_knowledge_api(index_path, api_type)
     except OSError:
         pass
     return None
@@ -303,6 +306,10 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
     if followup:
         topic = followup[1]
         query = say(f"Which syllabus excerpts explicitly cover {topic}?", f"أي مقتطفات في وصف المقرر تتناول {topic}؟")
+    operation = academic_operation(query) or AcademicOperation.FOCUSED
+    warming = _knowledge_warming.is_set()
+    can_present = bool(presentation_mode and academic_display_enabled() and len(content_parts) <= 1)
+
     if is_core_question(query) or EXTRA_CORE.search(query):
         # The pinned Knowledge classifier rejects a question that still contains
         # a Core operation. Do not substitute a generic question for a specific topic.
@@ -311,17 +318,16 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
             "اطرح سؤال محتوى المقرر بشكل منفصل حتى يمكن مطابقته مع مصادر المقرر.",
         )
         kind = "clarification"
-    elif _knowledge_warming.is_set():
+    elif warming and (not can_present or operation == AcademicOperation.FOCUSED):
         kind, message = "review", say(
             "The course-content service is starting. Please try again shortly.",
             "جاري تشغيل خدمة محتوى المقررات. حاول مرة أخرى بعد قليل.",
         )
     else:
         language = "ar" if arabic else "en"
-        operation = academic_operation(query) or AcademicOperation.FOCUSED
         has_focus = any(academic_operation(part) == AcademicOperation.FOCUSED for part in content_parts)
         knowledge = _knowledge_api()
-        if presentation_mode and knowledge is not None and len(content_parts) <= 1:
+        if can_present and knowledge is not None:
             course = courses[course_id]
             title = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
             request = Question(course_id, query, language, operation)
@@ -332,44 +338,50 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                 message = (render_catalog_request(course_id, courses, rules, fields, arabic) if fields else
                            say("Course content from the reviewed project material.", "محتوى المقرر من المواد المراجَعة في المشروع."))
                 return Guidance("answer", message, course_id, presentation=presentation)
-        if len(content_parts) <= 1 and not has_focus:
-            query = syllabus_query(query, operation, language)
-        action = query_course_content(knowledge, course_id, query, language, distinguish_failure=True)["action"]
-        if action == "no_supported_evidence" and arabic and len(content_parts) <= 1:
-            # Keep this retry within the established course and topic. The
-            # public projection remains Arabic even for a bilingual search.
-            alternate = (focused_recovery_query(query) if operation == AcademicOperation.FOCUSED
-                         else syllabus_query(question, operation, "en"))
-            if alternate and alternate != query:
-                action = query_course_content(knowledge, course_id, alternate, language, distinguish_failure=True)["action"]
-        kind, message = {
-            "review_required": ("review", say(
-                "Course content is under review and cannot be shown yet.",
-                "محتوى المقرر قيد المراجعة ولا يمكن عرضه بعد.",
-            )),
-            "limited_profile": ("unsupported", say(
-                "This course has only a limited profile. Detailed syllabus content is unavailable.",
-                "تتوفر لهذا المقرر معلومات تعريفية محدودة فقط، ولا يتوفر محتوى تفصيلي.",
-            )),
-            "no_supported_evidence": ("unsupported", say(
-                "No supporting syllabus evidence was found for this question.",
-                "لم يُعثر على أدلة داعمة لهذا السؤال في محتوى المقرر.",
-            )),
-            "invalid_generated_evidence": ("review", say(
-                "The syllabus evidence could not be validated. Try again later.",
-                "تعذّر التحقق من أدلة المقرر. حاول مرة أخرى لاحقاً.",
-            )),
-            "generation_unavailable": ("review", say(
-                "The service could not evaluate the syllabus evidence right now. Try again later.",
-                "تعذر تقييم أدلة المقرر حالياً. حاول مرة أخرى لاحقاً.",
-            )),
-        }.get(action, ("review", say(
-            "Verified syllabus retrieval is unavailable right now. Try again later.",
-            "تعذر استرجاع محتوى المقرر الموثق حالياً. حاول مرة أخرى لاحقاً.",
-        )))
-        if action == "limited_profile" and not fields:
-            catalog = render_catalog_request(course_id, courses, rules, frozenset({"credits"}), arabic)
-            message = f"{catalog}\n\n{message}"
+        if warming:
+            kind, message = "review", say(
+                "The course-content service is starting. Please try again shortly.",
+                "جاري تشغيل خدمة محتوى المقررات. حاول مرة أخرى بعد قليل.",
+            )
+        else:
+            if len(content_parts) <= 1 and not has_focus:
+                query = syllabus_query(query, operation, language)
+            action = query_course_content(knowledge, course_id, query, language, distinguish_failure=True)["action"]
+            if action == "no_supported_evidence" and arabic and len(content_parts) <= 1:
+                # Keep this retry within the established course and topic. The
+                # public projection remains Arabic even for a bilingual search.
+                alternate = (focused_recovery_query(query) if operation == AcademicOperation.FOCUSED
+                             else syllabus_query(question, operation, "en"))
+                if alternate and alternate != query:
+                    action = query_course_content(knowledge, course_id, alternate, language, distinguish_failure=True)["action"]
+            kind, message = {
+                "review_required": ("review", say(
+                    "Course content is under review and cannot be shown yet.",
+                    "محتوى المقرر قيد المراجعة ولا يمكن عرضه بعد.",
+                )),
+                "limited_profile": ("unsupported", say(
+                    "This course has only a limited profile. Detailed syllabus content is unavailable.",
+                    "تتوفر لهذا المقرر معلومات تعريفية محدودة فقط، ولا يتوفر محتوى تفصيلي.",
+                )),
+                "no_supported_evidence": ("unsupported", say(
+                    "No supporting syllabus evidence was found for this question.",
+                    "لم يُعثر على أدلة داعمة لهذا السؤال في محتوى المقرر.",
+                )),
+                "invalid_generated_evidence": ("review", say(
+                    "The syllabus evidence could not be validated. Try again later.",
+                    "تعذّر التحقق من أدلة المقرر. حاول مرة أخرى لاحقاً.",
+                )),
+                "generation_unavailable": ("review", say(
+                    "The service could not evaluate the syllabus evidence right now. Try again later.",
+                    "تعذر تقييم أدلة المقرر حالياً. حاول مرة أخرى لاحقاً.",
+                )),
+            }.get(action, ("review", say(
+                "Verified syllabus retrieval is unavailable right now. Try again later.",
+                "تعذر استرجاع محتوى المقرر الموثق حالياً. حاول مرة أخرى لاحقاً.",
+            )))
+            if action == "limited_profile" and not fields:
+                catalog = render_catalog_request(course_id, courses, rules, frozenset({"credits"}), arabic)
+                message = f"{catalog}\n\n{message}"
     if fields:
         catalog = render_catalog_request(course_id, courses, rules, fields, arabic)
         return Guidance("answer", f"{catalog}\n\n{message}", course_id)

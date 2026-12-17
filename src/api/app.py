@@ -68,7 +68,8 @@ def advisor_readiness(request: Request, response: Response) -> dict[str, str | l
     response.headers["Cache-Control"] = "no-store"
     messaging, actor = advisor_access.access(request, response)
     pilot = {}
-    if runtime.get("knowledge") == "verified" and _local_academic_pilot(request, actor):
+    if (runtime.get("knowledge") == "verified" and advisor_runtime.academic_display_enabled()
+            and _local_academic_pilot(request, actor)):
         courses = sorted(local_pilot_scopes(advisor_runtime.ROOT))
         if courses:
             pilot["academic_pilot_courses"] = courses
