@@ -7,10 +7,7 @@ from .rg08_full_index import check, route
 from .rg08_retriever import Retriever
 from .rg08_full_generation_probe import EMBEDDING, EXTRA_CORE, LOGISTICS, is_core_question
 
-_EVALUATED_INDEX = '5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf'
-_CANDIDATE_INDEX = '33a45ecde0c581ca687ea8d60561995cbaa78b4e7321f854d660bb5796f27c2c'
-_INDEX_VERSIONS = {'evaluated-20261127': _EVALUATED_INDEX, 'candidate-20261217': _CANDIDATE_INDEX}
-INDEX_SHA256 = _INDEX_VERSIONS.get(__import__('os').getenv('RG08_INDEX_VERSION', 'evaluated-20261127'), _EVALUATED_INDEX)
+INDEX_SHA256 = '5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf'
 _ROOT = Path(__file__).resolve().parents[2]
 PIPELINE_SHA256 = 'cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f'
 
