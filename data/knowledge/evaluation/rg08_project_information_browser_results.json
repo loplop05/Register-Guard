@@ -1,0 +1,576 @@
+{
+  "origin": "http://127.0.0.1:4187",
+  "browser": "Microsoft Edge",
+  "content_release": "review_pending",
+  "attempts": [
+    {
+      "id": "ml-recorded-source-hold",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 1.845,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "data-structures-skills",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 3.168,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "data-structures-vs-algorithms",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.343,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "vision-identity-boundary",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.342,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "academic-career-evidence",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.773,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "catalog-and-project-compound",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.365,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "data-structures-skills",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 3.986,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "academic-career-evidence",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.89,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "oop-data-structures-relation",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.379,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ml-dl-identity-gate",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.455,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ml-compound-retains-facts",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.362,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "existing-ethics-pilot",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.374,
+      "academic": true,
+      "items": 12,
+      "references": 1,
+      "released": false
+    },
+    {
+      "id": "academic-career-evidence",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.716,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "deep-learning-outcomes-held",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.378,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ml-topics-en",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.49,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ml-follow-up-ar",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.347,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "dl-topics-en",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.572,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "dl-objectives-ar",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.414,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cv-topics-ar",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.345,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ip-topics-ar",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.356,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cv-ip-compare-en",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.326,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "oop-outcomes-ar",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.329,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "data-science-career-en",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.561,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "programming-career-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.56,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ml-topics-en",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 3.31,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ml-follow-up-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.326,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "dl-topics-en",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.269,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "dl-objectives-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.403,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cv-topics-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.345,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "ip-topics-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.352,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "oop-outcomes-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.356,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cv-ip-follow-up-ar",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 0.8,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cv-ip-relationship-ar",
+      "status": "FAIL",
+      "issue": "MISSING_ASSERTION_0",
+      "seconds": 2.431,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "data-structures-topics-en",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 2.814,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "algorithms-outcomes-en",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.359,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "existing-ethics-pilot",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.317,
+      "academic": true,
+      "items": 12,
+      "references": 1,
+      "released": false
+    },
+    {
+      "id": "unsupported-project-topic",
+      "status": "FAIL",
+      "issue": "BROWSER_ALERT",
+      "seconds": 71.916
+    },
+    {
+      "id": "cv-ip-follow-up-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 5.139,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cv-ip-relationship-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.336,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "unsupported-project-topic",
+      "status": "FAIL",
+      "issue": "BROWSER_ALERT",
+      "seconds": 50.257
+    },
+    {
+      "id": "unsupported-project-topic",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 4.44,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false
+    },
+    {
+      "id": "cv-ip-follow-up-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 6.184,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false,
+      "batch": "final-checkpoint"
+    },
+    {
+      "id": "cv-ip-relationship-ar",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.893,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false,
+      "batch": "final-checkpoint"
+    },
+    {
+      "id": "unsupported-project-topic",
+      "status": "PASS",
+      "issue": null,
+      "seconds": 0.338,
+      "academic": false,
+      "items": 0,
+      "references": 0,
+      "released": false,
+      "batch": "final-checkpoint"
+    }
+  ],
+  "final_status_by_case": {
+    "ml-recorded-source-hold": "PASS",
+    "data-structures-skills": "PASS",
+    "data-structures-vs-algorithms": "PASS",
+    "vision-identity-boundary": "PASS",
+    "academic-career-evidence": "PASS",
+    "catalog-and-project-compound": "PASS",
+    "oop-data-structures-relation": "PASS",
+    "ml-dl-identity-gate": "PASS",
+    "ml-compound-retains-facts": "PASS",
+    "existing-ethics-pilot": "PASS",
+    "deep-learning-outcomes-held": "PASS",
+    "ml-topics-en": "PASS",
+    "ml-follow-up-ar": "PASS",
+    "dl-topics-en": "PASS",
+    "dl-objectives-ar": "PASS",
+    "cv-topics-ar": "PASS",
+    "ip-topics-ar": "PASS",
+    "cv-ip-compare-en": "PASS",
+    "oop-outcomes-ar": "PASS",
+    "data-science-career-en": "PASS",
+    "programming-career-ar": "PASS",
+    "cv-ip-follow-up-ar": "PASS",
+    "cv-ip-relationship-ar": "PASS",
+    "data-structures-topics-en": "PASS",
+    "algorithms-outcomes-en": "PASS",
+    "unsupported-project-topic": "PASS"
+  },
+  "cases": {
+    "ml-recorded-source-hold": {
+      "question": "شو بتغطي مادة Machine Learning؟",
+      "fresh_conversation": true
+    },
+    "data-structures-skills": {
+      "question": "شو المهارات اللي بكتسبها من Data Structures؟",
+      "fresh_conversation": true
+    },
+    "data-structures-vs-algorithms": {
+      "question": "شو الفرق بين Data Structures وAlgorithms؟",
+      "fresh_conversation": true
+    },
+    "vision-identity-boundary": {
+      "question": "Compare Computer Vision and Image Processing.",
+      "fresh_conversation": true
+    },
+    "academic-career-evidence": {
+      "question": "شو المواد اللي بتساعدني أصير AI Engineer؟",
+      "fresh_conversation": true
+    },
+    "catalog-and-project-compound": {
+      "question": "شو بتغطي مادة Data Structures وكم ساعة وشو متطلباتها؟",
+      "fresh_conversation": true
+    },
+    "oop-data-structures-relation": {
+      "question": "كيف OOP بتفيدني في Data Structures؟",
+      "fresh_conversation": true
+    },
+    "ml-dl-identity-gate": {
+      "question": "شو الفرق بين ML وDeep Learning؟",
+      "fresh_conversation": true
+    },
+    "ml-compound-retains-facts": {
+      "question": "شو بتغطي ML وكم ساعة وشو متطلباتها؟",
+      "fresh_conversation": true
+    },
+    "existing-ethics-pilot": {
+      "question": "What are the learning outcomes of Professional Ethics?",
+      "fresh_conversation": true
+    },
+    "deep-learning-outcomes-held": {
+      "question": "شو أهداف مادة الشبكات العصبونية والتعلم العميق؟",
+      "fresh_conversation": true
+    },
+    "ml-topics-en": {
+      "question": "What are the main topics of Machine Learning?",
+      "fresh_conversation": true
+    },
+    "ml-follow-up-ar": {
+      "question": "شو رح أتعلم فيها؟",
+      "fresh_conversation": false
+    },
+    "dl-topics-en": {
+      "question": "What does Neural Networks and Deep Learning cover?",
+      "fresh_conversation": true
+    },
+    "dl-objectives-ar": {
+      "question": "شو أهداف مادة الشبكات العصبونية والتعلم العميق؟",
+      "fresh_conversation": true
+    },
+    "cv-topics-ar": {
+      "question": "شو بتغطي Computer Vision؟",
+      "fresh_conversation": true
+    },
+    "ip-topics-ar": {
+      "question": "شو بتغطي Image Processing؟",
+      "fresh_conversation": true
+    },
+    "cv-ip-compare-en": {
+      "question": "Compare Computer Vision and Image Processing.",
+      "fresh_conversation": true
+    },
+    "oop-outcomes-ar": {
+      "question": "شو رح أتعلم بمادة OOP؟",
+      "fresh_conversation": true
+    },
+    "data-science-career-en": {
+      "question": "Which courses are useful for a data science career?",
+      "fresh_conversation": true
+    },
+    "programming-career-ar": {
+      "question": "شو المواد اللي بتقوي مهاراتي بالبرمجة؟",
+      "fresh_conversation": true
+    },
+    "cv-ip-follow-up-ar": {
+      "question": "شو بتغطي Computer Vision وImage Processing؟",
+      "fresh_conversation": true
+    },
+    "cv-ip-relationship-ar": {
+      "question": "شو العلاقة بين المادتين؟",
+      "fresh_conversation": false
+    },
+    "data-structures-topics-en": {
+      "question": "What are the main topics of Data Structures?",
+      "fresh_conversation": true
+    },
+    "algorithms-outcomes-en": {
+      "question": "What are the learning outcomes of Algorithms?",
+      "fresh_conversation": true
+    },
+    "unsupported-project-topic": {
+      "question": "Does Data Structures cover sourdough fermentation?",
+      "fresh_conversation": true
+    }
+  }
+}

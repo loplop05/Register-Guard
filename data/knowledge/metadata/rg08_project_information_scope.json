@@ -1,0 +1,20 @@
+{
+  "decision": "owner-clarification-project-informational-display",
+  "scope": "Authenticated same-origin loopback evaluation. Display eligible current project adaptations as informational excerpts. Keep official syllabus publication and original-source locators separate.",
+  "provenance": "Owner clarification, section 1 of the Unlock Authorized Project Knowledge development brief.",
+  "course_holds": {
+    "0101221": "0101221.md: retrieval eligibility subject to final human review",
+    "0112120": "0112120.md: educational sections pending final source-fit and citation review",
+    "0112220": "0112220.md: sections 02–07 pending final human source-alignment review",
+    "0120001": "0120001.md: sections are candidate-only after approval",
+    "0142232": "0142232.md: original locator requirement and provisional source identity",
+    "0142442": "0142442.md: candidate-only pending identity and curriculum equivalence",
+    "0420112": "0420112.md: explicit retrieval hold pending independent identity review",
+    "0420115": "0420115.md: candidate-only and subordinate to explicit ingestion gate",
+    "0420261": "0420261.md: explicit ingestion hold pending human review",
+    "0114150": "Existing original-bound local pilot. Keep its authorized section scope.",
+    "0142411": "0142411.md: explicit retrieval hold pending identity/adaptation review",
+    "0420101": "0420101.md: explicit retrieval hold pending identity/completeness review",
+    "0420123": "0420123.md: explicit retrieval hold pending source identity and malformed outcome review"
+  }
+}

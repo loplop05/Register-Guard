@@ -399,3 +399,45 @@ def test_compared_course_can_be_suggested_from_reviewed_course_relationships(pro
     assert "0142232" in text and "0142210" in text
     assert "Verified registration link" in text
     assert len(probe.calls) == 1
+
+
+def test_project_information_is_only_available_to_local_presentation(probe, monkeypatch):
+    seen = []
+    monkeypatch.setattr(advisor_runtime.project_information, "configured_projection",
+                        lambda root: {"profiles": {"0112212": {"status": "candidate_content"}},
+                                      "chunks": [{"course_id": "0112212"}]})
+    def extracts(index, course_id, question, operation, arabic, *, limit=12):
+        if index is None:
+            return []
+        seen.append(course_id)
+        return ["- Synthetic course material [Project KB, project page 2]"] if question == "What does Data Structures cover?" else []
+    monkeypatch.setattr(advisor_runtime, "_project_lines", extracts)
+    question = "What does Data Structures cover?"
+    _, local = advisor_runtime.ask_with_presentation(question, None, owner="local", presentation_mode="local_pilot")
+    _, public = advisor_runtime.ask_with_presentation(question, None, owner="public", presentation_mode="released")
+    assert local.kind == "answer" and "project page 2" in local.text
+    assert local.presentation is None and "Synthetic" not in public.text
+    assert seen == ["0112212"]
+    _, unsupported = advisor_runtime.ask_with_presentation(
+        "Does Data Structures cover sourdough fermentation?", None, owner="local", presentation_mode="local_pilot",
+    )
+    assert unsupported.kind == "unsupported" and "do not support" in unsupported.text
+    assert unsupported.presentation is None
+
+
+def test_two_course_overview_establishes_relationship_context(probe):
+    turn, reply = advisor_runtime.ask_with_presentation(
+        "شو بتغطي Computer Vision وImage Processing؟", None, owner="local", presentation_mode="local_pilot",
+    )
+    assert reply.kind == "answer"
+    assert "0142443" in reply.text and "0142338" in reply.text
+    _, reply = advisor_runtime.ask_with_presentation(
+        "شو العلاقة بين المادتين؟", turn, owner="local", presentation_mode="local_pilot",
+    )
+    assert reply.kind == "answer"
+    assert "0142443" in reply.text and "0142338" in reply.text
+    _, reply = advisor_runtime.ask_with_presentation(
+        "What does the syllabus cover in Machine Learning (0112220)?",
+        None, owner="local", presentation_mode="local_pilot",
+    )
+    assert reply.kind == "clarification"

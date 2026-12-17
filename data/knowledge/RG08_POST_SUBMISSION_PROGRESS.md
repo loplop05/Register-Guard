@@ -203,3 +203,44 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 4186 --strictPort --con
 Request `/api/v1/health` and `/api/v1/advisor/readiness` via the frontend port. For ingestion, fingerprint verification and rollback, use the preceding evaluated and verified projection instructions. For evaluation, replay the tracked case definitions on the local site. A `follows` case is run in the same conversation as its named predecessor. The local request limit remains six Advisor turns per minute.
 
 The final paced Edge plan journey passed five exact Core statuses, two prerequisite gaps, current recommendations, hypothetical OOP completion, individually screened career suggestions, a combined academic/Catalog/Core reply, and plan opt-out with no plan snapshot in the next browser POST. An earlier browser attempt did not wait long enough at the compound turn. The final run waited for the rendered reply and met the existing per-actor rate limit.
+
+## Authorized local project information
+
+The owner's informational-display decision is recorded in [the scope record](metadata/rg08_project_information_scope.json). The Advisor serves eligible excerpts through authenticated same-origin loopback messaging using the evaluated runtime. The new projection binds the current project PDF, course ID, section anchors, review and metadata files, text digest and project page. The website labels excerpts as project material and uses their project-page locators. The existing original-bound 0114150 pilot retains its own authorization and locator rules. Academic publication stays at `review_pending`.
+
+The separately built projection contains 241 of 486 candidate chunks across 33 courses, plus 0114150 through the existing pilot. The [61-course inventory](evaluation/rg08_project_information_coverage.csv) records 22 educational holds and five limited profiles. The [Edge results](evaluation/rg08_project_information_browser_results.json) preserve 44 attempts, including 14 initial failures and a final pass for each of 26 distinct engineering checks. These include actual project excerpts, routing, Catalog facts, source holds, and abstention. The final backend regression passed 809 tests and 354 subtests. The historical 9/20 educational result remains the latest comparable frozen-set score. The independent K2 and K3 gates remain pending.
+
+The tested private projection is `rg08-project-information-v2.json` with SHA-256 `a8068d0b3147495da5bb56003e668d84502282c32feb0fedd719f9538de6eba5`. To reproduce it, use the isolated branch and set `REGISTERGUARD_PROJECT_INFORMATION_INDEX` to a new absolute filename in the existing protected directory, outside the repository.
+
+```powershell
+& $env:REGISTERGUARD_PYTHON -m src.knowledge.rg08_project_information --out $env:REGISTERGUARD_PROJECT_INFORMATION_INDEX
+```
+
+Start the backend from the worktree root. The commands use the existing sibling runtime and backend environment, the evaluated index backup, and the protected 0114150 decision.
+
+```powershell
+$rgPrivate = Join-Path $env:LOCALAPPDATA 'RegisterGuard-Private-RAG-1797458080721'
+$env:RG08_INDEX = (Resolve-Path '..\RG08_Backups\RG08_Full_Index_20261127_145013_381330\rg08_full_index.json').Path
+$env:RG08_INDEX_VERSION = 'evaluated'
+$env:RG08_PROJECT_INFORMATION_INDEX = Join-Path $rgPrivate 'rg08-project-information-v2.json'
+$env:RG08_LOCAL_DISPLAY_MANIFEST = Join-Path $rgPrivate 'local-display-manifest.json'
+$env:RG08_LOCAL_PILOT = '0114150'
+$rgDecision = (Get-Content $env:RG08_LOCAL_DISPLAY_MANIFEST -Raw | ConvertFrom-Json).entries |
+    Where-Object course_id -eq '0114150'
+$env:RG08_LOCAL_PILOT_ORIGINAL = $rgDecision.original_path
+$env:RG_ADVISOR_MESSAGING = 'local'
+$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4187'
+& '..\RegisterGuard-Runtime\Scripts\python.exe' -m uvicorn src.api.app:app --host 127.0.0.1 --port 8017 --env-file '..\RegisterGuard-Final-Local\.env' --no-proxy-headers --no-access-log
+```
+
+Run the frontend in another terminal.
+
+```powershell
+if (!(Test-Path frontend/vite.rg08.project.local.config.ts)) {
+    (Get-Content frontend/vite.config.ts -Raw).Replace('127.0.0.1:8000','127.0.0.1:8017') |
+      Set-Content frontend/vite.rg08.project.local.config.ts
+}
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 4187 --strictPort --config vite.rg08.project.local.config.ts
+```
+
+To roll back local project display, stop that backend and remove `RG08_PROJECT_INFORMATION_INDEX` from its environment before restarting. The evaluated index, selector, previously recovered artifacts and 0114150 pilot configuration are independent of this setting.

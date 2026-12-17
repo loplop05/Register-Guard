@@ -32,7 +32,9 @@ from src.knowledge.academic_request import AcademicOperation, academic_operation
 from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import KnowledgeAPI, RecoveredCandidateAPI, matches_runtime_artifacts
+from src.knowledge.advisor_topics import study_path
 from src.knowledge.rg08_academic_answer import Question
+from src.knowledge import rg08_project_information as project_information
 from src.knowledge.rg08_web_release import has_approved_release, local_pilot_scopes, prepare_pilot_answer, prepare_released_answer
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -300,6 +302,20 @@ def _course_only(question: str, course_id: str) -> bool:
     return False
 
 
+def _project_projection(presentation_mode):
+    if presentation_mode == "local_pilot" and academic_display_enabled():
+        return project_information.configured_projection(ROOT)
+    return None
+
+
+def _project_lines(index, course_id, question, operation, arabic, *, limit=12):
+    if not index or course_id == "0114150":
+        # The independently approved Professional Ethics pilot keeps its scope.
+        return []
+    chunks = project_information.course_chunks(ROOT, index, course_id)
+    return project_information.answer(chunks, question, operation, arabic, limit=limit)
+
+
 def _content_reply(question, course_id, fields, courses, rules, arabic, presentation_mode=None) -> Guidance:
     def say(en, ar):
         return ar if arabic else en
@@ -315,7 +331,37 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
     warming = _knowledge_warming.is_set()
     can_present = bool(presentation_mode and academic_display_enabled() and len(content_parts) <= 1)
 
-    if is_core_question(query) or EXTRA_CORE.search(query):
+    core_only = is_core_question(query) or EXTRA_CORE.search(query)
+    if not core_only and can_present:
+        index = _project_projection(presentation_mode)
+        excerpts = _project_lines(index, course_id, query, operation, arabic)
+        if excerpts:
+            header = say(
+                "RegisterGuard project Knowledge Base excerpts. References identify project PDF pages. Some source excerpts may be in their original language.",
+                "مقتطفات من قاعدة معرفة مشروع RegisterGuard. تشير المراجع إلى صفحات نسخة المشروع، وقد تُعرض بعض المقتطفات بلغتها الأصلية.",
+            )
+            heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
+            return Guidance("answer", "\n".join([heading, header, *excerpts]), course_id)
+        if (index and course_id != "0114150" and operation == AcademicOperation.FOCUSED
+                and any(chunk["course_id"] == course_id for chunk in index["chunks"])):
+            heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
+            message = say(
+                "The available project Knowledge Base excerpts do not support an answer to this question.",
+                "المقتطفات المتاحة من قاعدة معرفة المشروع لا تدعم إجابة عن هذا السؤال.",
+            )
+            return Guidance("answer" if fields else "unsupported", heading + "\n\n" + message, course_id)
+        if (index and course_id != "0114150" and operation != AcademicOperation.FOCUSED
+                and index["profiles"].get(course_id, {}).get("status") == "candidate_content"):
+            reasons = index["course_exclusions"].get(course_id, [])
+            if "recorded_scope_hold" in reasons or "unresolved_identity_or_provenance" in reasons:
+                message = say(
+                    "The available project material has an unresolved source identity or a recorded use restriction for this request.",
+                    "توجد مشكلة غير محسومة في هوية المصدر أو قيد استخدام مسجل للمادة المتاحة لهذا الطلب.",
+                )
+                heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
+                message = heading + "\n\n" + message
+                return Guidance("answer" if fields else "review", message, course_id)
+    if core_only:
         # The pinned Knowledge classifier rejects a question that still contains
         # a Core operation. Do not substitute a generic question for a specific topic.
         message = say(
@@ -486,12 +532,23 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
         relationship = academic_relation_request(question)
         comparison = comparison_request(question)
         requested = comparison_courses(question, explicit, session.explicit_course_id)
-        if comparison and not explicit:
+        if (comparison or relationship) and not explicit and previous_comparison and re.search(
+            r"\b(?:between them|the two courses)\b|بين (?:المادتين|المقررين)|بينهم",
+            normalize_question(question),
+        ):
+            requested = previous_comparison
+        if comparison and not explicit and not requested:
             previous = session.explicit_course_id
             alternate = related_comparison(question, previous, courses, rules)
             if alternate is not None:
                 requested = previous, alternate
-        if (comparison or relationship) and len(requested) >= 2:
+        operation = academic_operation(question)
+        paired_content = (presentation_mode == "local_pilot"
+                          and len(explicit) >= 2 and re.search(r"\s+(?:and\s+|و\s*)", question, re.I)
+                          and operation not in (None, AcademicOperation.FOCUSED)
+                          and not any(catalog_flags(question).values())
+                          and not is_core_question(question) and not EXTRA_CORE.search(question))
+        if (comparison or relationship or paired_content) and len(requested) >= 2:
             if len(requested) > 3:
                 return Guidance("clarification", (
                     "قارن ثلاثة مقررات على الأكثر في كل رسالة."
@@ -500,10 +557,15 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             if student_plan is not None:
                 guidance("", student_plan=student_plan)
             session.compared_courses = requested
+            index = _project_projection(presentation_mode)
             return compare_courses(
                 requested, courses, rules, arabic,
                 lambda cid: _local_comparison_content(cid, courses, arabic, presentation_mode),
                 relationship=relationship,
+                project_content=lambda cid: _project_lines(
+                    index, cid, question if paired_content else "Course topics",
+                    operation if paired_content else AcademicOperation.TOPICS, arabic, limit=2,
+                ),
             )
         relationship_target = single or (
             course_context(question, selected, session.explicit_course_id) if refers_to_previous_course(question) else None
@@ -515,7 +577,11 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             background = relationship_background([relationship_target], courses, arabic)
             return Guidance("answer", facts + "\n".join(background), single)
         if not explicit or not asks_for_content(question):
-            career = career_guidance(question, courses, rules, student_plan, arabic)
+            index = _project_projection(presentation_mode) if study_path(question) else None
+            career = career_guidance(
+                question, courses, rules, student_plan, arabic,
+                project_chunks=(lambda cid: project_information.course_chunks(ROOT, index, cid)) if index else None,
+            )
             if career is not None:
                 return career
         compound = _mixed_content_reply(

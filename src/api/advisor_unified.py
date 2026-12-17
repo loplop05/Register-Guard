@@ -12,6 +12,8 @@ from src.core.academic_rules import load_academic_rules
 from src.core.checker import check_eligibility
 from src.knowledge.advisor_topics import TOPICS, study_path, title_topics
 from src.knowledge.rg08_web_release import Presentation
+from src.knowledge import rg08_project_information
+from src.knowledge.academic_request import AcademicOperation, academic_text
 
 _COMPARE = re.compile(r"\bcompare\b|\bdifferences?\b|\bversus\b|\bin common\b|\bsimilarities\b|قارن|الفرق|اوجه الشبه")
 _RELATION = re.compile(
@@ -101,6 +103,7 @@ def _topic_labels(keys: tuple[str, ...], arabic: bool) -> str:
 def compare_courses(
     ids: tuple[str, ...], courses, rules, arabic: bool,
     local_content: Callable[[str], Presentation | None], *, relationship: bool = False,
+    project_content: Callable[[str], list[str]] | None = None,
 ) -> Guidance:
     flags = catalog_flags("compare")
     lines = [_say(arabic, "Reviewed Catalog comparison", "مقارنة من الفهرس المراجع")]
@@ -111,8 +114,12 @@ def compare_courses(
         if topics:
             lines.append(_say(arabic, "Study areas suggested by the title", "مجالات دراسية يشير إليها الاسم")
                          + ": " + _topic_labels(topics, arabic) + ".")
-        display = _profile_excerpts(local_content(cid), cid, arabic)
-        if display:
+        project = project_content(cid) if project_content else []
+        display = _profile_excerpts(local_content(cid), cid, arabic) if not project else []
+        if project:
+            lines.append(_say(arabic, "Project Knowledge Base excerpts", "مقتطفات قاعدة معرفة المشروع"))
+            lines.extend(project)
+        elif display:
             lines.append(_say(arabic, "Authorized local course excerpts", "مقتطفات المقرر ضمن العرض المحلي المصرح"))
             lines.extend(display)
         else:
@@ -171,13 +178,23 @@ def fit_compared_courses(ids, courses, rules, plan, arabic: bool) -> Guidance:
     return Guidance("answer", "\n".join(lines))
 
 
-def career_guidance(question, courses, rules, plan, arabic: bool) -> Guidance | None:
+def career_guidance(question, courses, rules, plan, arabic: bool, *, project_chunks=None) -> Guidance | None:
     path = study_path(question)
     if not path:
         return None
     checked = _checked_plan(plan, courses)
     candidates = {cid: title_topics(course) for cid, course in courses.items()}
+    evidence = {}
+    if project_chunks:
+        for cid in courses:
+            for chunk in project_chunks(cid):
+                if chunk["section_id"] not in {"02", "03"}:
+                    continue
+                for key in path:
+                    if re.search(TOPICS[key].titles, academic_text(chunk["text"])):
+                        evidence.setdefault((cid, key), []).append(chunk)
     matched = {cid for cid, topics in candidates.items() if set(topics).intersection(path)}
+    matched.update(cid for cid, _ in evidence)
     if checked is not None:
         completed, _, facts = checked
         academic_rules = load_academic_rules()
@@ -191,16 +208,29 @@ def career_guidance(question, courses, rules, plan, arabic: bool) -> Guidance | 
         arabic, "Study suggestions from reviewed Catalog titles. Use the Planner to confirm registration conditions.",
         "اقتراحات دراسية من أسماء المقررات في الفهرس المراجع. راجع المخطط للتحقق من شروط التسجيل.",
     )]
+    if evidence:
+        lines[0] = _say(arabic, "Documented topics from the project Knowledge Base take priority. Other suggestions use Catalog titles.",
+                        "تُعطى الأولوية للموضوعات الموثقة في قاعدة معرفة المشروع. الخيارات الأخرى مبنية على أسماء الفهرس.")
     if checked is not None:
         lines.append(_say(arabic, "Each suggestion was screened individually with the shared plan.",
                           "فُحص كل اقتراح على حدة باستخدام الخطة التي شاركتها."))
     used = set()
     for key in path:
-        matches = sorted(cid for cid in matched - used if key in candidates[cid])[:2]
+        matches = sorted(
+            (cid for cid in matched - used if key in candidates[cid] or (cid, key) in evidence),
+            key=lambda cid: ((cid, key) not in evidence, cid),
+        )[:2]
         if matches:
             used.update(matches)
             lines.extend(["", _topic_labels((key,), arabic) + ": " + _labels(matches, courses, arabic) + ".",
                           _say(arabic, TOPICS[key].explanation_en, TOPICS[key].explanation_ar)])
+            for cid in matches:
+                for chunk in evidence.get((cid, key), []):
+                    operation = AcademicOperation.OUTCOMES if chunk["section_id"] == "03" else AcademicOperation.TOPICS
+                    excerpts = rg08_project_information.answer([chunk], "Overview", operation, arabic, limit=1)
+                    if excerpts:
+                        lines.extend(excerpts)
+                        break
     if not used:
         lines.append(_say(arabic, "No matching suggestions passed the current check. Review your options in the Planner.",
                           "لم تجتز اقتراحات مطابقة الفحص الحالي. راجع خياراتك في المخطط."))

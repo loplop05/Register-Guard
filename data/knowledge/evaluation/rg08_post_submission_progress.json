@@ -257,7 +257,8 @@
     "implementation": [
       "Kept project-use authorization, refused missing pilot file and retained display restrictions.",
       "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope.",
-      "Prepared a private decision request for all 14 technically verified courses outside the working 0114150 pilot."
+      "Prepared a private decision request for all 14 technically verified courses outside the working 0114150 pilot.",
+      "Recorded owner informational authorization and preserved explicit source and pilot holds."
     ],
     "files": [
       "src/knowledge/rg08_artifact_audit.py",
@@ -271,21 +272,23 @@
     "evidence": [
       "Runtime readiness has no active pilot scopes",
       "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope.",
-      "Prepared a private decision request for all 14 technically verified courses outside the working 0114150 pilot."
+      "Prepared a private decision request for all 14 technically verified courses outside the working 0114150 pilot.",
+      "Recorded owner informational authorization and preserved explicit source and pilot holds."
     ],
     "blockers": [
-      "Obtain each genuine course-specific decision with original locator evidence."
+      "Resolve the recorded course-level conflicts before extending display."
     ],
-    "next_action": "Obtain each genuine course-specific decision with original locator evidence.",
-    "checkpoint": "e910f91"
+    "next_action": "Resolve the recorded course-level conflicts before extending display.",
+    "checkpoint": "project-information-v2"
   },
   {
     "id": "P2-T7",
     "title": "Build a final technical index candidate",
-    "status": "PARTIALLY_COMPLETED",
+    "status": "COMPLETED",
     "implementation": [
       "Verified recovered index independently. Comparison found no new chunks or source evidence requiring a replacement.",
-      "Built and integrated a separate deterministic projection of 133 verified chunks, retaining 486 as the denominator."
+      "Built and integrated a separate deterministic projection of 133 verified chunks, retaining 486 as the denominator.",
+      "Built the reproducible v2 active-project projection with 241 admitted out of 486; verified it at load against current source inputs."
     ],
     "files": [
       "src/knowledge/rg08_artifact_audit.py",
@@ -297,13 +300,12 @@
     ],
     "evidence": [
       "486 identical chunks in both versions",
-      "Built and integrated a separate deterministic projection of 133 verified chunks, retaining 486 as the denominator."
+      "Built and integrated a separate deterministic projection of 133 verified chunks, retaining 486 as the denominator.",
+      "Built the reproducible v2 active-project projection with 241 admitted out of 486; verified it at load against current source inputs."
     ],
-    "blockers": [
-      "Add new content only after verified source and identity corrections."
-    ],
-    "next_action": "Add new content only after verified source and identity corrections.",
-    "checkpoint": "e910f91"
+    "blockers": [],
+    "next_action": "Regenerate and revalidate if reviewed source records change.",
+    "checkpoint": "project-information-v2"
   },
   {
     "id": "P3-T1",
@@ -311,7 +313,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Private sweep exercised all 56 educational profiles in both languages.",
-      "Added separate project-authored general study context on 46 reviewed Catalog titles. Technical syllabus coverage stays 15/56 and display 1/61."
+      "Added separate project-authored general study context on 46 reviewed Catalog titles. Technical syllabus coverage stays 15/56 and display 1/61.",
+      "33 courses eligible for local project informational excerpts plus the existing pilot."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -323,13 +326,14 @@
     ],
     "evidence": [
       "15 with verified sections; 41 with no verified source for tested operations",
-      "Added separate project-authored general study context on 46 reviewed Catalog titles. Technical syllabus coverage stays 15/56 and display 1/61."
+      "Added separate project-authored general study context on 46 reviewed Catalog titles. Technical syllabus coverage stays 15/56 and display 1/61.",
+      "33 courses eligible for local project informational excerpts plus the existing pilot."
     ],
     "blockers": [
-      "Obtain the evidence and display decisions listed in the per-course source-owner handoff."
+      "Validate 22 held educational profiles with the source owners."
     ],
-    "next_action": "Obtain the evidence and display decisions listed in the per-course source-owner handoff.",
-    "checkpoint": "a178d8a",
+    "next_action": "Validate 22 held educational profiles with the source owners.",
+    "checkpoint": "project-information-v2",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Added separate project-authored general study context on 46 reviewed Catalog titles. Technical syllabus coverage stays 15/56 and display 1/61.",
@@ -369,7 +373,8 @@
       "Live Catalog returned 61 bilingual records. Browser acceptance covered representative Core and Advisor flows.",
       "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly.",
       "Retained the full 61-course browser matrix; marked new actual pilot operations separately from prior gated runs.",
-      "Retained the previous 61-course matrix and added a 61-row capabilities matrix. Ran 21 distinct integrated Edge scenarios."
+      "Retained the previous 61-course matrix and added a 61-row capabilities matrix. Ran 21 distinct integrated Edge scenarios.",
+      "Ran new live positive Data Structures, Algorithms, compound and career checks plus explicit held-source controls."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -385,13 +390,14 @@
       "61 HTTP catalog records and Edge smoke",
       "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly.",
       "Retained the full 61-course browser matrix; marked new actual pilot operations separately from prior gated runs.",
-      "Retained the previous 61-course matrix and added a 61-row capabilities matrix. Ran 21 distinct integrated Edge scenarios."
+      "Retained the previous 61-course matrix and added a 61-row capabilities matrix. Ran 21 distinct integrated Edge scenarios.",
+      "Ran new live positive Data Structures, Algorithms, compound and career checks plus explicit held-source controls."
     ],
     "blockers": [
-      "Run additional academic operations when scope is available. Do not treat title context as a course-content pass."
+      "Exercise more of the newly eligible profiles through the website."
     ],
-    "next_action": "Run additional academic operations when scope is available. Do not treat title context as a course-content pass.",
-    "checkpoint": "a178d8a",
+    "next_action": "Exercise more of the newly eligible profiles through the website.",
+    "checkpoint": "project-information-v2",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Retained the previous 61-course matrix and added a 61-row capabilities matrix. Ran 21 distinct integrated Edge scenarios.",
@@ -406,7 +412,8 @@
       "Verified topic and outcome operations and composed focused and negative probes.",
       "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls.",
       "Edge verified 12 untruncated outcomes, eight knowledge/skill rows and thirteen compound excerpts on 0114150.",
-      "The website answers mixed content, Catalog and plan clauses. Separately scoped unrelated courses in compound replies."
+      "The website answers mixed content, Catalog and plan clauses. Separately scoped unrelated courses in compound replies.",
+      "Arabic skill, project comparison and Core/Catalog compound paths returned cited active project excerpts."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -422,13 +429,14 @@
       "244 section probes and 39 composed probes",
       "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls.",
       "Edge verified 12 untruncated outcomes, eight knowledge/skill rows and thirteen compound excerpts on 0114150.",
-      "The website answers mixed content, Catalog and plan clauses. Separately scoped unrelated courses in compound replies."
+      "The website answers mixed content, Catalog and plan clauses. Separately scoped unrelated courses in compound replies.",
+      "Arabic skill, project comparison and Core/Catalog compound paths returned cited active project excerpts."
     ],
     "blockers": [
-      "Verify more distinct operations as local academic decisions expand."
+      "Verify longer supported answers and objectives across all eligible courses."
     ],
-    "next_action": "Verify more distinct operations as local academic decisions expand.",
-    "checkpoint": "a178d8a",
+    "next_action": "Verify longer supported answers and objectives across all eligible courses.",
+    "checkpoint": "project-information-v2",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "The website answers mixed content, Catalog and plan clauses. Separately scoped unrelated courses in compound replies.",
@@ -477,7 +485,8 @@
       "Measured Arabic acceptance gaps while retaining technically verified sources.",
       "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial.",
       "Actual Arabic request scope improved. Two native-source private probes were partial; frozen score unchanged.",
-      "Arabic study guidance and contextual Jordanian follow-ups passed in Edge. The pilot may render original-language source excerpts."
+      "Arabic study guidance and contextual Jordanian follow-ups passed in Edge. The pilot may render original-language source excerpts.",
+      "Arabic prompts now retrieve supported project excerpts; source text remains in its original language where necessary."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -493,13 +502,14 @@
       "Frozen Arabic: 0 full, 1 partial, 5 none",
       "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial.",
       "Actual Arabic request scope improved. Two native-source private probes were partial; frozen score unchanged.",
-      "Arabic study guidance and contextual Jordanian follow-ups passed in Edge. The pilot may render original-language source excerpts."
+      "Arabic study guidance and contextual Jordanian follow-ups passed in Edge. The pilot may render original-language source excerpts.",
+      "Arabic prompts now retrieve supported project excerpts; source text remains in its original language where necessary."
     ],
     "blockers": [
-      "Obtain reliable bilingual sources or reviewed translations for Arabic academic claims."
+      "Verify native content and faithful translations independently."
     ],
-    "next_action": "Obtain reliable bilingual sources or reviewed translations for Arabic academic claims.",
-    "checkpoint": "a178d8a",
+    "next_action": "Verify native content and faithful translations independently.",
+    "checkpoint": "project-information-v2",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Arabic study guidance and contextual Jordanian follow-ups passed in Edge. The pilot may render original-language source excerpts.",
@@ -610,7 +620,8 @@
       "Broad section paths skip unused embedding and ranking. Focused paths preserve course-scoped hybrid retrieval.",
       "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm.",
       "Verified hybrid ranking uses only the 133 eligible chunks in the recovered projection.",
-      "Broad source availability uses direct verified section checks while the encoder warms, with no model call or excerpt projection."
+      "Broad source availability uses direct verified section checks while the encoder warms, with no model call or excerpt projection.",
+      "Current project sources are a separate verified scope. Course-level allowlist and version check runs before display."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -626,13 +637,14 @@
       "244-case source sweep, measured warm hybrid calls",
       "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm.",
       "Verified hybrid ranking uses only the 133 eligible chunks in the recovered projection.",
-      "Broad source availability uses direct verified section checks while the encoder warms, with no model call or excerpt projection."
+      "Broad source availability uses direct verified section checks while the encoder warms, with no model call or excerpt projection.",
+      "Current project sources are a separate verified scope. Course-level allowlist and version check runs before display."
     ],
     "blockers": [
-      "Evaluate focused and multi-course grounding when verified sources and display decisions expand."
+      "Improve focused relevance and Arabic claim support without weakening source checks."
     ],
-    "next_action": "Evaluate focused and multi-course grounding when verified sources and display decisions expand.",
-    "checkpoint": "a178d8a",
+    "next_action": "Improve focused relevance and Arabic claim support without weakening source checks.",
+    "checkpoint": "project-information-v2",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Broad source availability uses direct verified section checks while the encoder warms, with no model call or excerpt projection.",
@@ -708,7 +720,8 @@
       "Ran combined regression and live representative workflows.",
       "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs.",
       "793 backend tests and 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies and both builds passed.",
-      "Final code passed 803 backend tests, 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies, both builds and Edge."
+      "Final code passed 803 backend tests, 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies, both builds and Edge.",
+      "808 backend tests and 354 subtests, compilation and focused scope/browser verification passed."
     ],
     "files": [
       "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
@@ -722,13 +735,14 @@
       "780 Python tests, 354 subtests, 97 frontend tests; lint, typecheck and both builds passed",
       "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs.",
       "793 backend tests and 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies and both builds passed.",
-      "Final code passed 803 backend tests, 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies, both builds and Edge."
+      "Final code passed 803 backend tests, 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies, both builds and Edge.",
+      "808 backend tests and 354 subtests, compilation and focused scope/browser verification passed."
     ],
     "blockers": [
-      "Broaden independent academic and production acceptance when available."
+      "Continue academic operation coverage and release acceptance."
     ],
-    "next_action": "Broaden independent academic and production acceptance when available.",
-    "checkpoint": "a178d8a",
+    "next_action": "Continue academic operation coverage and release acceptance.",
+    "checkpoint": "project-information-v2",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Final code passed 803 backend tests, 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies, both builds and Edge.",
