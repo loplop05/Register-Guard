@@ -92,8 +92,8 @@ def find_course_mentions(text: str, courses: dict) -> tuple[list[str], list[str]
         ))
         if re.match(r"[\u0621-\u064a]", form) and not form.startswith("ل"):
             # The attached Arabic preposition can precede a reviewed name.
-            matches.extend((m.start() + 1, m.end(), form, ids) for m in re.finditer(
-                rf"(?<!\w)ل{re.escape(form)}(?!\w)", normalized
+            matches.extend((m.end() - len(form), m.end(), form, ids) for m in re.finditer(
+                rf"(?<!\w)لل?{re.escape(form)}(?!\w)", normalized
             ))
     chosen = []
     for match in sorted(matches, key=lambda m: (m[0] - m[1], m[0])):

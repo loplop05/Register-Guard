@@ -26,6 +26,7 @@ from src.api.advisor_intents import classify_intent, contains_private_details
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge import rg08_retrieval_first_probe as rg08_pipeline
+from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query
 from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import INDEX_SHA256, PIPELINE_SHA256, KnowledgeAPI
@@ -35,6 +36,7 @@ MAX_SESSIONS = 100
 SESSION_SECONDS = 30 * 60
 MAX_TURNS = 20
 _knowledge_instance_lock = threading.Lock()
+_knowledge_warming = threading.Event()
 
 
 def runtime_readiness() -> dict[str, str]:
@@ -96,12 +98,15 @@ def _knowledge_api():
 
 def prewarm_knowledge() -> None:
     """Warm the shared encoder; the normal request path can recover from failure."""
+    _knowledge_warming.set()
     try:
         knowledge = _knowledge_api()
         if knowledge is not None:
             knowledge.prepare()
     except (OSError, ValueError, RuntimeError):
         return
+    finally:
+        _knowledge_warming.clear()
 
 
 @dataclass
@@ -304,10 +309,26 @@ def _content_reply(question, course_id, fields, courses, rules, arabic) -> Guida
             "اطرح سؤال محتوى المقرر بشكل منفصل حتى يمكن مطابقته مع مصادر المقرر.",
         )
         kind = "clarification"
+    elif _knowledge_warming.is_set():
+        kind, message = "review", say(
+            "The course-content service is starting. Please try again shortly.",
+            "جاري تشغيل خدمة محتوى المقررات. حاول مرة أخرى بعد قليل.",
+        )
     else:
-        action = query_course_content(
-            _knowledge_api(), course_id, query, "ar" if arabic else "en", distinguish_failure=True
-        )["action"]
+        language = "ar" if arabic else "en"
+        operation = academic_operation(query) or AcademicOperation.FOCUSED
+        has_focus = any(academic_operation(part) == AcademicOperation.FOCUSED for part in content_parts)
+        if len(content_parts) <= 1 and not has_focus:
+            query = syllabus_query(query, operation, language)
+        knowledge = _knowledge_api()
+        action = query_course_content(knowledge, course_id, query, language, distinguish_failure=True)["action"]
+        if action == "no_supported_evidence" and arabic and len(content_parts) <= 1:
+            # Keep this retry within the established course and topic. The
+            # public projection remains Arabic even for a bilingual search.
+            alternate = (focused_recovery_query(query) if operation == AcademicOperation.FOCUSED
+                         else syllabus_query(question, operation, "en"))
+            if alternate and alternate != query:
+                action = query_course_content(knowledge, course_id, alternate, language, distinguish_failure=True)["action"]
         kind, message = {
             "review_required": ("review", say(
                 "Course content is under review and cannot be shown yet.",

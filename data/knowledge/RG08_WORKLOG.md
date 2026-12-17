@@ -66,3 +66,39 @@ python -m src.knowledge.rg08_review_candidate --index $env:RG08_INDEX --cases da
 For an internal follow-up of the H4 experiment, use a local case manifest with `"sections":["03"]` in H4. The private output contains the verified excerpts, active project PDF locators, model decisions and rejected items. A `scope_claim` field optionally requires the model to verify a reviewer-specified proposition in addition to the excerpt. The command refuses output inside the checkout and existing files. Store the output in an access-controlled local folder.
 
 The source owners must reconcile the exact hashes for `0112220` and `0112120`, confirm identity and section binding for `0112212`, and verify or exclude the related-course mappings for `0142232` and `0142442`. Keep exclusions in effect. The academic reviewer must complete K2 and supply frozen independent K3 cases and judgments. Obtain version-bound display and redistribution permissions, then the release owner's scoped approval and Ammar's production security sign-off. Use the existing version-bound [release preparation workflow](RG08_API_HANDOFF.md) after approvals. No new public endpoint or release switch was added.
+
+## Advisor architecture remediation candidate
+
+The production Advisor triages academic questions by scope, resolves course IDs through the reviewed catalog and aliases, and sends a typed syllabus operation to the existing validated adapter. Overview queries use the evaluated selector's stable bilingual overview form. Outcomes and skills share an operation, while focused wording and topic qualifiers are preserved. The authenticated session keeps a resolved course across supported, gated, and unsupported evidence responses. Unknown and ambiguous references never set course context. The Planner and Core still own eligibility. PR #51 keeps its existing public response schema.
+
+The separate terminal reviewer uses the exact pinned index and selector, the real multilingual retriever and local Ollama. It validates a course's physical active PDF, identity, hash, section, and quotation. For broad questions it inspects the verified description or outcomes section and segments explicit outcome rows. Exact source-language passages are used directly where suitable. For cross-language or focused answering, the tool proposes concise claims and performs a separate local check against each claim's cited excerpts. It preserves supported partial results, labels related extracts as uncited, and stops short of a procedure when the source only names the concept. Each candidate remains restricted engineering evidence. The reviewer is not called by the student-facing API.
+
+### Usage
+
+From the project checkout in the existing Python 3.11 environment, set the configured index and launch the private terminal reviewer.
+
+```powershell
+python -m src.knowledge.rg08_academic_review --index $env:RG08_INDEX
+```
+
+Type a question in Arabic or English. Use /course Professional Ethics to set a reviewed course scope, /clear to clear it, and /quit to exit. The tool displays the course, operation, answer candidate, evidence, active project page, source section, coverage and timings. It can write a case batch to `--private-output` only outside the checkout. Use an access-controlled location. Exact quotations and model checks do not replace independent academic review.
+
+### Source reconciliation
+
+| Course | Current finding in the evaluated description and outcome sections | Required owner action |
+| --- | --- | --- |
+| 0142232 | Related-source adaptation. Identity unverified and the reviewed section scope disallows the educational spans. | Obtain the original course source or a version-specific mapping confirming identity and permitted sections. |
+| 0112220 | Active document bytes match the evaluated index. The active and root PDF hashes in metadata refer to another version. | Confirm the authorized version pair and its metadata provenance before rebinding. |
+| 0112212 | Active hash differs from the metadata. Recorded original course differs, identity is unresolved, and the section scope disallows the spans. | Confirm the original course association, exact source version, and permitted section bindings. |
+| 0142442 | Related-source adaptation with unverified original course identity. | Supply or approve the exact course-source mapping and independently review the educational sections. |
+| 0112120 | Active and root metadata hashes disagree with the evaluated version. | Confirm the authorized version pair and reconcile the recorded source versions. |
+
+All five remain excluded from the private answer candidate where these checks fail. The pins were not changed. Project-use rights do not authorize publication. Independent K2 and K3, course/source version bindings, display and redistribution permissions, release-owner approval, and adoption of any experimental component remain separate gates.
+
+### Resumed acceptance checkpoint
+
+The six exact Edge prompts all reached the intended course on the warm configured runtime and returned a gated Knowledge result in 6.25–9.71 seconds. Ten additional Chrome prompts exercised general planning, Catalog prerequisites and dependents, compound Catalog and syllabus requests, a negative control, and natural Arabic, English and mixed-language phrasing. The final focused replay corrected the attached-article match and recovered the pinned candidates for Information Retrieval outcomes and Numerical Analysis topics. A loosely phrased information-monitoring question continued to abstain. The 12-hour opt-in fixture with final semester No retained its verified Planner outcome.
+
+The final private scoring replay reused the original course-scoped E5 ranking observations, checked the exact authorized project PDFs, and composed the candidate separately. The frozen set moved from 12 PASS, 7 PARTIAL and 5 FAIL to **13 PASS, 7 PARTIAL and 4 FAIL**, with no additional source blocks. English had 12 PASS and 6 PARTIAL. Arabic had 1 PASS for an abstention control, 1 PARTIAL and 4 FAIL. Excluding the same four controls, the full-answer count moved from 8/20 to 9/20. The nine held-aside engineering questions yielded 4 PASS and 5 FAIL. These are engineering judgments. The 90% full-pass target for source-answerable cases was not met.
+
+The terminal reviewer was exercised through the real pinned Knowledge path. It returned a full English Professional Ethics outcomes candidate and a partial Arabic Information Retrieval topics candidate backed by a verified native editorial summary. Other Arabic translations remain separately labeled proposals because the local model accepted observed terminology distortions. Two exact reported prompts have full accepted private answers. The four Arabic prompts still lack complete accepted answers even though public routing passed. The answer workflow withholds procedural explanations from syllabus mentions, and all four frozen unsupported-topic or course-switch controls and the held-aside negative control abstained.

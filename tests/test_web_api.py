@@ -414,7 +414,8 @@ def test_am51_public_review_correlates_with_actual_knowledge_routing(monkeypatch
         assert response.json()["kind"] == ("unsupported" if "sourdough" in question else "review")
         assert "PRIVATE_RG08_SENTINEL" not in response.text
     assert knowledge.calls == [
-        ("0114150", question, language) for question, language, _ in questions
+        ("0114150", "شو مواضيع هالمادة؟" if language == "ar" else question, language)
+        for question, language, _ in questions
     ]
 
 
@@ -474,7 +475,7 @@ def test_am51_ambiguous_and_followup_conversations_keep_course_context_ephemeral
     assert [item[1] for item in knowledge.calls] == [
         english,
         "Does course 0114150 cover intellectual property and professional ethics?",
-        "What topics does course 0114150 cover?",
+        english,
         arabic,
     ]
 

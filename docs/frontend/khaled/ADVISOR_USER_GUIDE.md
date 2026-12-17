@@ -56,3 +56,9 @@ question sent before warm-up completes can still wait for initialization.
 | Ask for a syllabus comparison between OOP and Data Structures | The Advisor asks for separate content questions to keep source scopes separate. |
 | Ask whether Data Structures covers violin tuning | No supporting evidence. |
 | Ask an authorized reviewer to inspect the `0114150` candidate | Use the restricted [Knowledge review command](../../../data/knowledge/RG08_WORKLOG.md#restricted-review-and-release-handoff) to inspect the exact quotation, active page, and section. |
+
+## Advisor architecture acceptance
+
+In General mode, ask what Professional Ethics covers, then ask in Arabic about intellectual property. The two requests should resolve to 0114150. Ask for Linear Algebra topics in English and Arabic. Both should resolve to 0101221 and use the same overview operation. Ask what skills you develop in the course to test outcomes routing. Use the private reviewer for the actual content and source pages.
+
+For a compound request, ask “How many credits is Linear Algebra, and what does the syllabus cover?” Expect the recorded Catalog credits and a separate academic content status. Ask whether Information Retrieval teaches violin tuning and expect abstention. Two-course comparisons require separate course questions. Share the synthetic plan with 12 passed hours and final semester No to check the plan boundary, then turn sharing off and clear the conversation.

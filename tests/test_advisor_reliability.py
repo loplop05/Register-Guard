@@ -1,6 +1,7 @@
 """Routing regressions against the reviewed catalog with a private Knowledge double."""
 
 import re
+import threading
 
 import pytest
 
@@ -184,3 +185,41 @@ def test_content_followup_uses_explicit_topic_and_keeps_courses_separate(probe):
     count = len(probe.calls)
     _, kind, _ = ask("Explain the concept mentioned in the previous answer.", turn)
     assert kind == "clarification" and len(probe.calls) == count
+
+
+def test_scope_normalization_applies_to_equivalent_languages_and_keeps_explicit_topic(probe):
+    turn, kind, _ = ask("شو أهم المواضيع اللي بتغطيها مادة مهارات الاتصال وأخلاقيات المهنة؟")
+    assert kind == "review" and probe.calls[-1] == ("0114150", "شو مواضيع هالمادة؟", "ar")
+    probe.status = "no_supported_evidence"
+    _, kind, _ = ask("What are the learning outcomes of Professional Ethics?", turn)
+    assert kind == "unsupported"
+    assert probe.calls[-1] == ("0114150", "What learning outcomes are stated in the course syllabus?", "en")
+    _, kind, _ = ask("شو بتغطي المادة بخصوص حقوق الملكية الفكرية؟", turn)
+    assert kind == "unsupported"
+    assert probe.calls[-2:] == [
+        ("0114150", "شو بتغطي المادة بخصوص حقوق الملكية الفكرية؟", "ar"),
+        ("0114150", "هل يتناول وصف المقرر موضوع حقوق الملكية الفكرية؟", "ar"),
+    ]
+    _, kind, _ = ask("What mathematical concepts are covered in the Linear Algebra syllabus?", turn)
+    assert kind == "unsupported" and probe.calls[-1] == ("0101221", "What topics does this course cover?", "en")
+    _, kind, _ = ask("شو المهارات اللي المفروض أكتسبها بعد دراسة الجبر الخطي؟", turn)
+    assert kind == "unsupported" and probe.calls[-2:] == [
+        ("0101221", "ما مخرجات التعلم المذكورة في وصف المقرر؟", "ar"),
+        ("0101221", "What learning outcomes are stated in the course syllabus?", "ar"),
+    ]
+
+
+def test_cold_prewarm_returns_a_retryable_notice_without_waiting_on_retrieval(probe, monkeypatch):
+    monkeypatch.setattr(advisor_runtime, "_knowledge_warming", threading.Event())
+    advisor_runtime._knowledge_warming.set()
+    turn, kind, text = ask("What topics does Professional Ethics cover?")
+    assert kind == "review" and "starting" in text and not probe.calls
+    advisor_runtime._knowledge_warming.clear()
+    _, kind, _ = ask("What topics does it cover?", turn)
+    assert kind == "review" and probe.calls[-1][0] == "0114150"
+
+
+def test_arabic_attached_article_resolves_reviewed_course_in_catalog(probe):
+    _, kind, text = ask("شو المتطلبات السابقة للجبر الخطي؟")
+    assert kind == "answer" and "0101221" in text
+    assert not probe.calls

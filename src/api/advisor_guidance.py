@@ -2,12 +2,12 @@
 
 from dataclasses import dataclass
 import re
-import unicodedata
 
 from src.core.academic_rules import load_academic_rules
 from src.core.alternatives import find_alternatives
 from src.core.catalog import load_catalog
 from src.core.checker import check_eligibility
+from src.knowledge.academic_request import academic_operation, academic_text
 from src.knowledge.course_matcher import find_course_mentions
 
 _PREREQUISITES = (
@@ -45,22 +45,13 @@ _FACT_ASSERTION = (
     r"\bi (?:am|have)\b.{0,35}(?:semester|credits)|انا.{0,35}(?:نجحت|خلصت|ساعات|فصل)|"
     r"(?:ما|مش) (?:خلصت|نجحت|اكملت)"
 )
-_CONTENT = (
-    r"(?<![a-z])(?:syllab(?:us|i)|topics?|learning (?:outcomes?|objectives?)|"
-    r"course (?:content|outline)|excerpts?|citations?)(?![a-z])|"
-    r"\bwhat\b.{0,50}\b(?:cover(?:s|ed)?|teach(?:es)?|learn|study)\b|"
-    r"\b(?:does|do|is|are)\b.{0,70}\bcover(?:s|ed)?\b|"
-    r"\b(?:skills|competenc(?:y|ies)) (?:will|does|are|in|from)\b|"
-    r"(?:بتغطي|بغطي|يتناول|بتناول|تتناول) (?:هذا|هالمادة|هاي|مادة|مقرر)|"
-    r"مواضيع|موضوعات|محتو(?:ى|يات)|استشهاد|(?:مخرجات|نواتج|اهداف) (?:التعلم|المقرر|المادة|مقرر|مادة|هالمادة)|"
-    r"(?:شو|هل).{0,30}(?:بغطي|بتغطي|يتناول|تشمل|ادرس|بندرس|بنتعلم)"
-)
 _LOGISTICS = r"\b(?:available seats?|seat availability|room number|class schedule|timetable|instructor|teachers?|who teaches|tuition)\b|مقاعد|مدرس|جدول الدوام|رسوم"
 _SELECTED_REFERENCE = r"\b(?:this|selected) (?:course|module)\b|(?:هذا المقرر|هذه المادة|هاي المادة|هالمادة|هالمقرر)"
 _FOLLOWUP = (
     rf"{_SELECTED_REFERENCE}|\b(?:its|that course|it|those)\b|"
+    r"(?:بتغطي|تغطي|بتشرح) (?:المادة|المقرر|المساق)(?![\w])|"
     r"^(?:شو|ايش) (?:بتغطي|بتدر.س)[؟?]?\s*$|"
-    r"(?:متطلباتها|ساعاتها|رمزها|رقمها|فيها|عنها|منها|اياها|بتفتحلي|بتفتحها|بتغطيها|عليها|عليه|تبعونها|تبعها|ساعة هي)"
+    r"(?:متطلباتها|ساعاتها|رمزها|رقمها|فيها|عنها|منها|اياها|بتفتحلي|بتفتحها|بتغطيها|مهاراتها|كفاءاتها|عليها|عليه|تبعونها|تبعها|ساعة هي)"
 )
 _NEXT_PART = re.compile(
     r"[;؛\n]+|[?؟]\s+(?=(?:what |which |how |can i |does |شو |ما |كم |هل |كيف ))"
@@ -74,9 +65,7 @@ def _has(pattern: str, text: str) -> bool:
 
 
 def normalize_question(question: str) -> str:
-    text = unicodedata.normalize("NFKC", question).casefold()
-    text = re.sub(r"[\u064b-\u065f\u0670\u06d6-\u06edـ]", "", text)
-    return re.sub(r"[أإآٱ]", "ا", text)
+    return academic_text(question)
 
 
 def refers_to_previous_course(question: str) -> bool:
@@ -90,7 +79,7 @@ def course_context(question: str, selected: str | None, previous: str | None) ->
 
 
 def asks_for_content(question: str) -> bool:
-    return _has(_CONTENT, normalize_question(question))
+    return academic_operation(question) is not None
 
 
 def asks_for_logistics(question: str) -> bool:
@@ -437,7 +426,7 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
                     lines.append(_say(arabic, "Select a desired course in the planner or name one here.", "حدد مقرراً مرغوباً في المخطط أو اذكره هنا."))
     if (catalog_question or eligibility) and not targets and not (plan and (eligibility or missing_plan)) and not (unknown or ambiguous):
         lines.append(_say(arabic, "Which course do you mean? A name or seven-digit ID works.", "أي مقرر تقصد؟ يمكنك ذكر اسمه أو رمزه المكوّن من سبعة أرقام."))
-    if _has(_CONTENT, text) and lines:
+    if asks_for_content(text) and lines:
         lines.append(_say(arabic, "Syllabus content and citations remain under academic review.", "محتوى المقرر والاستشهادات قيد المراجعة الأكاديمية."))
     if _has(_LOGISTICS, text) and lines:
         lines.append(_say(arabic, "Live registration, schedules, and seats are outside this tool.", "التسجيل الفعلي والجداول والمقاعد خارج نطاق الأداة."))
