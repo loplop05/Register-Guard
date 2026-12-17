@@ -324,5 +324,349 @@
     "goal_suggestions_screened": true,
     "compound_academic_catalog_core": true,
     "opt_out_omitted_plan": true
+  },
+  "comprehensive_checkpoint": {
+    "origin": "http://127.0.0.1:4189",
+    "runtime_commit": "90231f9362a4a4bca64f5bf7a023420a572734cd",
+    "content_release": "review_pending",
+    "priority_first_attempt": [
+      {
+        "id": "robotics-topics",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 6.209,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "data-structures-ar-jordan",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.686,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "data-structures-practice",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.348,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "comparison",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.373,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "relationship",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.527,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "data-structures-compound",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.567,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-overview-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.536,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-skills-follow-up-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_0",
+        "seconds": 0.581,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-credit-follow-up-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_0",
+        "seconds": 0.356,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-dl-follow-up-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.566,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-fit-unshared-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_0",
+        "seconds": 0.328,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-compound-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.436,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-ip-relationship-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.375,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "programming-principles-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.362,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "oop-overview-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.368,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "career-ai-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.771,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "career-data-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.826,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "career-programming-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.79,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "career-vision-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.863,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "career-nlp-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_0",
+        "seconds": 2.26,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ethics-pilot",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.332,
+        "academic": true,
+        "items": 12,
+        "references": 1,
+        "released": false
+      },
+      {
+        "id": "unsupported",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.257,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      }
+    ],
+    "priority_retry_after_fixes": [
+      {
+        "id": "ml-overview-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 3.736,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-skills-follow-up-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.868,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-credit-follow-up-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.474,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-dl-follow-up-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.365,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-fit-unshared-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.243,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "career-nlp-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.795,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      }
+    ],
+    "final_status_by_case": {
+      "robotics-topics": "PASS",
+      "data-structures-ar-jordan": "PASS",
+      "data-structures-practice": "PASS",
+      "comparison": "PASS",
+      "relationship": "PASS",
+      "data-structures-compound": "PASS",
+      "ml-overview-ar": "PASS",
+      "ml-skills-follow-up-ar": "PASS",
+      "ml-credit-follow-up-ar": "PASS",
+      "ml-dl-follow-up-ar": "PASS",
+      "ml-fit-unshared-ar": "PASS",
+      "ml-compound-ar": "PASS",
+      "cv-ip-relationship-ar": "PASS",
+      "programming-principles-ar": "PASS",
+      "oop-overview-ar": "PASS",
+      "career-ai-ar": "PASS",
+      "career-data-en": "PASS",
+      "career-programming-ar": "PASS",
+      "career-vision-ar": "PASS",
+      "career-nlp-ar": "PASS",
+      "ethics-pilot": "PASS",
+      "unsupported": "PASS"
+    },
+    "timings": {
+      "cold_projection_verify_seconds": 2.5452,
+      "warm_retrieval_median_seconds": 0.0046,
+      "warm_retrieval_p95_seconds": 0.0057,
+      "courses": 33,
+      "deduplicated_course_texts": 241,
+      "comparison_e2e_seconds": 0.373,
+      "jordanian_skills_e2e_seconds": 0.686,
+      "compound_e2e_seconds": 0.567
+    },
+    "release_security": {
+      "same_origin_session_available": true,
+      "cross_origin_status": 403,
+      "without_cookie_status": 403,
+      "backend_wrong_host_status": 403,
+      "rollback_no_project_excerpts": true,
+      "rollback_pilot_ready": true
+    },
+    "plan_journey": {
+      "status": "PASS",
+      "first_attempt": "Obsolete generic syllabus-message assertion failed on the more specific source hold.",
+      "verified": [
+        "five exact Core eligibility statuses",
+        "two prerequisite gaps",
+        "recommendations",
+        "hypothetical OOP completion",
+        "screened career suggestions using shared plan",
+        "compound academic, Catalog and Core reply",
+        "opt-out request omitted plan snapshot"
+      ]
+    }
   }
 }

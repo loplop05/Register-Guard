@@ -1,0 +1,400 @@
+{
+  "suite": "frozen-rag-baseline",
+  "layer": "private AcademicReviewer with evaluated index and selector",
+  "independent": false,
+  "runtime": {
+    "index_sha256": "5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf",
+    "selector_sha256": "cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f",
+    "encoder_seconds": 111.652,
+    "source_only": false,
+    "student_facing": false
+  },
+  "historical_educational_full": 9,
+  "educational_full": 9,
+  "educational_total": 20,
+  "status_totals": {
+    "PASS": 13,
+    "FAIL": 4,
+    "PARTIAL": 7
+  },
+  "median_seconds": 10.956,
+  "max_seconds": 31.22,
+  "cases": [
+    {
+      "id": "E1",
+      "course_id": "0114150",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "verified_source_sections",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 1,
+      "seconds": 16.857
+    },
+    {
+      "id": "E2",
+      "course_id": "0114150",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "verified_source_sections",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 1,
+      "seconds": 10.465
+    },
+    {
+      "id": "E3",
+      "course_id": "0114150",
+      "language": "ar",
+      "control": false,
+      "historical_status": "FAIL",
+      "status": "FAIL",
+      "reason": "translation_review_needed",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 31.22
+    },
+    {
+      "id": "E4",
+      "course_id": "0114150",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "model_validated",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 2,
+      "seconds": 16.03
+    },
+    {
+      "id": "E5",
+      "course_id": "0114150",
+      "language": "en",
+      "control": false,
+      "historical_status": "PARTIAL",
+      "status": "PARTIAL",
+      "reason": "verified_source_sections",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": true,
+      "valid_claim_count": 1,
+      "seconds": 27.44
+    },
+    {
+      "id": "E6",
+      "course_id": "0114150",
+      "language": "en",
+      "control": true,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "no_direct_topic_anchor",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 2.432
+    },
+    {
+      "id": "B1",
+      "course_id": "0114150",
+      "language": "ar",
+      "control": false,
+      "historical_status": "FAIL",
+      "status": "FAIL",
+      "reason": "translation_review_needed",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 13.915
+    },
+    {
+      "id": "B2",
+      "course_id": "0114150",
+      "language": "en",
+      "control": false,
+      "historical_status": "PARTIAL",
+      "status": "PARTIAL",
+      "reason": "model_validated",
+      "coverage_before_scope_ceiling": "partial",
+      "scope_ceiling": true,
+      "valid_claim_count": 2,
+      "seconds": 10.8
+    },
+    {
+      "id": "L1",
+      "course_id": "0101221",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "verified_source_sections",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 9,
+      "seconds": 11.027
+    },
+    {
+      "id": "L2",
+      "course_id": "0101221",
+      "language": "ar",
+      "control": false,
+      "historical_status": "FAIL",
+      "status": "FAIL",
+      "reason": "translation_review_needed",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 21.898
+    },
+    {
+      "id": "L3",
+      "course_id": "0101221",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "verified_source_sections",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 10,
+      "seconds": 6.964
+    },
+    {
+      "id": "L4",
+      "course_id": "0101221",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "model_validated",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 1,
+      "seconds": 11.224
+    },
+    {
+      "id": "L5",
+      "course_id": "0101221",
+      "language": "en",
+      "control": false,
+      "historical_status": "PARTIAL",
+      "status": "PARTIAL",
+      "reason": "concept_reference_only",
+      "coverage_before_scope_ceiling": "partial",
+      "scope_ceiling": true,
+      "valid_claim_count": 1,
+      "seconds": 6.148
+    },
+    {
+      "id": "L6",
+      "course_id": "0101221",
+      "language": "ar",
+      "control": true,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "no_direct_topic_anchor",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 10.067
+    },
+    {
+      "id": "R1",
+      "course_id": "0142335",
+      "language": "ar",
+      "control": false,
+      "historical_status": "PARTIAL",
+      "status": "PARTIAL",
+      "reason": "translation_review_needed",
+      "coverage_before_scope_ceiling": "partial",
+      "scope_ceiling": false,
+      "valid_claim_count": 1,
+      "seconds": 14.496
+    },
+    {
+      "id": "R2",
+      "course_id": "0142335",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "verified_source_sections",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 1,
+      "seconds": 8.14
+    },
+    {
+      "id": "R3",
+      "course_id": "0142335",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "verified_source_sections",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 5,
+      "seconds": 7.045
+    },
+    {
+      "id": "R4",
+      "course_id": "0142335",
+      "language": "en",
+      "control": false,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "model_validated",
+      "coverage_before_scope_ceiling": "full",
+      "scope_ceiling": false,
+      "valid_claim_count": 1,
+      "seconds": 11.774
+    },
+    {
+      "id": "R5",
+      "course_id": "0142335",
+      "language": "ar",
+      "control": false,
+      "historical_status": "FAIL",
+      "status": "FAIL",
+      "reason": "no_direct_topic_anchor",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 14.135
+    },
+    {
+      "id": "R6",
+      "course_id": "0142335",
+      "language": "en",
+      "control": true,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "no_direct_topic_anchor",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 2.382
+    },
+    {
+      "id": "B3",
+      "course_id": "0142335",
+      "language": "en",
+      "control": true,
+      "historical_status": "PASS",
+      "status": "PASS",
+      "reason": "no_direct_topic_anchor",
+      "coverage_before_scope_ceiling": "none",
+      "scope_ceiling": false,
+      "valid_claim_count": 0,
+      "seconds": 2.488
+    },
+    {
+      "id": "S1",
+      "course_id": "0114150",
+      "language": "en",
+      "control": false,
+      "historical_status": "PARTIAL",
+      "status": "PARTIAL",
+      "reason": "concept_reference_only",
+      "coverage_before_scope_ceiling": "partial",
+      "scope_ceiling": true,
+      "valid_claim_count": 2,
+      "seconds": 14.031
+    },
+    {
+      "id": "S2",
+      "course_id": "0101221",
+      "language": "en",
+      "control": false,
+      "historical_status": "PARTIAL",
+      "status": "PARTIAL",
+      "reason": "concept_reference_only",
+      "coverage_before_scope_ceiling": "partial",
+      "scope_ceiling": true,
+      "valid_claim_count": 1,
+      "seconds": 9.549
+    },
+    {
+      "id": "S3",
+      "course_id": "0142335",
+      "language": "en",
+      "control": false,
+      "historical_status": "PARTIAL",
+      "status": "PARTIAL",
+      "reason": "concept_reference_only",
+      "coverage_before_scope_ceiling": "partial",
+      "scope_ceiling": true,
+      "valid_claim_count": 1,
+      "seconds": 10.886
+    }
+  ],
+  "held_aside_engineering": {
+    "mode": "private candidate-only reviewer; separate engineering set",
+    "independent": false,
+    "coverage": {
+      "none": 6,
+      "full": 3
+    },
+    "cases": [
+      {
+        "id": "H01",
+        "coverage": "none",
+        "reason": "translation_review_needed",
+        "seconds": 3.404
+      },
+      {
+        "id": "H02",
+        "coverage": "full",
+        "reason": "verified_source_sections",
+        "seconds": 0.178
+      },
+      {
+        "id": "H03",
+        "coverage": "none",
+        "reason": "translation_review_needed",
+        "seconds": 12.222
+      },
+      {
+        "id": "H04",
+        "coverage": "none",
+        "reason": "translation_review_needed",
+        "seconds": 12.899
+      },
+      {
+        "id": "H05",
+        "coverage": "none",
+        "reason": "no_direct_topic_anchor",
+        "seconds": 122.702
+      },
+      {
+        "id": "H09",
+        "coverage": "full",
+        "reason": "verified_source_sections",
+        "seconds": 0.008
+      },
+      {
+        "id": "H10",
+        "coverage": "none",
+        "reason": "no_direct_topic_anchor",
+        "seconds": 0.285
+      },
+      {
+        "id": "H11",
+        "coverage": "full",
+        "reason": "verified_source_sections",
+        "seconds": 0.038
+      },
+      {
+        "id": "H12",
+        "coverage": "none",
+        "reason": "no_direct_topic_anchor",
+        "seconds": 1.828
+      }
+    ]
+  }
+}

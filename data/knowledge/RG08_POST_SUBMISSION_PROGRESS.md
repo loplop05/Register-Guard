@@ -244,3 +244,54 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 4187 --strictPort --con
 ```
 
 To roll back local project display, stop that backend and remove `RG08_PROJECT_INFORMATION_INDEX` from its environment before restarting. The evaluated index, selector, previously recovered artifacts and 0114150 pilot configuration are independent of this setting.
+
+## Comprehensive local verification
+
+The project route now uses weekly-topic and practical-activity sections directly, keeps requested outcomes alongside topics, and uses exact excerpt phrases for focused questions. A small bilingual query vocabulary matches technical terms across languages. Responses quote the bound source language. Career recommendations rank courses using relevant, citable extracts and use Core separately when a student shares a plan. Comparisons identify common documented study areas and disclose one-sided content. Short Jordanian Arabic skills and credit follow-ups retain the established course.
+
+The [source reconciliation inventory](evaluation/rg08_project_source_reconciliation.csv) records the current source SHA-256, historical identity, exact review record, and required action for all 61 courses. Eight profiles have unresolved source identity or provenance. Fourteen have a recorded review or use condition, including the two documented leading-zero cases. Both categories require a genuine disposition or an independently valid replacement. No new decision or replacement was found for the 22 holds. The projection remains at 241 chunks across 33 courses and the original-bound Professional Ethics pilot stays separate.
+
+### Reproduce the local runtime
+
+Run these commands from the PostSubmission worktree in separate terminals. The launcher resolves the existing protected sibling runtime and files. Other authorized devices can supply `-PythonPath`, `-BackendEnvironment`, `-EvaluatedIndex`, `-ProjectIndex` and `-DisplayManifest`.
+
+```powershell
+.\scripts\start-registerguard-local.ps1 backend -BackendPort 8019 -FrontendPort 4189
+.\scripts\start-registerguard-local.ps1 frontend -BackendPort 8019 -FrontendPort 4189
+.\scripts\start-registerguard-local.ps1 verify -BackendPort 8019 -FrontendPort 4189
+```
+
+Open `http://127.0.0.1:4189/workspace/advisor`. For rollback, stop this backend in its terminal and start it again with `-WithoutProjectInformation`. The original-bound pilot remains available when the display decision and its source validate.
+
+From the same worktree, use the existing Python environment to audit sources, preflight a supplied replacement, or build a separate protected projection. The supplied anchors JSON contains one course entry from the section manifest structure. Preflight records integrity and admission findings for review. An authorized reviewer still has to resolve identity and usage scope before changes to an active source or its pins.
+
+```powershell
+$python = '..\RegisterGuard-Runtime\Scripts\python.exe'
+& $python -m scripts.audit_rg08_project_sources
+& $python -m scripts.audit_rg08_project_sources --operations
+& $python -m scripts.audit_rg08_project_sources --course $courseId --pdf $candidatePdf --metadata $candidateMetadata --anchors $candidateAnchors
+& $python -m src.knowledge.rg08_project_information --out $newPrivateProjection
+Get-FileHash -Algorithm SHA256 -LiteralPath $newPrivateProjection
+```
+
+For the frozen engineering replay, filter the committed fixture to `frozen-rag-baseline` and keep the generated material in protected storage.
+
+```powershell
+$cases = (Get-Content data/knowledge/evaluation/advisor_remediation_cases.json -Raw -Encoding utf8 | ConvertFrom-Json) |
+    Where-Object set -eq 'frozen-rag-baseline'
+$cases | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $privateCaseFile -Encoding utf8
+& $python -m src.knowledge.rg08_academic_review --index $evaluatedIndex --cases $privateCaseFile --private-output $newPrivateResult
+```
+
+The [frozen comparison](evaluation/rg08_frozen_engineering_results.json) reports 13 PASS, 7 PARTIAL and 4 FAIL, including 9/20 full educational passes and four negative-control passes. It uses the evaluated index and selector, original questions, and the previous scoring ceilings. The target remains 18/20. The private replay still encounters three translation-dependent failures and one focused Arabic explanation without a sufficient anchor. K2 judgments and K3 questions, keys and judgments still require independent reviewers. Academic release remains `review_pending`.
+
+### Acceptance results
+
+- [All-course Edge sweep](evaluation/rg08_project_information_browser_results.json) covered 61/61 courses at 1440 × 900. It verified 33 grounded project replies, the original-bound Ethics reply, five limited profiles and 22 expected holds. The baseline sweep had one failed ground-answer check, Robotics, which passed with its weekly topics and project-page references after the section-selection fix.
+- [Priority and Planner results](evaluation/rg08_unified_advisor_results.json) record final passes for 22 distinct Edge checks. The Planner journey passed five exact Core results, two prerequisite gaps, recommendations, hypothetical OOP completion, individually screened career suggestions, compound replies and plan opt-out. The browser captured a post-opt-out request without a plan snapshot.
+- The [website matrix](evaluation/rg08_website_acceptance.csv) records the one completed English probe per course. The [operation inventory](evaluation/rg08_project_information_coverage.csv) measures direct verified extracts for six broad operations across English, Arabic and Jordanian Arabic prompts. Extract counts can include original-language text. They are distinct from browser operation results and translation assessments.
+- The separate nine-case engineering run returned three full and six with no accepted answer. Its longest case took 122.702 seconds. The 24-case reference replay had a 10.956-second median and a 31.220-second maximum. Cold evaluated encoder preparation took 111.652 seconds during concurrent local checks. The current project projection verified in 2.545 seconds in a fresh process. Warm source lookup had a 4.6 ms median and 5.7 ms p95. The 60 warm browser replies had a 0.410-second median and 0.956-second p95. Sample comparison, Jordanian skills and compound replies took 0.373, 0.686 and 0.567 seconds respectively.
+- Final regression passed 813 backend tests and 354 subtests, Python compilation and dependency checks. The bounded-worker frontend rerun passed all 97 tests in 15 files. Four frontend tests hit the 5-second timeout during the first concurrent run. Lint, typecheck, production and Pages builds passed. Vite reported a bundle over 500 kB. Pages uses exported Catalog/Core demo data, with live messaging gated.
+- Real same-origin local messaging and the pilot remained available with `review_pending`. Cross-origin, missing-session and wrong-host message requests returned 403. The rollback instance served the same-origin Advisor without project excerpts and retained pilot readiness. The evaluated, recovered, selector, verified-projection and current project-projection fingerprints matched their earlier pins.
+
+The [30-task tracker](evaluation/rg08_post_submission_progress.json) is now at eight complete, 20 partial and two blocked. The local Advisor is ready for hands-on acceptance within its verified content scope. Full language and operation coverage, independent review, testing on a second authorized device, and public production approval remain open.
