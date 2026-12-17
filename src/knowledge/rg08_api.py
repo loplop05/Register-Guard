@@ -50,6 +50,25 @@ class KnowledgeAPI:
         with self._lock:
             self._prepare_retriever(self._load())
 
+    def inspect_sections(self, question):
+        """Report availability for broad requests without model calls or excerpts."""
+        from .rg08_academic_answer import AcademicReviewer
+        from .academic_request import AcademicOperation
+
+        if question.operation == AcademicOperation.FOCUSED:
+            raise ValueError("Section inspection requires a broad question")
+        try:
+            result = AcademicReviewer.from_api(self, _ROOT).review(
+                question, include_pinned=False, source_only=True,
+            )
+        except (OSError, ValueError, RuntimeError):
+            return "retrieval_error"
+        if result["reason"] == "limited_profile":
+            return "limited_profile"
+        if result["coverage"] in {"full", "partial"}:
+            return "review_required"
+        return "no_verified_sections"
+
     def query(self, course_id, question, language='ar'):
         result = dict(api_version='rg08_internal_v1', course_id=course_id if isinstance(course_id,str) else '', language=language if isinstance(language,str) else '', status='unavailable', answer='', evidence=[], source_versions=[], method='hybrid', reason='', student_facing=False, semantic_entailment_verified=False, review_required=False, profile_context=[])
         def finish(status, reason='', **kwargs):

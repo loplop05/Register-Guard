@@ -22,6 +22,10 @@ from src.api.advisor_guidance import (
     normalize_question, refers_to_previous_course, render_catalog_request, split_question,
 )
 from src.api.advisor_intents import classify_intent, contains_private_details
+from src.api.advisor_unified import (
+    academic_relation_request, career_guidance, compare_courses, comparison_courses, comparison_request,
+    course_orientation, fit_compared_courses, pair_fit_request, relationship_background,
+)
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query
@@ -29,7 +33,7 @@ from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import KnowledgeAPI, RecoveredCandidateAPI, matches_runtime_artifacts
 from src.knowledge.rg08_academic_answer import Question
-from src.knowledge.rg08_web_release import has_approved_release, prepare_pilot_answer, prepare_released_answer
+from src.knowledge.rg08_web_release import has_approved_release, local_pilot_scopes, prepare_pilot_answer, prepare_released_answer
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_SESSIONS = 100
@@ -124,6 +128,7 @@ class Conversation:
     pending_content: str | None = None
     turns: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
+    compared_courses: tuple[str, ...] = ()
 
 
 class ConversationStore:
@@ -344,9 +349,13 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                 "جاري تشغيل خدمة محتوى المقررات. حاول مرة أخرى بعد قليل.",
             )
         else:
-            if len(content_parts) <= 1 and not has_focus:
-                query = syllabus_query(query, operation, language)
-            action = query_course_content(knowledge, course_id, query, language, distinguish_failure=True)["action"]
+            inspect_sections = getattr(knowledge, "inspect_sections", None)
+            if inspect_sections is not None and operation != AcademicOperation.FOCUSED and not has_focus:
+                action = inspect_sections(Question(course_id, query, language, operation))
+            else:
+                if len(content_parts) <= 1 and not has_focus:
+                    query = syllabus_query(query, operation, language)
+                action = query_course_content(knowledge, course_id, query, language, distinguish_failure=True)["action"]
             if action == "no_supported_evidence" and arabic and len(content_parts) <= 1:
                 # Keep this retry within the established course and topic. The
                 # public projection remains Arabic even for a bilingual search.
@@ -371,6 +380,10 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                     "The syllabus evidence could not be validated. Try again later.",
                     "تعذّر التحقق من أدلة المقرر. حاول مرة أخرى لاحقاً.",
                 )),
+                "no_verified_sections": ("review", say(
+                    "There is no verified syllabus section available for this request.",
+                    "لا يتوفر قسم موثق من المنهج لهذا الطلب.",
+                )),
                 "generation_unavailable": ("review", say(
                     "The service could not evaluate the syllabus evidence right now. Try again later.",
                     "تعذر تقييم أدلة المقرر حالياً. حاول مرة أخرى لاحقاً.",
@@ -382,10 +395,72 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
             if action == "limited_profile" and not fields:
                 catalog = render_catalog_request(course_id, courses, rules, frozenset({"credits"}), arabic)
                 message = f"{catalog}\n\n{message}"
+    if operation in {AcademicOperation.OVERVIEW, AcademicOperation.TOPICS} and kind == "review":
+        orientation = course_orientation(courses[course_id], arabic)
+        if orientation:
+            message = f"{message}\n\n{orientation}"
     if fields:
         catalog = render_catalog_request(course_id, courses, rules, fields, arabic)
         return Guidance("answer", f"{catalog}\n\n{message}", course_id)
     return Guidance(kind, message, course_id)
+
+
+def _local_comparison_content(course_id, courses, arabic, presentation_mode):
+    if presentation_mode != "local_pilot" or not academic_display_enabled():
+        return None
+    if course_id not in local_pilot_scopes(ROOT, course_id):
+        return None
+    api = _knowledge_api()
+    if api is None:
+        return None
+    course = courses[course_id]
+    title = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
+    question = Question(course_id, "Course overview", "ar" if arabic else "en", AcademicOperation.OVERVIEW)
+    try:
+        return prepare_pilot_answer(ROOT, api, question, title)
+    except (OSError, ValueError, RuntimeError):
+        # A source that becomes unavailable must not discard other course facts.
+        return None
+
+
+def _mixed_content_reply(question, selected, previous, student_plan, courses, rules, arabic, presentation_mode):
+    parts = split_question(question)
+    academic = [part for part in parts if asks_for_content(part)]
+    if not 2 <= len(parts) <= 4 or len(academic) != 1:
+        return None
+    known, unknown, ambiguous = find_course_mentions(question, courses)
+    if unknown or ambiguous:
+        return None
+    current = known[0] if len(known) == 1 else course_context(question, selected, previous)
+    targets = []
+    explicit_course = None
+    for part in parts:
+        ids, unknown, ambiguous = find_course_mentions(part, courses)
+        if len(ids) > 1 or unknown or ambiguous:
+            return None
+        if ids:
+            current = explicit_course = ids[0]
+        elif (part == academic[0] and _NAMED_CONTENT_SCOPE.search(normalize_question(part))
+              and not refers_to_previous_course(part)):
+            return None
+        if current not in courses:
+            return None
+        targets.append(current)
+
+    rows = [guidance(part, cid, cid, student_plan) if part != academic[0] else None
+            for part, cid in zip(parts, targets)]
+    if not any(rows):
+        return None
+    academic_index = parts.index(academic[0])
+    content = _content_reply(
+        academic[0], targets[academic_index], frozenset(), courses, rules, arabic, presentation_mode,
+    )
+    rows[academic_index] = content
+    missing = ("?? ?????? ??????? ?? ??? ???????. ??? ?????? ????? ??????."
+               if arabic else "One part needs a separate, more specific question.")
+    text = "\n\n".join(dict.fromkeys(row.text if row else missing for row in rows))
+    clear_topic = bool(not explicit_course and selected and selected != previous and selected in targets)
+    return Guidance("answer", text, explicit_course, clear_topic=clear_topic, presentation=content.presentation)
 
 
 def _public_turn(question, selected, session, student_plan, courses, rules, mentions, presentation_mode=None):
@@ -395,12 +470,54 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
     single = explicit[0] if len(explicit) == 1 and not (unknown or ambiguous) else None
     pending_catalog, pending_content = session.pending_catalog, session.pending_content
     session.pending_catalog, session.pending_content = frozenset(), None
+    previous_comparison = session.compared_courses
+    session.compared_courses = ()
 
     if _UNSAFE_CONTENT.search(question) or asks_for_logistics(question):
         return Guidance("unsupported", (
             "يمكنني مساعدتك في التخطيط ومعلومات الفهرس ومحتوى المقررات ضمن حدود المراجعة."
             if arabic else "I can help with planning, catalog information, and course content within its review limits."
         ), clear_topic=True)
+
+    if not private and not (unknown or ambiguous):
+        if not explicit and previous_comparison and pair_fit_request(question):
+            session.compared_courses = previous_comparison
+            return fit_compared_courses(previous_comparison, courses, rules, student_plan, arabic)
+        relationship = academic_relation_request(question)
+        comparison = comparison_request(question)
+        requested = comparison_courses(question, explicit, session.explicit_course_id)
+        if (comparison or relationship) and len(requested) >= 2:
+            if len(requested) > 3:
+                return Guidance("clarification", (
+                    "قارن ثلاثة مقررات على الأكثر في كل رسالة."
+                    if arabic else "Compare up to three courses in one message."
+                ), clear_topic=True)
+            if student_plan is not None:
+                guidance("", student_plan=student_plan)
+            session.compared_courses = requested
+            return compare_courses(
+                requested, courses, rules, arabic,
+                lambda cid: _local_comparison_content(cid, courses, arabic, presentation_mode),
+                relationship=relationship,
+            )
+        relationship_target = single or (
+            course_context(question, selected, session.explicit_course_id) if refers_to_previous_course(question) else None
+        )
+        if relationship and relationship_target in courses:
+            if student_plan is not None:
+                guidance("", student_plan=student_plan)
+            facts = render_catalog_request(relationship_target, courses, rules, {"prerequisites"}, arabic)
+            background = relationship_background([relationship_target], courses, arabic)
+            return Guidance("answer", facts + "\n".join(background), single)
+        if not explicit or not asks_for_content(question):
+            career = career_guidance(question, courses, rules, student_plan, arabic)
+            if career is not None:
+                return career
+        compound = _mixed_content_reply(
+            question, selected, session.explicit_course_id, student_plan, courses, rules, arabic, presentation_mode,
+        )
+        if compound is not None:
+            return compound
 
     if single and not private and _course_only(question, single):
         if pending_content == "overview":

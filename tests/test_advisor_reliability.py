@@ -269,3 +269,113 @@ def test_authorized_outcomes_can_use_direct_sections_during_encoder_warmup(monke
     focused = advisor_runtime._content_reply("Does the syllabus cover privacy?", "0114150",
                                              frozenset(), courses, {}, False, "local_pilot")
     assert focused.kind == "review" and "starting" in focused.text
+
+
+def test_compound_advisor_keeps_academic_catalog_and_core_results_separate(probe):
+    from src.api.schemas import AdvisorStudentPlan
+
+    question = "شو بتغطي مادة Machine Learning وكم ساعة وشو متطلباتها وهل بقدر أسجلها الفصل الجاي؟"
+    turn, kind, text = ask(question)
+    assert kind == "answer"
+    assert "0142210" in text and "3" in text and "شارك خطتك" in text and "قيد المراجعة" in text
+    plan = AdvisorStudentPlan(completed_course_ids=[], desired_course_ids=["0142232"])
+    _, kind, text = ask(question, turn, student_plan=plan)
+    assert kind == "answer" and "غير مؤهل" in text and "0142210" in text
+    assert [row[0] for row in probe.calls] == ["0142232", "0142232"]
+    assert all("كم ساعة" not in row[1] and "أسجلها" not in row[1] for row in probe.calls)
+
+
+def test_mixed_script_comparison_keeps_facts_and_compared_plan_context(probe):
+    from src.api.schemas import AdvisorStudentPlan
+
+    turn, kind, text = ask("شو الفرق بين Machine Learning وDeep Learning؟")
+    assert kind == "answer"
+    assert "0142232" in text and "0142442" in text and "علاقة تسجيل موثقة" in text
+    assert "تفاصيل المنهج" in text and not probe.calls
+    _, kind, text = ask("طيب أي وحدة أنسب إلي؟", turn)
+    assert kind == "clarification" and "شارك خطتك" in text
+    plan = AdvisorStudentPlan(completed_course_ids=[], desired_course_ids=["0101221"])
+    _, kind, text = ask("Which one should I take?", turn, student_plan=plan)
+    assert kind == "answer" and "0142232" in text and "0142442" in text and "0101221" not in text
+    _, _, text = ask("How many credits is OOP?", turn)
+    assert "0112220" in text
+
+
+def test_explicit_relationship_keeps_catalog_links_separate_from_general_background(probe):
+    _, kind, text = ask("How does Linear Algebra support Machine Learning?")
+    assert kind == "answer" and "0101221" in text and "0142232" in text
+    assert "General educational context" in text and "vectors and matrices" in text
+    assert "0101221) →" not in text and not probe.calls
+
+
+def test_nlp_career_uses_title_matches_without_a_syllabus_claim(probe):
+    _, kind, text = ask("Which courses are useful for an NLP career?")
+    assert kind == "answer" and "reviewed Catalog titles" in text
+    assert "Natural Language Processing" in text and not probe.calls
+    assert "verified course outcomes" not in text
+
+
+def test_multi_course_compared_pilot_never_relabels_a_local_reference(probe, monkeypatch):
+    from src.knowledge.rg08_web_release import Presentation
+
+    def local_scope(root, cid):
+        return {cid: object()} if cid == "0114150" else {}
+
+    def local_content(root, api, q, title):
+        assert q.course_id == "0114150"
+        return Presentation({
+            "course_id": q.course_id, "scope": "local_pilot",
+            "sections": [{"text": "Synthetic authorized course excerpt.", "references": [1]}],
+            "pilot_references": [{"section": "Course description", "active_page": 2, "recorded_original_page": 1}],
+        })
+
+    monkeypatch.setattr(advisor_runtime, "local_pilot_scopes", local_scope)
+    monkeypatch.setattr(advisor_runtime, "prepare_pilot_answer", local_content)
+    _, reply = advisor_runtime.ask_with_presentation(
+        "Compare Professional Ethics and Linear Algebra.", None, owner="synthetic", presentation_mode="local_pilot",
+    )
+    assert reply.presentation is None
+    assert reply.text.count("Synthetic authorized course excerpt.") == 1
+    assert "project page 2" in reply.text
+    from src.core.catalog import load_catalog
+
+    courses, _ = load_catalog()
+    algebra_label = courses["0101221"]["name_en"] + " (0101221)"
+    ethics, algebra = reply.text.split(algebra_label, 1)
+    assert "0114150" in ethics and "Synthetic authorized" in ethics and "Synthetic authorized" not in algebra
+    _, outside_local = advisor_runtime.ask_with_presentation(
+        "Compare Professional Ethics and Linear Algebra.", None, owner="synthetic", presentation_mode="released",
+    )
+    assert "Synthetic authorized" not in outside_local.text and not probe.calls
+
+
+def test_compound_explicit_switch_does_not_send_the_other_course_to_rag(probe):
+    _, kind, text = ask("What does Professional Ethics cover and how many credits is Linear Algebra?")
+    assert kind == "answer" and "0101221" in text and "Recorded credits" in text
+    assert probe.calls == [("0114150", "What topics does this course cover?", "en")]
+
+
+def test_orientation_is_labeled_when_syllabus_is_gated(probe):
+    _, kind, text = ask("What does Machine Learning cover?")
+    assert kind == "review"
+    assert "under review" in text and "General study context from the reviewed Catalog title" in text
+    assert "neural networks" in text and "PRIVATE_SENTINEL" not in text
+
+
+def test_broad_availability_uses_no_model_and_projects_no_raw_evidence(probe, monkeypatch):
+    from src.knowledge.rg08_academic_answer import AcademicReviewer
+    from src.knowledge.rg08_api import KnowledgeAPI
+
+    class SourceProbe:
+        def review(self, question, *, include_pinned, source_only):
+            assert question.course_id == "0142232"
+            assert source_only and not include_pinned
+            return {"coverage": "none", "reason": "no_verified_sources", "evidence": ["PRIVATE_SENTINEL"]}
+
+    monkeypatch.setattr(AcademicReviewer, "from_api", lambda *args: SourceProbe())
+    knowledge = KnowledgeAPI("not-needed-for-probe")
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: knowledge)
+    monkeypatch.setattr(knowledge, "query", lambda *args: pytest.fail("unexpected model path"))
+    _, kind, text = ask("What does Machine Learning cover?")
+    assert kind == "review" and "no verified syllabus section" in text
+    assert "General study context" in text and "PRIVATE_SENTINEL" not in text
