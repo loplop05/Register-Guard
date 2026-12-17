@@ -93,3 +93,60 @@ The isolated candidate frontend was verified on 4183 with backend 8013. It prese
 The saved frozen replay was scored using the historical rubric and its case-specific scope ceilings: **13 PASS, 7 PARTIAL, 4 FAIL**, including four negative-control passes and **9/20** full educational passes. This matches the historical baseline. Replaying the six frozen Arabic cases after the language and evidence changes still produced 1 control PASS, 1 PARTIAL and 4 FAIL. Three educational cases had verified but English-only material requiring translation review. The other failed educational case lacked a directly supported explanation. The Jordanian Arabic website cases established safe routing and abstention; they do not establish general academic answer quality. The native-Arabic fallback now retains directly anchored verified excerpts as partial when composition yields no claim.
 
 The latest backend regression passed 787 tests and 354 subtests. Python compilation, dependency consistency and Git whitespace checks passed. Frontend source did not change. The prior 97-test frontend pass, lint, typecheck and both builds remain the frontend baseline. K2, independent K3, source reconciliation, full per-operation coverage, broader genuine display decisions and production approval remain open.
+
+## Verified retrieval projection and expanded pilot acceptance
+
+Implementation checkpoint: `e910f91`. The archived Git search hashed 61 historical syllabus blobs and found no authoritative original matching the recorded hashes. For the five priority courses it confirmed only the already known project adaptations for 0142232 and 0142442. The [61-course source-owner handoff](evaluation/rg08_source_owner_actions.csv) gives the recorded original ID, available fingerprints, and exact next action by profile. A protected review package lists eligible section locators and missing decisions for 14 additional courses. It contains no approvals.
+
+The separate private retrieval projection `rg08_verified_projection_v1` has SHA256 `09b378f3131dc2c24e30eb628c495f43a16087cf0582501f35a565accbfa1da9`. It selects 133/486 chunks across 15/56 educational profiles and keeps 61 profiles in the accounting. Runtime regenerates it against the pinned parent index, evaluated selector and active source bytes before retrieval. The two parent indexes, metadata snapshots and display decisions remain preserved. The research website on 4183 verified that 0114150 returned a review notice and 0112220 abstained with no display or public citations.
+
+The local pilot on 4185 was exercised through Edge. English outcomes produced 12 source items. A Jordanian Arabic topic follow-up kept the course, a knowledge-and-skills request retained both categories and eight items, and a compound request showed 13 items from both approved sections. An Arabic query referring to the full course name returned all 12 original-language outcome excerpts rather than mistaking the word for skills in the course title as an operation filter. A course-switch control showed zero academic references outside the pilot. Missing requested categories reduce coverage; original-language excerpts retain their language labels.
+
+The fixed comparable engineering benchmark remains 13 PASS, 7 PARTIAL and 4 FAIL, or 9/20 educational full passes. This batch added targeted dialect and source-scope tests rather than rescoring unchanged frozen prompts. Private native-Arabic probes for 0120001 and 0420261 produced partial answers with 2 and 9 accepted source extracts respectively. A request for separately documented Professional Ethics objectives returned no verified objectives; section 03 contains outcomes. These results do not establish complete Arabic answer quality.
+
+The verified projection prepared cold in 21.953 s on one run. Five warm searches ranged 0.008–0.013 s, median 0.009 s. In the first Edge run, the authorized direct section replies took 0.22–0.27 s, while the course-switch and unsupported controls took 14.105 s and 6.194 s. A subsequent cold restart returned a safe review response on the unsupported control with zero references before the abstention could be confirmed again. Direct display still worked during that restart.
+
+Current regression: 793 backend tests plus 354 subtests, 97 frontend tests across 15 files, lint, typecheck, Python compilation, dependency consistency, and both production and Pages builds passed. Builds retained the existing chunk-size warning.
+
+### Reproduce the new isolated services
+
+Use the same protected paths from the preceding commands. Set `REGISTERGUARD_PROJECTION` to the private projection and `REGISTERGUARD_PILOT_ORIGINAL` to the verified original on the authorized device.
+
+```powershell
+& $env:REGISTERGUARD_PYTHON -m src.knowledge.rg08_verified_snapshot `
+  --index $env:REGISTERGUARD_RECOVERED_INDEX --out $env:REGISTERGUARD_NEW_PRIVATE_PROJECTION
+
+# Research service, frontend proxy on port 4183.
+$env:RG08_INDEX = $env:REGISTERGUARD_RECOVERED_INDEX
+$env:RG08_INDEX_VERSION = 'recovered-review'
+$env:RG08_VERIFIED_SNAPSHOT = $env:REGISTERGUARD_PROJECTION
+$env:RG08_PREWARM = '1'
+$env:RG_ADVISOR_MESSAGING = 'local'
+$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4183'
+& $env:REGISTERGUARD_PYTHON -m uvicorn src.api.app:app --host 127.0.0.1 --port 8013 --env-file $env:REGISTERGUARD_BACKEND_ENV --no-proxy-headers --no-access-log
+```
+
+For the local pilot use a fresh backend terminal and the evaluated settings below.
+
+```powershell
+$env:RG08_INDEX = $env:REGISTERGUARD_EVALUATED_INDEX
+$env:RG08_INDEX_VERSION = 'evaluated'
+$env:RG08_LOCAL_PILOT = '0114150'
+$env:RG08_LOCAL_PILOT_ORIGINAL = $env:REGISTERGUARD_PILOT_ORIGINAL
+$env:RG08_PREWARM = '1'
+$env:RG_ADVISOR_MESSAGING = 'local'
+$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4185'
+& $env:REGISTERGUARD_PYTHON -m uvicorn src.api.app:app --host 127.0.0.1 --port 8015 --env-file $env:REGISTERGUARD_BACKEND_ENV --no-proxy-headers --no-access-log
+```
+
+In a separate frontend terminal:
+
+```powershell
+(Get-Content frontend/vite.config.ts -Raw).Replace('127.0.0.1:8000','127.0.0.1:8015') |
+  Set-Content frontend/vite.rg08.final.local.config.ts
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 4185 --strictPort --config vite.rg08.final.local.config.ts
+```
+
+For research frontend startup use the same proxy command with backend port 8013, frontend port 4183, and a separate untracked config filename.
+
+The five-course Core and Planner scenario was replayed in Edge through the projected research runtime. All expected statuses, prerequisite gaps, recommendations and hypothetical completion were returned. The opt-out request omitted the plan snapshot. The browser helper needed to wait for the Results cards to render after the URL changed. The retry completed after that wait was added.

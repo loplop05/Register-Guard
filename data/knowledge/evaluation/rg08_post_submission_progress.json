@@ -73,7 +73,8 @@
     "status": "COMPLETED",
     "implementation": [
       "Bound the recovered SHA to the private reviewer. Normal web runtime rejects the candidate; both use the evaluated selector.",
-      "Evaluated and recovered versions verified through separate live Advisor runtimes; recovered local-only route filters retrieval and disables display; evaluated pilot preserved."
+      "Evaluated and recovered versions verified through separate live Advisor runtimes; recovered local-only route filters retrieval and disables display; evaluated pilot preserved.",
+      "Isolated candidate website verified the reproducible projection before retrieval and kept academic display disabled."
     ],
     "files": [
       "src/knowledge/rg08_artifact_audit.py",
@@ -81,15 +82,17 @@
     ],
     "tests": [
       "Version rejection test and real private revision load",
-      "Evaluated and recovered versions verified through separate live Advisor runtimes; recovered local-only route filters retrieval and disables display; evaluated pilot preserved."
+      "Evaluated and recovered versions verified through separate live Advisor runtimes; recovered local-only route filters retrieval and disables display; evaluated pilot preserved.",
+      "Isolated candidate website verified the reproducible projection before retrieval and kept academic display disabled."
     ],
     "evidence": [
       "Version rejection test and real private revision load",
-      "Evaluated and recovered versions verified through separate live Advisor runtimes; recovered local-only route filters retrieval and disables display; evaluated pilot preserved."
+      "Evaluated and recovered versions verified through separate live Advisor runtimes; recovered local-only route filters retrieval and disables display; evaluated pilot preserved.",
+      "Isolated candidate website verified the reproducible projection before retrieval and kept academic display disabled."
     ],
     "blockers": [],
-    "next_action": "Keep candidate and evaluated approvals bound to their own artifacts.",
-    "checkpoint": "2fffd80"
+    "next_action": "Use the evaluated pins and historical local pilot for authorized display.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P1-T5",
@@ -123,7 +126,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Audited all 61 project profiles, bound chunks and metadata. Checked available originals for three recovered courses and searched 793 PDFs for the pilot original.",
-      "Detailed inventories account for every chunk in both indexes. Fifteen profiles have matching observed original bindings."
+      "Detailed inventories account for every chunk in both indexes. Fifteen profiles have matching observed original bindings.",
+      "Archived Git scan of 61 syllabus blobs found no new exact originals; wrote per-course source requirements."
     ],
     "files": [
       "src/knowledge/rg08_artifact_audit.py",
@@ -131,17 +135,19 @@
     ],
     "tests": [
       "Paired artifact audits",
-      "Detailed inventories account for every chunk in both indexes. Fifteen profiles have matching observed original bindings."
+      "Detailed inventories account for every chunk in both indexes. Fifteen profiles have matching observed original bindings.",
+      "Archived Git scan of 61 syllabus blobs found no new exact originals; wrote per-course source requirements."
     ],
     "evidence": [
       "Paired artifact audits",
-      "Detailed inventories account for every chunk in both indexes. Fifteen profiles have matching observed original bindings."
+      "Detailed inventories account for every chunk in both indexes. Fifteen profiles have matching observed original bindings.",
+      "Archived Git scan of 61 syllabus blobs found no new exact originals; wrote per-course source requirements."
     ],
     "blockers": [
-      "Source owners must supply authoritative original bindings for the remaining 41 educational profiles."
+      "Obtain authoritative originals matching the 41 unresolved records."
     ],
-    "next_action": "Source owners must supply authoritative original bindings for the remaining 41 educational profiles.",
-    "checkpoint": "2fffd80"
+    "next_action": "Obtain authoritative originals matching the 41 unresolved records.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P2-T2",
@@ -250,7 +256,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Kept project-use authorization, refused missing pilot file and retained display restrictions.",
-      "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope."
+      "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope.",
+      "Prepared a private decision request for all 14 technically verified courses outside the working 0114150 pilot."
     ],
     "files": [
       "src/knowledge/rg08_artifact_audit.py",
@@ -258,40 +265,45 @@
     ],
     "tests": [
       "Runtime readiness has no active pilot scopes",
-      "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope."
+      "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope.",
+      "Prepared a private decision request for all 14 technically verified courses outside the working 0114150 pilot."
     ],
     "evidence": [
       "Runtime readiness has no active pilot scopes",
-      "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope."
+      "Recovered the genuine 0114150 original, verified source and decision, and restored exactly one local display scope.",
+      "Prepared a private decision request for all 14 technically verified courses outside the working 0114150 pilot."
     ],
     "blockers": [
-      "Secure independent version-bound authorization before adding course or audience scopes."
+      "Obtain each genuine course-specific decision with original locator evidence."
     ],
-    "next_action": "Secure independent version-bound authorization before adding course or audience scopes.",
-    "checkpoint": "2fffd80"
+    "next_action": "Obtain each genuine course-specific decision with original locator evidence.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P2-T7",
     "title": "Build a final technical index candidate",
-    "status": "BLOCKED",
+    "status": "PARTIALLY_COMPLETED",
     "implementation": [
-      "Verified recovered index independently. Comparison found no new chunks or source evidence requiring a replacement."
+      "Verified recovered index independently. Comparison found no new chunks or source evidence requiring a replacement.",
+      "Built and integrated a separate deterministic projection of 133 verified chunks, retaining 486 as the denominator."
     ],
     "files": [
       "src/knowledge/rg08_artifact_audit.py",
       "src/knowledge/rg08_local_display.py"
     ],
     "tests": [
-      "486 identical chunks in both versions"
+      "486 identical chunks in both versions",
+      "Built and integrated a separate deterministic projection of 133 verified chunks, retaining 486 as the denominator."
     ],
     "evidence": [
-      "486 identical chunks in both versions"
+      "486 identical chunks in both versions",
+      "Built and integrated a separate deterministic projection of 133 verified chunks, retaining 486 as the denominator."
     ],
     "blockers": [
-      "Rebuild a separate version only after authoritative source and metadata reconciliation."
+      "Add new content only after verified source and identity corrections."
     ],
-    "next_action": "Rebuild a separate version only after authoritative source and metadata reconciliation.",
-    "checkpoint": "post-submission progress checkpoint"
+    "next_action": "Add new content only after verified source and identity corrections.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P3-T1",
@@ -348,7 +360,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Live Catalog returned 61 bilingual records. Browser acceptance covered representative Core and Advisor flows.",
-      "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly."
+      "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly.",
+      "Retained the full 61-course browser matrix; marked new actual pilot operations separately from prior gated runs."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -357,17 +370,19 @@
     ],
     "tests": [
       "61 HTTP catalog records and Edge smoke",
-      "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly."
+      "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly.",
+      "Retained the full 61-course browser matrix; marked new actual pilot operations separately from prior gated runs."
     ],
     "evidence": [
       "61 HTTP catalog records and Edge smoke",
-      "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly."
+      "61/61 courses received academic probes through the Edge Advisor composer; all replied safely. Matrix lists remaining operation/language cells explicitly.",
+      "Retained the full 61-course browser matrix; marked new actual pilot operations separately from prior gated runs."
     ],
     "blockers": [
-      "Expand per-course operation and language acceptance, with actual academic answers only in documented authorization scopes."
+      "Verify all remaining operation/language combinations with authorized evidence."
     ],
-    "next_action": "Expand per-course operation and language acceptance, with actual academic answers only in documented authorization scopes.",
-    "checkpoint": "2fffd80"
+    "next_action": "Verify all remaining operation/language combinations with authorized evidence.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P3-T4",
@@ -375,7 +390,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Verified topic and outcome operations and composed focused and negative probes.",
-      "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls."
+      "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls.",
+      "Edge verified 12 untruncated outcomes, eight knowledge/skill rows and thirteen compound excerpts on 0114150."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -384,17 +400,19 @@
     ],
     "tests": [
       "244 section probes and 39 composed probes",
-      "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls."
+      "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls.",
+      "Edge verified 12 untruncated outcomes, eight knowledge/skill rows and thirteen compound excerpts on 0114150."
     ],
     "evidence": [
       "244 section probes and 39 composed probes",
-      "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls."
+      "61 browser probes plus six restored pilot probes cover topics, outcomes, focused Arabic follow-up, mixed credits and topics, and negative controls.",
+      "Edge verified 12 untruncated outcomes, eight knowledge/skill rows and thirteen compound excerpts on 0114150."
     ],
     "blockers": [
-      "Complete individual description, objective, skill, concept, compound and conversational tests across eligible courses."
+      "Obtain complete verified objectives for courses where unavailable and broaden approved website scope."
     ],
-    "next_action": "Complete individual description, objective, skill, concept, compound and conversational tests across eligible courses.",
-    "checkpoint": "2fffd80"
+    "next_action": "Obtain complete verified objectives for courses where unavailable and broaden approved website scope.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P3-T5",
@@ -429,7 +447,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Measured Arabic acceptance gaps while retaining technically verified sources.",
-      "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial."
+      "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial.",
+      "Actual Arabic request scope improved. Two native-source private probes were partial; frozen score unchanged."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -438,17 +457,19 @@
     ],
     "tests": [
       "Frozen Arabic: 0 full, 1 partial, 5 none",
-      "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial."
+      "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial.",
+      "Actual Arabic request scope improved. Two native-source private probes were partial; frozen score unchanged."
     ],
     "evidence": [
       "Frozen Arabic: 0 full, 1 partial, 5 none",
-      "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial."
+      "Six Arabic cases replayed with source support diagnostics. The 1 control PASS, 1 partial, 4 failures remain. Native exact-topic excerpts can be retained as partial.",
+      "Actual Arabic request scope improved. Two native-source private probes were partial; frozen score unchanged."
     ],
     "blockers": [
-      "Get reviewed native material or terminology and validate translated claims."
+      "Obtain reviewed translations and additional native content."
     ],
-    "next_action": "Get reviewed native material or terminology and validate translated claims.",
-    "checkpoint": "2fffd80"
+    "next_action": "Obtain reviewed translations and additional native content.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P4-T2",
@@ -456,7 +477,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Recognized possessive outcome and objective terms; verified bilingual conversational Core follow-up.",
-      "Twenty Jordanian Arabic browser probes produced safe replies; authorized Arabic pilot follow-up returned partial supported excerpts."
+      "Twenty Jordanian Arabic browser probes produced safe replies; authorized Arabic pilot follow-up returned partial supported excerpts.",
+      "Jordanian Arabic skill, topic follow-up and compound prompts rendered verified excerpts on the website."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -465,17 +487,19 @@
     ],
     "tests": [
       "Targeted regression and Edge follow-up",
-      "Twenty Jordanian Arabic browser probes produced safe replies; authorized Arabic pilot follow-up returned partial supported excerpts."
+      "Twenty Jordanian Arabic browser probes produced safe replies; authorized Arabic pilot follow-up returned partial supported excerpts.",
+      "Jordanian Arabic skill, topic follow-up and compound prompts rendered verified excerpts on the website."
     ],
     "evidence": [
       "Targeted regression and Edge follow-up",
-      "Twenty Jordanian Arabic browser probes produced safe replies; authorized Arabic pilot follow-up returned partial supported excerpts."
+      "Twenty Jordanian Arabic browser probes produced safe replies; authorized Arabic pilot follow-up returned partial supported excerpts.",
+      "Jordanian Arabic skill, topic follow-up and compound prompts rendered verified excerpts on the website."
     ],
     "blockers": [
-      "Broaden unseen dialect answer evaluation."
+      "Expand unseen dialect cases once eligible sources and decisions exist."
     ],
-    "next_action": "Broaden unseen dialect answer evaluation.",
-    "checkpoint": "2fffd80"
+    "next_action": "Expand unseen dialect cases once eligible sources and decisions exist.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P4-T3",
@@ -506,7 +530,8 @@
     "title": "Improve compound questions and conversation",
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
-      "Combined explicit topic and outcome requests consider both sections. Missing section prevents full coverage."
+      "Combined explicit topic and outcome requests consider both sections. Missing section prevents full coverage.",
+      "Title words no longer narrow outcomes to skills; mixed outcome categories and same-course follow-ups preserve their scopes."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -514,17 +539,19 @@
       "src/knowledge/rg08_academic_review.py"
     ],
     "tests": [
-      "Synthetic section and coverage tests; Edge context switch smoke"
+      "Synthetic section and coverage tests; Edge context switch smoke",
+      "Title words no longer narrow outcomes to skills; mixed outcome categories and same-course follow-ups preserve their scopes."
     ],
     "evidence": [
       "Synthetic section and coverage tests; Edge context switch smoke",
-      "Live private index: both languages used sections 02 and 03; restricting scope to 03 reduced both to partial."
+      "Live private index: both languages used sections 02 and 03; restricting scope to 03 reduced both to partial.",
+      "Title words no longer narrow outcomes to skills; mixed outcome categories and same-course follow-ups preserve their scopes."
     ],
     "blockers": [
-      "Evaluate remaining compound intents and conversations at the website layer."
+      "Test more compound intents and explicit multi-course alternatives."
     ],
-    "next_action": "Evaluate remaining compound intents and conversations at the website layer.",
-    "checkpoint": "post-submission progress checkpoint"
+    "next_action": "Test more compound intents and explicit multi-course alternatives.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P4-T5",
@@ -532,7 +559,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Broad section paths skip unused embedding and ranking. Focused paths preserve course-scoped hybrid retrieval.",
-      "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm."
+      "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm.",
+      "Verified hybrid ranking uses only the 133 eligible chunks in the recovered projection."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -541,17 +569,19 @@
     ],
     "tests": [
       "244-case source sweep, measured warm hybrid calls",
-      "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm."
+      "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm.",
+      "Verified hybrid ranking uses only the 133 eligible chunks in the recovered projection."
     ],
     "evidence": [
       "244-case source sweep, measured warm hybrid calls",
-      "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm."
+      "Recovered retrieval pool filters invalid evidence before embedding; validated outcomes can render without waiting for prewarm.",
+      "Verified hybrid ranking uses only the 133 eligible chunks in the recovered projection."
     ],
     "blockers": [
-      "Measure focused Arabic retrieval quality after additional verified sources."
+      "Rebuild once authoritative corrections support more sections."
     ],
-    "next_action": "Measure focused Arabic retrieval quality after additional verified sources.",
-    "checkpoint": "2fffd80"
+    "next_action": "Rebuild once authoritative corrections support more sections.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P4-T6",
@@ -559,7 +589,8 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Replayed frozen and held-aside prompts; retained prior scored baseline.",
-      "Saved frozen replay matched historical scores: 13 PASS, 7 PARTIAL, 4 FAIL and 9/20 full educational passes."
+      "Saved frozen replay matched historical scores: 13 PASS, 7 PARTIAL, 4 FAIL and 9/20 full educational passes.",
+      "Historical comparable score remains 13 PASS, 7 PARTIAL, 4 FAIL, 9/20 educational full passes."
     ],
     "files": [
       "src/knowledge/academic_request.py",
@@ -568,17 +599,19 @@
     ],
     "tests": [
       "24 coverage diagnoses and 9 held-aside diagnoses",
-      "Saved frozen replay matched historical scores: 13 PASS, 7 PARTIAL, 4 FAIL and 9/20 full educational passes."
+      "Saved frozen replay matched historical scores: 13 PASS, 7 PARTIAL, 4 FAIL and 9/20 full educational passes.",
+      "Historical comparable score remains 13 PASS, 7 PARTIAL, 4 FAIL, 9/20 educational full passes."
     ],
     "evidence": [
       "24 coverage diagnoses and 9 held-aside diagnoses",
-      "Saved frozen replay matched historical scores: 13 PASS, 7 PARTIAL, 4 FAIL and 9/20 full educational passes."
+      "Saved frozen replay matched historical scores: 13 PASS, 7 PARTIAL, 4 FAIL and 9/20 full educational passes.",
+      "Historical comparable score remains 13 PASS, 7 PARTIAL, 4 FAIL, 9/20 educational full passes."
     ],
     "blockers": [
-      "Raise Arabic quality and verify a comparable 90 percent full-pass result."
+      "Re-evaluate changed frozen cases when reviewed Arabic evidence is available."
     ],
-    "next_action": "Raise Arabic quality and verify a comparable 90 percent full-pass result.",
-    "checkpoint": "2fffd80"
+    "next_action": "Re-evaluate changed frozen cases when reviewed Arabic evidence is available.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P4-T7",
@@ -610,24 +643,27 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Ran combined regression and live representative workflows.",
-      "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs."
+      "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs.",
+      "793 backend tests and 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies and both builds passed."
     ],
     "files": [
       "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
     ],
     "tests": [
       "780 Python tests, 354 subtests, 97 frontend tests; lint, typecheck and both builds passed",
-      "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs."
+      "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs.",
+      "793 backend tests and 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies and both builds passed."
     ],
     "evidence": [
       "780 Python tests, 354 subtests, 97 frontend tests; lint, typecheck and both builds passed",
-      "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs."
+      "787 backend passes, 354 subtests, compilation, dependency and whitespace checks; live 61-course gate, pilot, Core and personalized runs.",
+      "793 backend tests and 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies and both builds passed."
     ],
     "blockers": [
-      "Complete remaining per-operation local academic acceptance and preserve frontend baseline."
+      "Finish per-course and per-operation website acceptance once genuine scope is available."
     ],
-    "next_action": "Complete remaining per-operation local academic acceptance and preserve frontend baseline.",
-    "checkpoint": "2fffd80"
+    "next_action": "Finish per-course and per-operation website acceptance once genuine scope is available.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P5-T2",
@@ -635,24 +671,27 @@
     "status": "PARTIALLY_COMPLETED",
     "implementation": [
       "Removed unnecessary broad retrieval and measured cold prepare and warm scoped hybrid latency.",
-      "Authorized English outcomes rendered in 0.73 s while the E5 encoder was warming."
+      "Authorized English outcomes rendered in 0.73 s while the E5 encoder was warming.",
+      "Projection cold prepare 21.953 seconds, warm median 0.009 seconds; direct pilot replies 0.22 to 0.27 seconds in one live run."
     ],
     "files": [
       "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
     ],
     "tests": [
       "Cold 29.163 s; warm median 0.015 s; frozen response median 0.554 s",
-      "Authorized English outcomes rendered in 0.73 s while the E5 encoder was warming."
+      "Authorized English outcomes rendered in 0.73 s while the E5 encoder was warming.",
+      "Projection cold prepare 21.953 seconds, warm median 0.009 seconds; direct pilot replies 0.22 to 0.27 seconds in one live run."
     ],
     "evidence": [
       "Cold 29.163 s; warm median 0.015 s; frozen response median 0.554 s",
-      "Authorized English outcomes rendered in 0.73 s while the E5 encoder was warming."
+      "Authorized English outcomes rendered in 0.73 s while the E5 encoder was warming.",
+      "Projection cold prepare 21.953 seconds, warm median 0.009 seconds; direct pilot replies 0.22 to 0.27 seconds in one live run."
     ],
     "blockers": [
-      "Profile focused generation and translation tails across additional verified courses."
+      "Collect larger latency samples after scope expands."
     ],
-    "next_action": "Profile focused generation and translation tails across additional verified courses.",
-    "checkpoint": "2fffd80"
+    "next_action": "Collect larger latency samples after scope expands.",
+    "checkpoint": "e910f91"
   },
   {
     "id": "P5-T3",
@@ -731,19 +770,22 @@
     "title": "Final technical documentation",
     "status": "COMPLETED",
     "implementation": [
-      "Recorded actual implementation, measurements, runtime, open gates and reproduction."
+      "Recorded actual implementation, measurements, runtime, open gates and reproduction.",
+      "Recorded projection hash, source-owner actions, browser scope results, regressions, startup and rollback."
     ],
     "files": [
       "data/knowledge/RG08_POST_SUBMISSION_PROGRESS.md"
     ],
     "tests": [
-      "Post-submission report and tracker"
+      "Post-submission report and tracker",
+      "Recorded projection hash, source-owner actions, browser scope results, regressions, startup and rollback."
     ],
     "evidence": [
-      "Post-submission report and tracker"
+      "Post-submission report and tracker",
+      "Recorded projection hash, source-owner actions, browser scope results, regressions, startup and rollback."
     ],
     "blockers": [],
-    "next_action": "Update after the next approved source or reviewer handoff.",
-    "checkpoint": "post-submission progress checkpoint"
+    "next_action": "Keep the checkpoint current when authoritative inputs arrive.",
+    "checkpoint": "e910f91"
   }
 ]
