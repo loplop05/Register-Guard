@@ -65,3 +65,31 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 4182 --strictPort --con
 ```
 
 Open the loopback frontend. Request `/api/v1/health` and `/api/v1/advisor/readiness` through port 4182 to verify proxy and session setup. Keep the temporary Vite config untracked. On the final checkpoint smoke, the unsupported-topic probe initially got the content-service startup notice. After encoder initialization, the same probe abstained with zero academic references. Catalog questions and the bilingual prerequisite follow-up answered during startup.
+
+## Continuation checkpoint
+
+Implementation: `2fffd80`. The [website acceptance matrix](evaluation/rg08_website_acceptance.csv) contains 61 course rows and explicit cells for 11 operations in three language variants. Edge submitted one academic probe for every course through the actual Advisor composer with academic display disabled: 21 English, 20 Arabic, and 20 Jordanian Arabic. All 61 replied without citation or evidence disclosure. The 56 educational profiles withheld content or abstained. All five limited profiles showed their limited-profile response. Remaining individual operation/language cells are `NOT_RUN`; a gated response counts as a website behavior check only.
+
+### Restored Professional Ethics pilot
+
+The protected original became available during this session. Its SHA256 matched the previously recorded original, the local decision was still active and scoped to the local audience, and the evaluated adaptation and original page bindings passed the existing checks. The evaluated pilot runs on port 4184 with its backend on 8014. Same-origin readiness reports only 0114150 for local display and keeps `content_release=review_pending`.
+
+Six Edge probes passed. The English outcomes question returned 12 items in 0.73 s during encoder startup. The API returned one outcomes reference at active page 1 and recorded original page 2. The Arabic intellectual-property follow-up returned partial content and two local references. Arabic topics returned a partial result, and the combined English credits and syllabus question kept both the Catalog and pilot information. The Linear Algebra isolation control withheld content and the unsupported pilot control abstained with zero references. These were local pilot references. There were no approved public citations.
+
+### Source follow-up
+
+The per-chunk diagnostic CLI now records technical status, exact reason codes, section and active-page locator, observed original fingerprint availability, and source-use and independent release verdicts as separate fields. Save `--details-out` only outside Git worktrees. An `--original-inventory` protected manifest can supply additional original-file locations for hashing. Matching a file by hash establishes presence and identity for that recorded binding.
+
+Both 486-chunk preserved artifacts still verify 133 chunks in 15 educational courses. The 353 rejections have overlapping reasons: retrieval exclusions 272, unresolved identity/equivalence 206, unmappable content scope 152, active hash conflicts 68, metadata root hash conflicts 32. Recorded originals matched in the protected inventories for 15 courses. For the other 41 educational profiles the audited inventory lacked a matching original binding. The code now rejects duplicate section bindings and contradictory original course identifiers. The five priority conflicts listed above still require the source owner to reconcile versions and canonical mappings. No verified metadata changes justified a new index build.
+
+### Recovered candidate website mode
+
+On an isolated local backend, `RG08_INDEX_VERSION=recovered-review` selects the recovered pin at `RG08_INDEX`. Use `RG_ADVISOR_MESSAGING=local`, a matching isolated loopback origin and Vite proxy, and the same evaluated selector. The research retriever uses only technically verified chunks, and each returned excerpt is checked again against the source and metadata. Unknown versions and recovered mode with nonlocal messaging fail closed. The recovered profile cannot advertise a pilot or serve academic display. Revert the operator environment to the evaluated index and unset `RG08_INDEX_VERSION` to return to the normal runtime.
+
+The isolated candidate frontend was verified on 4183 with backend 8013. It preserved bilingual Catalog follow-up and limited-profile behavior, and passed the five-course Core/Planner and personalized recommendations, hypothetical completion and plan opt-out journey. The authorized evaluated pilot ran separately. The submitted and previous evaluation artifacts remain preserved.
+
+### Comparable scores and regressions
+
+The saved frozen replay was scored using the historical rubric and its case-specific scope ceilings: **13 PASS, 7 PARTIAL, 4 FAIL**, including four negative-control passes and **9/20** full educational passes. This matches the historical baseline. Replaying the six frozen Arabic cases after the language and evidence changes still produced 1 control PASS, 1 PARTIAL and 4 FAIL. Three educational cases had verified but English-only material requiring translation review. The other failed educational case lacked a directly supported explanation. The Jordanian Arabic website cases established safe routing and abstention; they do not establish general academic answer quality. The native-Arabic fallback now retains directly anchored verified excerpts as partial when composition yields no claim.
+
+The latest backend regression passed 787 tests and 354 subtests. Python compilation, dependency consistency and Git whitespace checks passed. Frontend source did not change. The prior 97-test frontend pass, lint, typecheck and both builds remain the frontend baseline. K2, independent K3, source reconciliation, full per-operation coverage, broader genuine display decisions and production approval remain open.
