@@ -39,7 +39,7 @@ export function advisorMessaging(value: unknown): AdvisorMessaging {
   }
 }
 
-export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan): AdvisorGateway {
+export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan, localAcademicPilot = false): AdvisorGateway {
   let conversationId: string | null = null;
   const safeCourseContext = courseContext && COURSE_ID_PATTERN.test(courseContext.course_id)
     ? { course_id: courseContext.course_id }
@@ -66,10 +66,15 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
       if (!releaseApproved && Object.prototype.hasOwnProperty.call(payload, 'approved_sources')) {
         throw new Error('Unexpected sources.');
       }
+      if (payload.academic && (payload.academic.scope === 'local_pilot' ? !localAcademicPilot
+        : payload.academic.scope !== 'released' || !releaseApproved)) {
+        throw new Error('Unexpected academic display scope.');
+      }
       conversationId = payload.conversation_id;
       return {
         kind: payload.kind,
         text: payload.text,
+        ...(Object.prototype.hasOwnProperty.call(payload, 'academic') ? { academic: payload.academic } : {}),
         ...(Object.prototype.hasOwnProperty.call(payload, 'approved_sources')
           ? { approved_sources: payload.approved_sources }
           : {}),

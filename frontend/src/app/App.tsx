@@ -43,6 +43,7 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
   }, [academicRecord, selection, sharePlan]);
   const [messaging, setMessaging] = useState<AdvisorMessaging>('loading');
   const [releaseApproved, setReleaseApproved] = useState(false);
+  const [localAcademicPilot, setLocalAcademicPilot] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -51,6 +52,8 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
       .then((readiness) => {
         if (!active) return;
         setMessaging(advisorMessaging(readiness));
+        setLocalAcademicPilot(Boolean(readiness && typeof readiness === 'object'
+          && 'academic_pilot' in readiness && readiness.academic_pilot === '0114150'));
         setReleaseApproved(Boolean(readiness && typeof readiness === 'object'
           && 'content_release' in readiness && readiness.content_release === 'approved'));
       })
@@ -64,8 +67,8 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
   }, []);
 
   const gateway = useMemo(
-    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan) : undefined,
-    [courseId, messaging, releaseApproved, studentPlan],
+    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan, localAcademicPilot) : undefined,
+    [courseId, messaging, releaseApproved, studentPlan, localAcademicPilot],
   );
   return <Advisor gateway={gateway}
     messaging={messaging} reviewPending={!releaseApproved} selectedCourseId={courseId || undefined}

@@ -1,6 +1,7 @@
 """Answer supported questions using the public Catalog and deterministic Core."""
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 import re
 
 from src.core.academic_rules import load_academic_rules
@@ -9,6 +10,10 @@ from src.core.catalog import load_catalog
 from src.core.checker import check_eligibility
 from src.knowledge.academic_request import academic_operation, academic_text
 from src.knowledge.course_matcher import find_course_mentions
+
+if TYPE_CHECKING:
+    from src.knowledge.rg08_web_release import Presentation
+
 
 _PREREQUISITES = (
     r"\bprerequisites?\b|requires? before|before (?:i |taking)|متطلب|لازم.*قبل|مخلص قبل|"
@@ -109,6 +114,7 @@ class Guidance:
     explicit_course: str | None = None
     clear_topic: bool = False
     pending_catalog: frozenset[str] = frozenset()
+    presentation: 'Presentation | None' = None
 
 
 class InvalidStudentPlan(ValueError):

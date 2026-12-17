@@ -29,6 +29,7 @@ from src.core.academic_rules import AcademicRulesValidationError, load_academic_
 from src.core.alternatives import find_alternatives
 from src.core.catalog import CatalogValidationError, load_catalog
 from src.core.checker import check_eligibility
+from src.knowledge.rg08_web_release import pilot_enabled
 
 COURSE_ID = re.compile(r"^[0-9]{7}$")
 _VALID_ENGLISH_NAME_CLASSIFICATIONS = frozenset(get_args(EnglishNameClassification))
@@ -53,11 +54,21 @@ app = FastAPI(
 )
 
 
+def _local_academic_pilot(request: Request, actor: str | None) -> bool:
+    if not actor or not actor.startswith("local:"):
+        return False
+    if any(name == "forwarded" or name.startswith("x-forwarded-") for name in request.headers):
+        return False
+    return pilot_enabled(advisor_runtime.ROOT)
+
+
 @app.get("/api/v1/advisor/readiness")
 def advisor_readiness(request: Request, response: Response) -> dict[str, str]:
     runtime = advisor_runtime.runtime_readiness()
     response.headers["Cache-Control"] = "no-store"
-    messaging, _ = advisor_access.access(request, response)
+    messaging, actor = advisor_access.access(request, response)
+    if runtime.get("knowledge") == "verified" and _local_academic_pilot(request, actor):
+        runtime["academic_pilot"] = "0114150"
     if runtime["status"] != "configured":
         messaging = "unavailable" if runtime.get("catalog") == "unavailable" else "missing_configuration"
     return {**runtime, "messaging": messaging}
@@ -83,13 +94,14 @@ async def advisor_message(http: Request, response: Response) -> AdvisorMessageRe
             if request.course_context is not None
             else None
         )
-        conversation_id, kind, answer = await advisor_access.run_message(actor, partial(
-            advisor_runtime.ask,
+        conversation_id, reply = await advisor_access.run_message(actor, partial(
+            advisor_runtime.ask_with_presentation,
             message,
             request.conversation_id,
             selected_course_id=selected_course_id,
             owner=actor,
             student_plan=request.student_plan,
+            presentation_mode="local_pilot" if _local_academic_pilot(http, actor) else "released",
         ))
     except HTTPException:
         raise
@@ -101,7 +113,11 @@ async def advisor_message(http: Request, response: Response) -> AdvisorMessageRe
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=503, detail="The advisor could not respond safely.") from exc
-    return AdvisorMessageResponse(conversation_id=conversation_id, kind=kind, text=answer)
+    return AdvisorMessageResponse(
+        conversation_id=conversation_id, kind=reply.kind, text=reply.text,
+        academic=reply.presentation.academic if reply.presentation else None,
+        approved_sources=reply.presentation.approved_sources if reply.presentation else None,
+    )
 
 
 @app.post("/api/v1/advisor/reset", status_code=204)

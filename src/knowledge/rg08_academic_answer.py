@@ -293,8 +293,17 @@ def _broad_quotes(chunk, operation, question, language):
 class AcademicReviewer:
     """Reuse the evaluated encoder and validate provenance before composition."""
     def __init__(self,index_path:Path,root:Path):
-        self.api=KnowledgeAPI(index_path)
-        self.root=root
+        self._configure(KnowledgeAPI(index_path), root)
+
+    @classmethod
+    def from_api(cls, api: KnowledgeAPI, root: Path):
+        reviewer = cls.__new__(cls)
+        reviewer._configure(api, root)
+        return reviewer
+
+    def _configure(self, api, root):
+        self.api = api
+        self.root = root
         self.index=self.api._load()
         self.chunks={chunk["chunk_id"]:chunk for chunk in self.index["chunks"]}
         self.verified_chunks={}
@@ -316,7 +325,8 @@ class AcademicReviewer:
     def _scope(self,question,pinned):
         course=question.course_id
         self.prepare()
-        hits=self.api._retriever.retrieve(course,question.text,method="hybrid",top_k=10)
+        with self.api._lock:
+            hits = self.api._retriever.retrieve(course, question.text, method="hybrid", top_k=10)
         if any(hit.course_id!=course or hit.chunk_id not in self.chunks for hit in hits):
             raise ValueError("Course isolation failed")
         if question.operation in _BROAD:
@@ -352,7 +362,7 @@ class AcademicReviewer:
             evidence.append(item)
         return evidence,[hit.chunk_id for hit in hits],complete
 
-    def review(self,question:Question,*,include_pinned:bool=True):
+    def review(self, question: Question, *, include_pinned: bool = True, source_only: bool = False):
         start=perf_counter()
         profile=self.index["course_profiles"].get(question.course_id)
         result=dict(course_id=question.course_id,language=question.language,operation=question.operation,
@@ -383,6 +393,8 @@ class AcademicReviewer:
             return finish(reason="no_verified_sources")
         compose_start=perf_counter()
         if question.operation in _BROAD:
+            if source_only:
+                return finish(coverage="full" if complete else "partial", reason="verified_source_sections")
             answer=compose_section(question,evidence)
             if answer["coverage"]=="full" and not complete:
                 answer.update(coverage="partial",reason="source_scope_incomplete")
@@ -391,5 +403,7 @@ class AcademicReviewer:
             if not scoped:
                 return finish(reason="no_direct_topic_anchor")
             result["evidence"]=scoped
+            if source_only:
+                return finish(coverage="partial", reason="concept_reference_only")
             answer=compose_focused(question,scoped)
         return finish(**answer,composition_seconds=round(perf_counter()-compose_start,3))

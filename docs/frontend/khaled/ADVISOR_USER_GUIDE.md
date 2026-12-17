@@ -12,7 +12,7 @@ The hypothetical checks a named completion without changing the saved plan or ad
 
 ## Academic content
 
-Advisor messaging availability and academic publication are separate. The system may retrieve course-content evidence privately and return a review notice. Academic answers, excerpts, and citations remain gated at `review_pending`. If the reviewed catalog can answer part of a question, that part can still be shown. A connector failure keeps the draft available for retry. Use **Clear conversation** to reset the active thread.
+Advisor messaging availability and academic publication are separate. The system may retrieve course-content evidence privately and return a review notice. Ordinary academic answers, excerpts, and citations remain gated at `review_pending` until the exact course and claims are approved. The separately labeled Professional Ethics demonstration is available on an explicitly configured internal loopback session. If the reviewed catalog can answer part of a question, that part can still be shown. A connector failure keeps the draft available for retry. Use **Clear conversation** to reset the active thread.
 
 ## Start the combined local candidate
 
@@ -27,6 +27,9 @@ $env:RG08_INDEX = (Resolve-Path '..\RG08_Backups\RG08_Full_Index_20261127_145013
 $env:RG08_PREWARM = '1'
 $env:RG_ADVISOR_MESSAGING = 'local'
 $env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4180'
+# Optional for the authorized local Professional Ethics demonstration
+$env:RG08_LOCAL_PILOT = '0114150'
+$env:RG08_LOCAL_PILOT_ORIGINAL = 'C:\path\to\the\authorized original Professional Ethics PDF.pdf'
 & $python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
@@ -41,7 +44,11 @@ Visit [the local workspace](http://127.0.0.1:4180/). Check `/api/v1/health` and 
 `RG08_PREWARM=1` initializes the verified retrieval encoder in the background
 once per API worker. It does not send a question, call the generator, or
 publish evidence. Readiness still describes configuration. A syllabus
-question sent before warm-up completes can still wait for initialization.
+question sent before warm-up completes can receive a short retry message. The
+pilot also requires the exact recorded original PDF outside the checkout.
+Readiness adds `academic_pilot=0114150` when the local pilot is available.
+Keep both listeners on loopback. For ordinary local use, omit both optional
+variables. Leave `RG08_RELEASE_MANIFEST` unset pending release approvals.
 
 ## Hands-on acceptance
 
@@ -62,3 +69,10 @@ question sent before warm-up completes can still wait for initialization.
 In General mode, ask what Professional Ethics covers, then ask in Arabic about intellectual property. The two requests should resolve to 0114150. Ask for Linear Algebra topics in English and Arabic. Both should resolve to 0101221 and use the same overview operation. Ask what skills you develop in the course to test outcomes routing. Use the private reviewer for the actual content and source pages.
 
 For a compound request, ask “How many credits is Linear Algebra, and what does the syllabus cover?” Expect the recorded Catalog credits and a separate academic content status. Ask whether Information Retrieval teaches violin tuning and expect abstention. Two-course comparisons require separate course questions. Share the synthetic plan with 12 passed hours and final semester No to check the plan boundary, then turn sharing off and clear the conversation.
+
+### Phase 4 demonstration
+
+1. Open the Catalog and locate Professional Ethics (`0114150`). Open AI Advisor.
+2. Ask “What are the learning outcomes of Professional Ethics?” The locally authorized answer lists the 12 documented outcomes with the project and recorded original page references. Ask “شو بتغطي المادة بخصوص حقوق الملكية الفكرية؟” in the same thread. The reply keeps the course context and labels any partial original-language information.
+3. Ask “How many credits is Professional Ethics, and what topics does the syllabus cover?” The course credits come from the Catalog and the content comes from the verified local pilot. Ask about Linear Algebra to show the separate course scope and its publication status.
+4. In Completed Courses, select `0120001`, `0125130`, `0112120`, `0101101`, and `0101140`. Enter 12 passed hours and select No for final semester. In Planner select `0112220`, `0112212`, `0142230`, `0142232`, and `0420101`. Run eligibility and inspect the prerequisites in Results. Return to Advisor, opt in to share the synthetic plan, ask for gaps and a hypothetical completion, and then turn off sharing.

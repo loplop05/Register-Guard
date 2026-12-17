@@ -30,6 +30,8 @@ from src.knowledge.academic_request import AcademicOperation, academic_operation
 from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import INDEX_SHA256, PIPELINE_SHA256, KnowledgeAPI
+from src.knowledge.rg08_academic_answer import Question
+from src.knowledge.rg08_web_release import has_approved_release, prepare_pilot_answer, prepare_released_answer
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_SESSIONS = 100
@@ -67,7 +69,7 @@ def runtime_readiness() -> dict[str, str]:
         "catalog": catalog,
         "deepseek": deepseek,
         "knowledge": knowledge,
-        "content_release": "review_pending",
+        "content_release": "approved" if knowledge == "verified" and has_approved_release(ROOT, index_path) else "review_pending",
     }
 
 
@@ -290,7 +292,7 @@ def _course_only(question: str, course_id: str) -> bool:
     return False
 
 
-def _content_reply(question, course_id, fields, courses, rules, arabic) -> Guidance:
+def _content_reply(question, course_id, fields, courses, rules, arabic, presentation_mode=None) -> Guidance:
     def say(en, ar):
         return ar if arabic else en
 
@@ -318,9 +320,20 @@ def _content_reply(question, course_id, fields, courses, rules, arabic) -> Guida
         language = "ar" if arabic else "en"
         operation = academic_operation(query) or AcademicOperation.FOCUSED
         has_focus = any(academic_operation(part) == AcademicOperation.FOCUSED for part in content_parts)
+        knowledge = _knowledge_api()
+        if presentation_mode and knowledge is not None and len(content_parts) <= 1:
+            course = courses[course_id]
+            title = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
+            request = Question(course_id, query, language, operation)
+            presentation = prepare_released_answer(ROOT, os.getenv("RG08_INDEX"), knowledge, request, title)
+            if presentation is None and presentation_mode == "local_pilot":
+                presentation = prepare_pilot_answer(ROOT, knowledge, request, title)
+            if presentation is not None:
+                message = (render_catalog_request(course_id, courses, rules, fields, arabic) if fields else
+                           say("Course content from the reviewed project material.", "محتوى المقرر من المواد المراجَعة في المشروع."))
+                return Guidance("answer", message, course_id, presentation=presentation)
         if len(content_parts) <= 1 and not has_focus:
             query = syllabus_query(query, operation, language)
-        knowledge = _knowledge_api()
         action = query_course_content(knowledge, course_id, query, language, distinguish_failure=True)["action"]
         if action == "no_supported_evidence" and arabic and len(content_parts) <= 1:
             # Keep this retry within the established course and topic. The
@@ -360,7 +373,7 @@ def _content_reply(question, course_id, fields, courses, rules, arabic) -> Guida
     return Guidance(kind, message, course_id)
 
 
-def _public_turn(question, selected, session, student_plan, courses, rules, mentions):
+def _public_turn(question, selected, session, student_plan, courses, rules, mentions, presentation_mode=None):
     explicit, unknown, ambiguous = mentions
     arabic = bool(re.search(r"[\u0600-\u06ff]", question))
     private = contains_private_details(question)
@@ -377,7 +390,7 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
     if single and not private and _course_only(question, single):
         if pending_content == "overview":
             query = "شو مواضيع هالمادة؟" if arabic else "What topics does this course cover?"
-            return _content_reply(query, single, frozenset(), courses, rules, arabic)
+            return _content_reply(query, single, frozenset(), courses, rules, arabic, presentation_mode)
         if pending_content == "course":
             # Pending state records operations only. Ask for the topic again so
             # we never retain free text or turn a specific question into an overview.
@@ -437,7 +450,7 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             if arabic else "Which topic do you want to check in the course material?"
         ), single)
     fields = frozenset(key for key, enabled in catalog_flags(normalized).items() if enabled)
-    reply = _content_reply(question, target, fields - {"compare"}, courses, rules, arabic)
+    reply = _content_reply(question, target, fields - {"compare"}, courses, rules, arabic, presentation_mode)
     if single is None:
         # A UI selection is ephemeral and must not reappear after it is removed.
         reply.explicit_course = None
@@ -453,6 +466,19 @@ def ask(
     owner: str,
     student_plan=None,
 ) -> tuple[str, str, str]:
+    identifier, response = ask_with_presentation(question, conversation_id, selected_course_id, owner=owner, student_plan=student_plan)
+    return identifier, response.kind, response.text
+
+
+def ask_with_presentation(
+    question: str,
+    conversation_id: str | None,
+    selected_course_id: str | None = None,
+    *,
+    owner: str,
+    student_plan=None,
+    presentation_mode=None,
+) -> tuple[str, Guidance]:
     identifier, session = conversations.get(conversation_id, owner)
     with session.lock:
         if session.turns >= MAX_TURNS:
@@ -462,21 +488,21 @@ def ask(
         courses, rules = load_catalog()
         mentions = find_course_mentions(question, courses)
         explicit, unknown, ambiguous = mentions
-        public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions)
+        public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions, presentation_mode)
         if public is not None:
             if public.explicit_course is not None or public.clear_topic:
                 session.explicit_course_id = public.explicit_course
             session.pending_catalog = public.pending_catalog
             session.turns += 1
-            return identifier, public.kind, public.text
+            return identifier, public
 
         if student_plan is not None or contains_private_details(question):
             session.turns += 1
-            return identifier, "clarification", (
+            return identifier, Guidance("clarification", (
                 "اختر سؤالاً عن الخطة، أو اكتب السؤال العام دون مشاركة الخطة أو إرفاق معلومات شخصية."
                 if re.search(r"[\u0600-\u06ff]", question)
                 else "Choose a planning question, or ask a general question without sharing your plan or including personal details."
-            )
+            ))
 
         if explicit or unknown or ambiguous:
             # Let the Agent resolve explicit references without an unrelated UI hint.
@@ -497,7 +523,7 @@ def ask(
                     if arabic
                     else "Please select one course using a valid seven-digit course code."
                 )
-                return identifier, "clarification", clarification
+                return identifier, Guidance("clarification", clarification)
 
         payload: dict[str, object] = {
             "messages": [HumanMessage(content=question)]
@@ -516,4 +542,4 @@ def ask(
             session.explicit_course_id = explicit[0]
         session.turns += 1
         kind, text = _reply(state, question)
-        return identifier, kind, text
+        return identifier, Guidance(kind, text)

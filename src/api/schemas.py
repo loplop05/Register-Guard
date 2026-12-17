@@ -1,5 +1,6 @@
 """Public request and response models for the web API."""
 
+import re
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
@@ -185,6 +186,42 @@ class ApprovedSourcesBundle(BaseModel):
         return self
 
 
+_ACADEMIC_PRIVATE = re.compile(r"[a-f0-9]{64}|file://|(?:^|\s)(?:[a-z]:[\\/]|/[^\s/]+/|\\\\)", re.I)
+
+
+class AcademicSection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    text: StrictStr = Field(min_length=1, max_length=1600)
+    language: Literal["ar", "en"]
+    references: list[StrictInt] = Field(min_length=1, max_length=10)
+
+    @field_validator("text")
+    @classmethod
+    def safe_text(cls, text: str) -> str:
+        if not text.strip() or _ACADEMIC_PRIVATE.search(text):
+            raise ValueError("Invalid academic section")
+        return text
+
+
+class LocalPilotReference(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    section: Literal["Course description", "Learning outcomes", "وصف المقرر", "مخرجات التعلم"]
+    active_page: StrictInt = Field(ge=1, le=3)
+    recorded_original_page: StrictInt = Field(ge=1, le=2)
+
+
+class AcademicPresentation(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    scope: Literal["local_pilot", "released"]
+    course_id: StrictStr = Field(pattern=r"^[0-9]{7}$")
+    course_title: StrictStr = Field(min_length=1, max_length=192)
+    operation: Literal["overview", "topics", "outcomes", "focused"]
+    language: Literal["ar", "en"]
+    coverage: Literal["full", "partial"]
+    sections: list[AcademicSection] = Field(min_length=1, max_length=16)
+    pilot_references: list[LocalPilotReference] = Field(max_length=5)
+
+
 class AdvisorMessageResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -192,6 +229,33 @@ class AdvisorMessageResponse(BaseModel):
     kind: Literal["answer", "clarification", "review", "unsupported"]
     text: str
     approved_sources: ApprovedSourcesBundle | None = None
+    academic: AcademicPresentation | None = None
+
+    @model_validator(mode="after")
+    def validate_academic_scope(self) -> "AdvisorMessageResponse":
+        if self.academic is None:
+            return self
+        academic = self.academic
+        if self.kind != "answer" or _ACADEMIC_PRIVATE.search(academic.course_title):
+            raise ValueError("Academic presentation requires a valid answer")
+        if academic.scope == "local_pilot":
+            if self.approved_sources is not None or academic.course_id != "0114150":
+                raise ValueError("Pilot content cannot be published")
+            count = len(academic.pilot_references)
+        else:
+            if (academic.pilot_references or self.approved_sources is None
+                    or self.approved_sources.course_id != academic.course_id):
+                raise ValueError("Released content requires matching approved sources")
+            count = len(self.approved_sources.citations)
+        if any(
+            len(set(section.references)) != len(section.references)
+            or any(number < 1 or number > count for number in section.references)
+            for section in academic.sections
+        ):
+            raise ValueError("Invalid academic evidence reference")
+        if academic.coverage == "full" and any(section.language != academic.language for section in academic.sections):
+            raise ValueError("Mixed language coverage must be partial")
+        return self
 
 
 class AdvisorResetRequest(BaseModel):
