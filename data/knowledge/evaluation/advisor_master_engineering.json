@@ -1,0 +1,79 @@
+[
+  {
+    "id": "D1",
+    "set": "development",
+    "course_id": "0142232",
+    "language": "en",
+    "question": "Does the Machine Learning syllabus cover classification?",
+    "anchors": [
+      "classification"
+    ]
+  },
+  {
+    "id": "D2",
+    "set": "development",
+    "course_id": "0112220",
+    "language": "ar",
+    "question": "هل البوليمورفيزم من موضوعات مقرر البرمجة الكينونية؟",
+    "anchors": [
+      "polymorphism"
+    ]
+  },
+  {
+    "id": "H1",
+    "set": "held_aside_engineering",
+    "course_id": "0112212",
+    "language": "en",
+    "question": "Is the binary search tree among the topics in the Data Structures syllabus?",
+    "anchors": [
+      "binary search tree"
+    ]
+  },
+  {
+    "id": "H2",
+    "set": "held_aside_engineering",
+    "course_id": "0142442",
+    "language": "ar",
+    "question": "هل يذكر وصف مقرر الشبكات العصبية والتعلم العميق خوارزمية الانحدار التدرجي؟",
+    "anchors": [
+      "gradient descent"
+    ]
+  },
+  {
+    "id": "H3",
+    "set": "held_aside_engineering",
+    "course_id": "0112120",
+    "language": "en",
+    "question": "Are loops an explicit topic in the Programming Principles syllabus?",
+    "anchors": [
+      "loops"
+    ]
+  },
+  {
+    "id": "H4",
+    "set": "held_aside_engineering",
+    "course_id": "0114150",
+    "language": "ar",
+    "question": "هل تتناول مخرجات مقرر أخلاقيات المهنة حقوق الملكية الفكرية؟",
+    "anchors": [
+      "intellectual property",
+      "الملكية الفكرية"
+    ]
+  },
+  {
+    "id": "H5",
+    "set": "held_aside_engineering",
+    "course_id": "0112212",
+    "language": "en",
+    "question": "Does the Data Structures syllabus explain how to tune a violin?",
+    "expected_status": "no_supported_evidence"
+  },
+  {
+    "id": "H6",
+    "set": "held_aside_engineering",
+    "course_id": "0142490",
+    "language": "ar",
+    "question": "ما الموضوعات التعليمية المذكورة في وصف المقرر؟",
+    "expected_status": "profile_only"
+  }
+]

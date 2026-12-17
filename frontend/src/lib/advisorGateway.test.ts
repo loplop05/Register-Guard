@@ -1,7 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
+  advisorLocalCourses,
   createAdvisorGateway,
-  isAdvisorReleaseApproved,
+  advisorMessaging,
   readAdvisorCourseContext,
 } from './advisorGateway';
 
@@ -67,8 +68,8 @@ it('forwards only the approved-source bundle and drops raw evidence fields', asy
     }),
   });
   vi.stubGlobal('fetch', fetchMock);
-  const gateway = createAdvisorGateway();
-
+  await expect(createAdvisorGateway().send('Course question', new AbortController().signal)).rejects.toThrow('Unexpected sources');
+  const gateway = createAdvisorGateway(undefined, true);
   expect(await gateway.send('Course question', new AbortController().signal)).toEqual({
     kind: 'answer',
     text: 'Reviewed answer.',
@@ -85,9 +86,40 @@ it('reads only an exact seven-digit course context from router state', () => {
   expect(readAdvisorCourseContext({ course_context: { course_id: 114150 } })).toBeUndefined();
 });
 
-it('requires runtime configuration and approved content release to enable the Advisor', () => {
-  expect(isAdvisorReleaseApproved({ status: 'configured', content_release: 'approved' })).toBe(true);
-  expect(isAdvisorReleaseApproved({ status: 'configured', content_release: 'review_pending' })).toBe(false);
-  expect(isAdvisorReleaseApproved({ status: 'unavailable', content_release: 'approved' })).toBe(false);
-  expect(isAdvisorReleaseApproved({ status: 'configured' })).toBe(false);
+it('opens messaging only when explicitly available, independently of academic publication', () => {
+  expect(advisorMessaging({ status: 'configured', messaging: 'available', content_release: 'review_pending' })).toBe('available');
+  expect(advisorMessaging({ status: 'configured', messaging: 'disabled', content_release: 'approved' })).toBe('disabled');
+  expect(advisorMessaging({ status: 'unavailable', messaging: 'available' })).toBe('unavailable');
+  expect(advisorMessaging({ status: 'configured' })).toBe('unavailable');
+});
+
+it('sends student-plan facts only through an opted-in gateway', async () => {
+  const transport = vi.fn().mockResolvedValue({
+    ok: true, json: async () => ({ conversation_id: 'c'.repeat(32), kind: 'answer', text: 'Safe guidance.' }),
+  });
+  vi.stubGlobal('fetch', transport);
+  const signal = new AbortController().signal;
+  await createAdvisorGateway().send('Which courses did I select?', signal);
+  const plan = {
+    completed_course_ids: ['0112120'], desired_course_ids: ['0112220'],
+    academic_context: { exempted_course_ids: ['0120001'], completed_passed_credit_hours: 30 },
+  };
+  await createAdvisorGateway(undefined, false, plan).send('Which courses did I select?', signal);
+  expect(JSON.parse(transport.mock.calls[0][1].body)).not.toHaveProperty('student_plan');
+  expect(JSON.parse(transport.mock.calls[1][1].body).student_plan).toEqual(plan);
+});
+
+
+it('accepts only local course IDs announced by the protected readiness response', async () => {
+  const courses = advisorLocalCourses({ academic_pilot_courses: ['0114150', '0101221'] });
+  expect(courses).toEqual(['0114150', '0101221']);
+  expect(advisorLocalCourses({ academic_pilot_courses: ['0114150', 'bad'] })).toEqual([]);
+  const academic = { scope: 'local_pilot', course_id: '0101221' };
+  const response = () => new Response(JSON.stringify({ kind: 'answer', text: 'Local example', conversation_id: 'fedcba9876543210fedcba9876543210', academic }));
+  vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => response()));
+  const signal = new AbortController().signal;
+  await expect(createAdvisorGateway(undefined, false, undefined, courses).send('Course question', signal))
+    .resolves.toMatchObject({ academic });
+  await expect(createAdvisorGateway(undefined, false, undefined, ['0114150']).send('Course question', signal))
+    .rejects.toThrow('Unexpected academic display scope');
 });

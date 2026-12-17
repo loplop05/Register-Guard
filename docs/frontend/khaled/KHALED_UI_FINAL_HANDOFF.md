@@ -223,3 +223,46 @@ Final regression: PASSED.
 Integrated product acceptance: PENDING.
 Integration lead approval: PENDING.
 Commit, push and PR: Subject to authorized review.
+## Context-aware Advisor acceptance (2026-12-16)
+
+The [Advisor guide](ADVISOR_USER_GUIDE.md) covers the local runtime and General and Personalized modes. The [G01–G11 fixture](../../../data/demo/advisor_product_cases.json) is a development regression set. The previous manual baseline was 1 pass, 2 partial, and 8 fail. The combined candidate passed all eleven over authenticated loopback HTTP using the real catalog. These cases are separate from K2 and K3.
+
+| Case | Baseline failure layer | Verified change |
+| --- | --- | --- |
+| G01 | Project introduction routed out of scope. Reproduced through HTTP. | Explains reviewed catalog, planner, eligibility and registration limits. |
+| G02, G03, G05, G06 | Correct course resolution followed by generic catalog projection. G02 was reproduced through HTTP. | Projects verified direct prerequisites or dependents for each resolved course. |
+| G04 | Earlier credit and identification result passed. | Retains canonical Machine Learning ID and three credits. |
+| G07 | Manual clarification. The baseline rerun resolved the ID but returned a generic card. | Uses prerequisite coverage to explain the verified absence. |
+| G08 | Manual generic clarification instead of the applicable rule. | Explains the verified final-semester requirement for 0420101. |
+| G09 | Manual generic clarification and no current plan on the wire. | Resolves Machine Learning, shows its prerequisite, and requests the current plan or missing facts. |
+| G10 | Unknown ID fell through to generic clarification. | Identifies the supplied ID as absent from the reviewed catalog. |
+| G11 | General planning supported only literal shortcut wording. | Provides planning guidance for a new student without asking for an ID. |
+
+The general route recognizes reviewed catalog names, IDs, and aliases and renders trusted facts. The personalized route uses a strict per-turn snapshot, never browser-supplied decisions. Core recomputes each check. Positive conversational eligibility stays gated. Plan facts stay out of model prompts and conversation storage. Remaining requests use the existing LangGraph and Knowledge path with the same release projection. Public messaging remains disabled and academic content stays at `review_pending`.
+
+- The Core suite preserved the two manual plans and passed final-semester, training approval, placement, and elective-cap scenarios. The web adapter had turned omitted exemptions into an explicit empty list. Preserving omission restored Edge score-80 behavior without changing Core. Results showed reviewed exemptions and Completed remained at zero. Explicitly empty exemptions still produce review when they conflict with the score.
+- Edge passed real general, opt-in, hypothetical, updated-plan, and Arabic opt-out turns. Chrome passed offline draft retention and a real retry. Both browsers passed the bilingual website journey, stale-result suppression, navigational Back, and fullscreen exit with no mounted blank frames. The first responsive run found mobile overflow in the course picker. The fix passed 12 targeted language, theme, and mobile/desktop layout checks in each browser. Native 200% zoom set through each browser's own Settings passed all ten routes in both languages. Spoken screen-reader behavior was not evaluated.
+- A cold concurrent browser run did not finish its J02 turn before the harness deadline. After the API began sharing the verified retriever per process, the exact configured HTTP J02 completed in 132.8 seconds with `200/review` and only the public fields. Cold latency remains a limitation. Public operation requires the deployment access checks and resolution of the four transitive `orjson` findings. [OSV advisory](https://osv.dev/vulnerability/PYSEC-2026-4404)
+
+## Focused hardening
+
+The new timing run used the exact J02 question over real loopback HTTP. A fresh Python process without prewarm took 49.21 seconds on its first request and 11.55 seconds on its second. Its first request spent 29.26 seconds initializing the encoder and corpus, 0.017 seconds retrieving, 19.81 seconds across four Ollama calls, and 0.057 seconds in the measured technical validator. Time outside the Knowledge call was about 0.06 seconds. The Ollama daemon was reused across runs, so model residency varied. An exploratory four-thread run did not reduce embedding initialization or steady-state response time.
+
+With background warm-up, initialization took 27.49 seconds before the first request. J02 took 11.90 seconds for the first request and 11.48 seconds for the next. Retrieval took 0.043 and 0.016 seconds. Ollama calls took 11.75 and 11.41 seconds, and technical validation took under 0.02 seconds each. This moves initialization out of the first request once warm-up has finished. It does not materially speed up warm generation. Both runs returned `200/review` with the public field allowlist. Neither pin or evidence-validation rule changed.
+
+The unseen development set initially passed 1 of 11 tests. The follow-up adds self-reported passed hours, broader recommendation phrasing, and guarded topic carry-over between clauses. Missing hours remain unknown. Opting out omits the snapshot. Contradictory statements prompt the student to update the shared plan. The structured Core path can render independently of the model, but a positive conversational response still needs team approval and separate grounding sign-off. Use direct Planner results for positive eligibility. This remains development evidence, separate from K2 and K3.
+
+## Final human acceptance corrections
+
+The replay used the exact seven personalized prompts and the reported general failure. All eight passed through authenticated loopback HTTP with the reported synthetic plan. The fast path took 15–47 ms and called no model. An unseen first-term paraphrase exercised the new semantic fallback once and returned in 2.49 s. The fallback sends only recognized public task words to a closed-enum classifier. Course references and plan facts remain local. Unhandled opted-in turns do not forward the raw question to the Agent.
+
+| Finding | Before | After |
+| --- | --- | --- |
+| First-semester planning | Generic clarification | Planner steps and questions about placement, exemptions and intended load |
+| Completed courses | Generic clarification | The exact five completed IDs from the snapshot |
+| Passed hours | Requests a course | Reports the provided 12 or states that hours are unknown |
+| Missing prerequisites | Correct prerequisites under a clarification label | Answer with missing prerequisites and separately labeled unknown or unmet conditions |
+| Recommendations | Repeated checks and unexplained list | Additional Core-screened options with credits, direct prerequisites and recorded completion context |
+| Hypothetical completion | Requests the name despite the stated course | Models completion of 0112220 and identifies the satisfied prerequisite for 0112212. Saved facts stay the same. |
+
+The other two personalized prompts still returned the exact desired-course list and explained the missing 0112220 prerequisite for 0112212. In an Edge replay, the entered 12 hours and explicit No reached the Core request and the Advisor sharing summary. Military Sciences returned ineligible. The original human session payload was unavailable, so its unknown value cannot be attributed to state loss or an omitted input with certainty.

@@ -12,26 +12,53 @@ import { PlannerPage } from '../features/planner/Planner';
 import { ResultsPage } from '../features/results/Results';
 import { Tutorial } from '../features/tutorial/Tutorial';
 import {
+  advisorLocalCourses,
+  advisorMessaging,
   createAdvisorGateway,
-  isAdvisorReleaseApproved,
   readAdvisorCourseContext,
+  type AdvisorMessaging,
 } from '../lib/advisorGateway';
 import { apiClient } from '../lib/apiClient';
+import { useAppState } from './state/useAppState';
+import { AdvisorContext } from '../features/advisor/AdvisorContext';
 
 function AdvisorRoute() {
-  const { state } = useLocation();
-  const courseContext = useMemo(() => readAdvisorCourseContext(state), [state]);
+  const location = useLocation();
+  return <AdvisorSession key={location.key} initialCourseId={readAdvisorCourseContext(location.state)?.course_id}/>;
+}
+
+function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefined }) {
+  const { catalog, locale, selection, academicRecord } = useAppState();
+  const [courseId, setCourseId] = useState(initialCourseId ?? '');
+  const [sharePlan, setSharePlan] = useState(false);
+  const studentPlan = useMemo(() => {
+    if (!sharePlan) return undefined;
+    const { completed_passed_credit_hours, department_approvals, is_final_semester, placement_exam_scores, exempted_course_ids } = academicRecord.context;
+    return {
+      completed_course_ids: selection.completed,
+      desired_course_ids: selection.desired,
+      ...(academicRecord.status === 'user_entered' ? { academic_context: {
+        completed_passed_credit_hours, department_approvals, is_final_semester, placement_exam_scores, exempted_course_ids,
+      } } : {}),
+    };
+  }, [academicRecord, selection, sharePlan]);
+  const [messaging, setMessaging] = useState<AdvisorMessaging>('loading');
   const [releaseApproved, setReleaseApproved] = useState(false);
+  const [localAcademicCourses, setLocalAcademicCourses] = useState<string[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
     void apiClient.getAdvisorReadiness(controller.signal)
       .then((readiness) => {
-        if (active) setReleaseApproved(isAdvisorReleaseApproved(readiness));
+        if (!active) return;
+        setMessaging(advisorMessaging(readiness));
+        setLocalAcademicCourses(advisorLocalCourses(readiness));
+        setReleaseApproved(Boolean(readiness && typeof readiness === 'object'
+          && 'content_release' in readiness && readiness.content_release === 'approved'));
       })
       .catch(() => {
-        if (active) setReleaseApproved(false);
+        if (active) setMessaging('unavailable');
       });
     return () => {
       active = false;
@@ -40,10 +67,13 @@ function AdvisorRoute() {
   }, []);
 
   const gateway = useMemo(
-    () => releaseApproved ? createAdvisorGateway(courseContext) : undefined,
-    [courseContext, releaseApproved],
+    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan, localAcademicCourses) : undefined,
+    [courseId, messaging, releaseApproved, studentPlan, localAcademicCourses],
   );
-  return <Advisor {...(gateway ? { gateway, selectedCourseId: courseContext?.course_id } : {})}/>;
+  return <Advisor gateway={gateway}
+    messaging={messaging} reviewPending={!releaseApproved} selectedCourseId={courseId || undefined}
+    {...(gateway ? { contextControls: <AdvisorContext locale={locale} courses={catalog?.courses ?? []}
+      courseId={courseId} onCourseChange={setCourseId} plan={studentPlan} onSharePlan={setSharePlan}/> } : {})}/>;
 }
 
 export function App() {

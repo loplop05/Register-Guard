@@ -18,7 +18,7 @@ export const pagesDemoApi = {
   getCatalog: () => loadJson<CatalogResponse>('catalog.json'),
   getAdvisorReadiness: async () => ({
     status: 'unavailable', catalog: 'available', deepseek: 'missing',
-    knowledge: 'unavailable', content_release: 'review_pending',
+    knowledge: 'unavailable', content_release: 'review_pending', messaging: 'disabled',
   }),
   async checkEligibility(payload: EligibilityRequest): Promise<BrowserAuditResult> {
     if (

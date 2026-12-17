@@ -9,7 +9,7 @@ from pydantic import ValidationError
 import pytest
 
 from src.api.app import app
-from src.api import advisor_runtime
+from src.api import advisor_access, advisor_runtime
 from src.api.schemas import ApprovedSourcesBundle
 from src.core.academic_rules import load_academic_rules
 from src.core.alternatives import find_alternatives
@@ -17,6 +17,23 @@ from src.core.catalog import _load_english_names, load_catalog
 from src.core.checker import check_eligibility
 
 client = TestClient(app)
+
+_ADVISOR_ORIGIN = "https://advisor.example"
+_PROXY_SECRET = "t" * 32
+
+
+@pytest.fixture
+def advisor_client(monkeypatch):
+    monkeypatch.setenv("RG_ADVISOR_MESSAGING", "proxy")
+    monkeypatch.setenv("RG_ADVISOR_ORIGIN", _ADVISOR_ORIGIN)
+    monkeypatch.setenv("RG_ADVISOR_PROXY_SECRET", _PROXY_SECRET)
+    monkeypatch.setattr(advisor_access, "_total", 0)
+    monkeypatch.setattr(advisor_access, "_per_actor", advisor_access.defaultdict(int))
+    return TestClient(app, base_url=_ADVISOR_ORIGIN, headers={
+        "origin": _ADVISOR_ORIGIN,
+        "x-rg-proxy-secret": _PROXY_SECRET,
+        "x-rg-advisor-subject": "synthetic-student",
+    })
 
 
 def test_catalog_endpoint_serves_real_project_catalog_without_internal_sources():
@@ -284,7 +301,8 @@ def test_health_endpoint_requires_a_loadable_catalog():
     assert response.json() == {"status": "ok", "catalog": "available"}
 
 
-def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversation(monkeypatch):
+def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversation(monkeypatch, advisor_client):
+    client = advisor_client
     class FakeGraph:
         calls = []
 
@@ -296,9 +314,19 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
                 "retrieved_evidence": [{"quote": "PRIVATE_RG08_SENTINEL"}],
             }
 
+    class FakeKnowledge:
+        calls = []
+
+        def query(self, course_id, question, language):
+            self.calls.append(course_id)
+            return {"api_version": "rg08_internal_v1", "course_id": course_id,
+                    "student_facing": False, "answer": "", "status": "evidence_review_pending",
+                    "evidence": [{"quote": "PRIVATE_RG08_SENTINEL"}]}
+
+    knowledge = FakeKnowledge()
     graph = FakeGraph()
     monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: graph)
-    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: object())
+    monkeypatch.setattr(advisor_runtime, "_knowledge_api", lambda: knowledge)
     monkeypatch.setattr(
         advisor_runtime,
         "runtime_readiness",
@@ -319,7 +347,7 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
     assert payload["kind"] == "review"
     assert "PRIVATE_RG08_SENTINEL" not in first.text
     identifier = payload["conversation_id"]
-    assert graph.calls[0][0]["selected_course_id"] == "0114150"
+    assert knowledge.calls == ["0114150"]
 
     second = client.post("/api/v1/advisor/message", json={"message": "And this course?", "conversation_id": identifier})
     assert second.status_code == 200
@@ -330,9 +358,9 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
     )
     assert third.status_code == 200
     assert third.json()["conversation_id"] == identifier
-    assert len(graph.calls) == 3
-    assert "selected_course_id" not in graph.calls[1][0]
-    assert "selected_course_id" not in graph.calls[2][0]
+    assert len(graph.calls) == 2
+    assert all("selected_course_id" not in call[0] for call in graph.calls)
+    assert knowledge.calls == ["0114150"]
     assert all(call[1]["configurable"]["thread_id"] == identifier for call in graph.calls)
 
     assert client.post("/api/v1/advisor/reset", json={"conversation_id": identifier}).status_code == 204
@@ -340,7 +368,8 @@ def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversatio
     assert expired.status_code == 410
 
 
-def test_am51_public_review_correlates_with_actual_knowledge_routing(monkeypatch):
+def test_am51_public_review_correlates_with_actual_knowledge_routing(monkeypatch, advisor_client):
+    client = advisor_client
     class RecordingKnowledge:
         calls = []
 
@@ -382,14 +411,17 @@ def test_am51_public_review_correlates_with_actual_knowledge_routing(monkeypatch
         response = client.post("/api/v1/advisor/message", json=request)
         assert response.status_code == 200
         assert set(response.json()) == {"conversation_id", "kind", "text"}
-        assert response.json()["kind"] == "review"
+        assert response.json()["kind"] == ("unsupported" if "sourdough" in question else "review")
         assert "PRIVATE_RG08_SENTINEL" not in response.text
     assert knowledge.calls == [
-        ("0114150", question, language) for question, language, _ in questions
+        ("0114150", "شو مواضيع هالمادة؟" if language == "ar" else question, language)
+        for question, language, _ in questions
     ]
 
 
-def test_am51_ambiguous_and_followup_conversations_keep_course_context_ephemeral(monkeypatch):
+def test_am51_ambiguous_and_followup_conversations_keep_course_context_ephemeral(monkeypatch, advisor_client):
+    client = advisor_client
+    monkeypatch.setattr(advisor_access, "_per_actor_limit", 12)
     class RecordingKnowledge:
         calls = []
 
@@ -443,12 +475,13 @@ def test_am51_ambiguous_and_followup_conversations_keep_course_context_ephemeral
     assert [item[1] for item in knowledge.calls] == [
         english,
         "Does course 0114150 cover intellectual property and professional ethics?",
-        "What topics does course 0114150 cover?",
+        english,
         arabic,
     ]
 
 
-def test_advisor_context_clarifies_unknown_or_malformed_course_without_graph_call(monkeypatch):
+def test_advisor_context_clarifies_unknown_or_malformed_course_without_graph_call(monkeypatch, advisor_client):
+    client = advisor_client
     class FakeGraph:
         calls = []
 
@@ -569,7 +602,7 @@ def test_approved_sources_contract_rejects_unsafe_or_mismatched_citations():
 def test_advisor_readiness_reports_configuration_without_secrets():
     response = client.get("/api/v1/advisor/readiness")
     assert response.status_code == 200
-    assert set(response.json()) == {"status", "catalog", "deepseek", "knowledge", "content_release"}
+    assert set(response.json()) == {"status", "catalog", "deepseek", "knowledge", "content_release", "messaging"}
     assert "DEEPSEEK_API_KEY" not in response.text
     assert "RG08_INDEX" not in response.text
 
@@ -585,3 +618,121 @@ def test_advisor_reply_does_not_publish_positive_status_from_unverified_agent_fa
     )
     assert kind == "review"
     assert "eligible" not in text.lower()
+
+
+def test_advisor_messaging_is_disabled_without_operator_activation(monkeypatch):
+    monkeypatch.setenv("RG_ADVISOR_MESSAGING", "disabled")
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {
+        "status": "configured", "content_release": "review_pending",
+    })
+    assert client.get("/api/v1/advisor/readiness").json()["messaging"] == "disabled"
+    assert client.post("/api/v1/advisor/message", json={"message": "Hello"}).status_code == 503
+
+
+def test_advisor_rejects_untrusted_headers_and_cross_origin(advisor_client):
+    path = "/api/v1/advisor/message"
+    assert client.post(path, json={"message": "Hello"}).status_code == 403
+    assert advisor_client.post(path, headers={"origin": "https://other.example"}, json={"message": "Hello"}).status_code == 403
+    assert advisor_client.post(path, content="x" * 17000, headers={"content-type": "application/json"}).status_code == 413
+
+
+def test_advisor_isolates_sessions_and_limits_requests(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: object())
+    monkeypatch.setattr(advisor_access, "_per_actor_limit", 2)
+    message = "/api/v1/advisor/message"
+    reset = "/api/v1/advisor/reset"
+    headers = {"x-rg-advisor-subject": "different-student"}
+    payload = {"message": "How do I plan my courses?"}
+    first = advisor_client.post(message, json=payload).json()
+    assert first["kind"] == "answer"
+    payload["conversation_id"] = first["conversation_id"]
+    assert advisor_client.post(message, headers=headers, json=payload).status_code == 410
+    assert advisor_client.post(reset, headers=headers, json={"conversation_id": first["conversation_id"]}).status_code == 204
+    again = advisor_client.post(message, json=payload)
+    assert again.status_code == 200 and again.json()["conversation_id"] == first["conversation_id"]
+    assert advisor_client.post(message, json=payload).status_code == 429
+
+
+def test_advisor_projects_catalog_fields_without_rendered_sources():
+    kind, text = advisor_runtime._reply({
+        "advisor_status": "ready", "advisor_intent": "course_information",
+        "answer": "PRIVATE_SOURCE_REF",
+        "resolved_course_operations": [{"operation": "course_information", "canonical_course_id": "0114150"}],
+    }, "What are the credits for course 0114150?")
+    assert kind == "answer" and "0114150" in text and "PRIVATE_SOURCE_REF" not in text
+
+
+def test_advisor_validates_and_recomputes_each_opted_in_snapshot(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+
+    class RejectModel:
+        def invoke(self, *args, **kwargs):
+            raise AssertionError("A personalized Core check needs no model call")
+
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: RejectModel())
+    path = "/api/v1/advisor/message"
+    question = {"message": "Can I take OOP?"}
+    previous = {"completed_course_ids": [], "desired_course_ids": ["0112220"]}
+    response = advisor_client.post(path, json={**question, "student_plan": previous})
+    assert response.status_code == 200
+    first = response.json()
+    assert "0112120" in first["text"] and "Missing verified prerequisites" in first["text"]
+    current = {**previous, "completed_course_ids": ["0112120"]}
+    followup = {**question, "conversation_id": first["conversation_id"]}
+    second = advisor_client.post(path, json={**followup, "student_plan": current}).json()
+    assert "0112120" not in second["text"] and "does not confirm" in second["text"]
+    assert advisor_client.post(path, json=followup).json()["kind"] == "clarification"
+    for invalid in (
+        {**current, "audit_result": {"status": "eligible"}},
+        {**current, "completed_course_ids": ["9999999"]},
+        {**current, "desired_course_ids": ["0112120"]},
+        {**current, "academic_context": {"placement_exam_scores": {"computer": 101}}},
+    ):
+        result = advisor_client.post(path, json={**question, "student_plan": invalid})
+        assert result.status_code == 422 and set(result.json()) == {"detail"}
+
+
+def test_web_preserves_missing_versus_explicit_empty_exemptions():
+    request = {
+        "desired_course_ids": ["0120001", "0125130"],
+        "academic_context": {"placement_exam_scores": {"computer": 80}},
+    }
+    unreported = client.post("/api/v1/eligibility/check", json=request)
+    assert unreported.status_code == 200
+    assert [item["status"] for item in unreported.json()["checks"]] == ["already_completed", "already_completed"]
+    request["academic_context"]["exempted_course_ids"] = []
+    explicit = client.post("/api/v1/eligibility/check", json=request)
+    assert explicit.status_code == 200
+    assert [item["status"] for item in explicit.json()["checks"]] == ["needs_review", "needs_review"]
+
+
+def test_advisor_checks_placement_without_inventing_an_exemption_list(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    reply = advisor_client.post("/api/v1/advisor/message", json={
+        "message": "Can I take Introduction to Information Technology?",
+        "student_plan": {
+            "completed_course_ids": [],
+            "desired_course_ids": ["0125130"],
+            "academic_context": {"placement_exam_scores": {"computer": 80}},
+        },
+    })
+    assert reply.status_code == 200 and "exempt" in reply.json()["text"].lower()
+
+
+def test_advisor_passed_hours_are_not_reused_after_opt_out(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    path = "/api/v1/advisor/message"
+    question = {"message": "How many credits have I earned so far?"}
+    first = advisor_client.post(path, json={**question, "student_plan": {
+        "completed_course_ids": ["0112120"], "desired_course_ids": [],
+        "academic_context": {"completed_passed_credit_hours": 27},
+    }}).json()
+    assert "reported" in first["text"] and "27" in first["text"]
+    opted_out = advisor_client.post(path, json={**question, "conversation_id": first["conversation_id"]}).json()
+    assert opted_out["kind"] == "clarification"
+    assert "Share your current plan" in opted_out["text"] and "27" not in opted_out["text"]

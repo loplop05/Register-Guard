@@ -5,11 +5,13 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import type { Node } from '@xyflow/react';
 import type { BrowserAuditResult, CatalogCourse, CatalogResponse, Locale } from '../../lib/contracts';
 import { buildCourseEdges, COURSE_NODE_HEIGHT, COURSE_NODE_WIDTH, courseName, filterCourses, getCourseConnections, layoutCourses, partitionCourses, prerequisiteCoverageLabel } from './courseTreeModel';
 import { CourseTreePage } from './CourseTree';
 
 const flowMock = vi.hoisted(() => ({ fitView: vi.fn(), setCenter: vi.fn() }));
+const graphNodes = vi.hoisted(() => vi.fn());
 
 vi.mock('@xyflow/react', () => ({
   Background: () => null,
@@ -17,11 +19,12 @@ vi.mock('@xyflow/react', () => ({
   Handle: () => null,
   MiniMap: () => null,
   ReactFlow: ({ nodes, edges, onInit, onNodeClick }: {
-    nodes: Array<{ id: string; position: { x: number; y: number }; data?: { selected?: boolean; completed?: boolean; desired?: boolean; highlighted?: boolean; dimmed?: boolean; onCompleted?: (id: string) => void; onDesired?: (id: string) => void; onHover?: (id: string | null) => void; onKeyboardFocus?: (id: string | null) => void } }>;
+    nodes: Array<Node & { data?: { selected?: boolean; completed?: boolean; desired?: boolean; highlighted?: boolean; dimmed?: boolean; onCompleted?: (id: string) => void; onDesired?: (id: string) => void; onHover?: (id: string | null) => void; onKeyboardFocus?: (id: string | null) => void } }>;
     edges: Array<{ source: string; target: string; className?: string }>;
     onInit?: (flow: typeof flowMock) => void;
     onNodeClick?: (event: unknown, node: { id: string }) => void;
   }) => {
+    graphNodes(nodes);
     useEffect(() => onInit?.(flowMock), [onInit]);
     return <div data-testid="react-flow" data-edge-count={edges.length}>
       {edges.map((edge) => <i data-testid="flow-edge" data-source={edge.source} data-target={edge.target} data-edge-class={edge.className} key={`${edge.source}-${edge.target}`} />)}
@@ -95,6 +98,34 @@ function mount(catalog = fixture) {
   state.catalog = catalog;
   return render(<MemoryRouter><CourseTreePage /></MemoryRouter>);
 }
+
+it('requests fullscreen on the study region that contains its own exit control', async () => {
+  mount();
+  const region = screen.getByRole('region', { name: 'Recorded prerequisite tree' });
+  const requestFullscreen = vi.fn().mockResolvedValue(undefined);
+  Object.defineProperty(region, 'requestFullscreen', { value: requestFullscreen });
+  fireEvent.click(within(region).getByRole('button', { name: 'Full screen' }));
+  await waitFor(() => expect(requestFullscreen).toHaveBeenCalledOnce());
+});
+
+it('supplies node and handle measurements on mount and after switching to RTL', () => {
+  const page = mount();
+  const assertGeometry = (source: string, target: string) => {
+    const [nodes] = graphNodes.mock.lastCall!;
+    expect(nodes.length).toBeGreaterThan(0);
+    for (const node of nodes) {
+      expect(node.measured).toEqual({ width: COURSE_NODE_WIDTH, height: COURSE_NODE_HEIGHT });
+      expect(node.handles).toEqual([
+        expect.objectContaining({ type: 'source', position: source }),
+        expect.objectContaining({ type: 'target', position: target }),
+      ]);
+    }
+  };
+  assertGeometry('right', 'left');
+  state.locale = 'ar';
+  page.rerender(<MemoryRouter><CourseTreePage /></MemoryRouter>);
+  assertGeometry('left', 'right');
+});
 
 afterEach(() => {
   cleanup();
@@ -200,11 +231,15 @@ it('focuses a course, its direct prerequisites and dependents without moving the
 it('supports temporary pointer and keyboard relationship focus without overriding a selected course', () => {
   mount();
   fireEvent.mouseEnter(screen.getByTestId('flow-node-0101102'));
-  expect(screen.getByTestId('flow-node-0101101').getAttribute('data-dimmed')).toBe('false');
-  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-dimmed')).toBe('true');
+  expect(screen.getByTestId('flow-node-0101101').getAttribute('data-highlighted')).toBe('true');
+  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-highlighted')).toBe('false');
+  expect(screen.getAllByTestId(/^flow-node-/).every((node) => node.getAttribute('data-dimmed') === 'false')).toBe(true);
+  expect(screen.getAllByTestId('flow-edge').some((edge) => edge.getAttribute('data-edge-class')?.includes('edgeFocused'))).toBe(true);
+  expect(screen.getAllByTestId('flow-edge').some((edge) => edge.getAttribute('data-edge-class')?.includes('edgeDimmed'))).toBe(false);
   fireEvent.mouseLeave(screen.getByTestId('flow-node-0101102'));
-  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-dimmed')).toBe('false');
+  expect(screen.getByTestId('flow-node-0101101').getAttribute('data-highlighted')).toBe('false');
   fireEvent.focus(screen.getByRole('button', { name: '0101102' }));
+  expect(screen.getByTestId('flow-node-0120001').getAttribute('data-dimmed')).toBe('true');
   expect(screen.getByTestId('flow-node-0101401').getAttribute('data-dimmed')).toBe('false');
   fireEvent.click(screen.getByRole('button', { name: '0101102' }));
   fireEvent.mouseEnter(screen.getByTestId('flow-node-0120001'));

@@ -32,6 +32,15 @@ class KnowledgeAPI:
             self._index = index
         return self._index
 
+    def _prepare_retriever(self, index):
+        if self._retriever is None:
+            self._retriever = Retriever(index['chunks'], embedding_model=EMBEDDING)
+
+    def prepare(self):
+        """Load the verified source index and encoder without running a model answer."""
+        with self._lock:
+            self._prepare_retriever(self._load())
+
     def query(self, course_id, question, language='ar'):
         result = dict(api_version='rg08_internal_v1', course_id=course_id if isinstance(course_id,str) else '', language=language if isinstance(language,str) else '', status='unavailable', answer='', evidence=[], source_versions=[], method='hybrid', reason='', student_facing=False, semantic_entailment_verified=False, review_required=False, profile_context=[])
         def finish(status, reason='', **kwargs):
@@ -55,8 +64,7 @@ class KnowledgeAPI:
                 r=route(index,course_id)
                 if r['status']=='unknown_course': return finish('unknown_course')
                 if r['status']=='profile_only': return finish('profile_only','Internal availability context only',profile_context=r['profile_context'])
-                if self._retriever is None:
-                    self._retriever=Retriever(index['chunks'],embedding_model=EMBEDDING)
+                self._prepare_retriever(index)
                 raw = pipeline.run_with_recovery(
                     _ROOT, index, INDEX_SHA256, self._retriever, course_id, question, language
                 )

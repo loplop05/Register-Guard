@@ -1,7 +1,13 @@
 import type { AdvisorGateway, AdvisorReply } from '../features/advisor/Advisor';
+import type { AcademicContext } from './contracts';
 
 type AdvisorWireReply = AdvisorReply & { conversation_id: string };
 export type AdvisorCourseContext = { course_id: string };
+export type AdvisorStudentPlan = {
+  completed_course_ids: string[];
+  desired_course_ids: string[];
+  academic_context?: AcademicContext;
+};
 
 const COURSE_ID_PATTERN = /^[0-9]{7}$/;
 
@@ -16,13 +22,35 @@ export function readAdvisorCourseContext(state: unknown): AdvisorCourseContext |
   return { course_id: courseId };
 }
 
-export function isAdvisorReleaseApproved(value: unknown): boolean {
-  if (!value || typeof value !== 'object') return false;
+export type AdvisorMessaging = 'loading' | 'unavailable' | 'missing_configuration' | 'disabled' | 'access_required' | 'available';
+
+export function advisorMessaging(value: unknown): AdvisorMessaging {
+  if (!value || typeof value !== 'object') return 'unavailable';
   const readiness = value as Record<string, unknown>;
-  return readiness.status === 'configured' && readiness.content_release === 'approved';
+  switch (readiness.messaging) {
+    case 'available':
+      return readiness.status === 'configured' ? 'available' : 'unavailable';
+    case 'missing_configuration':
+    case 'access_required':
+    case 'disabled':
+      return readiness.messaging;
+    default:
+      return 'unavailable';
+  }
 }
 
-export function createAdvisorGateway(courseContext?: AdvisorCourseContext): AdvisorGateway {
+export function advisorLocalCourses(value: unknown): string[] {
+  if (!value || typeof value !== 'object') return [];
+  if ('academic_pilot_courses' in value) {
+    const ids = value.academic_pilot_courses;
+    return Array.isArray(ids) && ids.length <= 61 && ids.every(id => typeof id === 'string' && COURSE_ID_PATTERN.test(id))
+      ? [...new Set(ids)] : [];
+  }
+  return 'academic_pilot' in value && typeof value.academic_pilot === 'string' && COURSE_ID_PATTERN.test(value.academic_pilot)
+    ? [value.academic_pilot] : [];
+}
+
+export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan, localAcademicCourses: readonly string[] = []): AdvisorGateway {
   let conversationId: string | null = null;
   const safeCourseContext = courseContext && COURSE_ID_PATTERN.test(courseContext.course_id)
     ? { course_id: courseContext.course_id }
@@ -36,8 +64,9 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext): Advi
           message,
           conversation_id: conversationId,
           ...(safeCourseContext ? { course_context: safeCourseContext } : {}),
+          ...(studentPlan ? { student_plan: studentPlan } : {}),
         }),
-        signal,
+        signal: AbortSignal.any([signal, AbortSignal.timeout(185_000)]),
       });
       if (!response.ok) {
         if (response.status === 410) conversationId = null;
@@ -45,10 +74,18 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext): Advi
       }
       const payload = await response.json() as AdvisorWireReply;
       if (!/^[0-9a-f]{32}$/.test(payload.conversation_id)) throw new Error('Invalid conversation.');
+      if (!releaseApproved && Object.prototype.hasOwnProperty.call(payload, 'approved_sources')) {
+        throw new Error('Unexpected sources.');
+      }
+      if (payload.academic && (payload.academic.scope === 'local_pilot' ? !localAcademicCourses.includes(payload.academic.course_id)
+        : payload.academic.scope !== 'released' || !releaseApproved)) {
+        throw new Error('Unexpected academic display scope.');
+      }
       conversationId = payload.conversation_id;
       return {
         kind: payload.kind,
         text: payload.text,
+        ...(Object.prototype.hasOwnProperty.call(payload, 'academic') ? { academic: payload.academic } : {}),
         ...(Object.prototype.hasOwnProperty.call(payload, 'approved_sources')
           ? { approved_sources: payload.approved_sources }
           : {}),
@@ -56,14 +93,16 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext): Advi
     },
     async reset() {
       const previous = conversationId;
-      conversationId = null;
       if (previous) {
-        await fetch('/api/v1/advisor/reset', {
+        const response = await fetch('/api/v1/advisor/reset', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ conversation_id: previous }),
+          signal: AbortSignal.timeout(10_000),
         });
+        if (!response.ok) throw new Error('Could not clear conversation.');
       }
+      conversationId = null;
     },
   };
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppStateProvider } from './state/AppState';
 import { App } from './App';
@@ -20,7 +20,7 @@ const catalog = { catalog_count: 1, data_source: 'project_reviewed_pilot', advis
 let advisorReadiness: unknown;
 
 beforeEach(() => {
-  advisorReadiness = { status: 'configured', content_release: 'approved' };
+  advisorReadiness = { status: 'configured', content_release: 'review_pending', messaging: 'available' };
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
     const path = String(input);
     const body = path.endsWith('/advisor/readiness')
@@ -90,7 +90,8 @@ describe('shared application foundation', () => {
     cleanup();
     renderAt('/workspace/advisor', { course_context: { course_id: '0420101' } });
     expect(screen.getByRole('heading', { name: 'Ask RegisterGuard' })).toBeTruthy();
-    await waitFor(() => expect(screen.queryByText(/Live advisor is not available yet/)).toBeNull());
+    expect(await screen.findByText('Messaging is available.')).toBeTruthy();
+    expect(screen.getByText(/Academic content and citations are awaiting review/)).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Your question'), { target: { value: 'What topics does 0420101 cover?' } });
     expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', false);
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
@@ -100,11 +101,12 @@ describe('shared application foundation', () => {
     expect(screen.queryByText(/RegisterGuard:/)).toBeNull();
   });
 
-  it('keeps the Advisor disabled while content release is pending', async () => {
-    advisorReadiness = { status: 'configured', content_release: 'review_pending' };
+  it('keeps the Advisor disabled when operators have left messaging off', async () => {
+    advisorReadiness = { status: 'configured', content_release: 'review_pending', messaging: 'disabled' };
     renderAt('/workspace/advisor');
     expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
-    expect(await screen.findByText(/Live advisor is not available yet/)).toBeTruthy();
+    expect(await screen.findByText('Live messaging is disabled.')).toBeTruthy();
+    expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).endsWith('/advisor/message'))).toBe(false);
   });
 
   it('keeps the mobile menu closed until requested', () => {
