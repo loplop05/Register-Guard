@@ -1,0 +1,90 @@
+"""The information requested from a syllabus, independent of course resolution."""
+from __future__ import annotations
+
+from enum import StrEnum
+import re
+import unicodedata
+
+
+class AcademicOperation(StrEnum):
+    OVERVIEW = "overview"
+    TOPICS = "topics"
+    OUTCOMES = "outcomes"
+    FOCUSED = "focused"
+
+
+def academic_text(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = re.sub(r"[\u064b-\u065f\u0670\u06d6-\u06edـ]", "", text)
+    return re.sub("[أإآٱ]", "ا", text)
+
+
+_OUTCOMES = re.compile(
+    r"(?<![a-z])(?:learning (?:outcomes?|objectives?)|(?:academic|course) objectives?|"
+    r"(?:skills|competenc(?:y|ies)) (?:will|would|can|does|are|do|in|from)|"
+    r"will (?:i|students|we) be able to do)(?![a-z])|"
+    r"(?:مخرجات|نواتج|اهداف) (?:التعلم|المقرر|المادة|مقرر|مادة|هالمادة)|"
+    r"(?:مهارات|كفاءات).{0,50}(?:اكتسب|اتعلم|بطلع|اخلص|المادة|المقرر|مساق|مادة)|"
+    r"(?:بطلع فاهم|بتعلم اعمل|مهاراتها|كفاءاتها)"
+)
+_DESCRIPTION = re.compile(
+    r"(?<![a-z])(?:syllabus|syllabi|overview|course (?:content|outline|description))(?![a-z])|"
+    r"(?:محتو(?:ى|يات)|لمحة|نبذة|وصف المقرر|وصف المادة|وصف المساق)"
+)
+_TOPICS = re.compile(
+    r"\b(?:topics?|concepts?|subject matter)\b|"
+    r"\bwhat\b.{0,60}\b(?:cover(?:s|ed)?|teach(?:es)?|taught|learn|study)\b|"
+    r"مواضيع|موضوعات|مفاهيم|محاور|"
+    r"(?:شو|ايش|ماذا).{0,32}(?:بغطي|بتغطي|بتشرح|ادرس|بندرس|بنتعلم|اتعلم)"
+)
+_NARROW = re.compile(
+    r"^\s*(?:and )?(?:does|do|is|are|can|could|how|explain how)\b|"
+    r"\b(?:whether|with regard to|regarding|with respect to|specifically|"
+    r"about (?!the (?:course|syllabus)\b)|which of (?:those|these)|deal(?:s|ing)? with|relat(?:e[ds]?|ing) to|involv(?:e[ds]?|ing)|for using)\b|"
+    r"(?:^\s*هل|بخصوص|بالنسبة|المتعلق[هة] ب|الخاصة ب|يتناول.{0,20}كيف|كيف|استشهاد)"
+)
+_EXPLICIT_TOPICS = re.compile(r"\b(?:topics?|concepts?)\b|مواضيع|موضوعات|مفاهيم|محاور")
+_MIXED_REVIEW = re.compile(r"\b(?:excerpts?|citations?|textbooks?|reading list|weekly schedule)\b|استشهاد|المراجع")
+_COVERAGE = re.compile(r"\b(?:does|do|is|are)\b.{0,70}\b(?:cover(?:s|ed)?|teach(?:es)?|include[sd]?)\b|(?:هل).{0,40}(?:يتناول|تتناول|تشمل|يغطي|بتغطي)")
+
+
+def academic_operation(question: str) -> AcademicOperation | None:
+    text = academic_text(question)
+    outcomes = _OUTCOMES.search(text)
+    description = _DESCRIPTION.search(text)
+    topics = _TOPICS.search(text)
+    coverage = _COVERAGE.search(text)
+    mixed_review = _MIXED_REVIEW.search(text)
+    if outcomes or description or topics or coverage or mixed_review:
+        if _NARROW.search(text) or mixed_review or (coverage and not (outcomes or description or topics)):
+            return AcademicOperation.FOCUSED
+        if outcomes:
+            return AcademicOperation.OUTCOMES
+        if _EXPLICIT_TOPICS.search(text):
+            return AcademicOperation.TOPICS
+        return AcademicOperation.OVERVIEW
+    return None
+
+
+def syllabus_query(question: str, operation: AcademicOperation, language: str) -> str:
+    # The evaluated selector has a stable overview route. Preserve the original
+    # wording of focused or multi-part questions so qualifiers cannot disappear.
+    if operation in {AcademicOperation.OVERVIEW, AcademicOperation.TOPICS}:
+        return "شو مواضيع هالمادة؟" if language == "ar" else "What topics does this course cover?"
+    if operation == AcademicOperation.OUTCOMES:
+        return "ما مخرجات التعلم المذكورة في وصف المقرر؟" if language == "ar" else "What learning outcomes are stated in the course syllabus?"
+    return question
+
+
+
+_ARABIC_TOPIC_REFERENT = re.compile(
+    r"^\s*(?:طيب\s+)?(?:شو|ايش|ماذا)\s+(?:بتغطي|تغطي|بتشرح|تشرح)"
+    r"(?:\s+(?:المادة|المقرر|المساق))?\s+(?:بخصوص|حول|عن)\s+([^;؛؟?\n]+)[؟?]?$"
+)
+
+
+def focused_recovery_query(question: str) -> str | None:
+    match = _ARABIC_TOPIC_REFERENT.fullmatch(academic_text(question))
+    if match:
+        return f"هل يتناول وصف المقرر موضوع {match[1].strip()}؟"
+    return None

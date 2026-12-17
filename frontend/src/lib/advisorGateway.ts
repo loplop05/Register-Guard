@@ -39,7 +39,18 @@ export function advisorMessaging(value: unknown): AdvisorMessaging {
   }
 }
 
-export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan): AdvisorGateway {
+export function advisorLocalCourses(value: unknown): string[] {
+  if (!value || typeof value !== 'object') return [];
+  if ('academic_pilot_courses' in value) {
+    const ids = value.academic_pilot_courses;
+    return Array.isArray(ids) && ids.length <= 61 && ids.every(id => typeof id === 'string' && COURSE_ID_PATTERN.test(id))
+      ? [...new Set(ids)] : [];
+  }
+  return 'academic_pilot' in value && typeof value.academic_pilot === 'string' && COURSE_ID_PATTERN.test(value.academic_pilot)
+    ? [value.academic_pilot] : [];
+}
+
+export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan, localAcademicCourses: readonly string[] = []): AdvisorGateway {
   let conversationId: string | null = null;
   const safeCourseContext = courseContext && COURSE_ID_PATTERN.test(courseContext.course_id)
     ? { course_id: courseContext.course_id }
@@ -66,10 +77,15 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
       if (!releaseApproved && Object.prototype.hasOwnProperty.call(payload, 'approved_sources')) {
         throw new Error('Unexpected sources.');
       }
+      if (payload.academic && (payload.academic.scope === 'local_pilot' ? !localAcademicCourses.includes(payload.academic.course_id)
+        : payload.academic.scope !== 'released' || !releaseApproved)) {
+        throw new Error('Unexpected academic display scope.');
+      }
       conversationId = payload.conversation_id;
       return {
         kind: payload.kind,
         text: payload.text,
+        ...(Object.prototype.hasOwnProperty.call(payload, 'academic') ? { academic: payload.academic } : {}),
         ...(Object.prototype.hasOwnProperty.call(payload, 'approved_sources')
           ? { approved_sources: payload.approved_sources }
           : {}),

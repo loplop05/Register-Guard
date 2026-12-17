@@ -12,8 +12,9 @@ import { PlannerPage } from '../features/planner/Planner';
 import { ResultsPage } from '../features/results/Results';
 import { Tutorial } from '../features/tutorial/Tutorial';
 import {
-  createAdvisorGateway,
+  advisorLocalCourses,
   advisorMessaging,
+  createAdvisorGateway,
   readAdvisorCourseContext,
   type AdvisorMessaging,
 } from '../lib/advisorGateway';
@@ -43,6 +44,7 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
   }, [academicRecord, selection, sharePlan]);
   const [messaging, setMessaging] = useState<AdvisorMessaging>('loading');
   const [releaseApproved, setReleaseApproved] = useState(false);
+  const [localAcademicCourses, setLocalAcademicCourses] = useState<string[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -51,6 +53,7 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
       .then((readiness) => {
         if (!active) return;
         setMessaging(advisorMessaging(readiness));
+        setLocalAcademicCourses(advisorLocalCourses(readiness));
         setReleaseApproved(Boolean(readiness && typeof readiness === 'object'
           && 'content_release' in readiness && readiness.content_release === 'approved'));
       })
@@ -64,8 +67,8 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
   }, []);
 
   const gateway = useMemo(
-    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan) : undefined,
-    [courseId, messaging, releaseApproved, studentPlan],
+    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan, localAcademicCourses) : undefined,
+    [courseId, messaging, releaseApproved, studentPlan, localAcademicCourses],
   );
   return <Advisor gateway={gateway}
     messaging={messaging} reviewPending={!releaseApproved} selectedCourseId={courseId || undefined}

@@ -27,3 +27,34 @@ it('treats a null optional source bundle as no citations', async () => { mount({
 it('rejects an answer carrying an invalid source bundle', async () => { const invalidSources = { ...approvedSources, citations: [{ ...approvedSources.citations[0], raw_chunk: 'PRIVATE EVIDENCE' }] }; mount({ send: vi.fn().mockResolvedValue({ kind: 'answer', text: 'Uncited answer.', approved_sources: invalidSources }), reset: vi.fn().mockResolvedValue(undefined) }); submit('Course question'); expect(await screen.findByRole('alert')).toBeTruthy(); expect(screen.queryByText('Uncited answer.')).toBeNull(); expect(screen.queryByText('PRIVATE EVIDENCE')).toBeNull(); expect((screen.getByLabelText('Your question') as HTMLTextAreaElement).value).toBe('Course question'); });
 it('rejects malformed responses and preserves the draft for retry', async () => { const send = vi.fn().mockResolvedValueOnce({ kind: 'eligible', text: 'Invalid' }).mockResolvedValueOnce({ kind: 'answer', text: 'Test only.' }); mount({ send, reset: vi.fn().mockResolvedValue(undefined) }); submit('Test question'); expect(await screen.findByRole('alert')).toBeTruthy(); expect((screen.getByLabelText('Your question') as HTMLTextAreaElement).value).toBe('Test question'); fireEvent.click(screen.getByRole('button', { name: 'Send' })); expect(await screen.findByText('Test only.')).toBeTruthy(); });
 it('clears only after confirmation and gateway reset', async () => { const reset = vi.fn().mockResolvedValue(undefined); mount({ send: vi.fn().mockResolvedValue({ kind: 'answer', text: 'Test only.' }), reset }); submit('Test question'); await screen.findByText('Test only.'); fireEvent.click(screen.getByRole('button', { name: 'Clear conversation' })); fireEvent.click(screen.getByRole('button', { name: 'Cancel' })); expect(reset).not.toHaveBeenCalled(); fireEvent.click(screen.getByRole('button', { name: 'Clear conversation' })); const buttons = screen.getAllByRole('button', { name: 'Clear conversation' }); fireEvent.click(buttons[buttons.length - 1]); await waitFor(() => expect(screen.queryByText('Test only.')).toBeNull()); expect(reset).toHaveBeenCalledTimes(1); });
+
+
+it('labels the loopback pilot separately and renders its exact source references', async () => {
+  const academic = {
+    scope: 'local_pilot', course_id: '0101221', course_title: 'Linear Algebra', operation: 'outcomes',
+    language: 'ar', coverage: 'partial',
+    sections: [{ text: 'Example outcome.', language: 'en', references: [1] }],
+    pilot_references: [{ section: 'Learning outcomes', active_page: 4, recorded_original_pages: [2, 3] }],
+  };
+  const send = vi.fn().mockResolvedValue({ kind: 'answer', text: 'Course content.', academic });
+  mount({ send, reset: vi.fn().mockResolvedValue(undefined) });
+  submit('Course topic');
+  expect(await screen.findByText('عرض داخلي محلي')).toBeTruthy();
+  expect(screen.getByText(/Example outcome/).getAttribute('dir')).toBe('ltr');
+  expect(screen.getByText(/صفحات المصدر الأصلي المسجلة/)).toBeTruthy();
+  expect(screen.queryByRole('heading', { name: 'Approved sources' })).toBeNull();
+});
+
+it('rejects an academic answer referencing a source not in its pilot scope', async () => {
+  const academic = {
+    scope: 'local_pilot', course_id: '0114150', course_title: 'Professional Ethics', operation: 'topics',
+    language: 'en', coverage: 'full',
+    sections: [{ text: 'Invalid excerpt.', language: 'en', references: [2] }],
+    pilot_references: [{ section: 'Course description', active_page: 1, recorded_original_page: 1 }],
+  };
+  const send = vi.fn().mockResolvedValue({ kind: 'answer', text: 'Course content.', academic });
+  mount({ send, reset: vi.fn().mockResolvedValue(undefined) });
+  submit('Course topic');
+  expect(await screen.findByRole('alert')).toBeTruthy();
+  expect(screen.queryByText('Invalid excerpt.')).toBeNull();
+});

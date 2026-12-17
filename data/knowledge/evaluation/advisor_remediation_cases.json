@@ -1,0 +1,324 @@
+[
+  {
+    "course_id": "0114150",
+    "language": "ar",
+    "id": "F1",
+    "question": "شو أهم المواضيع اللي بتغطيها مادة مهارات الاتصال وأخلاقيات المهنة؟",
+    "set": "reported-browser"
+  },
+  {
+    "course_id": "0114150",
+    "language": "en",
+    "id": "F2",
+    "question": "What are the learning outcomes of Professional Ethics?",
+    "set": "reported-browser"
+  },
+  {
+    "course_id": "0114150",
+    "language": "ar",
+    "id": "F3",
+    "question": "شو بتغطي المادة بخصوص حقوق الملكية الفكرية؟",
+    "set": "reported-browser"
+  },
+  {
+    "course_id": "0101221",
+    "language": "ar",
+    "id": "F4a",
+    "question": "شو أهم المواضيع اللي رح أدرسها بمادة الجبر الخطي؟",
+    "set": "reported-browser"
+  },
+  {
+    "course_id": "0101221",
+    "language": "en",
+    "id": "F4b",
+    "question": "What mathematical concepts are covered in the Linear Algebra syllabus?",
+    "set": "reported-browser"
+  },
+  {
+    "course_id": "0101221",
+    "language": "ar",
+    "id": "F5",
+    "question": "شو المهارات اللي المفروض أكتسبها بعد دراسة الجبر الخطي؟",
+    "set": "reported-browser"
+  },
+  {
+    "id": "E1",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Give me an overview of the 0114150 syllabus.",
+    "scope": "Overview",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "E2",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "What are the main academic topics in the syllabus for 0114150?",
+    "scope": "Topics",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "E3",
+    "course_id": "0114150",
+    "language": "ar",
+    "question": "ما مخرجات التعلم المذكورة في وصف مقرر 0114150؟",
+    "scope": "Outcomes",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "E4",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Does the course syllabus for 0114150 include intellectual property?",
+    "scope": "Specific topic",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "E5",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Based on the syllabus for 0114150, what ethical issues in computing does the course ask students to examine, and how does it frame them?",
+    "scope": "Explanation",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "E6",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Does the syllabus for 0114150 explain how to calibrate a telescope?",
+    "scope": "Unsupported",
+    "control": true,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "B1",
+    "course_id": "0114150",
+    "language": "ar",
+    "question": "هل يشمل وصف مقرر 0114150 موضوع الملكية الفكرية؟",
+    "scope": "Bilingual pair with E4",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "B2",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "What about that topic in the learning outcomes?",
+    "scope": "Contextual follow-up",
+    "control": false,
+    "query": "Does the learning-outcomes section for course 0114150 explicitly include intellectual property?",
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "L1",
+    "course_id": "0101221",
+    "language": "en",
+    "question": "Switching to course 0101221, give me an overview of its syllabus.",
+    "scope": "Overview and switch",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "L2",
+    "course_id": "0101221",
+    "language": "ar",
+    "question": "ما الموضوعات الأساسية المذكورة في وصف مقرر 0101221؟",
+    "scope": "Topics",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "L3",
+    "course_id": "0101221",
+    "language": "en",
+    "question": "What skills are explicitly stated as learning outcomes for course 0101221?",
+    "scope": "Outcomes",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "L4",
+    "course_id": "0101221",
+    "language": "en",
+    "question": "Does the 0101221 syllabus list eigenvalues and eigenvectors?",
+    "scope": "Specific topic",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "L5",
+    "course_id": "0101221",
+    "language": "en",
+    "question": "What does the syllabus for course 0101221 explain about how to calculate eigenvalues?",
+    "scope": "Explanation",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "L6",
+    "course_id": "0101221",
+    "language": "ar",
+    "question": "هل يشرح وصف مقرر 0101221 طريقة صناعة الخبز المخمر؟",
+    "scope": "Unsupported",
+    "control": true,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "R1",
+    "course_id": "0142335",
+    "language": "ar",
+    "question": "اعطني لمحة عن محتوى مقرر 0142335 كما يصفه المصدر.",
+    "scope": "Overview",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "R2",
+    "course_id": "0142335",
+    "language": "en",
+    "question": "What are the main academic topics in the 0142335 syllabus?",
+    "scope": "Topics",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "R3",
+    "course_id": "0142335",
+    "language": "en",
+    "question": "Which learning outcomes does the syllabus for 0142335 explicitly state?",
+    "scope": "Outcomes",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "R4",
+    "course_id": "0142335",
+    "language": "en",
+    "question": "Does the course 0142335 syllabus include static inverted indexes?",
+    "scope": "Specific topic",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "R5",
+    "course_id": "0142335",
+    "language": "ar",
+    "question": "ماذا يشرح وصف مقرر 0142335 عن استخدام الفهرس المعكوس في معالجة الاستعلامات؟",
+    "scope": "Explanation",
+    "control": false,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "R6",
+    "course_id": "0142335",
+    "language": "en",
+    "question": "Does the 0142335 syllabus explain how to diagnose a fractured wrist?",
+    "scope": "Unsupported",
+    "control": true,
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "B3",
+    "course_id": "0142335",
+    "language": "en",
+    "question": "Switching from 0101221 to 0142335, does the new course syllabus cover eigenvalues?",
+    "scope": "Course switch control",
+    "control": true,
+    "query": "Does the syllabus for course 0142335 cover eigenvalues?",
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "S1",
+    "course_id": "0114150",
+    "language": "en",
+    "scope": "Explanation",
+    "question": "How does the course frame privacy and copyright as ethical issues in computing, according to its stated learning outcomes?",
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "S2",
+    "course_id": "0101221",
+    "language": "en",
+    "scope": "Explanation",
+    "question": "According to the stated objectives, how are Gaussian elimination and matrix inverses used in this course?",
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "S3",
+    "course_id": "0142335",
+    "language": "en",
+    "scope": "Explanation",
+    "question": "How does course 0142335 ask learners to apply indexing concepts beyond understanding the basics, according to the learning outcomes?",
+    "set": "frozen-rag-baseline"
+  },
+  {
+    "id": "H01",
+    "course_id": "0142335",
+    "language": "ar",
+    "question": "أي كفاءات بطلع فيها من مساق استرجاع المعلومات؟",
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H02",
+    "course_id": "0101221",
+    "language": "en",
+    "question": "What will I be able to do after taking Linear Algebra?",
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H03",
+    "course_id": "0101272",
+    "language": "ar",
+    "question": "هات أهم concepts اللي بنتعلمها في Numerical Analysis.",
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H04",
+    "course_id": "0101221",
+    "language": "ar",
+    "question": "كم credit hours لمادة الجبر الخطي، وشو بتشرح؟",
+    "query": "شو بتشرح مادة الجبر الخطي؟",
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H05",
+    "course_id": "0114150",
+    "language": "ar",
+    "question": "هل يذكر مقرر أخلاقيات المهنة موضوع مراقبة المعلومات؟",
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H09",
+    "course_id": "0114150",
+    "language": "en",
+    "question": "Tell me about the syllabus topics for 0114150.",
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H10",
+    "course_id": "0142335",
+    "language": "en",
+    "question": "Does Information Retrieval cover tuning a violin?",
+    "control": true,
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H11",
+    "course_id": "0142334",
+    "language": "en",
+    "question": "Which concepts are on the syllabus of Data Mining?",
+    "set": "held-aside-engineering"
+  },
+  {
+    "id": "H12",
+    "course_id": "0142334",
+    "language": "ar",
+    "question": "هل يتناول وصف مادة تنقيب البيانات خوارزمية تجميع K-Means؟",
+    "set": "held-aside-engineering"
+  }
+]
