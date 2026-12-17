@@ -223,3 +223,10 @@ def test_arabic_attached_article_resolves_reviewed_course_in_catalog(probe):
     _, kind, text = ask("شو المتطلبات السابقة للجبر الخطي؟")
     assert kind == "answer" and "0101221" in text
     assert not probe.calls
+
+
+def test_specific_teaching_question_abstains_through_knowledge(probe):
+    probe.status = "no_supported_evidence"
+    _, kind, text = ask("Does Professional Ethics teach violin tuning?")
+    assert kind == "unsupported" and "No supporting syllabus evidence" in text
+    assert probe.calls == [("0114150", "Does Professional Ethics teach violin tuning?", "en")]

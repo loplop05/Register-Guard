@@ -12,17 +12,18 @@ The hypothetical checks a named completion without changing the saved plan or ad
 
 ## Academic content
 
-Advisor messaging availability and academic publication are separate. The system may retrieve course-content evidence privately and return a review notice. Ordinary academic answers, excerpts, and citations remain gated at `review_pending` until the exact course and claims are approved. The separately labeled Professional Ethics demonstration is available on an explicitly configured internal loopback session. If the reviewed catalog can answer part of a question, that part can still be shown. A connector failure keeps the draft available for retry. Use **Clear conversation** to reset the active thread.
+Advisor messaging availability and academic publication are separate. The system may retrieve course-content evidence privately and return a review notice. Ordinary academic answers, excerpts, and citations remain gated at `review_pending` until the exact course and claims are approved. The separately labeled local demonstration uses an allowlist of exact course-source decisions on an explicitly configured internal loopback session. The currently recorded display decision covers Professional Ethics only. If the reviewed catalog can answer part of a question, that part can still be shown. A connector failure keeps the draft available for retry. Use **Clear conversation** to reset the active thread.
 
 ## Start the combined local candidate
 
-Use the local workspace runtime with Python 3.11, the existing ignored project-root `.env`, the authorized evaluated RG08 index, and Ollama serving `qwen3:4b`. The workspace runtime includes the verified sentence-transformers 5.7.0 and multilingual E5 dependencies. Keep the DeepSeek credential in the backend environment.
+Use the local workspace runtime with Python 3.11, the existing ignored backend `.env`, the authorized evaluated RG08 index, and Ollama serving `qwen3:4b`. The workspace runtime includes the verified sentence-transformers 5.7.0 and multilingual E5 dependencies. Keep the DeepSeek credential in the backend environment.
 
 From the final worktree, use two PowerShell terminals:
 
 ```powershell
 # Terminal 1 — backend
 $python = (Resolve-Path '..\RegisterGuard-Runtime\Scripts\python.exe').Path
+$advisorEnv = (Resolve-Path '..\RegisterGuard-Final-Local\.env').Path
 $env:RG08_INDEX = (Resolve-Path '..\RG08_Backups\RG08_Full_Index_20261127_145013_381330\rg08_full_index.json').Path
 $env:RG08_PREWARM = '1'
 $env:RG_ADVISOR_MESSAGING = 'local'
@@ -30,7 +31,7 @@ $env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4180'
 # Optional for the authorized local Professional Ethics demonstration
 $env:RG08_LOCAL_PILOT = '0114150'
 $env:RG08_LOCAL_PILOT_ORIGINAL = 'C:\path\to\the\authorized original Professional Ethics PDF.pdf'
-& $python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
+& $python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --env-file $advisorEnv --no-proxy-headers --no-access-log
 ```
 
 ```powershell
@@ -46,7 +47,7 @@ once per API worker. It does not send a question, call the generator, or
 publish evidence. Readiness still describes configuration. A syllabus
 question sent before warm-up completes can receive a short retry message. The
 pilot also requires the exact recorded original PDF outside the checkout.
-Readiness adds `academic_pilot=0114150` when the local pilot is available.
+Readiness reports authorized local course IDs in `academic_pilot_courses`. When it contains one course, the existing `academic_pilot` field also reports that course.
 Keep both listeners on loopback. For ordinary local use, omit both optional
 variables. Leave `RG08_RELEASE_MANIFEST` unset pending release approvals.
 
@@ -76,3 +77,12 @@ For a compound request, ask “How many credits is Linear Algebra, and what does
 2. Ask “What are the learning outcomes of Professional Ethics?” The locally authorized answer lists the 12 documented outcomes with the project and recorded original page references. Ask “شو بتغطي المادة بخصوص حقوق الملكية الفكرية؟” in the same thread. The reply keeps the course context and labels any partial original-language information.
 3. Ask “How many credits is Professional Ethics, and what topics does the syllabus cover?” The course credits come from the Catalog and the content comes from the verified local pilot. Ask about Linear Algebra to show the separate course scope and its publication status.
 4. In Completed Courses, select `0120001`, `0125130`, `0112120`, `0101101`, and `0101140`. Enter 12 passed hours and select No for final semester. In Planner select `0112220`, `0112212`, `0142230`, `0142232`, and `0420101`. Run eligibility and inspect the prerequisites in Results. Return to Advisor, opt in to share the synthetic plan, ask for gaps and a hypothetical completion, and then turn off sharing.
+
+
+### Add a recorded local display decision
+
+The existing Professional Ethics environment variables remain supported. For additional courses, set `RG08_LOCAL_DISPLAY_MANIFEST` to the absolute path of the protected operator JSON file outside the checkout. Keep the backend and frontend on loopback and use `RG_ADVISOR_MESSAGING=local`. A forwarded or deployment request does not get local display. The ordinary student release uses the separate `RG08_RELEASE_MANIFEST`.
+
+The local file contains `version: 1`, `index_sha256`, `pipeline_sha256`, and an `entries` array. Each entry records `course_id`, `approved: true`, `scope: local_internal_display`, the authorized `reviewer` and genuine `decision_id`, and ISO 8601 timestamps with offsets in `approved_at` and `expires_at`. It also binds an absolute external `original_path`, the exact `original_sha256` and `active_sha256`, and `sections` mapping approved section IDs `02` and/or `03` to their recorded original page numbers. Retain the actual decision in protected project records. The operator file is an input to the existing authorization workflow. Creating an entry does not grant permission.
+
+Each displayed passage still must pass the real AcademicReviewer, including course, active PDF version, exact excerpt, section, and page checks. The runtime reconciles both established section-locator metadata formats and rejects conflicting mappings. Missing or stale entries leave the affected course gated. The [course coverage inventory](../../../data/knowledge/evaluation/rg08_academic_coverage_20261217.csv) lists the technical status and current display blockers.

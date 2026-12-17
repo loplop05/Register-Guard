@@ -31,17 +31,17 @@ it('clears only after confirmation and gateway reset', async () => { const reset
 
 it('labels the loopback pilot separately and renders its exact source references', async () => {
   const academic = {
-    scope: 'local_pilot', course_id: '0114150', course_title: 'Professional Ethics', operation: 'outcomes',
+    scope: 'local_pilot', course_id: '0101221', course_title: 'Linear Algebra', operation: 'outcomes',
     language: 'ar', coverage: 'partial',
     sections: [{ text: 'Example outcome.', language: 'en', references: [1] }],
-    pilot_references: [{ section: 'Learning outcomes', active_page: 1, recorded_original_page: 2 }],
+    pilot_references: [{ section: 'Learning outcomes', active_page: 4, recorded_original_pages: [2, 3] }],
   };
   const send = vi.fn().mockResolvedValue({ kind: 'answer', text: 'Course content.', academic });
   mount({ send, reset: vi.fn().mockResolvedValue(undefined) });
   submit('Course topic');
-  expect(await screen.findByText('عرض داخلي محلي · أخلاقيات المهنة')).toBeTruthy();
+  expect(await screen.findByText('عرض داخلي محلي')).toBeTruthy();
   expect(screen.getByText(/Example outcome/).getAttribute('dir')).toBe('ltr');
-  expect(screen.getByText(/صفحة المصدر الأصلي المسجلة/)).toBeTruthy();
+  expect(screen.getByText(/صفحات المصدر الأصلي المسجلة/)).toBeTruthy();
   expect(screen.queryByRole('heading', { name: 'Approved sources' })).toBeNull();
 });
 

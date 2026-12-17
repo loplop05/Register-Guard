@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
+  advisorLocalCourses,
   createAdvisorGateway,
   advisorMessaging,
   readAdvisorCourseContext,
@@ -106,4 +107,19 @@ it('sends student-plan facts only through an opted-in gateway', async () => {
   await createAdvisorGateway(undefined, false, plan).send('Which courses did I select?', signal);
   expect(JSON.parse(transport.mock.calls[0][1].body)).not.toHaveProperty('student_plan');
   expect(JSON.parse(transport.mock.calls[1][1].body).student_plan).toEqual(plan);
+});
+
+
+it('accepts only local course IDs announced by the protected readiness response', async () => {
+  const courses = advisorLocalCourses({ academic_pilot_courses: ['0114150', '0101221'] });
+  expect(courses).toEqual(['0114150', '0101221']);
+  expect(advisorLocalCourses({ academic_pilot_courses: ['0114150', 'bad'] })).toEqual([]);
+  const academic = { scope: 'local_pilot', course_id: '0101221' };
+  const response = () => new Response(JSON.stringify({ kind: 'answer', text: 'Local example', conversation_id: 'fedcba9876543210fedcba9876543210', academic }));
+  vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => response()));
+  const signal = new AbortController().signal;
+  await expect(createAdvisorGateway(undefined, false, undefined, courses).send('Course question', signal))
+    .resolves.toMatchObject({ academic });
+  await expect(createAdvisorGateway(undefined, false, undefined, ['0114150']).send('Course question', signal))
+    .rejects.toThrow('Unexpected academic display scope');
 });

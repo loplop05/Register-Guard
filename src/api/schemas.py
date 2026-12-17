@@ -206,8 +206,18 @@ class AcademicSection(BaseModel):
 class LocalPilotReference(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     section: Literal["Course description", "Learning outcomes", "وصف المقرر", "مخرجات التعلم"]
-    active_page: StrictInt = Field(ge=1, le=3)
-    recorded_original_page: StrictInt = Field(ge=1, le=2)
+    active_page: StrictInt = Field(ge=1, le=999)
+    recorded_original_page: StrictInt | None = Field(default=None, ge=1, le=999)
+    recorded_original_pages: list[StrictInt] | None = Field(default=None, min_length=2, max_length=10)
+
+    @model_validator(mode="after")
+    def validate_page_mapping(self) -> "LocalPilotReference":
+        if (self.recorded_original_page is None) == (self.recorded_original_pages is None):
+            raise ValueError("Supply one recorded original page mapping")
+        pages = self.recorded_original_pages
+        if pages is not None and (pages != sorted(set(pages)) or not all(1 <= page <= 999 for page in pages)):
+            raise ValueError("Invalid original pages")
+        return self
 
 
 class AcademicPresentation(BaseModel):
@@ -219,7 +229,7 @@ class AcademicPresentation(BaseModel):
     language: Literal["ar", "en"]
     coverage: Literal["full", "partial"]
     sections: list[AcademicSection] = Field(min_length=1, max_length=16)
-    pilot_references: list[LocalPilotReference] = Field(max_length=5)
+    pilot_references: list[LocalPilotReference] = Field(max_length=16)
 
 
 class AdvisorMessageResponse(BaseModel):
@@ -239,7 +249,7 @@ class AdvisorMessageResponse(BaseModel):
         if self.kind != "answer" or _ACADEMIC_PRIVATE.search(academic.course_title):
             raise ValueError("Academic presentation requires a valid answer")
         if academic.scope == "local_pilot":
-            if self.approved_sources is not None or academic.course_id != "0114150":
+            if self.approved_sources is not None:
                 raise ValueError("Pilot content cannot be published")
             count = len(academic.pilot_references)
         else:

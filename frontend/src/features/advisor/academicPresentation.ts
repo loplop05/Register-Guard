@@ -1,5 +1,8 @@
 type Language = 'ar' | 'en';
-type PilotReference = { section: string; active_page: number; recorded_original_page: number };
+type PilotReference = { section: string; active_page: number } & (
+  { recorded_original_page: number; recorded_original_pages?: never }
+  | { recorded_original_pages: number[]; recorded_original_page?: never }
+);
 export type AcademicPresentation = {
   scope: 'local_pilot' | 'released';
   course_id: string;
@@ -29,20 +32,29 @@ function language(value: unknown): value is Language {
   return value === 'ar' || value === 'en';
 }
 
+function safeReference(value: unknown): boolean {
+  const baseKeys = ['section', 'active_page'];
+  if (!exact(value, [...baseKeys, 'recorded_original_page'])
+    && !exact(value, [...baseKeys, 'recorded_original_pages'])) return false;
+  if (typeof value.section !== 'string' || !pilotSections.includes(value.section) || !integer(value.active_page, 999)) return false;
+  if ('recorded_original_page' in value) return integer(value.recorded_original_page, 999);
+  const pages = value.recorded_original_pages;
+  return Array.isArray(pages) && pages.length >= 2 && pages.length <= 10
+    && pages.every((page, index) => integer(page, 999) && (index === 0 || page > pages[index - 1]));
+}
+
 export function parseAcademicPresentation(value: unknown, approvedCount: number): AcademicPresentation | null {
   if (!exact(value, ['scope', 'course_id', 'course_title', 'operation', 'language', 'coverage', 'sections', 'pilot_references'])
     || typeof value.course_id !== 'string' || !/^\d{7}$/.test(value.course_id)
     || !safeText(value.course_title, 192) || typeof value.operation !== 'string' || !operations.includes(value.operation)
     || !language(value.language) || (value.coverage !== 'full' && value.coverage !== 'partial')
-    || !Array.isArray(value.pilot_references) || value.pilot_references.length > 5
+    || !Array.isArray(value.pilot_references) || value.pilot_references.length > 16
     || !Array.isArray(value.sections) || value.sections.length < 1 || value.sections.length > 16) return null;
   const pilot = value.scope === 'local_pilot';
-  if (pilot ? value.course_id !== '0114150' || approvedCount !== 0 || value.pilot_references.length === 0
+  if (pilot ? approvedCount !== 0 || value.pilot_references.length === 0
     : value.scope !== 'released' || approvedCount === 0 || value.pilot_references.length !== 0) return null;
   const count = pilot ? value.pilot_references.length : approvedCount;
-  if (!value.pilot_references.every(ref => exact(ref, ['section', 'active_page', 'recorded_original_page'])
-     && typeof ref.section === 'string' && pilotSections.includes(ref.section)
-     && integer(ref.active_page, 3) && integer(ref.recorded_original_page, 2))) return null;
+  if (!value.pilot_references.every(safeReference)) return null;
   const replyLanguage = value.language;
   const partial = value.coverage === 'partial';
   if (!value.sections.every(section => exact(section, ['text', 'language', 'references'])

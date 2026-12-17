@@ -322,7 +322,7 @@ class AcademicReviewer:
             return _candidate_evidence(chunk,quote)
         return None
 
-    def _scope(self,question,pinned):
+    def _scope(self,question,pinned,allowed_sections):
         course=question.course_id
         self.prepare()
         with self.api._lock:
@@ -331,13 +331,13 @@ class AcademicReviewer:
             raise ValueError("Course isolation failed")
         if question.operation in _BROAD:
             section="03" if question.operation==AcademicOperation.OUTCOMES else "02"
-            chunks=[c for c in self.chunks.values() if c["course_id"]==course and c["section_id"]==section]
+            chunks=[c for c in self.chunks.values() if c["course_id"]==course and c["section_id"]==section and section in allowed_sections]
             pairs=[(c,q) for c in chunks if len(c["text"].split())>=9 or section=="03" and _OUTCOME.search(c["text"])
                    for q in _broad_quotes(c, question.operation, question.text, question.language)]
         else:
             pairs=[(self.chunks[row["chunk_id"]],row["quote"]) for row in pinned
-                   if row["section_id"] in _EDUCATIONAL and row["course_id"]==course]
-            scoped=[self.chunks[h.chunk_id] for h in hits if self.chunks[h.chunk_id]["section_id"] in _EDUCATIONAL]
+                   if row["section_id"] in allowed_sections and row["course_id"]==course]
+            scoped=[self.chunks[h.chunk_id] for h in hits if self.chunks[h.chunk_id]["section_id"] in allowed_sections]
             pairs.extend((unit["chunk"], unit["quote"]) for unit in evidence_units(scoped[:4]).values())
             terms = _scope_terms(_focus_phrase(question.text, question.language))
             if terms:
@@ -362,7 +362,7 @@ class AcademicReviewer:
             evidence.append(item)
         return evidence,[hit.chunk_id for hit in hits],complete
 
-    def review(self, question: Question, *, include_pinned: bool = True, source_only: bool = False):
+    def review(self, question: Question, *, include_pinned: bool = True, source_only: bool = False, allowed_sections=_EDUCATIONAL):
         start=perf_counter()
         profile=self.index["course_profiles"].get(question.course_id)
         result=dict(course_id=question.course_id,language=question.language,operation=question.operation,
@@ -387,7 +387,7 @@ class AcademicReviewer:
         if pinned.get("status") in {"core_only","unsupported_logistics","invalid_course_id","invalid_question"}:
             return finish(reason=pinned["status"])
         scope_start=perf_counter()
-        evidence,hits,complete=self._scope(question,pinned.get("evidence",[]))
+        evidence,hits,complete=self._scope(question,pinned.get("evidence",[]),allowed_sections)
         result.update(evidence=evidence,retrieved_ids=hits,scope_seconds=round(perf_counter()-scope_start,3))
         if not evidence:
             return finish(reason="no_verified_sources")

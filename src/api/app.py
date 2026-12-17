@@ -29,7 +29,7 @@ from src.core.academic_rules import AcademicRulesValidationError, load_academic_
 from src.core.alternatives import find_alternatives
 from src.core.catalog import CatalogValidationError, load_catalog
 from src.core.checker import check_eligibility
-from src.knowledge.rg08_web_release import pilot_enabled
+from src.knowledge.rg08_web_release import local_pilot_scopes
 
 COURSE_ID = re.compile(r"^[0-9]{7}$")
 _VALID_ENGLISH_NAME_CLASSIFICATIONS = frozenset(get_args(EnglishNameClassification))
@@ -59,19 +59,24 @@ def _local_academic_pilot(request: Request, actor: str | None) -> bool:
         return False
     if any(name == "forwarded" or name.startswith("x-forwarded-") for name in request.headers):
         return False
-    return pilot_enabled(advisor_runtime.ROOT)
+    return True
 
 
 @app.get("/api/v1/advisor/readiness")
-def advisor_readiness(request: Request, response: Response) -> dict[str, str]:
+def advisor_readiness(request: Request, response: Response) -> dict[str, str | list[str]]:
     runtime = advisor_runtime.runtime_readiness()
     response.headers["Cache-Control"] = "no-store"
     messaging, actor = advisor_access.access(request, response)
+    pilot = {}
     if runtime.get("knowledge") == "verified" and _local_academic_pilot(request, actor):
-        runtime["academic_pilot"] = "0114150"
+        courses = sorted(local_pilot_scopes(advisor_runtime.ROOT))
+        if courses:
+            pilot["academic_pilot_courses"] = courses
+        if len(courses) == 1:
+            pilot["academic_pilot"] = courses[0]
     if runtime["status"] != "configured":
         messaging = "unavailable" if runtime.get("catalog") == "unavailable" else "missing_configuration"
-    return {**runtime, "messaging": messaging}
+    return {**runtime, **pilot, "messaging": messaging}
 
 
 @app.post(

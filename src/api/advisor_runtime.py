@@ -367,6 +367,9 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
             "Verified syllabus retrieval is unavailable right now. Try again later.",
             "تعذر استرجاع محتوى المقرر الموثق حالياً. حاول مرة أخرى لاحقاً.",
         )))
+        if action == "limited_profile" and not fields:
+            catalog = render_catalog_request(course_id, courses, rules, frozenset({"credits"}), arabic)
+            message = f"{catalog}\n\n{message}"
     if fields:
         catalog = render_catalog_request(course_id, courses, rules, fields, arabic)
         return Guidance("answer", f"{catalog}\n\n{message}", course_id)

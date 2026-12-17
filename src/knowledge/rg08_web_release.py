@@ -12,6 +12,7 @@ from .academic_request import AcademicOperation, academic_text
 from .rg08_academic_answer import AcademicReviewer, Question
 from .rg08_api import INDEX_SHA256, PIPELINE_SHA256
 from .rg08_pilot_approval import ACTIVE_SHA256, COURSE_ID, META_REL, ORIGINAL_FILENAME, ORIGINAL_SHA256, PDF_REL, REVIEW_REL
+from .rg08_local_display import LocalDisplayScope, configured_local_scopes
 from .rg08_release_preparation import project_citations, verify_source_binding
 
 _PILOT_DECISION = "26dd3431e5bb0f623bb4b63c0b04ea7e31d14253b79a538c57c1b9319bcfbc5a"
@@ -77,6 +78,15 @@ def pilot_enabled(root: Path) -> bool:
         return False
 
 
+def local_pilot_scopes(root: Path, course_id: str | None = None) -> dict[str, LocalDisplayScope]:
+    scopes = configured_local_scopes(root, course_id)
+    if course_id in (None, COURSE_ID) and pilot_enabled(root):
+        scopes[COURSE_ID] = LocalDisplayScope(
+            ACTIVE_SHA256, ORIGINAL_SHA256, {section: (page,) for section, page in _PILOT_PAGES.items()},
+        )
+    return scopes
+
+
 def answer_language(text: str) -> str:
     return "ar" if re.search(r"[\u0621-\u064a]", text) else "en"
 
@@ -90,9 +100,12 @@ def _academic(question, title, scope, coverage, sections, references):
 
 
 def prepare_pilot_answer(root, api, question, title) -> Presentation | None:
-    if question.course_id != COURSE_ID or not pilot_enabled(root):
+    scope = local_pilot_scopes(root, question.course_id).get(question.course_id)
+    if scope is None:
         return None
-    candidate = AcademicReviewer.from_api(api, root).review(question, include_pinned=False, source_only=True)
+    candidate = AcademicReviewer.from_api(api, root).review(
+        question, include_pinned=False, source_only=True, allowed_sections=scope.original_pages.keys(),
+    )
     evidence = candidate["evidence"]
     # The reviewer can retain related excerpts privately after abstaining.
     if not evidence or candidate["coverage"] not in {"full", "partial"}:
@@ -101,26 +114,29 @@ def prepare_pilot_answer(root, api, question, title) -> Presentation | None:
     sections = []
     for item in evidence:
         section = item["section_id"]
-        original_page = _PILOT_PAGES.get(section)
+        original_pages = scope.original_pages.get(section)
         # The evaluated index binds the active project PDF. The original
         # may be absent on a chunk because its mapping is section-level;
         # pilot_enabled has verified that separately against both files.
-        if (not original_page or item["course_id"] != COURSE_ID
-                or item["original_source_sha256"] not in (None, ORIGINAL_SHA256)
-                or item["active_pdf_sha256"] != ACTIVE_SHA256
+        if (not original_pages or item["course_id"] != question.course_id
+                or item["original_source_sha256"] not in (None, scope.original_sha256)
+                or item["active_pdf_sha256"] != scope.active_sha256
                 or item["official_university_document"] is not False
                 or _PRIVATE.search(item["quote"])):
             return None
-        citation = {
-            "section": _PILOT_SECTIONS[section][question.language],
-            "active_page": item["active_pdf_page"], "recorded_original_page": original_page,
-        }
+        citation = {"section": _PILOT_SECTIONS[section][question.language], "active_page": item["active_pdf_page"]}
+        if len(original_pages) == 1:
+            citation["recorded_original_page"] = original_pages[0]
+        else:
+            citation["recorded_original_pages"] = list(original_pages)
         if citation not in references:
             references.append(citation)
         text = " ".join(item["quote"].split())
         if not text or len(text) > 1600:
             return None
         sections.append({"text": text, "language": answer_language(text), "references": [references.index(citation)+1]})
+    if len(references) > 16:
+        return None
     coverage = candidate["coverage"]
     if coverage != "full" or any(row["language"] != question.language for row in sections):
         coverage = "partial"
