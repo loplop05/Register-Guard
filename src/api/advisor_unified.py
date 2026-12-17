@@ -44,6 +44,23 @@ def comparison_courses(question: str, explicit: list[str], previous: str | None)
     return tuple(explicit)
 
 
+def related_comparison(question: str, previous: str | None, courses, rules) -> str | None:
+    if previous not in courses or not re.search(
+        r"another (?:relevant |related )?course|مادة ثانية|مقرر مشابه|مادة مشابهة",
+        normalize_question(question),
+    ):
+        return None
+    linked = sorted(set(_related(previous, rules)) | set(_related(previous, rules, reverse=True)))
+    if linked:
+        return linked[0]
+    topics = set(title_topics(courses[previous]))
+    matching = sorted((len(topics.intersection(title_topics(course))), cid)
+                      for cid, course in courses.items() if cid != previous)
+    if matching and matching[-1][0]:
+        return matching[-1][1]
+    return None
+
+
 def _say(arabic: bool, en: str, ar: str) -> str:
     return ar if arabic else en
 

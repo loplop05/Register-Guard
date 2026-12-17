@@ -24,7 +24,7 @@ from src.api.advisor_guidance import (
 from src.api.advisor_intents import classify_intent, contains_private_details
 from src.api.advisor_unified import (
     academic_relation_request, career_guidance, compare_courses, comparison_courses, comparison_request,
-    course_orientation, fit_compared_courses, pair_fit_request, relationship_background,
+    course_orientation, fit_compared_courses, pair_fit_request, related_comparison, relationship_background,
 )
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
@@ -323,7 +323,7 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
             "اطرح سؤال محتوى المقرر بشكل منفصل حتى يمكن مطابقته مع مصادر المقرر.",
         )
         kind = "clarification"
-    elif warming and (not can_present or operation == AcademicOperation.FOCUSED):
+    elif warming and operation == AcademicOperation.FOCUSED:
         kind, message = "review", say(
             "The course-content service is starting. Please try again shortly.",
             "جاري تشغيل خدمة محتوى المقررات. حاول مرة أخرى بعد قليل.",
@@ -343,13 +343,13 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                 message = (render_catalog_request(course_id, courses, rules, fields, arabic) if fields else
                            say("Course content from the reviewed project material.", "محتوى المقرر من المواد المراجَعة في المشروع."))
                 return Guidance("answer", message, course_id, presentation=presentation)
-        if warming:
+        inspect_sections = getattr(knowledge, "inspect_sections", None)
+        if warming and (inspect_sections is None or has_focus):
             kind, message = "review", say(
                 "The course-content service is starting. Please try again shortly.",
                 "جاري تشغيل خدمة محتوى المقررات. حاول مرة أخرى بعد قليل.",
             )
         else:
-            inspect_sections = getattr(knowledge, "inspect_sections", None)
             if inspect_sections is not None and operation != AcademicOperation.FOCUSED and not has_focus:
                 action = inspect_sections(Question(course_id, query, language, operation))
             else:
@@ -486,6 +486,11 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
         relationship = academic_relation_request(question)
         comparison = comparison_request(question)
         requested = comparison_courses(question, explicit, session.explicit_course_id)
+        if comparison and not explicit:
+            previous = session.explicit_course_id
+            alternate = related_comparison(question, previous, courses, rules)
+            if alternate is not None:
+                requested = previous, alternate
         if (comparison or relationship) and len(requested) >= 2:
             if len(requested) > 3:
                 return Guidance("clarification", (

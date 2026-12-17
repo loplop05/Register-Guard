@@ -379,3 +379,23 @@ def test_broad_availability_uses_no_model_and_projects_no_raw_evidence(probe, mo
     _, kind, text = ask("What does Machine Learning cover?")
     assert kind == "review" and "no verified syllabus section" in text
     assert "General study context" in text and "PRIVATE_SENTINEL" not in text
+
+
+def test_broad_verified_section_availability_is_independent_of_encoder_start(probe, monkeypatch):
+    warming = threading.Event()
+    warming.set()
+    monkeypatch.setattr(advisor_runtime, "_knowledge_warming", warming)
+    calls = []
+    probe.inspect_sections = lambda question: calls.append(question.course_id) or "no_verified_sections"
+    _, kind, text = ask("What does Machine Learning cover?")
+    assert kind == "review" and "no verified syllabus section" in text
+    assert calls == ["0142232"] and not probe.calls
+
+
+def test_compared_course_can_be_suggested_from_reviewed_course_relationships(probe):
+    turn, _, _ = ask("What does Machine Learning cover?")
+    _, kind, text = ask("Compare it with another relevant course.", turn)
+    assert kind == "answer"
+    assert "0142232" in text and "0142210" in text
+    assert "Verified registration link" in text
+    assert len(probe.calls) == 1
