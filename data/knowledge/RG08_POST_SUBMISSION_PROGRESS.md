@@ -339,3 +339,78 @@ Arabic renderings are bound to exact, technically verified quote fingerprints. T
 - The held-aside negative H05 took 0.001 seconds on its new bounded lexical path. Its earlier candidate-only run took 122.702 seconds. The new cold projection check took 3.228 seconds. Warm course retrieval measured 3.53 ms median and 5.70 ms p95. The 60 warm browser probes measured 0.740 seconds median and 1.329 seconds p95 during concurrent local checks. The focused Arabic and translated source paths remain separately timed in the private engineering artifacts.
 - Rollback suppressed project notes while keeping the approved Ethics pilot ready. Cross-origin, missing-session and wrong-host requests returned 403. The evaluated and recovered indexes, evaluated selector, verified projection, v2 and v3 SHA-256 checks passed. The 133 strict chunks remain unchanged. Independent K2/K3 and publication approval remain pending.
 - Final regression passed 816 backend tests and 355 subtests, compilation and dependency checks. The serialized frontend rerun passed all 97 tests across 15 files after the two earlier runs hit Planner DOM waits and test timeouts. Lint, typecheck, production build, and Pages build with 61 exported static results passed. Vite reported a bundle over 500 kB.
+
+## 2026-12-18 V5 engineering checkpoint
+
+Implementation checkpoints `b20deea` and `35d4ab2` expand verified local informational coverage from 43 to 50 of 56 educational courses, including the separate Professional Ethics pilot. The reviewed Catalog remains 61/61 and all five limited profiles have correct limited-content behavior. Six educational profiles still have source holds. Project informational scope and formal academic publication remain distinct, with `content_release=review_pending`.
+
+### Source reconciliation
+
+| Course | New disposition |
+| --- | --- |
+| 0120001 Remedial Computer Skills | Exact owner-supplied original, SHA bound to the existing 2023/2024 record. Bilingual project study notes cover educational facts; the category conflict remains recorded. |
+| 0420261 Entrepreneurship and Innovation | Exact owner-supplied 2025/2026 original, SHA and educational anchors verified. The historical original-ingestion review remains open. |
+| 0420115 Communication Skills in Arabic | Exact-code 2026/2027 university publisher plan. Description, topics and outcomes/skills summarized. |
+| 0420123 Communication Skills in English | Exact printed ID and B2 title verified on the 2026/2027 plan despite the misleading publisher listing title. |
+| 0420134 Sports and Health | Printed 420134 equals canonical 0420134 after adding its leading zero. Exact publisher edition and educational anchors checked. |
+| 0420171 Life Skills | Printed 420171 equals canonical 0420171 after adding its leading zero. Exact publisher edition and educational anchors checked. |
+| 0420112 Islamic Culture | Historical 2013/2014 publisher description, approved 2013-07-28. The first-page rendered row visibly prints 0420112 and the Arabic title. Its embedded glyph map corrupts the ID. A bounded rendered-row fingerprint and text anchors validate the isolated description without importing adjacent entries. Only the historical description/topics are available. |
+| 0142337 Data Security | Requires authoritative 0135304-to-0142337 mapping or an exact-code educational source. |
+| 0142338 Digital Image Processing | Requires authoritative 0112356-to-0142338 mapping or an exact-code educational source. |
+| 0142436 Machine Learning Applications | Requires authoritative 0135445-to-0142436 mapping and confirmation of the source title and educational sections. |
+| 0142443 Computer Vision | Requires authoritative 0135326-to-0142443 mapping and corrected educational activities. The current publisher PDF retains the conflicting ID and suspect activities. |
+| 0420101 Military Sciences | Requires an intact, complete course document with a verifiable printed code and source-bound use disposition. |
+| 0420155 Law in Our Lives | The 2026/2027 publisher PDF visibly prints 040155. A confirmed mapping or an exact-code educational source is required. The category issue remains separate. |
+
+The [updated source reconciliation](evaluation/rg08_project_source_reconciliation.csv), [owner handoff](evaluation/rg08_source_owner_actions.csv) and [V3 reference manifest](metadata/rg08_reference_notes_v3.json) retain exact URLs, fingerprints, sections, edition dates and remaining actions. The Islamic Culture source is the [university's 2013/2014 collection](https://www.zuj.edu.jo/wp-content/uploads/2018/02/WS.pdf). Its visual correction is a technical source-binding decision, with independent academic review still pending. The other confirmed publisher editions came from the [university department course plans](https://www.zuj.edu.jo/FAC/Dept/CoursePlans.aspx?DID=21&ID=204&SID=307). The two owner-supplied originals must remain private.
+
+### Versioned reproducibility
+
+| Projection | Verified SHA-256 |
+| --- | --- |
+| V4 (reference manifest version 2) | `f2c1281d5f3968c4e505cb7b19851018c40d219aeff5a7afc38e1aa0fb0beddd` |
+| V5 (reference manifest version 3) | `79cde5f136319fef65ae84211cf63c6ad122617c8b0def89db4492bc88e39356` |
+
+V5 contains 241 existing project PDF chunks and 86 bilingual study-note records from 16 reference PDFs. The 327 records span 49 profiles. Professional Ethics continues through its separately approved local pilot. All V4 chunks are identical to the V5 chunks outside 0420112. The evaluated and recovered indexes, evaluated selector, 133-chunk strict projection and all previous project projection fingerprints were rechecked. V2 through V5 reconstructed byte-identically on this checkout; the nonlocal proxy mode rejected the local projection.
+
+Use Python 3.11 and the tracked dependency requirements, with the verified local sentence-transformers 5.7.0, PyMuPDF 1.28.2, E5 model `intfloat/multilingual-e5-small` and Ollama `qwen3:4b`. This device uses Python 3.11.15 and Node 22.18.0. Keep the DeepSeek key in the ignored backend environment. Install frontend dependencies with `npm ci --prefix frontend`. The source acquisition helper checks existing exact-byte PDFs, downloads bound publisher versions when missing, requires the two genuine originals under their seven-digit names, and refuses conflicting bytes. It also verifies the visual row rendering using the installed PyMuPDF version. A publisher change or differing rendering fails closed.
+
+From the active worktree, with an authorized private artifact directory, use the following commands. On another device supply its absolute Python, backend environment, evaluated index and display manifest paths to the startup script. Preserve the pinned originals and metadata; reconstruction uses the checkout's exact metadata and manifest bytes, so different Git line endings may require recreating a matching local projection. The original artifacts and V2–V4 remain available for rollback.
+
+```powershell
+$rgPrivate = Join-Path $env:LOCALAPPDATA 'RegisterGuard-Private-RAG-1797458080721'
+$rgPython = '..\RegisterGuard-Runtime\Scripts\python.exe'
+$rgReferences = Join-Path $rgPrivate 'rg08-publisher-references-v3'
+$rgProjection = Join-Path $rgPrivate 'rg08-project-information-v5.json'
+# Existing verified references are reused. If originals are missing,
+# supply --originals with an authorized directory containing 0120001.pdf and 0420261.pdf.
+& $rgPython -m scripts.prepare_rg08_references --destination $rgReferences --reference-version 3
+# Use a new output filename when recreating the projection.
+& $rgPython -m src.knowledge.rg08_project_information --out (Join-Path $rgPrivate 'rg08-project-information-v5-reproduced.json') --publisher-references $rgReferences --reference-version 3
+# Run the next two commands in separate terminals.
+.\scripts\start-registerguard-local.ps1 backend -BackendPort 8024 -FrontendPort 4194 -ProjectIndex $rgProjection -ReferenceDirectory $rgReferences
+.\scripts\start-registerguard-local.ps1 frontend -BackendPort 8024 -FrontendPort 4194
+.\scripts\start-registerguard-local.ps1 verify -BackendPort 8024 -FrontendPort 4194
+```
+
+The startup script also supports `-PythonPath`, `-BackendEnvironment`, `-EvaluatedIndex` and `-DisplayManifest` for teammates with different layouts. For V3 rollback, select `rg08-project-information-v3.json` and `rg08-publisher-references-v1` on a free pair of loopback ports. For V2 rollback select `rg08-project-information-v2.json` without reference arguments. Use `-WithoutProjectInformation` for the evaluated-only runtime with the separately authorized pilot.
+
+Run the integrated operation matrix without consuming the real HTTP rate allocation. It uses the actual Advisor application service and response schema, and labels absent sections, held profiles, limited profiles and the separately scoped pilot.
+
+```powershell
+& $rgPython -m scripts.evaluate_rg08_operations --projection $rgProjection --references $rgReferences --output (Join-Path $rgPrivate 'rg08-new-operation-results.csv')
+```
+
+### Final source and quality measurements
+
+The [fresh frozen replay](evaluation/rg08_frozen_engineering_results.json) used the exact 24 frozen questions, existing evaluated index and unchanged selector. It obtained 17 PASS, seven PARTIAL and zero FAIL. Educational full passes were 13/20 (65%), including nine of 15 English and four of five Arabic educational cases. Negative controls were 4/4. The earlier full replay was 11/20 and the affected-case reconciliation was 13/20. The current 13/20 is a complete fresh run. The seven partial cases preserve their prior source-scope ceilings or actual incomplete coverage. Inverted/forward index, gradient descent and logistic regression now have separately attributed general-reference explanations; these do not change the syllabus-evidence rubric. Median frozen case latency was 9.495 s, p95 14.322 s, max 23.752 s; the cold encoder setup took 75.226 s.
+
+The [integrated operation matrix](evaluation/rg08_website_acceptance.csv) has 1,098 cells across 61 profiles, six operations and three prompt-language variants. It completed 669 grounded service requests with exact expected course extracts and locators, no incorrect course attribution or released source bundle. The remaining cells are 213 missing sections, 18 separate-pilot cells, 108 source holds and 90 limited-profile cells. Each language had 48 descriptions, 49 topics, five objectives, 47 outcome, 43 skills and 31 practical-activity successes among the 49 project-information profiles. Arabic activities now recognize attached definite articles. Exact verified Arabic renderings are reused when available, with the underlying source locator preserved. Some original-language excerpts remain necessary; full translation and focused/explanation coverage across all operations have yet to be independently validated.
+
+The complete V4 Edge topics sweep covered all 61 courses. V5 adds the individually tested Islamic Culture source while retaining the other 60 course bindings. Warm V4 browser median was 0.287 s and p95 0.335 s among 60 warm cases. V5's projection reconstruction took 1.874 s; median warm course retrieval was 1.408 ms and p95 2.210 ms. These are local observations, not cross-device guarantees.
+
+The [final browser acceptance](evaluation/rg08_project_information_browser_results.json) and [unified Advisor record](evaluation/rg08_unified_advisor_results.json) retain all attempts. Microsoft Edge 159.0.4402.70 at 1440×900 completed 40 distinct priority checks successfully after four initial probe failures. The original prerequisite assertion for NLP used an incorrect course ID and was corrected from the reviewed Catalog. Documented preparation, attached Arabic course names and Jordanian conditional completion needed routing corrections. A topics probe expected a translation bound to the description; the revised description probe verified that rendering. The final live journey passed CourseTree search, selection and Advisor context, all five Core statuses, two prerequisite gaps, recommendations, hypothetical OOP completion, shared-plan career screening, a compound Knowledge/Catalog/Core reply, Arabic recommendation and hypothetical, and plan opt-out. English and Arabic Ethics outcomes each returned the authorized pilot presentation with 12 items and one reference. No released source bundle was displayed.
+
+Final regression passed **825 backend tests and 355 subtests** and **97 frontend tests across 15 files**. Lint, typecheck, compileall, pip check, production build and Pages build with 61 static Core demo results passed. The existing frontend chunk-size warning remains. The final running local website is `http://127.0.0.1:4194/` with backend port 8024. The [30-task tracker](evaluation/rg08_post_submission_progress.json) remains eight complete, 20 partially complete and two blocked. Academic quality, outstanding source rights, independent review and production readiness have further acceptance requirements.
+
+Missing-cookie, cross-origin and wrong-host message requests returned 403. The system continues to withhold ordinary academic publication and restricted evidence. The six remaining source-owner actions, independent K2 and K3, publication permission, release approval and other-device/security acceptance remain open.

@@ -941,5 +941,549 @@
       "missing_cookie_status": 403,
       "wrong_host_status": 403
     }
+  },
+  "final_v5": {
+    "origin": "http://127.0.0.1:4194",
+    "browser": "Microsoft Edge 159.0.4402.70",
+    "viewport": [
+      1440,
+      900
+    ],
+    "implementation_commit": "35d4ab201d5bf677e2ac70bed19f5dce1a9bcfc2",
+    "content_release": "review_pending",
+    "priority_attempts": [
+      {
+        "id": "islamic-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 2.051,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "islamic-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.291,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "islamic-outcomes",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.298,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "index-comparison",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.281,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-mlapps",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.297,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "security",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.28,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "algorithms-ds",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.272,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "big-data-mining",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.281,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "vision-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.508,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "nlp-compound",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_1",
+        "seconds": 0.269,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "neural-prep",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_0",
+        "seconds": 0.274,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "gradient-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.374,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.269,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "dl-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.272,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-vs-dl-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.271,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-vs-ip-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.277,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "nlp-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.271,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "oop-skills",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.286,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "programming-vs-oop",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.267,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ai-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.271,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "data-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.282,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-compound",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.268,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-outcomes",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.289,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-vs-ip-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.262,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "linear-dl",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.266,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "big-data-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.262,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "skills-follow-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.265,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "course-switch-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.269,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ethi-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.271,
+        "academic": true,
+        "items": 12,
+        "references": 1,
+        "released": false
+      },
+      {
+        "id": "unsupported-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.261,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "new-ar-0120001",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.266,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "new-ar-0420261",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.26,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "new-ar-0420115",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.278,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "new-ar-0420123",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.276,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "new-ar-0420134",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.268,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "new-ar-0420171",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.269,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      }
+    ],
+    "retries": [
+      {
+        "id": "nlp-compound",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.747,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "neural-prep",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.282,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-dl-abbreviation",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.27,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "linear-dl-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_1",
+        "seconds": 0.264,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "linear-dl-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.859,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ir-translation-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_1",
+        "seconds": 0.275,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ir-translation-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.288,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ethics-en-outcomes",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.274,
+        "academic": true,
+        "items": 12,
+        "references": 1,
+        "released": false
+      }
+    ],
+    "final_status_by_case": {
+      "islamic-en": "PASS",
+      "islamic-ar": "PASS",
+      "islamic-outcomes": "PASS",
+      "index-comparison": "PASS",
+      "ml-mlapps": "PASS",
+      "security": "PASS",
+      "algorithms-ds": "PASS",
+      "big-data-mining": "PASS",
+      "vision-career": "PASS",
+      "nlp-compound": "PASS",
+      "neural-prep": "PASS",
+      "gradient-ar": "PASS",
+      "ml-ar": "PASS",
+      "dl-ar": "PASS",
+      "ml-vs-dl-ar": "PASS",
+      "cv-vs-ip-ar": "PASS",
+      "nlp-ar": "PASS",
+      "oop-skills": "PASS",
+      "programming-vs-oop": "PASS",
+      "ai-career": "PASS",
+      "data-career": "PASS",
+      "ml-compound": "PASS",
+      "ml-outcomes": "PASS",
+      "cv-vs-ip-en": "PASS",
+      "linear-dl": "PASS",
+      "big-data-en": "PASS",
+      "skills-follow-ar": "PASS",
+      "course-switch-ar": "PASS",
+      "ethi-ar": "PASS",
+      "unsupported-en": "PASS",
+      "new-ar-0120001": "PASS",
+      "new-ar-0420261": "PASS",
+      "new-ar-0420115": "PASS",
+      "new-ar-0420123": "PASS",
+      "new-ar-0420134": "PASS",
+      "new-ar-0420171": "PASS",
+      "ml-dl-abbreviation": "PASS",
+      "linear-dl-ar": "PASS",
+      "ir-translation-ar": "PASS",
+      "ethics-en-outcomes": "PASS"
+    },
+    "observed_attempt_totals": {
+      "PASS": 40,
+      "FAIL": 4
+    },
+    "retry_explanations": {
+      "nlp-compound": "Fixture initially expected wrong prerequisite 0142210; reviewed Catalog records 0142334. Corrected fixture passed.",
+      "neural-prep": "Career evidence collection shadowed the original query; fixed and retested.",
+      "linear-dl-ar": "Course matching missed Arabic attached preposition and article; fixed and retested.",
+      "ir-translation-ar": "Initial topics probe expected an Arabic rendering bound to the description, which is unavailable for that section. Explicit description probe passed using the exact verified rendering."
+    },
+    "planner": {
+      "status": "PASS",
+      "initial_failure": "Arabic conditional completion returned the completed list. Fixed recognition of conditional and unlock requests.",
+      "checks": [
+        "CourseTree search and selected Advisor context",
+        "five exact Core eligibility statuses",
+        "two prerequisite gaps",
+        "recommendations",
+        "hypothetical OOP completion",
+        "shared-plan career screening",
+        "compound RAG, Catalog and Core answer",
+        "Jordanian recommendations and conditional completion",
+        "opt-out omitted plan snapshot"
+      ]
+    },
+    "security": {
+      "missing_cookie": 403,
+      "cross_origin": 403,
+      "wrong_host": 403,
+      "proxy_projection": "denied"
+    },
+    "performance": {
+      "v5_projection_verification_seconds": 1.874,
+      "warm_course_retrieval_median_ms": 1.408,
+      "warm_course_retrieval_p95_ms": 2.21
+    },
+    "regression": {
+      "backend": 825,
+      "backend_subtests": 355,
+      "frontend": 97,
+      "frontend_files": 15,
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "compile": "PASS",
+      "pip_check": "PASS",
+      "production_build": "PASS",
+      "pages_build": "PASS"
+    }
   }
 }
