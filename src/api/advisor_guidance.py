@@ -21,7 +21,7 @@ _PREREQUISITES = (
 )
 _DEPENDENTS = (
     r"\bunlocks?\b|\bdependents?\b|\b(?:courses?|modules?)\b.{0,36}\b(?:depend on|rely on|(?:need|require) (?:it|this))\b|"
-    r"بتفتح|يفتح|تفتح|(?:مواد|مقررات).{0,35}(?:بتعتمد|تعتمد|يعتمد|مبنية) (?:عل[ىي](?:ها|ه)?|عليها|عليه)"
+    r"بتفتح|بتنفتح|تنفتح|يفتح|تفتح|(?:مواد|مقررات).{0,35}(?:بتعتمد|تعتمد|يعتمد|مبنية) (?:عل[ىي](?:ها|ه)?|عليها|عليه)"
 )
 _INDIRECT = r"\bindirect\b|\btransitive\b|prerequisite chain|سلسلة|غير مباشر"
 _CREDITS = r"\bcredits?\b|\bcredit hours?\b|كم ساع|ساعات"
@@ -44,7 +44,7 @@ _ALTERNATIVES = (
     r"\balternatives?\b|\b(?:courses|classes|modules)\b.{0,35}\b(?:recommend|suggest)\b|"
     r"\bwhat should i take\b|بديل|بدائل|(?:بتنصح|تنصح|اقترح).{0,30}(?:اخذ|انزل|مقررات|مواد)"
 )
-_HYPOTHETICAL = r"\bwhat if i (?:complete|pass)\b|\bif i (?:complete|pass)\b|لو (?:اكملت|خلصت|نجحت)"
+_HYPOTHETICAL = r"\bwhat if i (?:complete|pass)\b|\bif i (?:complete|pass)\b|(?:لو|اذا) (?:اكملت|خلصت|نجحت|اجتزت)"
 _FACT_ASSERTION = (
     r"\bi (?:(?:have|haven.t|already|did not|didn.t|never) )?(?:complete[ds]?|pass(?:ed)?)\b|"
     r"\bi (?:am|have)\b.{0,35}(?:semester|credits)|انا.{0,35}(?:نجحت|خلصت|ساعات|فصل)|"

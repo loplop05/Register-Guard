@@ -51,6 +51,18 @@ def test_focused_answer_abstains_and_projects_only_project_locator():
     assert "original" not in result[0]
 
 
+def test_verified_translation_keeps_project_locator(monkeypatch):
+    row = {"course_id": "0142335", "section_id": "02", "active_pdf_page": 3,
+           "text": "Information retrieval finds relevant documents."}
+    monkeypatch.setattr(project, "arabic_rendering",
+                        lambda item: "يهدف استرجاع المعلومات إلى إيجاد الوثائق ذات الصلة.")
+    result = project.answer([row], "ما المواضيع؟", AcademicOperation.TOPICS, True)
+    assert "الوثائق ذات الصلة" in result[0]
+    assert "مقرر 0142335" in result[0] and "صفحة المشروع 3" in result[0]
+    assert "ترجمة المشروع" in result[0]
+    assert "Information retrieval" in project.answer([row], "What topics?", AcademicOperation.TOPICS, False)[0]
+
+
 def test_jordanian_skill_request_detects_the_requested_operation():
     question = "\u0634\u0648 \u0627\u0644\u0645\u0647\u0627\u0631\u0627\u062a \u0627\u0644\u0644\u064a \u0628\u0643\u062a\u0633\u0628\u0647\u0627 \u0645\u0646 Data Structures\u061f"
     assert academic_operation(question) == AcademicOperation.OUTCOMES

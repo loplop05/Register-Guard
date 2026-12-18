@@ -16,6 +16,7 @@ from . import rg08_reference_notes as reference_notes
 from .academic_request import AcademicOperation, academic_text, broad_sections
 from .rg08_academic_answer import _broad_quotes, _EXPLANATION, _focus_phrase, _outcome_kinds
 from .rg08_full_index import encode
+from .rg08_pilot_translation import arabic_rendering
 from .rg08_semantic_validation import _INSTRUCTION_LIKE
 from .rg08_source_verification import check_private_path
 
@@ -257,8 +258,16 @@ def answer(chunks, question, operation, arabic, *, limit=12, excerpt_pattern=Non
                       if arabic else f"RegisterGuard study note, course {cid}, section {section}, {reference} {year} reference PDF p. {page}")
         else:
             page = chunk["active_pdf_page"]
+            rendering = arabic_rendering({**chunk, "quote": quote}) if arabic else None
+            if rendering and (not isinstance(rendering, str) or not 10 <= len(rendering) <= 1200
+                              or _PRIVATE.search(rendering) or any(p.search(rendering) for p in _INSTRUCTION_LIKE)):
+                rendering = None
+            if rendering:
+                excerpt = rendering
             source = (f"معرفة المشروع، مقرر {cid}، قسم {section}، صفحة المشروع {page}"
                       if arabic else f"Project KB, course {cid}, section {section}, project page {page}")
+            if rendering:
+                source += "، ترجمة المشروع"
         line = f"- {excerpt} [{source}]"
         if length + len(line) > 4200:
             continue

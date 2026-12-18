@@ -308,6 +308,24 @@ def test_explicit_relationship_keeps_catalog_links_separate_from_general_backgro
     assert "0101221) →" not in text and not probe.calls
 
 
+def test_attached_arabic_preposition_keeps_both_course_names(probe):
+    _, kind, text = ask("شو علاقة Linear Algebra بالتعلم العميق؟")
+    assert kind == "answer"
+    assert "0101221" in text and "0142442" in text
+    assert not probe.calls
+
+
+def test_jordanian_conditional_completion_is_hypothetical_with_shared_plan(probe):
+    from src.api.schemas import AdvisorStudentPlan
+
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112212"])
+    _, kind, text = ask("إذا خلصت OOP شو المواد اللي بتنفتحلي؟", student_plan=plan)
+    assert kind == "answer"
+    assert "0112212" in text and "افتراض" in text
+    assert "المقررات المحددة كمكتملة" not in text
+    assert plan.completed_course_ids == ["0112120"] and not probe.calls
+
+
 def test_nlp_career_uses_title_matches_without_a_syllabus_claim(probe):
     _, kind, text = ask("Which courses are useful for an NLP career?")
     assert kind == "answer" and "reviewed Catalog titles" in text
