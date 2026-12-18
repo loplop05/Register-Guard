@@ -48,7 +48,9 @@ _NARROW = re.compile(
     r"(?:^\s*هل|بخصوص|بالنسبة|المتعلق[هة] ب|الخاصة ب|يتناول.{0,20}كيف|كيف|استشهاد)"
 )
 _EXPLICIT_TOPICS = re.compile(r"\b(?:topics?|concepts?)\b|مواضيع|موضوعات|مفاهيم|محاور")
-_MIXED_REVIEW = re.compile(r"\b(?:excerpts?|citations?|textbooks?|reading list|weekly schedule)\b|استشهاد|المراجع")
+_MIXED_REVIEW = re.compile(r"\b(?:excerpts?|citations?)\b|استشهاد")
+_WEEKLY = re.compile(r"\b(?:weekly (?:topics?|schedule)|week.by.week|each week)\b|(?:مواضيع|موضوعات) الاسابيع|الاسبوعي[هة]|كل اسبوع")
+_RESOURCES = re.compile(r"\b(?:textbooks?|reading list|course references)\b|كتاب المقرر|كتاب المادة|المراجع")
 _COVERAGE = re.compile(r"\b(?:does|do|is|are)\b.{0,70}\b(?:cover(?:s|ed)?|teach(?:es)?|include[sd]?)\b|(?:هل).{0,40}(?:يتناول|تتناول|تشمل|يغطي|بتغطي)")
 
 
@@ -59,15 +61,23 @@ def academic_operation(question: str) -> AcademicOperation | None:
     topics = _TOPICS.search(text)
     coverage = _COVERAGE.search(text)
     mixed_review = _MIXED_REVIEW.search(text)
-    if outcomes or description or topics or coverage or mixed_review or _ACTIVITIES.search(text):
+    if outcomes or description or topics or coverage or mixed_review or _ACTIVITIES.search(text) or _WEEKLY.search(text) or _RESOURCES.search(text):
         if _NARROW.search(text) or mixed_review or (coverage and not (outcomes or description or topics)):
             return AcademicOperation.FOCUSED
         if outcomes:
             return AcademicOperation.OUTCOMES
-        if _EXPLICIT_TOPICS.search(text):
+        if _EXPLICIT_TOPICS.search(text) or _WEEKLY.search(text):
             return AcademicOperation.TOPICS
         return AcademicOperation.OVERVIEW
     return None
+
+
+def weekly_request(question: str) -> bool:
+    return bool(_WEEKLY.search(academic_text(question)))
+
+
+def resources_request(question: str) -> bool:
+    return bool(_RESOURCES.search(academic_text(question)))
 
 
 def broad_sections(question: str, operation: AcademicOperation) -> tuple[tuple[str, AcademicOperation], ...]:

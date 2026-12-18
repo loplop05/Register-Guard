@@ -14,10 +14,10 @@ from .academic_request import academic_text
 # These general study explanations have their own public reference. They are
 # independent of course evidence and cannot establish syllabus coverage.
 CONCEPTS = (
-    (r"\binverted index(?:es)?\b|الفهرس المعكوس|الفهرس المقلوب|الفهرسة المعكوسة",
-     "An inverted index maps a term to the documents containing it. For example, if documents A and B contain 'search', the entry for 'search' points to A and B.",
-     "يربط الفهرس المعكوس كل مصطلح بالوثائق التي يظهر فيها. مثلاً، إذا وردت كلمة «بحث» في الوثيقتين A وB، يشير مدخل «بحث» إليهما.",
-     "Introduction to Information Retrieval, §1.1 (nlp.stanford.edu/IR-book/html/htmledition/an-example-information-retrieval-problem-1.html)"),
+    (r"\binverted (?:index(?:es)?|indices)\b|الفهرس المعكوس|الفهرس المقلوب|الفهرسة المعكوسة",
+     "An inverted index maps a term to the documents containing it. Suppose 'search' occurs in A and B, and 'engine' occurs in B and C. To answer 'search AND engine', intersect the two lists and return B. This avoids scanning every document for each query.",
+     "يربط الفهرس المعكوس الكلمات بمعرّفات الوثائق. إذا وردت «بحث» في A وB، و«محرك» في B وC، فإن استعلام البحث عن الكلمتين معاً يعيد B بعد أخذ تقاطع القائمتين. هكذا يمكن البحث دون فحص كل وثيقة من جديد.",
+     "Introduction to Information Retrieval, §1.3 (nlp.stanford.edu/IR-book/html/htmledition/processing-boolean-queries-1.html)"),
     (r"\bforward index(?:es)?\b|الفهرس الامامي|الفهرس المباشر",
      "A forward index stores terms by document. Document A could have the terms 'search' and 'engine'; the inverted index reorganizes these associations by term for retrieval.",
      "يربط الفهرس الأمامي كل وثيقة بالمصطلحات التي تتضمنها. مثلاً، تحتوي الوثيقة A على «بحث» و«محرك»؛ ويعيد الفهرس المعكوس ترتيب هذه الروابط حسب المصطلح لتسهيل البحث.",
@@ -30,12 +30,38 @@ CONCEPTS = (
      "Binary logistic regression maps a linear score through the sigmoid function to estimate an outcome probability. A chosen threshold can turn that probability into a class prediction.",
      "يحوّل الانحدار اللوجستي الثنائي الدرجة الخطية إلى احتمال للنتيجة باستخدام الدالة السينية، ويمكن اختيار عتبة لتحويل الاحتمال إلى تصنيف.",
      "Google Machine Learning Crash Course, Logistic regression (developers.google.com/machine-learning/crash-course/logistic-regression)"),
+    (r"\bsupervised learning\b|التعلم الخاضع للاشراف|التعلم الموجه",
+     "Supervised learning fits a model to examples with known target values. For instance, labelled email examples can train a classifier to identify likely spam in new messages.",
+     "يدرّب التعلم الخاضع للإشراف نموذجاً على أمثلة ذات نتائج معروفة. مثلاً يمكن استخدام رسائل مصنفة لتدريب نموذج يتعرف على الرسائل المزعجة الجديدة.",
+     "Google Introduction to ML, Supervised learning (developers.google.com/machine-learning/intro-to-ml/supervised)"),
+    (r"\bunsupervised learning\b|التعلم غير الخاضع للاشراف|التعلم غير الموجه",
+     "Unsupervised learning searches for structure in examples without target labels. Clustering, for instance, groups similar observations according to chosen features and a similarity measure.",
+     "يبحث التعلم غير الخاضع للإشراف عن بنية البيانات دون تسميات مستهدفة. ومن أمثلته التجميع، الذي يضم المشاهدات المتشابهة وفق ميزات ومقياس تشابه محددين.",
+     "Google Introduction to ML (developers.google.com/machine-learning/intro-to-ml/what-is-ml)"),
+    (r"\bneural networks?\b|الشبكات العصبية|شبكة عصبية",
+     "A neural network combines layers of weighted computations and activation functions. Training adjusts its parameters to reduce prediction loss, with backpropagation computing gradients through the layers.",
+     "تتكون الشبكة العصبية من طبقات تجمع حسابات موزونة ودوال تنشيط. يحدّث التدريب معاملات النموذج لتقليل خطأ التنبؤ، ويحسب الانتشار العكسي التدرجات عبر الطبقات.",
+     "Google Machine Learning Crash Course, Neural networks (developers.google.com/machine-learning/crash-course/neural-networks)"),
+    (r"\b(?:cia triad|confidentiality|integrity and availability)\b|السرية والسلامة والتوافر|السرية والتكامل والتوافر",
+     "Confidentiality restricts disclosure to authorized parties; integrity protects information against improper changes; availability keeps authorized access possible when needed.",
+     "تعني السرية حصر الاطلاع على المعلومات بالمصرح لهم، وتعني سلامة المعلومات حمايتها من التغيير غير السليم، ويعني التوافر إمكان الوصول المصرح به عند الحاجة.",
+     "NIST CSRC Glossary, Security (csrc.nist.gov/glossary/term/security)"),
+    (r"\bcanny(?: edge detector| edge detection)?\b|كاني|كانى",
+     "Canny finds likely image boundaries by measuring intensity gradients, thinning responses and retaining connected edges using two thresholds.",
+     "تكتشف طريقة Canny الحواف المحتملة بحساب تغير شدة الإضاءة، وترقيق الاستجابات، والاحتفاظ بالحواف المتصلة باستخدام عتبتين.",
+     "OpenCV Canny tutorial (docs.opencv.org/3.4.15/da/d5c/tutorial_canny_detector.html)"),
+    (r"\blinked lists?\b|القوائم المترابطة|القوائم المرتبطة",
+     "A singly linked list stores elements in nodes, each holding a reference to the next node. Traversal starts at the head, and insertion can reconnect neighboring nodes without shifting a contiguous array.",
+     "تخزن القائمة المترابطة أحادية الاتجاه العناصر في عقد، وتحمل كل عقدة مرجعاً للعقدة التالية. يبدأ المرور من الرأس، ويمكن الإدراج بتغيير الروابط دون إزاحة عناصر مصفوفة متجاورة.",
+     "OpenDSA, Linked Lists (opendsa-server.cs.vt.edu/ODSA/Books/pubbook/odsa-all-0013bb43-a12f-4ab3-9b86-73b317f1e37e/fall-2020/F20_Public/html/ListLinked.html)"),
 )
 
 
 def concept_background(question: str, arabic: bool) -> str:
     text = academic_text(question)
-    if not re.search(r"\b(?:explain|define|difference|what is|what are|how does)\b|اشرح|وضح|شو يعني|ما معنى|ما هو|ما هي|الفرق|كيف بشتغل", text):
+    if not re.search(r"\b(?:explain|define|difference|what is|what are|how does|how do|how works)\b|اشرح|وضح|شو يعني|ما معنى|ما هو|ما هي|الفرق|كيف (?:بشتغل|بيشتغل|يعمل|تعمل|بتشتغل)", text):
+        return ""
+    if re.search(r"\b(?:learning outcomes?|course objectives?|course topics?|skills will)\b|مخرجات التعلم|اهداف المقرر|مواضيع المقرر|المهارات",text):
         return ""
     matched = [(ar if arabic else en, source) for pattern, en, ar, source in CONCEPTS if re.search(pattern, text)]
     if not matched:
@@ -43,6 +69,11 @@ def concept_background(question: str, arabic: bool) -> str:
     heading = ("شرح تعليمي عام للمفاهيم المعروفة من مراجع مستقلة عن وصف المقرر."
                if arabic else "General educational background from independent references; syllabus coverage is a separate question.")
     return "\n".join([heading, *(f"{definition} [{source}]" for definition, source in matched)])
+
+
+def concept_pattern(question: str):
+    patterns = [pattern for pattern, *_ in CONCEPTS if re.search(pattern, academic_text(question))]
+    return re.compile("|".join(f"(?:{pattern})" for pattern in patterns)) if patterns else None
 
 
 @dataclass(frozen=True)

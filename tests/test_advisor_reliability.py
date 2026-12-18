@@ -476,6 +476,37 @@ def test_project_information_is_only_available_to_local_presentation(probe, monk
     assert unsupported.presentation is None
 
 
+def test_focused_code_scopes_named_academic_concept(probe, monkeypatch):
+    index = {"profiles": {"0142436": {"status": "candidate_content"}}, "chunks": [{"course_id": "0142436"}]}
+    monkeypatch.setattr(advisor_runtime.project_information, "configured_projection", lambda root: index)
+    seen = []
+    def extracts(index, cid, question, operation, arabic, *, limit=12):
+        seen.append(cid)
+        return ["- Convolutional neural networks [Project KB, course 0142436, section 04, project page 3]"]
+    monkeypatch.setattr(advisor_runtime, "_project_lines", extracts)
+    _, reply = advisor_runtime.ask_with_presentation(
+        "Does course 0142436 cover convolutional neural networks?", None, owner="local", presentation_mode="local_pilot")
+    assert reply.kind == "answer" and seen == ["0142436"]
+    assert "0142442" not in reply.text
+
+
+def test_multi_section_request_stays_within_same_course(probe, monkeypatch):
+    index = {"profiles": {"0142436": {"status": "candidate_content"}}, "chunks": [{"course_id": "0142436"}]}
+    monkeypatch.setattr(advisor_runtime.project_information, "configured_projection", lambda root: index)
+    monkeypatch.setattr(advisor_runtime.project_information, "course_chunks", lambda *args: index["chunks"])
+    seen = []
+    def extracts(index, cid, question, operation, arabic, *, limit=12):
+        seen.append((cid, operation))
+        return [f"- Educational extract for {operation} [Project KB, course {cid}]"]
+    monkeypatch.setattr(advisor_runtime, "_project_lines", extracts)
+    _, reply = advisor_runtime.ask_with_presentation(
+        "What topics are taught in course 0142436? What are its learning outcomes?", None,
+        owner="local", presentation_mode="local_pilot")
+    assert reply.kind == "answer"
+    assert [cid for cid, _ in seen] == ["0142436", "0142436"]
+    assert len({operation for _, operation in seen}) == 2
+
+
 def test_two_course_overview_establishes_relationship_context(probe):
     turn, reply = advisor_runtime.ask_with_presentation(
         "شو بتغطي Computer Vision وImage Processing؟", None, owner="local", presentation_mode="local_pilot",

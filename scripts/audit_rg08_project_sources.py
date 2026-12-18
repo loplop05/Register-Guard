@@ -25,6 +25,8 @@ _OPERATIONS = (
     ("skills", AcademicOperation.OUTCOMES, "What skills will I gain?", "ما المهارات التي أكتسبها في المقرر؟",
      "شو المهارات اللي بكتسبها؟"),
     ("practical", AcademicOperation.OVERVIEW, "Practical activities", "ما الأنشطة العملية؟", "شو الأنشطة العملية بالمادة؟"),
+    ("weekly", AcademicOperation.TOPICS, "Weekly topics", "ما الموضوعات الأسبوعية؟", "شو مواضيع كل أسبوع؟"),
+    ("resources", AcademicOperation.OVERVIEW, "Course textbooks", "ما كتاب المقرر؟", "شو كتاب المادة؟"),
 )
 
 
@@ -70,7 +72,7 @@ def inventory(root: Path, reference_dir: Path | None = None, *, reference_versio
         notes = [chunk for chunk in reference_index.get("chunks", [])
                  if chunk["course_id"] == course and "reference_page" in chunk]
         if notes:
-            local_original = reference.get("source_kind") == "owner_supplied_original"
+            local_original = reference.get("source_kind") in {"owner_supplied_original", "owner_associated_project"}
             status = "OWNER_BOUND_PROJECT_NOTES" if local_original else "PUBLISHER_BOUND_PROJECT_NOTES"
             action = ("Use the exact bound edition through the project study notes. "
                       "Historical adaptation and official-publication conditions remain open. " + action)
@@ -134,7 +136,7 @@ def operation_inventory(root: Path, reference_dir: Path | None = None, *, refere
         if course == "0114150":
             status = "EXISTING_LOCAL_PILOT"
         elif course in index.get("reference_bindings", {}):
-            status = ("OWNER_BOUND_PROJECT_NOTES" if any(c.get("reference_origin") == "owner_supplied_original" for c in chunks)
+            status = ("OWNER_BOUND_PROJECT_NOTES" if any(c.get("reference_origin") in {"owner_supplied_original", "owner_associated_project"} for c in chunks)
                       else "PUBLISHER_BOUND_PROJECT_NOTES")
         elif chunks:
             status = "PROJECT_INFORMATION_ELIGIBLE"
@@ -161,7 +163,7 @@ def main() -> None:
     parser.add_argument("--anchors", type=Path)
     parser.add_argument("--operations", action="store_true", help="Count verified extracts by course, operation and prompt language.")
     parser.add_argument("--publisher-references", type=Path)
-    parser.add_argument("--reference-version", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--reference-version", type=int, choices=(1, 2, 3, 4), default=1)
     args = parser.parse_args()
     root = args.root.resolve()
     inputs = (args.course, args.pdf, args.metadata, args.anchors)

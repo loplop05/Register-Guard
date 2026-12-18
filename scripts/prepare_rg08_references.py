@@ -20,9 +20,11 @@ def publisher_url(url: str) -> bool:
     return parsed.scheme == "https" and parsed.netloc == "www.zuj.edu.jo" and parsed.path.endswith(".pdf")
 
 
-def verify_bytes(raw: bytes, digest: str) -> None:
-    if not raw.startswith(b"%PDF-") or len(raw) > MAX_BYTES or hashlib.sha256(raw).hexdigest() != digest:
-        raise ValueError("Reference does not match its recorded PDF fingerprint.")
+def verify_bytes(raw: bytes, digest: str, extension=".pdf") -> None:
+    signatures = {".pdf": b"%PDF-", ".docx": b"PK\x03\x04", ".jpeg": b"\xff\xd8"}
+    if (extension not in signatures or not raw.startswith(signatures[extension])
+            or len(raw) > MAX_BYTES or hashlib.sha256(raw).hexdigest() != digest):
+        raise ValueError("Reference does not match its recorded document fingerprint.")
 
 
 def acquire(root: Path, destination: Path, originals: Path | None, version: int) -> None:
@@ -32,14 +34,17 @@ def acquire(root: Path, destination: Path, originals: Path | None, version: int)
     destination.mkdir(parents=True, exist_ok=True)
     manifest = read_json(root / manifest_path(version))
     for cid, entry in sorted(manifest["courses"].items()):
-        path = destination / f"{cid}.pdf"
+        extension = entry.get("extension", ".pdf")
+        if extension not in {".pdf", ".docx", ".jpeg"}:
+            raise ValueError(f"Invalid reference format for {cid}")
+        path = destination / f"{cid}{extension}"
         if path.resolve().parent != destination:
             raise ValueError(f"Unexpected reference path for {cid}.")
         if path.exists():
             raw = path.read_bytes()
-        elif entry.get("source_kind") == "owner_supplied_original":
+        elif entry.get("source_kind") in {"owner_supplied_original", "owner_associated_project"}:
             if originals is None:
-                raise ValueError(f"Provide the authorized original {cid}.pdf using --originals.")
+                raise ValueError(f"Provide the authorized original {path.name} using --originals.")
             raw = (originals / path.name).read_bytes()
         else:
             url = entry["url"]
@@ -49,7 +54,7 @@ def acquire(root: Path, destination: Path, originals: Path | None, version: int)
                 if not publisher_url(response.geturl()):
                     raise ValueError(f"Unexpected publisher redirect for {cid}.")
                 raw = response.read(MAX_BYTES + 1)
-        verify_bytes(raw, entry["sha256"])
+        verify_bytes(raw, entry["sha256"], extension)
         if not path.exists():
             with path.open("xb") as stream:
                 stream.write(raw)
@@ -62,7 +67,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--originals", type=Path)
-    parser.add_argument("--reference-version", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--reference-version", type=int, choices=(1, 2, 3, 4), default=4)
     args = parser.parse_args()
     acquire(Path(__file__).resolve().parents[1], args.destination, args.originals, args.reference_version)
 

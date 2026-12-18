@@ -28,11 +28,11 @@ from src.api.advisor_unified import (
 )
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
-from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query
+from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query, weekly_request, resources_request
 from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import KnowledgeAPI, RecoveredCandidateAPI, matches_runtime_artifacts
-from src.knowledge.advisor_topics import concept_background, study_path
+from src.knowledge.advisor_topics import concept_background, concept_pattern, study_path
 from src.knowledge.rg08_academic_answer import Question
 from src.knowledge import rg08_project_information as project_information
 from src.knowledge.rg08_web_release import has_approved_release, local_pilot_scopes, prepare_pilot_answer, prepare_released_answer
@@ -334,8 +334,26 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
     core_only = is_core_question(query) or EXTRA_CORE.search(query)
     if not core_only and can_present:
         index = _project_projection(presentation_mode)
+        if (index and course_id == "0114150" and (weekly_request(query) or resources_request(query)
+                or project_information._PRACTICAL.search(normalize_question(query)))):
+            heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
+            return Guidance("answer" if fields else "review", heading + "\n\n" + say(
+                "The authorized local pilot covers course description and learning outcomes. This requested section is outside that display scope.",
+                "يشمل العرض المحلي المصرح به وصف المقرر ومخرجات التعلم. القسم المطلوب خارج نطاق هذا العرض.",
+            ), course_id)
         excerpts = _project_lines(index, course_id, query, operation, arabic)
         background = concept_background(query, arabic)
+        mention_only = False
+        if index and background and not excerpts and course_id != "0114150":
+            pattern = concept_pattern(query)
+            chunks = project_information.course_chunks(ROOT, index, course_id)
+            for probe, scope in (("Course topics", AcademicOperation.TOPICS), ("Learning outcomes", AcademicOperation.OUTCOMES),
+                                 ("Course description", AcademicOperation.OVERVIEW),
+                                 ("Weekly topics", AcademicOperation.TOPICS),
+                                 ("Practical activities", AcademicOperation.OVERVIEW)):
+                excerpts.extend(project_information.answer(chunks, probe, scope, arabic, limit=2, excerpt_pattern=pattern))
+            excerpts = list(dict.fromkeys(excerpts))
+            mention_only = bool(excerpts)
         if excerpts:
             header = say(
                 "RegisterGuard study notes based on the identified source edition. Catalog and Core supply current registration facts.",
@@ -344,7 +362,25 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                 "RegisterGuard project Knowledge Base excerpts. References identify project PDF pages. Some source excerpts may be in their original language.",
                 "مقتطفات من قاعدة معرفة مشروع RegisterGuard. تشير المراجع إلى صفحات نسخة المشروع، وقد تُعرض بعض المقتطفات بلغتها الأصلية.",
             )
+            association = index.get("reference_associations", {}).get(course_id)
+            if association:
+                historical = association["historical_course_id"]
+                source_identity = say(
+                    f"The associated original prints historical course code {historical}." if historical else
+                    "The associated original is an uncoded overview.",
+                    f"يحمل المصدر الأصلي المرتبط بالمشروع الرمز التاريخي {historical}." if historical else
+                    "المصدر الأصلي المرتبط بالمشروع ملخص لا يطبع رمز المقرر.",
+                )
+                header += "\n" + source_identity + " " + say(
+                    "The owner confirmed the project informational association. Formal curriculum equivalence remains under review.",
+                    "أكّد مالك المشروع ارتباط المصدر للمعلومات التعليمية في المشروع، وما زال التكافؤ الرسمي للمنهج قيد المراجعة.",
+                )
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
+            if mention_only:
+                header += "\n" + say(
+                    "The documented material mentions these concepts. The general explanation below supplies additional context.",
+                    "تذكر المادة الموثقة هذه المفاهيم، ويقدم الشرح التعليمي العام أدناه سياقاً إضافياً.",
+                )
             return Guidance("answer", "\n".join([heading, header, *excerpts, *([background] if background else [])]), course_id)
         if index and background and any(chunk["course_id"] == course_id for chunk in index["chunks"]):
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
@@ -353,13 +389,21 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                 "لا تثبت مواد المشروع الموثقة شرحاً خاصاً بمنهج هذا المقرر لهذا الطلب.",
             )
             return Guidance("answer", "\n\n".join([heading, limitation, background]), course_id)
-        if index and course_id in index.get("reference_bindings", {}) and operation != AcademicOperation.FOCUSED:
+        if (index and course_id != "0114150" and operation != AcademicOperation.FOCUSED
+                and any(chunk["course_id"] == course_id for chunk in index["chunks"])):
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
             limitation = say(
                 "No verified project study note is available for this section or request.",
                 "لا تتوفر مذكرة مشروع موثقة لهذا القسم أو لهذا الطلب.",
             )
             return Guidance("answer" if fields else "review", heading + "\n\n" + limitation, course_id)
+        if index and index["profiles"].get(course_id, {}).get("status") in {"profile_only", "limited_no_content"}:
+            catalog = render_catalog_request(course_id, courses, rules, fields or {"credits"}, arabic)
+            limitation = say(
+                "This course has only a limited profile. Detailed syllabus content is unavailable. For preparation, confirm the current topic or project requirements with the course instructor.",
+                "تتوفر لهذا المقرر معلومات تعريفية محدودة فقط ولا يتوفر محتوى تفصيلي. للتحضير، تحقق من الموضوع الحالي أو متطلبات المشروع مع المدرس.",
+            )
+            return Guidance("answer" if fields else "unsupported", catalog + "\n\n" + limitation, course_id)
         if (index and course_id != "0114150" and operation == AcademicOperation.FOCUSED
                 and any(chunk["course_id"] == course_id for chunk in index["chunks"])):
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
@@ -492,7 +536,7 @@ def _local_comparison_content(course_id, courses, arabic, presentation_mode):
 def _mixed_content_reply(question, selected, previous, student_plan, courses, rules, arabic, presentation_mode):
     parts = split_question(question)
     academic = [part for part in parts if asks_for_content(part)]
-    if not 2 <= len(parts) <= 4 or len(academic) != 1:
+    if not 2 <= len(parts) <= 4 or not academic:
         return None
     known, unknown, ambiguous = find_course_mentions(question, courses)
     if unknown or ambiguous:
@@ -506,33 +550,50 @@ def _mixed_content_reply(question, selected, previous, student_plan, courses, ru
             return None
         if ids:
             current = explicit_course = ids[0]
-        elif (part == academic[0] and _NAMED_CONTENT_SCOPE.search(normalize_question(part))
+        elif (part in academic and _NAMED_CONTENT_SCOPE.search(normalize_question(part))
               and not refers_to_previous_course(part)):
             return None
         if current not in courses:
             return None
         targets.append(current)
 
-    rows = [guidance(part, cid, cid, student_plan) if part != academic[0] else None
+    rows = [guidance(part, cid, cid, student_plan) if part not in academic else None
             for part, cid in zip(parts, targets)]
-    if not any(rows):
+    if len(academic) == 1 and not any(rows):
         return None
-    academic_index = parts.index(academic[0])
-    content = _content_reply(
-        academic[0], targets[academic_index], frozenset(), courses, rules, arabic, presentation_mode,
-    )
-    rows[academic_index] = content
+    if len(academic) > 1:
+        index = _project_projection(presentation_mode)
+        if not index or any(cid == "0114150" or not project_information.course_chunks(ROOT, index, cid)
+                            for part, cid in zip(parts, targets) if part in academic):
+            return None
+    presentation = None
+    for i, part in enumerate(parts):
+        if part not in academic:
+            continue
+        content = _content_reply(part, targets[i], frozenset(), courses, rules, arabic, presentation_mode)
+        rows[i] = content
+        if content.presentation is not None:
+            presentation = content.presentation
     missing = ("?? ?????? ??????? ?? ??? ???????. ??? ?????? ????? ??????."
                if arabic else "One part needs a separate, more specific question.")
     text = "\n\n".join(dict.fromkeys(row.text if row else missing for row in rows))
     clear_topic = bool(not explicit_course and selected and selected != previous and selected in targets)
-    return Guidance("answer", text, explicit_course, clear_topic=clear_topic, presentation=content.presentation)
+    return Guidance("answer", text, explicit_course, clear_topic=clear_topic, presentation=presentation)
 
 
 def _public_turn(question, selected, session, student_plan, courses, rules, mentions, presentation_mode=None):
     explicit, unknown, ambiguous = mentions
     arabic = bool(re.search(r"[\u0600-\u06ff]", question))
     private = contains_private_details(question)
+    # An explicit canonical code scopes an ordinary coverage question. A name
+    # inside its requested concept (e.g. convolutional neural networks) can
+    # otherwise be mistaken for a second course alias.
+    codes = re.findall(r"(?<!\d)[0-9]{7}(?!\d)", question)
+    if (len(explicit) > 1 and len(codes) == 1 and codes[0] in explicit
+            and not (unknown or ambiguous) and academic_operation(question) == AcademicOperation.FOCUSED
+            and not comparison_request(question) and not academic_relation_request(question)
+            and len(re.findall(r"\b(?:course|module)\b|مادة|مقرر|مساق", normalize_question(question))) <= 1):
+        explicit = codes
     single = explicit[0] if len(explicit) == 1 and not (unknown or ambiguous) else None
     pending_catalog, pending_content = session.pending_catalog, session.pending_content
     session.pending_catalog, session.pending_content = frozenset(), None
@@ -546,13 +607,21 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
         ), clear_topic=True)
 
     if not private and not (unknown or ambiguous):
-        if (not explicit and not _NAMED_CONTENT_SCOPE.search(normalize_question(question))
+        if (len(explicit) <= 1 and not _NAMED_CONTENT_SCOPE.search(normalize_question(question))
                 and not is_core_question(question) and not EXTRA_CORE.search(question)
                 and not any(value for key, value in catalog_flags(question).items() if key != "compare")):
             background = concept_background(question, arabic)
             if background:
                 if student_plan is not None:
                     guidance("", student_plan=student_plan)
+                target = single or course_context(question, selected, session.explicit_course_id)
+                if target in courses and presentation_mode == "local_pilot" and target != "0114150":
+                    reply = _content_reply(question, target, frozenset(), courses, rules, arabic, presentation_mode)
+                    if single is None:
+                        reply.explicit_course = None
+                    return reply
+                if explicit:
+                    return Guidance("answer", background, single)
                 return Guidance("answer", background, clear_topic=True)
         if not explicit and previous_comparison and pair_fit_request(question):
             session.compared_courses = previous_comparison

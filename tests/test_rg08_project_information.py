@@ -233,3 +233,84 @@ def test_visual_identity_check_binds_exact_region_and_rejects_changed_rendering(
         entry["visual_identity"]["render_sha256"] = "0" * 64
         with pytest.raises(ValueError, match="region does not match"):
             reference._reviewed_visual_region(document, entry)
+
+
+def test_owner_association_requires_exact_original_project_and_section(tmp_path):
+    from src.knowledge import rg08_reference_notes as reference
+
+    root = tmp_path / "repo"
+    refs = tmp_path / "refs"
+    refs.mkdir()
+    cid = "0142337"
+    path = root / "data/knowledge/raw" / f"{cid}.pdf"
+    path.parent.mkdir(parents=True)
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((50, 50), "Course 0135304 Data Security")
+        doc[0].insert_text((50, 80), "Confidentiality, integrity and availability.")
+        doc.save(refs / f"{cid}.pdf")
+    path.write_bytes(b"synthetic project adaptation")
+    source_sha = hashlib.sha256((refs / f"{cid}.pdf").read_bytes()).hexdigest()
+    project_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    metadata = {cid: {"source": {"sha256": source_sha, "original_course_id": "0135304"},
+                      "project_adaptation": {"active_pdf_sha256": project_sha}}}
+    entry = {"source_kind": "owner_associated_project",
+             "association": "owner_confirmed_project_informational", "extension": ".pdf",
+             "sha256": source_sha, "project_pdf_sha256": project_sha, "printed_course_id": "0135304",
+             "identity_page": 1, "identity_title": "Data Security", "version": "2024/2025",
+             "notes": [{"kind": "description", "page": 1, "anchors": ["confidentiality"],
+                        "en": "The course covers confidentiality and information integrity.",
+                        "ar": "يتناول المقرر سرية المعلومات وسلامتها."}]}
+    manifest = root / reference.MANIFEST_V4
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    decision = {"schema": "rg08_reference_notes_v1", "scope": "local_informational_project_authored",
+                "courses": {cid: entry}}
+    manifest.write_text(json.dumps(decision), encoding="utf8")
+    profiles = {cid: {"status": "candidate_content"}}
+    chunks = [{"course_id": cid, "section_id": "02", "active_pdf_page": 1, "active_pdf_sha256": project_sha,
+               "text": "Confidentiality, integrity and availability."}]
+    rows, bindings = reference.build(root, refs, profiles, metadata, version=4, project_chunks=chunks)
+    assert bindings == {cid: source_sha}
+    assert "owner-associated source" in project.answer(rows, "Course description", AcademicOperation.OVERVIEW, False)[0]
+    with pytest.raises(ValueError, match="section anchor"):
+        reference.build(root, refs, profiles, metadata, version=4, project_chunks=[])
+    entry["association"] = "pending"
+    manifest.write_text(json.dumps(decision), encoding="utf8")
+    with pytest.raises(ValueError, match="owner association"):
+        reference.build(root, refs, profiles, metadata, version=4, project_chunks=chunks)
+
+
+def test_associated_objective_and_weekly_notes_preserve_scope():
+    row = {"course_id": "0420101", "section_id": "03", "reference_page": 1, "reference_version": "undated",
+           "reference_origin": "owner_associated_project", "note_kind": "objective", "language": "en",
+           "text": "The stated objective is strengthening appreciation of national values."}
+    assert project.answer([row], "Course objectives", AcademicOperation.OUTCOMES, False)
+    assert not project.answer([row], "Learning outcomes", AcademicOperation.OUTCOMES, False)
+    description = row | {"section_id": "02", "note_kind": "description"}
+    assert not project.answer([description], "Weekly topics", AcademicOperation.TOPICS, False)
+
+
+def test_focused_topic_acronyms_and_arabic_attached_conjunction():
+    rows = [
+        {"course_id": "0142443", "section_id": "02", "reference_page": 1,
+         "reference_version": "2025/2026", "language": "en", "text": "Image features include SIFT and other methods."},
+        {"course_id": "0142337", "section_id": "04", "reference_page": 2,
+         "reference_version": "2024/2025", "language": "ar", "text": "تشمل الموضوعات الخصوصية وإدارة المخاطر."},
+    ]
+    assert project.answer(rows[:1], "Does course 0142443 cover SIFT?", AcademicOperation.FOCUSED, False)
+    assert project.answer(rows[1:], "هل يتناول المقرر 0142337 موضوع إدارة المخاطر؟", AcademicOperation.FOCUSED, True)
+    assert not project.answer(rows[:1], "Does course 0142443 cover PID?", AcademicOperation.FOCUSED, False)
+
+
+def test_integrated_rubric_checks_course_and_locator_for_short_and_long_extracts():
+    from scripts.evaluate_rg08_integrated import score
+    from src.api.schemas import AdvisorMessageResponse
+
+    chunks = [{"course_id": "0142337", "section_id": "02", "active_pdf_page": 1,
+               "text": "Endpoint security. Protecting data from unauthorized access."}]
+    case = {"course_id": "0142337", "operation": "description", "language": "en", "question": "Course description?"}
+    response = AdvisorMessageResponse(conversation_id="test", kind="answer",
+        text="- Endpoint security. [Project KB, course 0142337, section 02, project page 1]\n"
+             "- Protecting data from unauthorized access. [Project KB, course 0142337, section 02, project page 1]")
+    assert score(response, case, chunks)[0] == "PASS"
+    wrong = response.model_copy(update={"text": response.text.replace("0142337", "0142338")})
+    assert score(wrong, case, chunks)[0] == "FAIL"
