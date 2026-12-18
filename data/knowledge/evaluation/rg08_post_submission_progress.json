@@ -16,11 +16,12 @@
     "evidence": [
       "Artifact audit",
       "Reverified both parent indexes, selector, verified projection and v2; created distinct v3 with 289 approved project-information chunks and notes.",
-      "Reverified evaluated, recovered, strict, V2, V3 and V4 fingerprints. V5 is separate and differs from V4 only for 0420112."
+      "Reverified evaluated, recovered, strict, V2, V3 and V4 fingerprints. V5 is separate and differs from V4 only for 0420112.",
+      "Verified evaluated/recovered/strict and V2?V6 hashes; no protected files overwritten."
     ],
     "blockers": [],
     "next_action": "Use the evaluated pins for rollback.",
-    "checkpoint": "35d4ab2"
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P1-T2",
@@ -62,13 +63,14 @@
     "evidence": [
       "Synthetic local display tests and real artifact audit",
       "Verified the original hashes for the three repaired-format courses; no new authorized display decisions.",
-      "Reverified the evaluated and recovered artifact pins. Existing conflicting source versions remain separate."
+      "Reverified the evaluated and recovered artifact pins. Existing conflicting source versions remain separate.",
+      "The owner-bound V6 informational route resolves six project associations while preserving original-index binding conflicts."
     ],
     "blockers": [
-      "Reconcile the three preserved active/original source-binding conflicts against authoritative bytes."
+      "Resolve historical strict source-hash/page binding conflicts independently."
     ],
-    "next_action": "Reconcile the three preserved active/original source-binding conflicts against authoritative bytes.",
-    "checkpoint": "90231f9"
+    "next_action": "Obtain exact historical source evidence and independent review; keep stable pins.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P1-T4",
@@ -93,11 +95,12 @@
       "Evaluated and recovered versions verified through separate live Advisor runtimes; recovered local-only route filters retrieval and disables display; evaluated pilot preserved.",
       "Isolated candidate website verified the reproducible projection before retrieval and kept academic display disabled.",
       "Verified live v3 with exact publisher-reference path and same-origin rollback with informational display disabled.",
-      "V2, V3, V4 and V5 exact reconstruction and configuration verified; proxy mode rejects local projection."
+      "V2, V3, V4 and V5 exact reconstruction and configuration verified; proxy mode rejects local projection.",
+      "V2?V6 reconstruction verified and nonlocal projection rejected."
     ],
     "blockers": [],
     "next_action": "Use the evaluated pins and historical local pilot for authorized display.",
-    "checkpoint": "35d4ab2"
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P1-T5",
@@ -118,13 +121,14 @@
     "evidence": [
       "60 technically complete source-section cases",
       "All 15 source-bearing courses have private bilingual section checks; 0114150 has authorized live local display and citations.",
-      "Verified the evaluated pins and the 0114150 pilot in Edge."
+      "Verified the evaluated pins and the 0114150 pilot in Edge.",
+      "All 56 educational profiles now have local informational paths. Existing strict 15-course scope is independent."
     ],
     "blockers": [
-      "Obtain the course-specific original-bound local-display dispositions for the other 14 strictly verified profiles and verify their official route."
+      "Strict original-bound display approvals still pending for other 14 profiles."
     ],
-    "next_action": "Obtain the course-specific original-bound local-display dispositions for the other 14 strictly verified profiles and verify their official route.",
-    "checkpoint": "90231f9"
+    "next_action": "Obtain genuine course-specific decisions if formal display requested.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P2-T1",
@@ -150,13 +154,14 @@
       "Archived Git scan of 61 syllabus blobs found no new exact originals; wrote per-course source requirements.",
       "Recorded all 61 pinned source records in the project reconciliation inventory.",
       "Located and bound nine independently attributable exact-code publisher editions. Original adaptation dispositions remain recorded.",
-      "Reconciled seven of the previous 13 held profiles from four current publisher plans, a historical publisher collection and two exact owner-supplied originals."
+      "Reconciled seven of the previous 13 held profiles from four current publisher plans, a historical publisher collection and two exact owner-supplied originals.",
+      "All six outstanding owner originals matched, opened and reviewed; every local educational profile has a disposition."
     ],
     "blockers": [
-      "Identify attributable educational sources or approved mappings for the 13 remaining course holds."
+      "Historical originals unavailable for some previous sources; strict source inventory remains limited."
     ],
-    "next_action": "Identify attributable educational sources or approved mappings for the 13 remaining course holds.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Continue archival recovery only for strict equivalence/publication needs.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P2-T2",
@@ -179,13 +184,14 @@
       "Separated technical root causes from approvals and rejected duplicate section bindings and conflicting original identities.",
       "Added read-only preflight for an exact candidate PDF hash, identity, section anchors, and current admission checks.",
       "Added version-specific validation of nine publisher binaries without replacing historical raw documents or baseline metadata.",
-      "Owner-source SHA bindings recovered for 0120001 and 0420261; retain historical ingestion exclusions."
+      "Owner-source SHA bindings recovered for 0120001 and 0420261; retain historical ingestion exclusions.",
+      "Six exact original and project adaptation digests verified; V6 created without modifying historical metadata."
     ],
     "blockers": [
-      "Resolve remaining versions and original-PDF conflicts named in the reconciliation inventory."
+      "Historical strict hash conflicts remain."
     ],
-    "next_action": "Resolve remaining versions and original-PDF conflicts named in the reconciliation inventory.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Reconcile historical source bindings only with exact authoritative files.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P2-T3",
@@ -205,13 +211,14 @@
       "Technical validator reports identity mismatch",
       "Documented the two leading-zero identity matches and the eight remaining identity/provenance holds.",
       "Found exact-code replacement editions for 0125220, 0142433 and 0142441, and six more primary-scope holds. No unverified historical crosswalk was inferred.",
-      "Six remaining profiles require source-owner action. The exact printed codes, conflicts and required authoritative replacements are recorded in the source-owner matrix."
+      "Six remaining profiles require source-owner action. The exact printed codes, conflicts and required authoritative replacements are recorded in the source-owner matrix.",
+      "Explicit owner confirmation resolves all six local associations. Official historical curriculum equivalence remains distinct."
     ],
     "blockers": [
-      "Four historical computing code conflicts, Military Sciences incomplete source, Law in Our Lives printed code conflict. See source-owner matrix for exact actions."
+      "Authoritative formal crosswalks for 0135304, 0112356, 0135445, 0135326 and 040155 remain unavailable; 0420101/0420155 lack printed code on supplied screenshots."
     ],
-    "next_action": "Provide signed or otherwise authoritative course-ID crosswalks for unresolved replacements, including 0135326, 0112356, 0135445 and 0135304.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Curriculum owner supplies crosswalks and complete official sources if formal equivalence is required.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P2-T4",
@@ -234,13 +241,14 @@
       "Both artifact pools still have 133 verified and 353 rejected chunks. Candidate runtime filters its active retrieval pool.",
       "Preflight verified the 0420134 current project PDF and its exact section anchors without authorizing display.",
       "Validated printed course identity, page anchors, and SHA-256 for all nine newly active note sources.",
-      "V5 validates all 327 records against source admissions. 0420112 uses the exact reviewed rendered row plus source SHA and text anchors."
+      "V5 validates all 327 records against source admissions. 0420112 uses the exact reviewed rendered row plus source SHA and text anchors.",
+      "Exact six owner originals; four code/title bindings, two visually checked screenshots; 22 references verified on V6."
     ],
     "blockers": [
-      "Resolve source identity and classified use for the 13 held profiles."
+      "Independent issuer/authenticity/equivalence decisions remain for historical versions."
     ],
-    "next_action": "Resolve source identity and classified use for the 13 held profiles.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Preserve local association scope; obtain official identity for formal release.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P2-T5",
@@ -263,13 +271,14 @@
       "0114150 English outcomes had active page 1 and recorded original page 2 on the live local API.",
       "Reused exact hashed project page and section bindings, including weekly topics and activities.",
       "Verified section locators in nine new source editions and bound Arabic renderings to exact verified excerpts.",
-      "16 reference PDFs verified against their version and page anchors; the visual collection row excludes neighbouring descriptions."
+      "16 reference PDFs verified against their version and page anchors; the visual collection row excludes neighbouring descriptions.",
+      "Source anchors and local locators verified for all newly admitted notes; CV robotics excluded; native DOCX objectives use actual section locator."
     ],
     "blockers": [
-      "Obtain corrected English communication outcomes and remaining native material and locator decisions."
+      "Missing weekly/skills/activities/outcome sections for several profiles, especially Military Sciences and Islamic Culture; CV asynchronous table remains suspect."
     ],
-    "next_action": "Obtain corrected English communication outcomes and remaining native material and locator decisions.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Obtain missing source sections or instructor-confirmed replacements.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P2-T6",
@@ -297,13 +306,14 @@
       "Recorded owner informational authorization and preserved explicit source and pilot holds.",
       "Recorded 14 project-scope review or permission holds and eight source identity/provenance holds.",
       "Applied the owner's permission to original project-authored summaries only. Historical flags and third-party reproduction limits were preserved.",
-      "Project informational summaries use the recorded project authorization and exact reference bindings; historical strict exclusions and formal approvals remain."
+      "Project informational summaries use the recorded project authorization and exact reference bindings; historical strict exclusions and formal approvals remain.",
+      "Owner explicitly approved six project informational associations on 2026-12-18. Existing local scope retained."
     ],
     "blockers": [
-      "Record remaining version-, section- and audience-specific review decisions."
+      "Third-party display/redistribution and formal academic release approval pending."
     ],
-    "next_action": "Record remaining version-, section- and audience-specific review decisions.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Obtain independent academic and release-owner decisions before public academic content.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P2-T7",
@@ -328,16 +338,17 @@
       "Built the reproducible v2 active-project projection with 241 admitted out of 486; verified it at load against current source inputs.",
       "Revalidated the 241-chunk project-information projection and its pinned sources.",
       "Built v3 from existing 241 chunks and 48 separately authored note records with pinned publisher references.",
-      "V5 deterministic projection contains 241 existing project chunks and 86 bilingual study-note records."
+      "V5 deterministic projection contains 241 existing project chunks and 86 bilingual study-note records.",
+      "V6 contains 399 verified project records and reconstructs exactly."
     ],
     "blockers": [],
     "next_action": "Preserve this verified result.",
-    "checkpoint": "35d4ab2"
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P3-T1",
     "title": "Support all 56 educational-content courses",
-    "status": "PARTIALLY_COMPLETED",
+    "status": "COMPLETED",
     "implementation": [
       "Private sweep exercised all 56 educational profiles in both languages.",
       "Added separate project-authored general study context on 46 reviewed Catalog titles. Technical syllabus coverage stays 15/56 and display 1/61.",
@@ -357,13 +368,12 @@
       "33 courses eligible for local project informational excerpts plus the existing pilot.",
       "Verified 34 positive academic browser replies across eligible profiles, including the original-bound pilot.",
       "Increased evidenced website coverage from 34 to 43 educational profiles.",
-      "Grounded educational paths increased from 43 to 50 of 56 including Ethics. Six holds remain."
+      "Grounded educational paths increased from 43 to 50 of 56 including Ethics. Six holds remain.",
+      "56/56 educational profiles now supply actual grounded educational content through the local website; all 61 topics probes passed."
     ],
-    "blockers": [
-      "Six source holds; see source-owner matrix."
-    ],
-    "next_action": "Resolve the 13 course-specific external requirements in the reconciliation matrix.",
-    "checkpoint": "35d4ab2",
+    "blockers": [],
+    "next_action": "Preserve verified local coverage and citation isolation; track operation completeness and independent review separately.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Added separate project-authored general study context on 46 reviewed Catalog titles. Technical syllabus coverage stays 15/56 and display 1/61.",
@@ -392,11 +402,12 @@
       "All five limited profiles were tested through Edge and returned limited-profile abstention without academic citations.",
       "Verified all five limited profiles through the Edge composer.",
       "Reverified five transparently limited answers in the fresh Edge sweep.",
-      "All five limited profiles passed the fresh Edge course sweep."
+      "All five limited profiles passed the fresh Edge course sweep.",
+      "Five limited-profile browser probes and 15 language controls passed with current limitations."
     ],
     "blockers": [],
     "next_action": "Preserve this verified result.",
-    "checkpoint": "35d4ab2"
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P3-T3",
@@ -427,11 +438,12 @@
       "Ran new live positive Data Structures, Algorithms, compound and career checks plus explicit held-source controls.",
       "Completed one English academic probe for each of the 61 real courses in Edge, with 34 grounded replies, five limited and 22 held.",
       "Fresh 61/61 Edge sweep passed with 43 grounded, five limited and 13 held results.",
-      "Fresh 61/61 V4 Edge topics behavior passed. V5 is byte-equivalent for all other course chunks; Islamic Culture V5 English and Arabic probes passed."
+      "Fresh 61/61 V4 Edge topics behavior passed. V5 is byte-equivalent for all other course chunks; Islamic Culture V5 English and Arabic probes passed.",
+      "Fresh V6 sweep passed all 61. Final revision retested changed behavior and priority scenarios."
     ],
     "blockers": [],
     "next_action": "Preserve this verified result.",
-    "checkpoint": "35d4ab2",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Retained the previous 61-course matrix and added a 61-row capabilities matrix. Ran 21 distinct integrated Edge scenarios.",
@@ -467,13 +479,14 @@
       "Arabic skill, project comparison and Core/Catalog compound paths returned cited active project excerpts.",
       "Measured verified availability for six broad operations in three prompt-language variants across all 61 profiles.",
       "Extended the extractive matrix with bilingual/versioned study-note descriptions, outcomes and skills.",
-      "The 1098-cell service matrix executed 669 grounded cases with exact locator match; 213 unavailable-section, 18 separate pilot, 108 held and 90 limited cells remain separately classified."
+      "The 1098-cell service matrix executed 669 grounded cases with exact locator match; 213 unavailable-section, 18 separate pilot, 108 held and 90 limited cells remain separately classified.",
+      "Frozen 1,375-case integrated rubric and 1,464-cell route matrix executed; unavailable sections and partials recorded."
     ],
     "blockers": [
-      "Exercise the remaining operation-language combinations on live HTTP and browser paths."
+      "486 unavailable educational requests and 355 partial requests; not all operations or languages are complete."
     ],
-    "next_action": "Exercise the remaining operation-language combinations on live HTTP and browser paths.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Acquire missing sections, expand exact Arabic renderings and validate more focused operations.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "The website answers mixed content, Catalog and plan clauses. Separately scoped unrelated courses in compound replies.",
@@ -483,7 +496,7 @@
   {
     "id": "P3-T5",
     "title": "Validate citations and source isolation",
-    "status": "PARTIALLY_COMPLETED",
+    "status": "COMPLETED",
     "implementation": [
       "Verified same-course private evidence and zero academic references on sampled public responses.",
       "All-course gated smoke had zero displayed evidence; separate Professional Ethics pilot showed authorized references and withheld cross-course and unsupported controls.",
@@ -504,13 +517,12 @@
       "Comparison emits two maximum authorized local excerpts with the original course and page locators. Cross-course and unsafe material controls passed.",
       "Verified bound project citations, the original-bound pilot and a no-citation abstention; multi-course output attributes excerpts separately.",
       "Verified separate publisher course, section and page references, matched Arabic pilot locators, and no released citations in the fresh sweep.",
-      "All 669 executed service cases matched exactly their isolated course extracts and public response contract."
+      "All 669 executed service cases matched exactly their isolated course extracts and public response contract.",
+      "Complete V6 operation/citation checks observed zero invalid locators or wrong-course contamination; six controls and browser comparison cases passed."
     ],
-    "blockers": [
-      "Expand exact citation tracing for operations and profiles beyond the sampled website checks."
-    ],
-    "next_action": "Expand exact citation tracing for operations and profiles beyond the sampled website checks.",
-    "checkpoint": "35d4ab2",
+    "blockers": [],
+    "next_action": "Preserve verified local coverage and citation isolation; track operation completeness and independent review separately.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Comparison emits two maximum authorized local excerpts with the original course and page locators. Cross-course and unsafe material controls passed.",
@@ -546,13 +558,14 @@
       "Arabic prompts now retrieve supported project excerpts; source text remains in its original language where necessary.",
       "Verified Jordanian skills and bilingual excerpt retrieval.",
       "Four frozen Arabic prompts now achieve full credit through backed translation; the remaining explanation prompt retains partial evidence.",
-      "New six source editions have bilingual description/outcomes/skills notes; Islamic Culture has bilingual description only. Arabic practical activities routing fixed."
+      "New six source editions have bilingual description/outcomes/skills notes; Islamic Culture has bilingual description only. Arabic practical activities routing fixed.",
+      "Six new bilingual profiles; Arabic concept preference uses verified original-bound rendering."
     ],
     "blockers": [
-      "Find source text that directly explains inverted-index query processing to turn R5 into a full answer."
+      "Arabic project excerpts still contain source-language material; Arabic full rate 140/450."
     ],
-    "next_action": "Find source text that directly explains inverted-index query processing to turn R5 into a full answer.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Prepare additional faithful exact-bound translations and academic review.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Arabic study guidance and contextual Jordanian follow-ups passed in Edge. The pilot may render original-language source excerpts.",
@@ -587,13 +600,14 @@
       "Verified Jordanian shorthand skills and credit follow-ups, mixed-script NLP goals, and Arabic comparison context in Edge.",
       "Verified attached Arabic prefixes before Latin course aliases, shorthand credits, and explicit Arabic course switches.",
       "Arabic definite article in practical activities is now recognized. General explanations and career requests accept mixed-language paraphrases.",
-      "Fixed attached Arabic preposition/article in course names and Jordanian conditional completion. Mixed-language comparison and shared-plan hypothetical passed in final Edge."
+      "Fixed attached Arabic preposition/article in course names and Jordanian conditional completion. Mixed-language comparison and shared-plan hypothetical passed in final Edge.",
+      "Attached Arabic topic conjunctions and short technical terms resolved; Jordanian user prompts and plan journey passed."
     ],
     "blockers": [
-      "Extend beyond the sampled mixed-script queries, titles, and conversation intents."
+      "Some Arabic/Jordanian operation answers remain partial or unsupported."
     ],
-    "next_action": "Extend beyond the sampled mixed-script queries, titles, and conversation intents.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Expand verified bilingual section coverage and test varied unseen student questions.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Fixed Arabic conjunction attachment with English names and numeric IDs. Test coverage includes Jordanian comparison, eligibility compound and programming discovery.",
@@ -619,13 +633,14 @@
       "11 translation-review cases in composed replay",
       "Added bilingual exact query aliases. Every answer excerpt still uses the source wording.",
       "Added deterministic, exact-quote-bound Arabic translations for reviewed portions of the Ethics, Linear Algebra and Information Retrieval engineering sources.",
-      "Fresh frozen replay passed all four controls and 13/20 educational full. General concept explanations have separate public references and are omitted from the syllabus score."
+      "Fresh frozen replay passed all four controls and 13/20 educational full. General concept explanations have separate public references and are omitted from the syllabus score.",
+      "Cross-language exact source and general concept references supported; original source locators preserved."
     ],
     "blockers": [
-      "Expand source-bound translations to uncovered content and obtain independent bilingual review."
+      "Additional verified translations and missing academic sections required."
     ],
-    "next_action": "Expand source-bound translations to uncovered content and obtain independent bilingual review.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Review and prepare accurate source-bound Arabic renderings.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P4-T4",
@@ -653,13 +668,14 @@
       "Verified short Arabic follow-ups, comparisons, fit consent and a compound academic/Catalog/Core response.",
       "Verified the compound RAG/Catalog/Core journey and comparisons that explicitly label cross-course conceptual connections.",
       "Documented preparation requests use evidence-only course suggestions; initial variable shadowing corrected and regression added.",
-      "40 final priority browser cases passed after four initial probe failures; actual plan journey passed all checks after conditional fix."
+      "40 final priority browser cases passed after four initial probe failures; actual plan journey passed all checks after conditional fix.",
+      "Multiple academic clauses and focused anchored queries now work; final comparison, compound and opt-out journeys passed."
     ],
     "blockers": [
-      "Exercise longer compounds and narrower topical connections in under-tested languages and profiles."
+      "Wider multi-turn independent semantic review remains open."
     ],
-    "next_action": "Exercise longer compounds and narrower topical connections in under-tested languages and profiles.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Use independent held-out contextual cases.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Completed local subtask: bounded comparison context and compound routing. Career and compared-course plan advice reuses Core with explicit opt-in.",
@@ -695,13 +711,14 @@
       "Current project sources are a separate verified scope. Course-level allowlist and version check runs before display.",
       "Retrieved verified weekly, practical and focused spans; career ranking now relies on the actual citable span.",
       "Added bounded, course-filtered bilingual lexical lookup for known exact concepts and protected unsupported answers.",
-      "New source bindings improve profile coverage; six source holds and seven frozen partials remain."
+      "New source bindings improve profile coverage; six source holds and seven frozen partials remain.",
+      "Nine of ten focused student-facing cases fully passed, with one partial authorized Ethics result; zero invalid locators."
     ],
     "blockers": [
-      "Improve source coverage for procedures and partial compound cases without inferring unsupported claims."
+      "Additional focused concepts and procedural evidence are limited to verified sources."
     ],
-    "next_action": "Improve source coverage for procedures and partial compound cases without inferring unsupported claims.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Expand concept explanations with cited general references and course-specific context.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Broad source availability uses direct verified section checks while the encoder warms, with no model call or excerpt projection.",
@@ -735,13 +752,14 @@
       "The new browser behavior matrix has 21 distinct passes. Checked frozen operation stability. The 9/20 historical educational score remains the latest comparable result.",
       "Replayed the fixed 24-case benchmark with the prior rubric and the same pins. 13 PASS, 7 PARTIAL, 4 FAIL; 9/20 educational full passes.",
       "Complete frozen run achieved 11/20. Reconciled affected cases reached 13/20 under the same rubric. All four controls passed.",
-      "Fresh complete 24-case evaluated run: 17 PASS, 7 PARTIAL, 0 FAIL; 13/20 educational full, 4/4 negative controls. Target 18/20 remains unmet."
+      "Fresh complete 24-case evaluated run: 17 PASS, 7 PARTIAL, 0 FAIL; 13/20 educational full, 4/4 negative controls. Target 18/20 remains unmet.",
+      "Complete historical 13/20, fixed ceiling 14/20; current integrated 513/1354 full, 355 partial and 486 unavailable; controls 6/6."
     ],
     "blockers": [
-      "Seven source-bounded partial answers in the frozen rubric; general explanations cannot establish syllabus-specific coverage."
+      "90% comprehensive target unmet; fixed historical rubric cannot reach it. Current evidence and translation detail limit quality."
     ],
-    "next_action": "Reach 18/20 with direct educational explanations and missing material for remaining partial cases.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Obtain missing educational sections and improve verified translations; keep both rubrics fixed.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "The new browser behavior matrix has 21 distinct passes. Checked frozen operation stability. The 9/20 historical educational score remains the latest comparable result.",
@@ -766,13 +784,14 @@
     "evidence": [
       "Review guide and private reviewer outputs",
       "Ran nine separate held-aside engineering cases (three full, six none). No independent approvals were supplied.",
-      "Preserved independent K2/K3 scope and the original frozen cases."
+      "Preserved independent K2/K3 scope and the original frozen cases.",
+      "Frozen integrated engineering specification and per-case evidence results prepared."
     ],
     "blockers": [
-      "Independent source-bound K2 decisions and frozen K3 questions, keys and judgments are still required."
+      "Independent held-out cases and reviewer judgments still pending."
     ],
-    "next_action": "Independent source-bound K2 decisions and frozen K3 questions, keys and judgments are still required.",
-    "checkpoint": "9096aee"
+    "next_action": "Arrange K2/K3 independent academic review.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P5-T1",
@@ -801,11 +820,12 @@
       "808 backend tests and 354 subtests, compilation and focused scope/browser verification passed.",
       "Final regression passed 813 backend tests plus 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependency checks, both builds and the live Core/Planner journey.",
       "Final regression passed 816 backend tests and 355 subtests, 97 frontend tests on serialized retry, lint, typecheck, compilation, dependencies, production and Pages builds. 61-profile sweep and 18 integrated priority checks passed.",
-      "Final backend regression 825 tests and 355 subtests; 97 frontend tests/15 files, lint, typecheck, compilation, dependencies, production and Pages builds passed."
+      "Final backend regression 825 tests and 355 subtests; 97 frontend tests/15 files, lint, typecheck, compilation, dependencies, production and Pages builds passed.",
+      "Final 833 backend tests and 355 subtests, 97 frontend tests/15 files, lint, typecheck, compilation, pip check and both builds passed."
     ],
     "blockers": [],
     "next_action": "Preserve this verified result.",
-    "checkpoint": "35d4ab2",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Final code passed 803 backend tests, 354 subtests, 97 frontend tests, lint, typecheck, compilation, dependencies, both builds and Edge.",
@@ -837,13 +857,14 @@
       "Sample compound latency changed from 15.865 s to 0.263 s in Edge. Verified projection cold prepare was 20.144 s with five warm searches at 0.012 s median.",
       "Measured full browser latency and projection/retrieval latency separately. Warm 61-case website median was 0.410 s and p95 0.956 s.",
       "Measured fresh projection build, warm lookup, live browser end-to-end latency and the model-free bounded negative-topic path.",
-      "V5 verification 1.874 s; warm course retrieval median 1.408 ms and p95 2.210 ms. Fresh frozen cold encoder 75.226 s."
+      "V5 verification 1.874 s; warm course retrieval median 1.408 ms and p95 2.210 ms. Fresh frozen cold encoder 75.226 s.",
+      "V6 warm browser median/p95 0.258/0.294s and retrieval 0.757/1.336ms; focused cold pilot optimized 113.220s to 4.735s."
     ],
     "blockers": [
-      "Measure loaded-model and concurrent requests separately on a second authorized machine."
+      "Cold encoder setup remains for queries requiring semantic retrieval; other-device timing unverified."
     ],
-    "next_action": "Measure loaded-model and concurrent requests separately on a second authorized machine.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Verify on team hardware and preserve source validation.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Sample compound latency changed from 15.865 s to 0.263 s in Edge. Verified projection cold prepare was 20.144 s with five warm searches at 0.012 s median.",
@@ -872,13 +893,14 @@
       "Added bounded local citation presentation and tests for private source, course isolation, startup fallback, shared-plan consent and public release gate.",
       "Verified cross-origin, no-cookie and wrong-host 403 responses, no citation leakage, and plan opt-out.",
       "Verified live same-origin content boundary and practical rollback without public citations.",
-      "Live missing-cookie, cross-origin and wrong-host requests each returned 403. Proxy mode rejects project projection. Publication remains pending."
+      "Live missing-cookie, cross-origin and wrong-host requests each returned 403. Proxy mode rejects project projection. Publication remains pending.",
+      "Origin, host, missing cookie 403; invalid schema 422 and oversized body 413; proxy project display denied; consent/opt-out passed."
     ],
     "blockers": [
-      "Ammar must assess production authentication, privacy and release criteria before remote use."
+      "Production security sign-off and public activation controls remain pending."
     ],
-    "next_action": "Ammar must assess production authentication, privacy and release criteria before remote use.",
-    "checkpoint": "35d4ab2",
+    "next_action": "Coordinate team production security review.",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Added bounded local citation presentation and tests for private source, course isolation, startup fallback, shared-plan consent and public release gate.",
@@ -901,13 +923,14 @@
     "evidence": [
       "Live readiness and release regressions",
       "Kept official content release at review_pending and verified loopback rollback.",
-      "Retained review_pending with unchanged approved local pilot and no formal publication approval."
+      "Retained review_pending with unchanged approved local pilot and no formal publication approval.",
+      "Local informational use authorized; ordinary academic publication remains review_pending."
     ],
     "blockers": [
-      "Independent K2/K3 and a release-owner decision remain pending."
+      "Independent K2/K3, source distribution rights and formal release approval absent."
     ],
-    "next_action": "Independent K2/K3 and a release-owner decision remain pending.",
-    "checkpoint": "9096aee"
+    "next_action": "Ammar and academic/source owners complete applicable approvals.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P5-T5",
@@ -929,13 +952,14 @@
       "Verified same-origin evaluated pilot and recovered-review runtime on isolated ports and documented version rollback.",
       "Verified the Windows launcher, readiness checks and rollback on this authorized workstation.",
       "Added versioned publisher reference path to reproducible Windows startup and verified v3 and rollback.",
-      "Portable acquisition and runtime verification scripts added; V2-V5 reconstruction verified on this device. Other-device acceptance pending."
+      "Portable acquisition and runtime verification scripts added; V2-V5 reconstruction verified on this device. Other-device acceptance pending.",
+      "Portable acquisition, startup/rollback steps and team-device checklist provided and verified locally."
     ],
     "blockers": [
-      "Verify repeatability on another authorized teammate device."
+      "Other team member device acceptance pending."
     ],
-    "next_action": "Verify repeatability on another authorized teammate device.",
-    "checkpoint": "35d4ab2"
+    "next_action": "Execute the documented checklist on authorized teammate devices.",
+    "checkpoint": "91aebc8"
   },
   {
     "id": "P5-T6",
@@ -959,11 +983,12 @@
       "Documented the Unified Advisor capabilities, examined source-scope limits, added a sanitized acceptance result and documented exact local startup.",
       "Updated the Knowledge handoff with startup, rollback, reproducible audits, performance and actual acceptance records.",
       "Recorded edition citations, protected projection fingerprint, startup/rollback and measured acceptance.",
-      "Updated existing source-owner, browser, service-operation, frozen benchmark and technical handoff records."
+      "Updated existing source-owner, browser, service-operation, frozen benchmark and technical handoff records.",
+      "Updated source, coverage, browser, integrated quality, historical replay, startup and tracker records."
     ],
     "blockers": [],
     "next_action": "Preserve this verified result.",
-    "checkpoint": "9096aee",
+    "checkpoint": "91aebc8",
     "unified_local_subtask": {
       "status": "VERIFIED",
       "evidence": "Documented the Unified Advisor capabilities, examined source-scope limits, added a sanitized acceptance result and documented exact local startup.",

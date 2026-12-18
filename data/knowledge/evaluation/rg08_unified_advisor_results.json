@@ -1485,5 +1485,610 @@
       "production_build": "PASS",
       "pages_build": "PASS"
     }
+  },
+  "v6_priority": {
+    "origin": "http://127.0.0.1:4194",
+    "browser": "Microsoft Edge 159.0.4402.70",
+    "viewport": [
+      1440,
+      900
+    ],
+    "implementation_commit": "91aebc80e76d0d4eff00bbd9bb5b3b23dabcfbac",
+    "initial_attempts": [
+      {
+        "id": "mla-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.521,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "dip-ar",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_1",
+        "seconds": 0.25,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.255,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "military-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.261,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "law-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.253,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ds-objectives",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.26,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "dip-objectives",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.249,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "mla-focused",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.25,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-focused",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.244,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ir-explain",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.26,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-canny",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.245,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "law-weekly",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.268,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "military-resources",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.263,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "linear-ai",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.254,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "multisection",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.252,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-mlapps",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.254,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "security",
+        "status": "FAIL",
+        "issue": "MISSING_ASSERTION_1",
+        "seconds": 0.243,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "algorithms-ds",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.246,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "big-data-mining",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.251,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "vision-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.478,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "nlp-compound",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.254,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "neural-prep",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.76,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.343,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "dl-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.571,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-vs-dl-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.528,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-vs-ip-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.525,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "nlp-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.507,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "oop-skills",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.537,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ai-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.533,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "data-career",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 1.022,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-compound",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.353,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ml-outcomes",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.263,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "cv-vs-ip-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.318,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "linear-dl",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.333,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "big-data-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.354,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "skills-follow-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.248,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "course-switch-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.373,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ethi-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.346,
+        "academic": true,
+        "items": 12,
+        "references": 1,
+        "released": false
+      },
+      {
+        "id": "unsupported-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.325,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      }
+    ],
+    "final_revision_retries": [
+      {
+        "id": "dip-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 4.733,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "security",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.426,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "limited-0142451",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.248,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "limited-0142453",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.272,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "limited-0142490",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.245,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "limited-0142491",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.261,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "limited-0142492",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.258,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ir-explain-ar",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.247,
+        "academic": false,
+        "items": 0,
+        "references": 0,
+        "released": false
+      },
+      {
+        "id": "ethics-en-outcomes",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.262,
+        "academic": true,
+        "items": 12,
+        "references": 1,
+        "released": false
+      },
+      {
+        "id": "ethics-focus-en",
+        "status": "PASS",
+        "issue": null,
+        "seconds": 0.33,
+        "academic": true,
+        "items": 2,
+        "references": 2,
+        "released": false
+      }
+    ],
+    "final_status_by_case": {
+      "mla-ar": "PASS",
+      "dip-ar": "PASS",
+      "cv-ar": "PASS",
+      "military-ar": "PASS",
+      "law-ar": "PASS",
+      "ds-objectives": "PASS",
+      "dip-objectives": "PASS",
+      "mla-focused": "PASS",
+      "cv-focused": "PASS",
+      "ir-explain": "PASS",
+      "cv-canny": "PASS",
+      "law-weekly": "PASS",
+      "military-resources": "PASS",
+      "linear-ai": "PASS",
+      "multisection": "PASS",
+      "ml-mlapps": "PASS",
+      "security": "PASS",
+      "algorithms-ds": "PASS",
+      "big-data-mining": "PASS",
+      "vision-career": "PASS",
+      "nlp-compound": "PASS",
+      "neural-prep": "PASS",
+      "ml-ar": "PASS",
+      "dl-ar": "PASS",
+      "ml-vs-dl-ar": "PASS",
+      "cv-vs-ip-ar": "PASS",
+      "nlp-ar": "PASS",
+      "oop-skills": "PASS",
+      "ai-career": "PASS",
+      "data-career": "PASS",
+      "ml-compound": "PASS",
+      "ml-outcomes": "PASS",
+      "cv-vs-ip-en": "PASS",
+      "linear-dl": "PASS",
+      "big-data-en": "PASS",
+      "skills-follow-ar": "PASS",
+      "course-switch-ar": "PASS",
+      "ethi-ar": "PASS",
+      "unsupported-en": "PASS",
+      "limited-0142451": "PASS",
+      "limited-0142453": "PASS",
+      "limited-0142490": "PASS",
+      "limited-0142491": "PASS",
+      "limited-0142492": "PASS",
+      "ir-explain-ar": "PASS",
+      "ethics-en-outcomes": "PASS",
+      "ethics-focus-en": "PASS"
+    },
+    "attempt_totals": {
+      "PASS": 47,
+      "FAIL": 2
+    },
+    "retry_explanations": {
+      "dip-ar": "Initial description assertion expected segmentation, which belongs to the topics section. Changed assertion to the documented description's restoration topic and rechecked.",
+      "security": "Initial overview assertion expected risk management, a separate documented topic. Corrected to confidentiality, supported by the verified description. All six new course IDs had correct source-bound topic answers.",
+      "final_revision": "Retested the new limited-profile notices, Arabic evidence preference and focused pilot literal lookup on the final code."
+    },
+    "integrated_quality_record": "rg08_integrated_engineering_results.json",
+    "regression": {
+      "backend": 833,
+      "backend_subtests": 355,
+      "frontend": 97,
+      "frontend_files": 15,
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "compile": "PASS",
+      "pip_check": "PASS",
+      "production_build": "PASS",
+      "pages_build": "PASS"
+    },
+    "security": {
+      "missing_cookie": 403,
+      "cross_origin": 403,
+      "wrong_host": 403,
+      "invalid_schema": 422,
+      "oversized_request": 413,
+      "proxy_projection": "denied"
+    },
+    "performance": {
+      "v6_projection_verification_seconds": 1.104,
+      "warm_course_median_ms": 0.757,
+      "warm_course_p95_ms": 1.336,
+      "cold_pilot_exact_focus_seconds": 4.735,
+      "browser_focus_seconds": 0.33
+    },
+    "content_release": "review_pending",
+    "planner": {
+      "status": "PASS",
+      "checks": [
+        "CourseTree search, selection and Advisor context",
+        "five exact Core eligibility statuses",
+        "two prerequisite gaps",
+        "recommendations",
+        "hypothetical OOP completion",
+        "career screening with shared plan",
+        "compound Knowledge/Catalog/Core answer",
+        "Jordanian recommendation and hypothetical",
+        "opt-out omits plan snapshot",
+        "general Catalog answer"
+      ]
+    }
   }
 }
