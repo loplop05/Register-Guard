@@ -119,6 +119,26 @@ def test_broad_private_review_checks_sections_without_loading_encoder(monkeypatc
     assert reviewer._scope(question, [], {"02"}) == ([], [], False)
 
 
+def test_source_only_literal_topic_avoids_encoder_initialization(monkeypatch):
+    from src.knowledge import rg08_academic_answer as candidate
+
+    course = "0114150"
+    reviewer = candidate.AcademicReviewer.__new__(candidate.AcademicReviewer)
+    reviewer.chunks = {
+        "matching": {"course_id": course, "section_id": "02",
+                     "text": "The course discusses intellectual property and professional ethical issues."},
+        "other": {"course_id": "0142443", "section_id": "02",
+                  "text": "This unrelated course also mentions intellectual property."},
+    }
+    monkeypatch.setattr(reviewer, "_verify", lambda cid, chunk, quote: {
+        "course_id": cid, "section_id": chunk["section_id"], "quote": quote,
+    })
+    monkeypatch.setattr(reviewer, "prepare", lambda: pytest.fail("unexpected encoder initialization"))
+    question = Question.parse(course, "Does course 0114150 cover intellectual property?", "en")
+    evidence, hits, _ = reviewer._scope(question, [], {"02"}, literal_first=True)
+    assert len(evidence) == 1 and evidence[0]["course_id"] == course and hits == []
+
+
 def test_combined_topics_and_outcomes_require_both_source_sections(monkeypatch):
     from src.knowledge import rg08_academic_answer as candidate
 

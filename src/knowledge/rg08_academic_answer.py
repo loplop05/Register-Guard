@@ -412,12 +412,25 @@ class AcademicReviewer:
             return _candidate_evidence(chunk,quote)
         return None
 
-    def _scope(self,question,pinned,allowed_sections):
+    def _scope(self,question,pinned,allowed_sections,*,literal_first=False):
         course=question.course_id
         hits = []
         required_sections = set()
         topic = academic_text(_focus_phrase(question.text, question.language)).strip()
         known_topic = _translated_topic(topic) if question.language == "ar" else ()
+        literal_pairs = []
+        if question.operation not in _BROAD and (known_topic or (
+                literal_first and len(topic) >= 5 and not _EXPLANATION.search(question.text))):
+            # Direct coverage questions can use an exact, course-filtered
+            # source mention before paying the cost of encoder initialization.
+            for chunk in self.chunks.values():
+                section = chunk["section_id"]
+                if chunk["course_id"] != course or section not in allowed_sections:
+                    continue
+                operation = AcademicOperation.OUTCOMES if section == "03" else AcademicOperation.OVERVIEW
+                literal_pairs.extend((chunk, quote) for quote in _broad_quotes(chunk, operation, "", "en")
+                                     if (known_topic and _has_translated_topic(known_topic, quote))
+                                     or topic in academic_text(quote))
         if question.operation in _BROAD:
             # Broad answers read their entire bound section, irrespective of ranking.
             pairs = []
@@ -432,17 +445,8 @@ class AcademicReviewer:
                         pairs.extend((chunk, quote) for quote in _broad_quotes(
                             chunk, operation, question.text, question.language,
                         ))
-        elif known_topic:
-            # A bounded literal lookup can check a known bilingual term across
-            # the permitted course sections without loading the encoder.
-            pairs = []
-            for chunk in self.chunks.values():
-                section = chunk["section_id"]
-                if chunk["course_id"] != course or section not in allowed_sections:
-                    continue
-                operation = AcademicOperation.OUTCOMES if section == "03" else AcademicOperation.OVERVIEW
-                pairs.extend((chunk, quote) for quote in _broad_quotes(chunk, operation, "", "en")
-                             if _has_translated_topic(known_topic, quote) or topic in academic_text(quote))
+        elif known_topic or literal_pairs:
+            pairs = literal_pairs
         else:
             self.prepare()
             with self.api._lock:
@@ -512,7 +516,8 @@ class AcademicReviewer:
         if pinned.get("status") in {"core_only","unsupported_logistics","invalid_course_id","invalid_question"}:
             return finish(reason=pinned["status"])
         scope_start=perf_counter()
-        evidence,hits,complete=self._scope(question,pinned.get("evidence",[]),allowed_sections)
+        evidence,hits,complete=self._scope(question,pinned.get("evidence",[]),allowed_sections,
+                                           literal_first=source_only and not include_pinned)
         result.update(evidence=evidence,retrieved_ids=hits,scope_seconds=round(perf_counter()-scope_start,3))
         if not evidence:
             return finish(reason="no_verified_sources")
