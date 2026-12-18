@@ -507,6 +507,24 @@ def test_multi_section_request_stays_within_same_course(probe, monkeypatch):
     assert len({operation for _, operation in seen}) == 2
 
 
+def test_arabic_concept_uses_verified_native_mention_when_available(probe, monkeypatch):
+    index = {"profiles": {"0142335": {"status": "candidate_content"}},"chunks": [{"course_id": "0142335"}]}
+    monkeypatch.setattr(advisor_runtime.project_information, "configured_projection", lambda root: index)
+    monkeypatch.setattr(advisor_runtime.project_information, "course_chunks", lambda *args: index["chunks"])
+    monkeypatch.setattr(advisor_runtime, "_project_lines", lambda *args, **kwargs: [])
+    monkeypatch.setattr(advisor_runtime.project_information, "answer", lambda *args, **kwargs: [
+        "- Inverted indices are mentioned. [Project KB, course 0142335, section 02, project page 1]",
+        "- تذكر المادة الفهارس المعكوسة. [معرفة المشروع، مقرر 0142335، قسم 02، صفحة المشروع 1]",
+    ])
+    _, reply = advisor_runtime.ask_with_presentation(
+        "اشرح كيف يعمل الفهرس المعكوس في مقرر 0142335؟", None,
+        owner="local", presentation_mode="local_pilot")
+    assert reply.kind == "answer"
+    assert "تذكر المادة الفهارس المعكوسة" in reply.text
+    assert "Inverted indices are mentioned" not in reply.text
+    assert "شرح تعليمي عام" in reply.text
+
+
 def test_two_course_overview_establishes_relationship_context(probe):
     turn, reply = advisor_runtime.ask_with_presentation(
         "شو بتغطي Computer Vision وImage Processing؟", None, owner="local", presentation_mode="local_pilot",

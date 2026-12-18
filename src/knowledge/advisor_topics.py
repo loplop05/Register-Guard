@@ -14,7 +14,7 @@ from .academic_request import academic_text
 # These general study explanations have their own public reference. They are
 # independent of course evidence and cannot establish syllabus coverage.
 CONCEPTS = (
-    (r"\binverted (?:index(?:es)?|indices)\b|الفهرس المعكوس|الفهرس المقلوب|الفهرسة المعكوسة",
+    (r"\binverted (?:index(?:es)?|indices)\b|الفهرس المعكوس|الفهارس المعكوسة|الفهرس المقلوب|الفهرسة المعكوسة",
      "An inverted index maps a term to the documents containing it. Suppose 'search' occurs in A and B, and 'engine' occurs in B and C. To answer 'search AND engine', intersect the two lists and return B. This avoids scanning every document for each query.",
      "يربط الفهرس المعكوس الكلمات بمعرّفات الوثائق. إذا وردت «بحث» في A وB، و«محرك» في B وC، فإن استعلام البحث عن الكلمتين معاً يعيد B بعد أخذ تقاطع القائمتين. هكذا يمكن البحث دون فحص كل وثيقة من جديد.",
      "Introduction to Information Retrieval, §1.3 (nlp.stanford.edu/IR-book/html/htmledition/processing-boolean-queries-1.html)"),
@@ -71,8 +71,12 @@ def concept_background(question: str, arabic: bool) -> str:
     return "\n".join([heading, *(f"{definition} [{source}]" for definition, source in matched)])
 
 
+def concept_patterns(question: str):
+    return [pattern for pattern, *_ in CONCEPTS if re.search(pattern, academic_text(question))]
+
+
 def concept_pattern(question: str):
-    patterns = [pattern for pattern, *_ in CONCEPTS if re.search(pattern, academic_text(question))]
+    patterns = concept_patterns(question)
     return re.compile("|".join(f"(?:{pattern})" for pattern in patterns)) if patterns else None
 
 

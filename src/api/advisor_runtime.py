@@ -32,7 +32,7 @@ from src.knowledge.academic_request import AcademicOperation, academic_operation
 from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import KnowledgeAPI, RecoveredCandidateAPI, matches_runtime_artifacts
-from src.knowledge.advisor_topics import concept_background, concept_pattern, study_path
+from src.knowledge.advisor_topics import concept_background, concept_pattern, concept_patterns, study_path
 from src.knowledge.rg08_academic_answer import Question
 from src.knowledge import rg08_project_information as project_information
 from src.knowledge.rg08_web_release import has_approved_release, local_pilot_scopes, prepare_pilot_answer, prepare_released_answer
@@ -353,6 +353,15 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                                  ("Practical activities", AcademicOperation.OVERVIEW)):
                 excerpts.extend(project_information.answer(chunks, probe, scope, arabic, limit=2, excerpt_pattern=pattern))
             excerpts = list(dict.fromkeys(excerpts))
+            if arabic:
+                native = [line for line in excerpts if re.search(r"[\u0621-\u064a]", line.rsplit(" [", 1)[0])]
+                # For a concept mention, avoid repeating original-language
+                # excerpts if the same concept is already bound in Arabic.
+                patterns = concept_patterns(query)
+                relevant = [pat for pat in patterns if any(re.search(pat, normalize_question(line.rsplit(" [", 1)[0])) for line in excerpts)]
+                if native and relevant and all(any(re.search(pat, normalize_question(line.rsplit(" [", 1)[0]))
+                                                  for line in native) for pat in relevant):
+                    excerpts = native
             mention_only = bool(excerpts)
         if excerpts:
             header = say(
