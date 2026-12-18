@@ -23,7 +23,7 @@ POLICY = Path("data/knowledge/metadata/rg08_project_information_scope.json")
 SECTIONS = {"02", "03", "04", "06"}
 _PRIVATE = re.compile(r"[a-f0-9]{64}|file://|(?:^|\s)[a-z]:[\\/]", re.I)
 ELIGIBLE_SCOPES = {"project_adapted_content", "project_authored_supplementary"}
-_PRACTICAL = re.compile(r"\b(?:labs?|practical activities|hands-on|projects|assignments)\b|مختبر|انشطة عملي|تطبيقات عملي|مشاريع")
+_PRACTICAL = re.compile(r"\b(?:labs?|practical activities|hands-on|projects|assignments)\b|مختبر|انشطة (?:ال)?عملي|تطبيقات (?:ال)?عملي|مشاريع")
 _DESCRIPTION = re.compile(r"course description|وصف (?:المقرر|المادة|المساق)|نبذة")
 _SENTENCE_END = re.compile(r"(?<=[.!؟؛;])\s+(?=[^\d])")
 _ARABIC_COVERAGE = re.compile(r"(?:يغطي|بتغطي|يتناول|بتتناول|يشمل|بتشمل)\s+(.+?)\s*[؟?]?$")
@@ -63,7 +63,7 @@ def _admission(chunk, meta, holds):
     return None
 
 
-def build(root: Path, reference_dir: Path | None = None) -> dict:
+def build(root: Path, reference_dir: Path | None = None, *, reference_version=1) -> dict:
     policy = json.loads((root / POLICY).read_bytes())
     report, candidates = kb.scan(root, kb.read_json(root / kb.BASELINE))
     metadata = {row["course_id"]: json.loads((root / "data/knowledge/metadata" /
@@ -93,9 +93,11 @@ def build(root: Path, reference_dir: Path | None = None) -> dict:
             "profiles": profiles, "chunks": accepted, "candidate_count": len(candidates),
             "exclusions": dict(counts), "course_exclusions": {k: sorted(v) for k,v in exclusions.items()}}
     if reference_dir is not None:
-        notes, bindings = reference_notes.build(root, reference_dir, profiles, metadata)
+        notes, bindings = reference_notes.build(root, reference_dir, profiles, metadata, version=reference_version)
         index["schema"] = "rg08_project_information_v2"
-        index["reference_notes_sha256"] = sha256((root / reference_notes.MANIFEST).read_bytes()).hexdigest()
+        if reference_version != 1:
+            index["reference_manifest_version"] = reference_version
+        index["reference_notes_sha256"] = sha256((root / reference_notes.manifest_path(reference_version)).read_bytes()).hexdigest()
         index["reference_bindings"] = bindings
         index["chunks"] += notes
     return index
@@ -103,10 +105,12 @@ def build(root: Path, reference_dir: Path | None = None) -> dict:
 
 @lru_cache(maxsize=1)
 def _verified_projection(root: Path, raw: bytes, reference_dir: Path | None) -> dict:
-    has_notes = json.loads(raw).get("schema") == "rg08_project_information_v2"
+    header = json.loads(raw)
+    has_notes = header.get("schema") == "rg08_project_information_v2"
     if has_notes and reference_dir is None:
         raise ValueError("Missing publisher reference directory")
-    index = build(root, reference_dir if has_notes else None)
+    index = build(root, reference_dir if has_notes else None,
+                  reference_version=header.get("reference_manifest_version", 1))
     if raw != encode(index):
         raise ValueError("Project information projection differs from current source admission")
     return index
@@ -132,7 +136,8 @@ def configured_projection(root: Path) -> dict | None:
             if sha256((root / file).read_bytes()).hexdigest() != index[key]:
                 return None
         if "reference_notes_sha256" in index and (
-            sha256((root / reference_notes.MANIFEST).read_bytes()).hexdigest() != index["reference_notes_sha256"]
+            sha256((root / reference_notes.manifest_path(index.get("reference_manifest_version", 1))).read_bytes()).hexdigest()
+            != index["reference_notes_sha256"]
         ):
             return None
         return index
@@ -245,8 +250,11 @@ def answer(chunks, question, operation, arabic, *, limit=12, excerpt_pattern=Non
         cid, section = chunk["course_id"], chunk["section_id"]
         if "reference_page" in chunk:
             year, page = chunk["reference_version"], chunk["reference_page"]
-            source = (f"ملخص المشروع، مقرر {cid}، قسم {section}، مرجع جامعة الزيتونة {year}، الصفحة {page}"
-                      if arabic else f"RegisterGuard study note, course {cid}, section {section}, ZUJ {year} reference PDF p. {page}")
+            local = chunk.get("reference_origin") == "owner_supplied_original"
+            reference = ("مرجع المشروع المقدم من المالك" if local else "مرجع جامعة الزيتونة") if arabic else (
+                "owner-supplied project source" if local else "ZUJ")
+            source = (f"ملخص المشروع، مقرر {cid}، قسم {section}، {reference} {year}، الصفحة {page}"
+                      if arabic else f"RegisterGuard study note, course {cid}, section {section}, {reference} {year} reference PDF p. {page}")
         else:
             page = chunk["active_pdf_page"]
             source = (f"معرفة المشروع، مقرر {cid}، قسم {section}، صفحة المشروع {page}"
@@ -265,10 +273,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--publisher-references", type=Path)
+    parser.add_argument("--reference-version", type=int, choices=(1, 2, 3), default=1)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     check_private_path(args.out, root, new=True)
-    index = build(root, args.publisher_references)
+    index = build(root, args.publisher_references, reference_version=args.reference_version)
     raw = encode(index)
     with args.out.open("xb") as output:
         output.write(raw)

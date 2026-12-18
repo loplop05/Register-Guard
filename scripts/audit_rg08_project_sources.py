@@ -28,12 +28,12 @@ _OPERATIONS = (
 )
 
 
-def inventory(root: Path, reference_dir: Path | None = None) -> list[dict]:
+def inventory(root: Path, reference_dir: Path | None = None, *, reference_version=1) -> list[dict]:
     policy = kb.read_json(root / project.POLICY)
     baseline = kb.read_json(root / kb.BASELINE)
     report, rows = kb.scan(root, baseline)
-    reference_index = project.build(root, reference_dir) if reference_dir else {}
-    reference_manifest = kb.read_json(root / project.reference_notes.MANIFEST)["courses"] if reference_dir else {}
+    reference_index = project.build(root, reference_dir, reference_version=reference_version) if reference_dir else {}
+    reference_manifest = kb.read_json(root / project.reference_notes.manifest_path(reference_version))["courses"] if reference_dir else {}
     historical = root / "data/knowledge/evaluation/rg08_source_owner_actions.csv"
     with historical.open(encoding="utf-8-sig", newline="") as source:
         originals = {row["course_id"]: row["original_available_in_inventory"] for row in csv.DictReader(source)}
@@ -70,8 +70,9 @@ def inventory(root: Path, reference_dir: Path | None = None) -> list[dict]:
         notes = [chunk for chunk in reference_index.get("chunks", [])
                  if chunk["course_id"] == course and "reference_page" in chunk]
         if notes:
-            status = "PUBLISHER_BOUND_PROJECT_NOTES"
-            action = ("Use only the dated, exact-code publisher edition through the project study notes. "
+            local_original = reference.get("source_kind") == "owner_supplied_original"
+            status = "OWNER_BOUND_PROJECT_NOTES" if local_original else "PUBLISHER_BOUND_PROJECT_NOTES"
+            action = ("Use the exact bound edition through the project study notes. "
                       "Historical adaptation and official-publication conditions remain open. " + action)
         results.append({
             "course_id": course,
@@ -87,6 +88,9 @@ def inventory(root: Path, reference_dir: Path | None = None) -> list[dict]:
             "publisher_reference_url": reference.get("url", ""),
             "publisher_reference_sha256": reference.get("sha256", ""),
             "publisher_reference_version": reference.get("version", ""),
+            "reference_source_kind": reference.get("source_kind", "publisher") if reference else "",
+            "printed_reference_id": reference.get("printed_course_id", course) if reference else "",
+            "local_disposition": reference.get("decision") or reference.get("visual_identity", {}).get("decision", ""),
             "verified_note_chunks": len(notes),
             "record": review if (root / review).is_file() else f"data/knowledge/metadata/{course}.json",
             "responsible_role": owner,
@@ -120,9 +124,9 @@ def preflight(pdf: Path, metadata: dict, anchors: dict, canonical: dict, holds: 
             "encoding_issue_lines": details["encoding_issue_lines"]}
 
 
-def operation_inventory(root: Path, reference_dir: Path | None = None) -> list[dict]:
+def operation_inventory(root: Path, reference_dir: Path | None = None, *, reference_version=1) -> list[dict]:
     """Count extractive availability, independently of website and quality judgments."""
-    index = project.build(root, reference_dir)
+    index = project.build(root, reference_dir, reference_version=reference_version)
     results = []
     for course, profile in sorted(index["profiles"].items()):
         chunks = project.course_chunks(root, index, course, reference_dir=reference_dir)
@@ -130,7 +134,8 @@ def operation_inventory(root: Path, reference_dir: Path | None = None) -> list[d
         if course == "0114150":
             status = "EXISTING_LOCAL_PILOT"
         elif course in index.get("reference_bindings", {}):
-            status = "PUBLISHER_BOUND_PROJECT_NOTES"
+            status = ("OWNER_BOUND_PROJECT_NOTES" if any(c.get("reference_origin") == "owner_supplied_original" for c in chunks)
+                      else "PUBLISHER_BOUND_PROJECT_NOTES")
         elif chunks:
             status = "PROJECT_INFORMATION_ELIGIBLE"
         elif profile["status"] == "candidate_content":
@@ -156,6 +161,7 @@ def main() -> None:
     parser.add_argument("--anchors", type=Path)
     parser.add_argument("--operations", action="store_true", help="Count verified extracts by course, operation and prompt language.")
     parser.add_argument("--publisher-references", type=Path)
+    parser.add_argument("--reference-version", type=int, choices=(1, 2, 3), default=1)
     args = parser.parse_args()
     root = args.root.resolve()
     inputs = (args.course, args.pdf, args.metadata, args.anchors)
@@ -171,7 +177,8 @@ def main() -> None:
                                    canonical, holds), indent=2))
         return
     reference_dir = args.publisher_references.resolve() if args.publisher_references else None
-    rows = operation_inventory(root, reference_dir) if args.operations else inventory(root, reference_dir)
+    rows = (operation_inventory if args.operations else inventory)(
+        root, reference_dir, reference_version=args.reference_version)
     sys.stdout.reconfigure(encoding="utf-8")
     writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()

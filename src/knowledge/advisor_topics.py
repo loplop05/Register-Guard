@@ -11,6 +11,40 @@ import re
 from .academic_request import academic_text
 
 
+# These general study explanations have their own public reference. They are
+# independent of course evidence and cannot establish syllabus coverage.
+CONCEPTS = (
+    (r"\binverted index(?:es)?\b|الفهرس المعكوس|الفهرس المقلوب|الفهرسة المعكوسة",
+     "An inverted index maps a term to the documents containing it. For example, if documents A and B contain 'search', the entry for 'search' points to A and B.",
+     "يربط الفهرس المعكوس كل مصطلح بالوثائق التي يظهر فيها. مثلاً، إذا وردت كلمة «بحث» في الوثيقتين A وB، يشير مدخل «بحث» إليهما.",
+     "Introduction to Information Retrieval, §1.1 (nlp.stanford.edu/IR-book/html/htmledition/an-example-information-retrieval-problem-1.html)"),
+    (r"\bforward index(?:es)?\b|الفهرس الامامي|الفهرس المباشر",
+     "A forward index stores terms by document. Document A could have the terms 'search' and 'engine'; the inverted index reorganizes these associations by term for retrieval.",
+     "يربط الفهرس الأمامي كل وثيقة بالمصطلحات التي تتضمنها. مثلاً، تحتوي الوثيقة A على «بحث» و«محرك»؛ ويعيد الفهرس المعكوس ترتيب هذه الروابط حسب المصطلح لتسهيل البحث.",
+     "Introduction to Information Retrieval, §1.2 (nlp.stanford.edu/IR-book/html/htmledition/a-first-take-at-building-an-inverted-index-1.html)"),
+    (r"\bgradient descent\b|الانحدار التدرجي|النزول التدرجي|انحدار التدرج",
+     "Gradient descent adjusts model parameters step by step using the negative gradient of the loss. The learning rate controls the size of each update.",
+     "يحدّث الانحدار التدرجي معاملات النموذج خطوةً بعد خطوة باتجاه سالب تدرج دالة الخسارة، ويحدد معدل التعلم مقدار كل تحديث.",
+     "Google Machine Learning Crash Course, Gradient descent (developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent)"),
+    (r"\blogistic regression\b|الانحدار اللوجستي",
+     "Binary logistic regression maps a linear score through the sigmoid function to estimate an outcome probability. A chosen threshold can turn that probability into a class prediction.",
+     "يحوّل الانحدار اللوجستي الثنائي الدرجة الخطية إلى احتمال للنتيجة باستخدام الدالة السينية، ويمكن اختيار عتبة لتحويل الاحتمال إلى تصنيف.",
+     "Google Machine Learning Crash Course, Logistic regression (developers.google.com/machine-learning/crash-course/logistic-regression)"),
+)
+
+
+def concept_background(question: str, arabic: bool) -> str:
+    text = academic_text(question)
+    if not re.search(r"\b(?:explain|define|difference|what is|what are|how does)\b|اشرح|وضح|شو يعني|ما معنى|ما هو|ما هي|الفرق|كيف بشتغل", text):
+        return ""
+    matched = [(ar if arabic else en, source) for pattern, en, ar, source in CONCEPTS if re.search(pattern, text)]
+    if not matched:
+        return ""
+    heading = ("شرح تعليمي عام للمفاهيم المعروفة من مراجع مستقلة عن وصف المقرر."
+               if arabic else "General educational background from independent references; syllabus coverage is a separate question.")
+    return "\n".join([heading, *(f"{definition} [{source}]" for definition, source in matched)])
+
+
 @dataclass(frozen=True)
 class StudyTopic:
     en: str
@@ -106,7 +140,7 @@ _PATHS = (
      ("programming", "mathematics", "learning")),
     (r"\bdata scientist\b|data science career|عالم بيانات|تحليل البيانات|محلل بيانات",
      ("data", "mathematics", "learning")),
-    (r"machine learning engineer|deep learning|مهندس تعلم (?:الي|عميق)|التعلم العميق",
+    (r"machine learning engineer|deep learning|neural networks?|مهندس تعلم (?:الي|عميق)|التعلم العميق|الشبكات العصبية",
      ("learning", "mathematics", "data")),
     (r"software engineer|هندسة البرمجيات|مهندس برمجيات",
      ("programming", "algorithms", "systems")),
@@ -118,7 +152,7 @@ _PATHS = (
 )
 _DISCOVERY = re.compile(
     r"\b(?:career|becom(?:e|ing)|useful for|skill development|courses? (?:for|to learn|will help))\b"
-    r"|اصير|اشتغل|مجال|تخصص بال|بتقوي|بتساعدني|بتفيدني"
+    r"|\b(?:courses?|topics?)\b.{0,45}\bprepare\b|اصير|اشتغل|شغل|مجال|تخصص بال|بتقوي|بتساعدني|بتفيدني|بتجهزني|تهيئ"
 )
 
 

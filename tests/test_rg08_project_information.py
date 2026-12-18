@@ -72,6 +72,10 @@ def test_project_queries_select_sections_and_match_translated_terms():
     assert len(outcomes) == 2 and "section 03" in outcomes[1]
     activities = project.answer(rows, "What practical activities are documented?", AcademicOperation.OVERVIEW, False)
     assert "project page 5" in activities[0]
+    arabic_activities = "شو الأنشطة العملية بالمادة؟"
+    assert academic_operation(arabic_activities) == AcademicOperation.OVERVIEW
+    assert "صفحة المشروع 5" in project.answer(rows, arabic_activities, AcademicOperation.OVERVIEW, True)[0]
+    assert not project.answer(rows[:-1], arabic_activities, AcademicOperation.OVERVIEW, True)
     focus = project.answer(rows, "هل يغطي المقرر موضوع القوائم المترابطة؟", AcademicOperation.FOCUSED, True)
     assert focus and all("linked lists" in line.lower() for line in focus)
     assert all("stacks" not in line for line in focus)
@@ -141,3 +145,79 @@ def test_reference_note_uses_only_its_bound_source_and_requested_language(tmp_pa
     assert not project.course_chunks(root, index, course)
     with pytest.raises(ValueError, match="Unverified publisher reference"):
         reference.build(root, refs, profiles, {course: {}})
+
+
+def test_version_two_owner_reference_requires_identity_digest_and_permission(tmp_path):
+    from src.knowledge import rg08_reference_notes as reference
+    from scripts.prepare_rg08_references import verify_bytes
+
+    root = tmp_path / "repo"
+    manifest = root / reference.MANIFEST_V2
+    manifest.parent.mkdir(parents=True)
+    refs = tmp_path / "refs"
+    refs.mkdir()
+    cid = "0420134"
+    source = refs / f"{cid}.pdf"
+    with pymupdf.open() as document:
+        document.new_page().insert_text((45, 45), "420134 Sports and Health")
+        document[0].insert_text((45, 65), "Physical activity and health")
+        document.save(source)
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    entry = {"source_kind": "owner_supplied_original", "printed_course_id": "420134",
+             "sha256": digest, "version": "2026/2027", "identity_page": 1,
+             "identity_title": "Sports and Health", "notes": [
+                 {"kind": "description", "page": 1, "anchors": ["Physical activity"],
+                  "en": "The course discusses physical activity and health.",
+                  "ar": "يناقش المقرر النشاط البدني والصحة."}]}
+    decision = {"schema": "rg08_reference_notes_v1", "scope": "local_informational_project_authored",
+                "courses": {cid: entry}}
+    manifest.write_text(json.dumps(decision), encoding="utf8")
+    profiles = {cid: {"status": "candidate_content"}}
+    metadata = {cid: {"source": {"sha256": digest, "original_course_id": cid}}}
+    rows, bindings = reference.build(root, refs, profiles, metadata, version=2)
+    assert bindings == {cid: digest}
+    assert rows[0]["reference_origin"] == "owner_supplied_original"
+    assert "owner-supplied project source" in project.answer(rows, "What topics?", AcademicOperation.TOPICS, False)[0]
+    verify_bytes(source.read_bytes(), digest)
+    with pytest.raises(ValueError, match="fingerprint"):
+        verify_bytes(source.read_bytes(), "0" * 64)
+    with pytest.raises(ValueError, match="original binding"):
+        reference.build(root, refs, profiles, {cid: {"source": {"sha256": digest, "original_course_id": "0420155"}}}, version=2)
+    entry["printed_course_id"] = "420135"
+    manifest.write_text(json.dumps(decision), encoding="utf8")
+    with pytest.raises(ValueError, match="printed course identity"):
+        reference.build(root, refs, profiles, metadata, version=2)
+
+
+def test_public_concept_explanations_are_separate_from_syllabus_coverage():
+    from src.knowledge.advisor_topics import concept_background
+
+    result = concept_background("Explain how a forward index differs from an inverted index.", False)
+    assert "General educational background" in result
+    assert "terms by document" in result and "documents containing it" in result
+    assert "project page" not in result
+    arabic = concept_background("شو يعني gradient descent؟", True)
+    assert "تدرج دالة الخسارة" in arabic
+    assert not concept_background("Does course 0142232 cover gradient descent?", False)
+    assert not concept_background("What is sourdough?", False)
+
+
+def test_visual_identity_check_binds_exact_region_and_rejects_changed_rendering():
+    from src.knowledge import rg08_reference_notes as reference
+
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((40, 40), "0420112 Islamic Culture")
+        page.insert_text((40, 80), "Educational scope")
+        page.insert_text((40, 180), "Another course")
+        rect = pymupdf.Rect(25, 25, 300, 100)
+        digest = hashlib.sha256(page.get_pixmap(
+            clip=rect, matrix=pymupdf.Matrix(2, 2), alpha=False).samples).hexdigest()
+        entry = {"identity_page": 1, "identity_title": "Islamic Culture", "visual_identity": {
+            "rect": list(rect), "render_sha256": digest, "extracted_code": "0420112",
+            "extracted_title": "Islamic Culture"}}
+        region = reference._reviewed_visual_region(document, entry)
+        assert "educational scope" in region and "another course" not in region
+        entry["visual_identity"]["render_sha256"] = "0" * 64
+        with pytest.raises(ValueError, match="region does not match"):
+            reference._reviewed_visual_region(document, entry)

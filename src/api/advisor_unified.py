@@ -218,19 +218,22 @@ def career_guidance(question, courses, rules, plan, arabic: bool, *, project_chu
             chunks = project_chunks(cid)
             for key, pattern in patterns.items():
                 excerpts = []
-                for question, operation in (
+                for probe_question, operation in (
                     ("Course topics", AcademicOperation.TOPICS),
                     ("Learning outcomes", AcademicOperation.OUTCOMES),
                     ("Course description", AcademicOperation.OVERVIEW),
                     ("Practical activities", AcademicOperation.OVERVIEW),
                 ):
                     excerpts.extend(rg08_project_information.answer(
-                        chunks, question, operation, arabic, limit=1, excerpt_pattern=pattern,
+                        chunks, probe_question, operation, arabic, limit=1, excerpt_pattern=pattern,
                     ))
                 if excerpts:
                     evidence[cid, key] = list(dict.fromkeys(excerpts))
     matched = {cid for cid, topics in candidates.items() if set(topics).intersection(path)}
     matched.update(cid for cid, _ in evidence)
+    documented_only = bool(re.search(r"\bdocumented\b|موثق[ةه]?|مذكور[ةه]?", normalize_question(question)))
+    if documented_only:
+        matched = {cid for cid, _ in evidence}
     if checked is not None:
         completed, _, facts = checked
         academic_rules = load_academic_rules()
@@ -247,13 +250,16 @@ def career_guidance(question, courses, rules, plan, arabic: bool, *, project_chu
     if evidence:
         lines[0] = _say(arabic, "Documented topics from the project Knowledge Base take priority. Other suggestions use Catalog titles.",
                         "تُعطى الأولوية للموضوعات الموثقة في قاعدة معرفة المشروع. الخيارات الأخرى مبنية على أسماء الفهرس.")
+    if documented_only:
+        lines[0] = _say(arabic, "Course suggestions supported by displayed project excerpts.",
+                        "اقتراحات مقررات تدعمها مقتطفات المشروع المعروضة.")
     if checked is not None:
         lines.append(_say(arabic, "Each suggestion was screened individually with the shared plan.",
                           "فُحص كل اقتراح على حدة باستخدام الخطة التي شاركتها."))
     used = set()
     for key in path:
         matches = sorted(
-            (cid for cid in matched - used if key in candidates[cid] or (cid, key) in evidence),
+            (cid for cid in matched - used if (cid, key) in evidence or (not documented_only and key in candidates[cid])),
             key=lambda cid: (-len(evidence.get((cid, key), ())), cid),
         )[:2]
         if matches:

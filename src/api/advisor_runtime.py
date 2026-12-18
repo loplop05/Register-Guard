@@ -32,7 +32,7 @@ from src.knowledge.academic_request import AcademicOperation, academic_operation
 from src.knowledge.course_matcher import find_course_mentions, match_course
 from src.knowledge.rg08_full_generation_probe import EXTRA_CORE, is_core_question
 from src.knowledge.rg08_api import KnowledgeAPI, RecoveredCandidateAPI, matches_runtime_artifacts
-from src.knowledge.advisor_topics import study_path
+from src.knowledge.advisor_topics import concept_background, study_path
 from src.knowledge.rg08_academic_answer import Question
 from src.knowledge import rg08_project_information as project_information
 from src.knowledge.rg08_web_release import has_approved_release, local_pilot_scopes, prepare_pilot_answer, prepare_released_answer
@@ -335,16 +335,24 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
     if not core_only and can_present:
         index = _project_projection(presentation_mode)
         excerpts = _project_lines(index, course_id, query, operation, arabic)
+        background = concept_background(query, arabic)
         if excerpts:
             header = say(
-                "RegisterGuard study notes based on the cited publisher edition. Catalog and Core supply current registration facts.",
+                "RegisterGuard study notes based on the identified source edition. Catalog and Core supply current registration facts.",
                 "ملخصات دراسية من RegisterGuard مبنية على نسخة المرجع المذكورة. معلومات التسجيل الحالية من الفهرس والقواعد المراجعة.",
             ) if course_id in index.get("reference_bindings", {}) else say(
                 "RegisterGuard project Knowledge Base excerpts. References identify project PDF pages. Some source excerpts may be in their original language.",
                 "مقتطفات من قاعدة معرفة مشروع RegisterGuard. تشير المراجع إلى صفحات نسخة المشروع، وقد تُعرض بعض المقتطفات بلغتها الأصلية.",
             )
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
-            return Guidance("answer", "\n".join([heading, header, *excerpts]), course_id)
+            return Guidance("answer", "\n".join([heading, header, *excerpts, *([background] if background else [])]), course_id)
+        if index and background and any(chunk["course_id"] == course_id for chunk in index["chunks"]):
+            heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
+            limitation = say(
+                "The verified project material does not establish a syllabus-specific explanation for this request.",
+                "لا تثبت مواد المشروع الموثقة شرحاً خاصاً بمنهج هذا المقرر لهذا الطلب.",
+            )
+            return Guidance("answer", "\n\n".join([heading, limitation, background]), course_id)
         if index and course_id in index.get("reference_bindings", {}) and operation != AcademicOperation.FOCUSED:
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
             limitation = say(
@@ -538,6 +546,14 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
         ), clear_topic=True)
 
     if not private and not (unknown or ambiguous):
+        if (not explicit and not _NAMED_CONTENT_SCOPE.search(normalize_question(question))
+                and not is_core_question(question) and not EXTRA_CORE.search(question)
+                and not any(value for key, value in catalog_flags(question).items() if key != "compare")):
+            background = concept_background(question, arabic)
+            if background:
+                if student_plan is not None:
+                    guidance("", student_plan=student_plan)
+                return Guidance("answer", background, clear_topic=True)
         if not explicit and previous_comparison and pair_fit_request(question):
             session.compared_courses = previous_comparison
             return fit_compared_courses(previous_comparison, courses, rules, student_plan, arabic)
@@ -588,8 +604,8 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             facts = render_catalog_request(relationship_target, courses, rules, {"prerequisites"}, arabic)
             background = relationship_background([relationship_target], courses, arabic)
             return Guidance("answer", facts + "\n".join(background), single)
-        if not explicit or not asks_for_content(question):
-            index = _project_projection(presentation_mode) if study_path(question) else None
+        if study_path(question):
+            index = _project_projection(presentation_mode)
             career = career_guidance(
                 question, courses, rules, student_plan, arabic,
                 project_chunks=(lambda cid: project_information.course_chunks(ROOT, index, cid)) if index else None,

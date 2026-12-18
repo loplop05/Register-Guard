@@ -39,7 +39,7 @@ _TOPICS = re.compile(
 )
 _ACTIVITIES = re.compile(
     r"\b(?:labs?|practical activities|hands-on activities|course projects|assignments)\b"
-    r"|مختبر|انشطة عملي|تطبيقات عملي|مشاريع المقرر|مشاريع المادة"
+    r"|مختبر|انشطة (?:ال)?عملي|تطبيقات (?:ال)?عملي|مشاريع المقرر|مشاريع المادة"
 )
 _NARROW = re.compile(
     r"^\s*(?:and )?(?:does|do|is|are|can|could|how|explain how)\b|"

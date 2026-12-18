@@ -315,6 +315,39 @@ def test_nlp_career_uses_title_matches_without_a_syllabus_claim(probe):
     assert "verified course outcomes" not in text
 
 
+def test_general_concept_comparison_does_not_require_a_course_or_access_private_evidence(probe):
+    _, kind, text = ask("Explain the difference between an inverted index and a forward index.")
+    assert kind == "answer"
+    assert "General educational background" in text
+    assert "terms by document" in text and "documents containing it" in text
+    assert "project page" not in text and not probe.calls
+
+
+def test_documented_preparation_does_not_use_title_only_matches(probe):
+    _, kind, text = ask("Which documented course topics prepare students for neural networks?")
+    assert kind == "answer"
+    assert "Course suggestions supported by displayed project excerpts" in text
+    assert "No matching suggestions" in text and not probe.calls
+    assert "Deep Learning (" not in text
+
+
+def test_documented_preparation_stays_evidence_only_when_projection_is_present(probe):
+    from src.api.advisor_unified import career_guidance
+    from src.core.catalog import load_catalog
+
+    courses, rules = load_catalog()
+    def chunks(cid):
+        if cid != "0142442":
+            return []
+        return [{"course_id": cid, "section_id": "02", "active_pdf_page": 2,
+                 "text": "Neural networks are studied through model training."}]
+    reply = career_guidance("Which documented course topics prepare students for neural networks?",
+                            courses, rules, None, False, project_chunks=chunks)
+    assert "Course suggestions supported by displayed project excerpts" in reply.text
+    assert "[Project KB, course 0142442" in reply.text
+    assert "0101221" not in reply.text
+
+
 def test_multi_course_compared_pilot_never_relabels_a_local_reference(probe, monkeypatch):
     from src.knowledge.rg08_web_release import Presentation
 
