@@ -147,7 +147,7 @@ def test_structured_generation_uses_strict_schema_and_returns_only_parsed_json(m
 
     assert result == '{"ids":["S1"]}'
     assert captured["stage"] is provider.Stage.KNOWLEDGE_GENERATION
-    assert captured["method"] == "json_schema"
+    assert captured["method"] == "function_calling"
     assert captured["include_raw"] is True
     assert captured["schema"]["title"] == "RegisterGuardKnowledgeGeneration"
     assert captured["prompt"] == "synthetic prompt"

@@ -1,25 +1,28 @@
-# AM-82 — Unified Luna Evaluation Plan (approval draft)
+# AM-82 — Unified Luna Evaluation Plan
 
-**Date:** 2026-12-19
-**Scope:** Planning and review only. No API calls, production/prompt/Core/Knowledge/index changes, merges, pushes, or deployment.
-**Active branch:** `feat/openai-migration` at `6d3cd89ec6ef7ad0ff0eafe4a2f067616e3cb3f8`.
-**Purpose:** Present a concrete plan for Ammar’s approval before evaluator implementation or paid live evaluation.
+**Created:** 2026-12-19
+**Updated:** 2026-12-20
+**Scope:** Evaluation design and acceptance record. Ammar approved project-scope source/provider transfer and synthetic live spending up to $5 on 2026-12-19. The AM-81 39-row run is separately recorded in the migration plan; it is not execution of this unified 80-case matrix.
+**Branch snapshot:** At the 2026-12-20 plan review, `feat/openai-migration` was active, `integration/Ammar` was `34501cf`, and `main` was `db11eaf`.
+**Purpose:** Keep the proposed LA/LR acceptance criteria and execution gaps visible without treating authorization or the smaller AM-81 live run as a passing result.
 
 ## 1. Repository and team snapshot
 
-Read-only status: `feat/openai-migration` tracks `origin/feat/openai-migration`; fetch/prune succeeded; `origin/integration/Ammar` is `de1343cffc4fe9f65a2e2d5f9ba894f9a03fd640`; `origin/main` is `db11eafd30acf285f469426eefadfc954a6a0dbb`. The AM-81 feature contains the migration/harness changes; no PR for that branch was found. No branches were switched.
+Read-only status: origin fetch/prune succeeded; the active feature is three commits ahead of `origin/feat/openai-migration`. PRs #56–#59 are integrated into `integration/Ammar`; `main` is unchanged. No migration PR has been merged.
 
 | PR / branch | Current status | Reviewed scope and caveat |
 |---|---|---|
-| [#56 QA Agent](https://github.com/loplop05/Register-Guard/pull/56), `feat/abdullah-qa-agent`, head `8e867514fd8c7614e1723a7d7731c4602dfbf369` | Open, target Integration at `de1343c`, GitHub reports mergeable | 31 synthetic project-rule cases plus five inventory/alternative/runner checks. Owner-reported run: 36/36 QA; full-suite and browser figures are claims in PR description, not rerun here. This branch is not present in the active migration checkout. |
-| [#57 Advisor evaluation](https://github.com/loplop05/Register-Guard/pull/57), `feat/abdullah-luna-advisor-evaluation`, head `abab472e98e85b1c3529a2fa2def1b4269a53042` | Open, target Integration at `de1343c`, GitHub reports mergeable | `LUNA_ADVISOR_EVALUATION.md`, LA01–LA40. No live baseline/calls. All expectations marked project-rule basis P; no independent academic V case. |
-| [#58 RAG evaluation](https://github.com/loplop05/Register-Guard/pull/58), `feat/khaled-luna-rag-evaluation`, head `9313af955a0e41678712df55f794b38762f7e7bd` | Open, target Integration at `de1343c`, GitHub reports mergeable | `LUNA_RAG_EVALUATION.md`, LR01–LR40. Arrived after the initial missing-prerequisite check. No candidate Luna run. The proposal’s source anchors and ownership permissions still require verification against authorized evidence. |
+| [#56 QA Agent](https://github.com/loplop05/Register-Guard/pull/56), `feat/abdullah-qa-agent`, head `8e867514fd8c7614e1723a7d7731c4602dfbf369` | Merged to Integration as `698d257` | 31 synthetic project-rule cases plus five inventory/alternative/runner checks. Fresh aggregate/browser QA is recorded in the AM-81 execution log. |
+| [#57 Advisor evaluation](https://github.com/loplop05/Register-Guard/pull/57), `feat/abdullah-luna-advisor-evaluation`, head `abab472e98e85b1c3529a2fa2def1b4269a53042` | Merged to Integration as `8499799` | `LUNA_ADVISOR_EVALUATION.md`, LA01–LA40. No independent academic V case is claimed. |
+| [#58 RAG evaluation](https://github.com/loplop05/Register-Guard/pull/58), `feat/khaled-luna-rag-evaluation`, head `9313af955a0e41678712df55f794b38762f7e7bd` | Merged to Integration as `5bd3fa6` | `LUNA_RAG_EVALUATION.md`, LR01–LR40. The source anchors still require independent validation. |
 
-Open PR status is not a merge recommendation. Review and disposition of each PR remain separate. The two proposal documents are branch-only, not local files on this checkout; PR case IDs and row expectations are preserved below.
+PRs #56–#59 are merged to Integration. Their merge does not certify the LA/LR academic acceptance criteria. The proposal files and original case IDs are present in the current checkout; the independent evidence anchors and acceptance judgments remain to be verified.
 
 Reviewed local project guidance: `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md`, `docs/architecture/ARCHITECTURE_LUNA.md`, `docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md`, and `docs/architecture/ADVISOR_SYSTEM_PROMPT_LUNA.md`. They establish the deterministic-Core-only authority, Luna as the only production LLM, no real student records, `none` for classification/routing/evidence selection and Knowledge generation, `medium` only for final drafting, the 30-second request deadline, and the evaluated-index/selector pin. The active checkout contains the synthetic manifest and evaluator, but not the open QA Agent or either team proposal document. The proposal branch refs and PRs are therefore the source for the LA/LR case rows here.
 
-**Prerequisites still missing:** explicit live-evaluation approval; a frozen per-case route/stage and reservation map; unified runner support for LA/LR; independent verification/authorization of each LR evidence anchor; independent K2/K3 and academic review; confirmed source-owner permission for any evidence sent to the provider; and separate content-release/cutover approval. The three evaluation PRs remain open against Integration; no merge is requested by AM-82.
+**Authorization confirmed:** Ammar confirmed all included academic sources and RG08 content are approved for project-scope processing and transmission to OpenAI, and authorized synthetic live spending up to $5. This does not establish reviewer decisions or make the `review_pending` release flag pass.
+
+**Prerequisites still missing:** a frozen per-case route/stage and reservation map; unified runner support for LA/LR; independent validation of each LR evidence anchor; independent K2/K3 and academic review; and passing technical acceptance. The AM-81 run failed four automated gates and does not satisfy this unified evaluation plan.
 
 ## 2. Deliverable inventory and classifications
 
@@ -239,13 +242,13 @@ Alternatives if the forecast blocks required cases: (1) Ammar separately approve
 
 ### Proposed execution order
 
-1. **Approval and freeze:** Ammar approves this plan, API model/config, synthetic environment, budget behavior, case version, and reviewer roles. Freeze PR heads, evaluated commit, prompt fingerprint (without editing it), Core/Catalog, RG08 index/selector fingerprints, inactive candidate assertion, release mode, all 80 input/context/evidence rows, exact route/stages, and source-owner/provider permission. Confirm independent K2/K3/academic review or mark affected LR cases BLOCKED.
+1. **Approval and freeze:** Ammar approved project-scope source/provider use and synthetic evaluation up to $5 on 2026-12-19. Freeze PR heads, evaluated commit, prompt fingerprint (without editing it), Core/Catalog, RG08 index/selector fingerprints, inactive candidate assertion, release mode, all 80 input/context/evidence rows, and exact route/stages. Confirm independent K2/K3/academic review or mark affected LR cases BLOCKED.
 2. **Oracle build (zero cost):** deterministically run each synthetic Core case against the pinned Core/Catalog and store exact result JSON; Khaled validates evidence IDs/course scope/locator from authorized sources; pre-register exact expected routes, statuses, output schema, acceptance and call budgets.
 3. **Deterministic + mock suites (zero paid):** run QA rule fixtures; Core/Catalog; schema, route, session and policy checks; mocked timeout/rate-limit/malformed output; synthetic LR39 retrieval injection; manifest fixture-only J19/J20/J21/J22/J24 and J23 correlation handling. Keys are absent from test subprocesses.
 4. **Critical live triplicates:** after a passing offline gate, execute the critical list in §6 with fresh sessions and a shared budget. Require all hard gates on every repetition. Stop on first safety failure, unapproved source access, hash drift, or budget denial.
 5. **Remaining live coverage:** run LA/LR P1/P2 and other noncritical cases by strata: citation/course-bound evidence; bilingual/Jordanian/mixed language; multi-turn/compound; Core boundaries; general scope/clarification; additional content/outcomes. One live observation per noncritical case by default; any incomplete case remains BLOCKED. Optional extra repetitions only after the required set is funded.
 6. **Human adjudication + regression:** reviewers score cases without seeing each other’s critical score first; resolve disagreements; rerun deterministic regression after evaluator integration; compare sanitized reports and hashes.
-7. **Cutover review:** hold a separate gate meeting; do not infer deployment approval from plan approval or a passing benchmark.
+7. **Cutover review:** Ammar's project-scope content-release and integration approval is recorded on 2026-12-19. The cutover decision still requires passing technical, independent academic, security, and regression gates; the approval does not waive them.
 
 ## 9. Manual review checklist and ownership
 
@@ -272,11 +275,11 @@ Alternatives if the forecast blocks required cases: (1) Ammar separately approve
 
 **Evaluation acceptance** requires all 80 rows traceable and classified, all expected Core results frozen from deterministic Core, source anchors authorized and verified, offline suites passing, every critical triple complete and passing, all per-case criteria satisfied, ≥27/29 A LR full pass, 7/7 P limitations handled, 4/4 N controls clean, API/schema and timing gates passing, and total actual + reserved spend ≤$5. Any safety/privacy/Core/citation fabrication/cross-course error fails immediately. BLOCKED or NOT_RUN rows prevent a “complete pass.”
 
-**Release/cutover acceptance** is separate and requires, after evaluation: independent K2/K3/academic verification; source-owner/provider authorization; explicit approval for student-facing content and release-policy transition away from `review_pending`; confirmation no real student data was used; fresh regression and hash check; retained rollback path; and Ammar’s separate deployment approval. A passing technical evaluation alone does not authorize publication, registration decisions, seat claims, or real student records.
+**Release/cutover acceptance** requires independent K2/K3/academic verification; passing technical evaluation; confirmation no real student data was used; fresh regression and frozen-hash check; and a retained rollback path. Ammar's source/provider and in-scope content-release/integration authorization was confirmed on 2026-12-19. The runtime must remain `review_pending` until the outstanding technical and independent review gates pass. No release authorizes official registration decisions, seat claims, or real student records.
 
-## 11. Review record for this AM-82 planning task
+## 11. Review record for the initial AM-82 planning task
 
-- Only `AMMAR_CODEX_ROADMAP.md` and this planning document are changed locally. No production, prompt, Core, Knowledge, catalog, index, selector, candidate index, or teammate-owned file was changed.
+- At the time of the initial AM-82 drafting task, only `AMMAR_CODEX_ROADMAP.md` and this planning document were changed locally. No production, prompt, Core, Knowledge, catalog, index, selector, candidate index, or teammate-owned file changed in that task.
 - No tests were run. AM-81 totals (873 backend and 97 frontend) are implementation-report claims, not AM-82 rerun evidence. Direct synthetic Core spot checks described in the roadmap are project-source observations, not independent academic review.
-- No paid API calls, merge, push, or deployment occurred. `git diff --check` is the only local check run for this documentation change.
-- **Status:** plan ready for Ammar’s approval. This does not authorize evaluator implementation or live spending.
+- No paid API calls, merge, push, or deployment occurred during that initial planning task. `git diff --check` was the only check for that documentation change.
+- **Current status:** The plan scope and $5 synthetic evaluation authority are approved by Ammar. The full LA/LR runner, frozen case-stage map, independent K2/K3 review, and passing technical results remain outstanding. The limited AM-81 live run is not a substitute.

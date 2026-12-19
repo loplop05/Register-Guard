@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-19 (Asia/Amman)
+Updated: 2026-12-20 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -95,18 +95,24 @@ Updated: 2026-12-19 (Asia/Amman)
   typecheck, and build. Browser stage was `NOT_RUN`. Abdullah was asked to
   coordinate on PR #56; no reply was present at the final check.
 
-## KI-010 - Luna live evaluation awaits source-transfer and release gates
+## KI-010 - Luna live acceptance and grounding gates remain open
 
-- Status: Open; the synthetic live-provider validation succeeded, but full RG08
-  live acceptance was not run.
-- The loopback application uses one shared $5 request budget. The direct provider
-  and Advisor-classifier probes each used a stricter $0.01 cap and sent only a
-  synthetic prompt or allowlisted public cue words. `RG08_INDEX` was empty, so
-  no RG08 evidence or private records were sent. Readiness reports
-  `knowledge=missing` and `content_release=review_pending`.
-- Explicit approval for external transfer of retrieved RG08 material,
-  independent K2/K3 results, team/manual acceptance, live RG08 grounding/quality
-  review, Abdullah's Windows `npm.cmd` runner fix, and release approval remain
-  pending. Local messaging is available for synthetic manual checks only; keep
-  real student records and restricted sources out of the app until the required
-  gates pass.
+- Status: Open. Ammar confirmed project-scope academic source authorization and
+  provider transfer on 2026-12-19. The Windows QA runner fix is merged as PR #59.
+- The synthetic AM-81 live run completed 39 result rows and 27 configured
+  critical repetitions over 24 provider calls. It settled at $0.0224195 and
+  passed the public-contract, worker-completion, budget, and run-completion
+  checks. Expected response kind, Advisor/Core grounding, required call-map,
+  and complete model-usage reporting failed. A separate synthetic structured
+  output smoke passed for 1 call at an estimated $0.0000226.
+- The frozen index and selector fingerprints still match. All 7 provider-
+  reported evidence IDs resolve to indexed chunks with course, section, source
+  page, and active-PDF-hash metadata; this does not establish claim-level
+  grounding or independent citation acceptance.
+- Readiness currently reports OpenAI configured, Knowledge verified, messaging
+  available, and `content_release=review_pending`. Independent K2/K3 review and
+  broader team/manual acceptance remain open. Do not use real student records
+  or describe this synthetic run as full RG08 live acceptance.
+- Manual screen-reader and 200% text-zoom acceptance remains unverified. The
+  browser access host was unavailable in the current session; the earlier
+  automated browser journey does not replace assistive-technology review.

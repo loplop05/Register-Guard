@@ -496,7 +496,7 @@ def generate_structured_json(
             stage, deadline=active_deadline, environ=environ
         )
         structured = model.with_structured_output(
-            model_schema, method="json_schema", include_raw=True
+            model_schema, method="function_calling", include_raw=True
         )
         return structured.invoke(prompt)
 

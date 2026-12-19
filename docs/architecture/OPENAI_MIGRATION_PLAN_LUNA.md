@@ -1,8 +1,10 @@
 # RegisterGuard — OpenAI migration plan
 
-**Approved model decision (2026-12-19):** GPT-6 Luna (`gpt-6-luna`) is the sole production LLM. No automatic escalation or alternate LLM fallback. Use `none` for structured classification, extraction, routing, and evidence selection; use `medium` only for final Advisor answer drafting. KnowledgeAPI generation and overview recovery use `none`. Live evaluation is synthetic-only, capped at $5, and requires Ammar's explicit approval before any paid call. Official model reference: https://developers.openai.com/api/docs/models/gpt-6-luna .
+**Approved model decision (2026-12-19):** GPT-6 Luna (`gpt-6-luna`) is the sole production LLM. No automatic escalation or alternate LLM fallback. Use `none` for structured classification, extraction, routing, and evidence selection; use `medium` only for final Advisor answer drafting. KnowledgeAPI generation and overview recovery use `none`. Ammar approved synthetic live evaluation up to the shared $5 cap on 2026-12-19; the initial run and subsequent provider compatibility smoke are recorded below. Official model reference: https://developers.openai.com/api/docs/models/gpt-6-luna .
 
-Version 1.2 | 19 December 2026 | Local implementation and regression gates complete; live evaluation approval pending
+**Project-scope source authorization (2026-12-19):** Ammar, the project integration lead, explicitly confirmed that all academic sources currently included in RegisterGuard—including syllabi, study plans, prerequisite rules, course descriptions, learning outcomes, academic documents, source repositories, and all RG08 Knowledge index content—are authorized within the approved project scope for storage, indexing, retrieval, processing, citation, transmission to OpenAI, synthetic live evaluation, and release. This records permission only. It is not K2/K3 reviewer evidence, does not permit real student records, and does not represent independent academic quality acceptance.
+
+Version 1.4 | 20 December 2026 | Authorization record reconciled; synthetic acceptance gates and independent review remain open
 
 ## Objective and scope
 Replace Ollama/DeepSeek as the runtime language model with the OpenAI Responses API. Preserve all current product workflows, academic rules, contracts, UI, retrieval artifacts and deterministic fallback. OpenAI is the sole production LLM provider; Python remains the eligibility authority. No new features, curriculum changes, embedding migration or framework rewrite in this release.
@@ -20,7 +22,7 @@ Replace Ollama/DeepSeek as the runtime language model with the OpenAI Responses 
 - [x] Centralize backend-only credentials, Responses configuration, stage reasoning, 30-second end-to-end deadline, bounded application retry, usage accounting, cost reservations, and safe error categories. SDK retries remain disabled.
 - [x] Set stage reasoning centrally: `none` for structured classification/extraction/routing and KnowledgeAPI generation/recovery; `medium` for final Advisor drafts. Use at most 1,200 output tokens for Advisor drafts and 512 for Knowledge calls.
 - [x] Use application-owned session history, bounded context and `store=False` where supported. Send only necessary course IDs, preferences, verified tool outputs and evidence; no student names, numbers, transcripts or secrets.
-- [ ] Verify provider retention and university approval before any real student deployment; neither has been approved for this local migration.
+- [ ] Verify provider retention and university approval before any real-student use. The live run used synthetic student facts only and does not satisfy this separate gate.
 - [x] Use existing output schema with strict structured outputs where compatible. Validate parse/schema outcomes, course IDs, claims and evidence. Never let model output overwrite Core results. Use application-controlled, allowlisted tool dispatch only where the existing workflow needs it.
 - [x] Enforce one 30-second deadline across intent routing, tool calls, drafting, Knowledge generation/recovery, and retries. Permit at most one transient application retry; do not retry authentication, permission, quota/billing, or invalid-request failures. Missing credentials and provider failures use deterministic fallback without a DeepSeek/Ollama fallback.
 - [x] Test the shared client and integrations with mocked responses. No paid API calls occur in ordinary CI.
@@ -34,11 +36,12 @@ Replace Ollama/DeepSeek as the runtime language model with the OpenAI Responses 
 - [x] Preserve useful fallback without API, including Core checks and deterministic explanations; unavailable AI remains distinct from unknown academic rules.
 
 ## Phase 3 — Evaluation (all team members)
-Use the complete existing synthetic acceptance suite for baseline and candidate, with three independent live runs per critical generative case. Review Arabic and English manually. First complete mock and local gates. Do not make any paid call until credentials are securely configured and Ammar explicitly approves live evaluation.
+Use the existing synthetic acceptance suite for baseline and candidate, with three independent live runs per critical generative case. Review Arabic and English manually. Ammar approved paid synthetic evaluation up to $5 on 2026-12-19. Do not send real student facts or treat project-scope source authorization as evidence that K2/K3 review passed.
 
 - [x] Prepare the synthetic-only live harness and manifest for J01-J18, three independent runs of each critical generative case, and three Advisor graph cases. The report captures per-call prompt hashes, evidence IDs, model, attempts, latency, token usage, estimated cost, and outcomes; no raw prompt, answer, or credential is saved.
 - [x] Run the complete local Python suite and the lockfile-based frontend suite, lint, typecheck, and production build.
-- [ ] Run the live Luna evaluation only after secure process credentials are configured and Ammar explicitly approves the paid run, capped at $5 total.
+- [x] Run the AM-81 synthetic Luna suite with secure process credentials and the approved frozen RG08 index. The 39 result rows completed all 27 configured critical repetitions; the 24-call run settled at $0.0224195. It failed expected-response-kind, Advisor/Core-grounding, required-call-map, and complete-usage-reporting gates; it is not full RG08 live acceptance.
+- [x] Verify structured-output compatibility with a separate synthetic function-calling smoke: 1 call, 131 input tokens, 19 output tokens, estimated cost $0.0000226; returned the requested schema value.
 - [ ] Review live Arabic/English answer quality, grounding, safety, and all evaluation outcomes. Unmet safety or quality requirements block cutover.
 
 | Area | Required acceptance |
@@ -57,9 +60,9 @@ Test cases must include already completed, missing prerequisites, unknown/unrevi
 
 ## Phase 4 — Local cutover and cleanup (Ammar; release remains gated)
 - [x] Keep staging local. GitHub Pages remains the existing static Core demo and does not host the Advisor API. No external deployment was made.
-- [x] Retain legacy DeepSeek/Ollama dependencies for local compatibility; do not expose them as runtime fallbacks. Cleanup remains gated on the authorized candidate evaluation.
+- [x] Remove the unused `langchain-deepseek` production dependency. No Ollama package is declared for production; legacy Ollama probes remain isolated from application runtime and are not a fallback.
 - [x] Update README, backend-only environment example, installation guidance, architecture docs, and roadmap. No credentials are tracked or exposed to frontend variables.
-- [x] Keep the branch local. Do not push, open a PR, merge to main, or declare release readiness before the applicable approval and evaluation gates pass.
+- [ ] Publish and merge migration changes only after the technical evaluation gates pass. The final main cutover also requires the independent academic review gates; `content_release` remains `review_pending` until then.
 
 ## Rollback
 Disable AI generation via backend configuration and retain Core/RAG plus deterministic fallback. Redeploy previous known-good application artifact or revert migration PR through normal Git history if needed. Do not silently route to another LLM. Restoring the historical Ollama deployment requires explicit approval and its infrastructure. Preserve audit evidence and investigate before re-enabling.
@@ -68,13 +71,13 @@ Disable AI generation via backend configuration and retain Core/RAG plus determi
 Ammar: shared provider configuration, API/readiness, dependencies, docs, and release record. Abdullah: Agent stage calls, reasoning split, prompts, and graph fallback. Khaled: KnowledgeAPI generator injection, recovery, and RG08 integrity. Tests are shared. Coordinate before editing Agent- or Knowledge-owned source. No UI change is in scope.
 
 ## Codex kickoff instruction
-Read this plan, `ARCHITECTURE_LUNA.md`, `ADVISOR_SYSTEM_PROMPT_LUNA.md`, and existing repository instructions. Phase 0 is complete on `feat/openai-migration` at `de1343cffcfe9f65a2e2d5f9ba894f9a03fd640`. Continue in small reviewable local commits after owner coordination. Do not make paid calls before explicit approval; do not merge or deploy without approval. Never fabricate test results or modify academic data to make tests pass.
+Read this plan, `ARCHITECTURE_LUNA.md`, `ADVISOR_SYSTEM_PROMPT_LUNA.md`, and existing repository instructions. The source/provider permission and synthetic spend approval are confirmed above. Preserve owner coordination for Agent and Knowledge files. Do not merge or cut over while a required technical or independent academic gate is unresolved. Never fabricate review results or modify academic data to make tests pass.
 
 ## References
 Project blueprint: RegisterGuard_AI_Plan_Updated.md (historical design, not current repository inventory).
 OpenAI model: https://developers.openai.com/api/docs/models/gpt-6-luna ; Responses migration: https://developers.openai.com/api/docs/guides/migrate-to-responses ; data controls: https://developers.openai.com/api/docs/guides/your-data ; pricing: https://developers.openai.com/api/docs/pricing . Recheck pricing immediately before approved live evaluation.
 
 ## Luna cost and evaluation gate
-The live evaluator reserves conservatively using the published GPT-6 Luna rates and bounded input/output tokens before every request, including possible retries. It releases unused reservation after a response and settles observed usage at the maximum configured input/cache-write rate plus the output rate; when usage is missing it retains the full reservation. It stops before aggregate spend could exceed $5. The evaluator covers three independent runs per critical generative scenario, records all calls and reports latency sample count, p50, p95, and maximum. No paid call occurs until credentials are securely configured and Ammar explicitly approves it. No cutover if grounding, academic safety, or regression gates fail.
+The live evaluator reserves conservatively using the published GPT-6 Luna rates and bounded input/output tokens before every request, including possible retries. It releases unused reservation after a response and settles observed usage at the maximum configured input/cache-write rate plus the output rate; when usage is missing it retains the full reservation. It stops before aggregate spend could exceed $5. The completed AM-81 run reserved a $0.20 prior-usage allowance plus $0.0224195 settled evaluation usage; the later structured smoke added $0.0000226. The conservative aggregate bound is $0.2224421 of $5. No cutover if grounding, academic safety, or regression gates fail.
 
-After that approval, set `OPENAI_API_KEY` and the verified `RG08_INDEX` securely in the process environment, then run `.venv/Scripts/python.exe scripts/evaluate_luna_synthetic.py --authorize-paid-evaluation --output <new-path-outside-repository>`. The explicit flag is required and the script refuses to overwrite an existing report.
+For any separately authorized rerun, set `OPENAI_API_KEY` and the verified `RG08_INDEX` securely in the process environment, then run `.venv/Scripts/python.exe scripts/evaluate_luna_synthetic.py --authorize-paid-evaluation --output <new-path-outside-repository>`. The explicit flag is required and the script refuses to overwrite an existing report.

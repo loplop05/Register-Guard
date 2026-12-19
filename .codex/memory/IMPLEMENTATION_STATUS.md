@@ -1,8 +1,47 @@
 # Implementation status
 
-Updated: 2026-12-19 (Asia/Amman)
+Updated: 2026-12-20 (Asia/Amman)
 
-## Current Git state
+## Current execution status (2026-12-20)
+
+- Active feature: `feat/openai-migration` contains the committed AM-81
+  stabilization and evidence updates. `integration/Ammar` remains at
+  `34501cf`; `main` remains at `db11eaf`. PRs #56–#59 are merged to
+  Integration. No migration PR has been merged and no main cutover occurred.
+- Latest complete Python run after the shared structured-output change:
+  **916 passed, 1 skipped in 26.25s**. The focused provider/evaluator tests
+  passed **30/30 in 3.16s**; compileall, `pip check`, and `git diff --check`
+  passed. The earlier fresh Windows aggregate QA
+  on the aligned feature tree also passed its QA, Core, Agent/API, Python,
+  frontend, lint, typecheck, build, and browser stages.
+- Synthetic live run: 39 rows completed, including all 27 configured critical
+  repetitions; 24 API calls settled at $0.0224195. Four gates failed:
+  expected response kind, Advisor/Core grounding, required call-map, and full
+  usage reporting. One subsequent synthetic function-calling provider smoke
+  passed (1 call, 131 input / 19 output tokens, $0.0000226). The conservative
+  aggregate bound remains $0.2224421 of the shared $5 cap.
+- The configured frozen index SHA256 is
+  `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`; the
+  selector SHA256 is
+  `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`.
+  Seven live evidence IDs resolve to indexed rows; independent grounding and
+  citation review remain incomplete.
+- The manual app is available at `http://127.0.0.1:5175/`; frontend-proxied
+  health returns `ok`, and frontend-proxied readiness reports OpenAI
+  configured, Knowledge verified, messaging available, and
+  `content_release=review_pending`. Direct backend readiness reports
+  `access_required` for messaging without the frontend-origin context.
+- Manual screen-reader and 200% text-zoom acceptance remains unverified: the
+  browser access host was unavailable. The earlier automated browser journey
+  passed but does not establish assistive-technology acceptance.
+- Ammar confirmed project-scope authorization for all included academic
+  sources, RG08 processing, provider transfer, synthetic evaluation, and
+  in-scope release. This does not replace independent K2/K3 review. Abdullah
+  and Khaled were contacted for owner coordination; no replies were present at
+  the latest check. The exact Agent structured-output failure and J01/J18
+  response-kind mismatches remain under review.
+
+## Earlier implementation snapshot (superseded where noted above)
 
 - Active checkout (2026-12-19): `feat/openai-migration` at `17342fa`, synced with `origin/feat/openai-migration`. `origin/integration/Ammar` is `5bd3fa6`; `origin/main` remains `db11eaf`. PRs #56–#58 are merged into Integration. No migration PR or push was made.
 - AM-81 final local regression: Python 909 passed (Core 118; Agent/API integration 92); QA suite 36 passed. Frontend 97 passed; lint, typecheck, production build, compileall, and `.venv` pip check passed. The build retains a 763.26 kB chunk advisory.

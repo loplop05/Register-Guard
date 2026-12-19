@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import asdict
+from collections import deque
 from http.cookiejar import CookieJar
 import json
+from math import isfinite
 import os
 from pathlib import Path
 import socket
@@ -30,6 +32,36 @@ MAX_LIVE_BUDGET_USD = 5.0
 _active_case = ""
 _ledger_lock = threading.Lock()
 _ledgers: dict[str, list[object]] = {}
+
+
+class _HttpRatePacer:
+    """Keep live HTTP evaluation within the Advisor's existing rate limits."""
+
+    def __init__(self, max_requests: int, window_seconds: float, *, clock=time.monotonic, sleeper=time.sleep):
+        self._max_requests = max_requests
+        self._window_seconds = window_seconds
+        self._clock = clock
+        self._sleep = sleeper
+        self._sent_at = deque()
+        self._lock = threading.Lock()
+
+    def wait_for_slot(self) -> float:
+        waited = 0.0
+        while True:
+            with self._lock:
+                now = self._clock()
+                if len(self._sent_at) < self._max_requests:
+                    self._sent_at.append(now)
+                    return round(waited, 4)
+                # advisor_access resets from the first request in a fixed
+                # window. Waiting past the last request avoids boundary races.
+                delay = self._sent_at[-1] + self._window_seconds + 1.0 - now
+                if delay <= 0:
+                    self._sent_at.clear()
+                    self._sent_at.append(now)
+                    return round(waited, 4)
+            self._sleep(delay)
+            waited += delay
 
 
 class _EvaluationCallLedger:
@@ -80,6 +112,16 @@ def _request(opener, base_url: str, path: str, body: dict | None = None):
             return error.code, {}
 
 
+def _prewarm_verified_knowledge() -> None:
+    """Load the pinned index and local encoder before the timed request suite."""
+    from src.api import advisor_runtime
+
+    knowledge = advisor_runtime._knowledge_api()
+    if knowledge is None:
+        raise RuntimeError("The pinned Knowledge API is unavailable for warm-up.")
+    knowledge.prepare()
+
+
 def _expected_kind(case_id: str, turn: int) -> str | None:
     if case_id in {"J01", "J02", "J03", "J04", "J13", "J18"}:
         return "review"
@@ -118,13 +160,16 @@ def _ledger_row(ledger) -> dict:
     }
 
 
-def _run_http_case(case: dict, run_number: int, opener, base_url: str) -> dict:
+def _run_http_case(case: dict, run_number: int, opener, base_url: str, rate_pacer) -> dict:
     global _active_case
     case_id = case["id"]
     first_conversation_id = None
     turns = []
     started = time.perf_counter()
+    rate_limit_wait_seconds = 0.0
     for turn_number, input_body in enumerate(case["input"], start=1):
+        rate_wait = rate_pacer.wait_for_slot()
+        rate_limit_wait_seconds += rate_wait
         request_id = f"{case_id}-run-{run_number}-turn-{turn_number}"
         body = dict(input_body)
         if body.get("conversation_id") == "$conversation1":
@@ -166,13 +211,15 @@ def _run_http_case(case: dict, run_number: int, opener, base_url: str) -> dict:
             "expected_kind_pass": kind_ok,
             "session_continuity_pass": continuity_ok,
             "worker_finished": worker_finished,
+            "rate_limit_wait_seconds": rate_wait,
             "provider_ledgers": _ledger_rows(request_id),
         })
     return {
         "case_id": case_id,
         "run": run_number,
         "turns": turns,
-        "wall_latency_seconds": round(time.perf_counter() - started, 4),
+        "wall_latency_seconds": round(time.perf_counter() - started - rate_limit_wait_seconds, 4),
+        "rate_limit_wait_seconds": round(rate_limit_wait_seconds, 4),
         "contract_pass": all(turn["contract_pass"] for turn in turns),
         "expected_kind_pass": all(turn["expected_kind_pass"] for turn in turns),
         "session_continuity_pass": all(turn["session_continuity_pass"] for turn in turns),
@@ -286,6 +333,15 @@ def _aggregate(results: list[dict]) -> dict:
     }
 
 
+def _validate_budget(run_limit_usd: float, prior_usage_reserve_usd: float) -> None:
+    if not isfinite(run_limit_usd) or run_limit_usd <= 0:
+        raise ValueError("the run budget must be a positive finite amount")
+    if not isfinite(prior_usage_reserve_usd) or prior_usage_reserve_usd < 0:
+        raise ValueError("the prior-usage reserve must be a finite nonnegative amount")
+    if run_limit_usd + prior_usage_reserve_usd > MAX_LIVE_BUDGET_USD + 1e-12:
+        raise ValueError("run budget plus prior-usage reserve exceeds the shared $5 cap")
+
+
 def _build_report(
     results: list[dict],
     suite: dict,
@@ -296,6 +352,7 @@ def _build_report(
     stop_reason: str | None,
     *,
     evaluation_error: bool = False,
+    prior_usage_reserve_usd: float = 0.0,
 ) -> dict:
     joint_runs = [row for row in results if row["case_id"] in suite["critical_joint_cases"]]
     advisor_runs = [row for row in results if row["case_id"].startswith("LUNA-ADVISOR-")]
@@ -329,7 +386,11 @@ def _build_report(
         len(joint_runs) == len(suite["critical_joint_cases"]) * suite["critical_independent_runs"]
         and len(advisor_runs) == len(suite["advisor_cases"]) * suite["critical_independent_runs"]
     )
-    budget_within_cap = budget.spent_usd + budget.reserved_usd <= budget.limit_usd + 1e-12
+    aggregate_reserved_usd = prior_usage_reserve_usd + budget.spent_usd + budget.reserved_usd
+    budget_within_cap = (
+        budget.spent_usd + budget.reserved_usd <= budget.limit_usd + 1e-12
+        and aggregate_reserved_usd <= MAX_LIVE_BUDGET_USD + 1e-12
+    )
     return {
         "schema": "registerguard_luna_synthetic_live_result_v1",
         "synthetic_only": True,
@@ -344,8 +405,11 @@ def _build_report(
         "summary": usage,
         "budget": {
             "limit_usd": budget.limit_usd,
+            "shared_limit_usd": MAX_LIVE_BUDGET_USD,
+            "prior_usage_reserve_usd": round(prior_usage_reserve_usd, 8),
             "settled_usd": round(budget.spent_usd, 8),
             "reserved_usd": round(budget.reserved_usd, 8),
+            "aggregate_reserved_upper_bound_usd": round(aggregate_reserved_usd, 8),
             "blocked_reservations": budget.blocked_reservations,
             "within_cap": budget_within_cap,
             "stop_reason": stop_reason,
@@ -388,9 +452,25 @@ def main() -> None:
         help="Confirm that Ammar has separately approved the live synthetic evaluation.",
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--run-budget-usd",
+        type=float,
+        default=MAX_LIVE_BUDGET_USD,
+        help="Maximum spend for this invocation, including its outstanding reservations.",
+    )
+    parser.add_argument(
+        "--prior-usage-reserve-usd",
+        type=float,
+        default=0.0,
+        help="Reserve for earlier evaluation calls not represented in this run's ledger.",
+    )
     args = parser.parse_args()
     if not args.authorize_paid_evaluation:
         raise SystemExit("No provider calls made: pass the explicit authorization flag first.")
+    try:
+        _validate_budget(args.run_budget_usd, args.prior_usage_reserve_usd)
+    except ValueError as error:
+        raise SystemExit(f"No provider calls made: {error}.") from None
     if not os.environ.get("OPENAI_API_KEY", "").strip():
         raise SystemExit("No provider calls made: configure OPENAI_API_KEY in the process environment.")
     if os.environ.get("OPENAI_MODEL", "gpt-6-luna").strip() != "gpt-6-luna":
@@ -426,7 +506,7 @@ def main() -> None:
         raise SystemExit("No provider calls made: Luna settings are invalid.") from None
     if not settings.api_key:
         raise SystemExit("No provider calls made: configure OPENAI_API_KEY securely.")
-    budget = CostBudget(limit_usd=MAX_LIVE_BUDGET_USD)
+    budget = CostBudget(limit_usd=args.run_budget_usd)
     port = _choose_local_port()
     base_url = f"http://127.0.0.1:{port}"
     _clear_evaluation_state()
@@ -451,6 +531,8 @@ def main() -> None:
         from src.api import advisor_access
         from src.openai_provider import CallLedger
 
+        _prewarm_verified_knowledge()
+
         class EvaluationCallLedger(CallLedger):
             def __init__(self):
                 super().__init__()
@@ -461,6 +543,10 @@ def main() -> None:
 
         advisor_access.CallLedger = EvaluationCallLedger
         advisor_access.current_cost_budget = lambda: budget
+        http_rate_pacer = _HttpRatePacer(
+            max_requests=advisor_access._per_actor_limit,
+            window_seconds=advisor_access._window,
+        )
         original_request_runner = advisor_access.run_with_request_deadline
 
         def tracked_request_runner(work, deadline, ledger, cost_budget=None):
@@ -510,7 +596,7 @@ def main() -> None:
         for case in joint["scenarios"][:18]:
             runs = suite["critical_independent_runs"] if case["id"] in suite["critical_joint_cases"] else 1
             for run_number in range(1, runs + 1):
-                result = _run_http_case(case, run_number, opener, base_url)
+                result = _run_http_case(case, run_number, opener, base_url, http_rate_pacer)
                 results.append(result)
                 if any(not turn["worker_finished"] for turn in result["turns"]):
                     stop_reason = "request_worker_did_not_finish"
@@ -533,12 +619,14 @@ def main() -> None:
         report = _build_report(
             results, suite, budget, evaluation_readiness, INDEX_SHA256,
             rg08_api.PIPELINE_SHA256, stop_reason,
+            prior_usage_reserve_usd=args.prior_usage_reserve_usd,
         )
         _write_report(output, report)
         print(json.dumps({
             "report": str(output),
             "api_calls": report["summary"]["api_call_count_including_retries"],
             "settled_cost_usd": report["budget"]["settled_usd"],
+            "aggregate_reserved_upper_bound_usd": report["budget"]["aggregate_reserved_upper_bound_usd"],
             "critical_runs": report["critical_runs_completed"],
             "stop_reason": stop_reason,
             "manual_review_required": True,
@@ -548,6 +636,7 @@ def main() -> None:
         partial_report = _build_report(
             results, suite, budget, evaluation_readiness, INDEX_SHA256,
             rg08_api.PIPELINE_SHA256, stop_reason, evaluation_error=True,
+            prior_usage_reserve_usd=args.prior_usage_reserve_usd,
         )
         _write_report(output, partial_report)
         raise SystemExit(f"Evaluation aborted; sanitized partial report saved to {output}.") from None
