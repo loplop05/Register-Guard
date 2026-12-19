@@ -87,12 +87,13 @@ Updated: 2026-12-19 (Asia/Amman)
 
 ## KI-009 - QA runner cannot start npm.cmd on Windows
 
-- Status: Confirmed runner portability issue; direct frontend checks pass.
-- `tests/qa/__main__.py` uses Python subprocess to invoke `npm`. On Windows this
-  raises `FileNotFoundError` for the `npm.cmd` shim, so aggregate QA reports its
-  frontend stages as blocked. Direct PowerShell `npm` unit tests, lint,
-  typecheck, and build passed. Coordinate the runner fix with Abdullah, who owns
-  `tests/qa/**`.
+- Status: Fixed and verified in the local `feat/openai-migration` checkout; not
+  yet published or integrated. Windows npm stages now run through
+  `%COMSPEC% /d /c`.
+- Focused runner tests: 4 passed. `python -m tests.qa --fresh` passed QA 38,
+  Core 118, Agent/API integration 92, full Python 911, frontend unit 97, lint,
+  typecheck, and build. Browser stage was `NOT_RUN`. Abdullah was asked to
+  coordinate on PR #56; no reply was present at the final check.
 
 ## KI-010 - Luna live evaluation awaits source-transfer and release gates
 
