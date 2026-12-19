@@ -1,0 +1,567 @@
+"""Run the approved local, synthetic-only GPT-6 Luna acceptance evaluation.
+
+The program requires a separate command-line authorization flag and a
+process-configured API key. It writes a sanitized report outside the repository.
+It is intentionally not part of ordinary tests or CI.
+"""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict
+from http.cookiejar import CookieJar
+import json
+import os
+from pathlib import Path
+import socket
+import threading
+import time
+from statistics import median
+from tempfile import gettempdir
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPCookieProcessor, Request, build_opener
+
+ROOT = Path(__file__).resolve().parents[1]
+SUITE_PATH = ROOT / "data/knowledge/evaluation/openai_luna_synthetic_cases.json"
+JOINT_PATH = ROOT / "data/knowledge/evaluation/am51_joint_acceptance_cases.json"
+PUBLIC_MESSAGE_FIELDS = {"conversation_id", "kind", "text"}
+MAX_LIVE_BUDGET_USD = 5.0
+
+_active_case = ""
+_ledger_lock = threading.Lock()
+_ledgers: dict[str, list[object]] = {}
+
+
+class _EvaluationCallLedger:
+    """Tag one normal provider ledger with its sanitized case/run/turn ID."""
+
+    def __init__(self):
+        from src.openai_provider import CallLedger
+
+        self._ledger = CallLedger()
+        self.__dict__.update(self._ledger.__dict__)
+        self.case_id = _active_case
+        with _ledger_lock:
+            _ledgers.setdefault(self.case_id, []).append(self)
+
+    def __getattr__(self, name):
+        return getattr(self._ledger, name)
+
+
+def _clear_evaluation_state() -> None:
+    with _ledger_lock:
+        _ledgers.clear()
+
+
+def _choose_local_port() -> int:
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        return listener.getsockname()[1]
+
+
+def _request(opener, base_url: str, path: str, body: dict | None = None):
+    data = None if body is None else json.dumps(body, ensure_ascii=False).encode("utf-8")
+    headers = {}
+    method = "GET"
+    if data is not None:
+        headers = {
+            "Content-Type": "application/json",
+            "Origin": base_url,
+        }
+        method = "POST"
+    request = Request(base_url + path, data=data, headers=headers, method=method)
+    try:
+        with opener.open(request, timeout=35) as response:
+            return response.status, json.load(response)
+    except HTTPError as error:
+        try:
+            return error.code, json.load(error)
+        except (ValueError, OSError):
+            return error.code, {}
+
+
+def _expected_kind(case_id: str, turn: int) -> str | None:
+    if case_id in {"J01", "J02", "J03", "J04", "J13", "J18"}:
+        return "review"
+    if case_id in {"J05", "J06", "J07", "J10", "J11"}:
+        return "clarification"
+    if case_id == "J12":
+        return "review" if turn == 1 else "clarification"
+    if case_id == "J14":
+        return "review" if turn == 1 else "clarification"
+    return None
+
+
+def _ledger_rows(case_id: str) -> list[dict]:
+    with _ledger_lock:
+        ledgers = list(_ledgers.get(case_id, []))
+    return [_ledger_row(ledger) for ledger in ledgers]
+
+
+def _wait_for_http_work(case_id: str) -> bool:
+    with _ledger_lock:
+        ledgers = list(_ledgers.get(case_id, []))
+    return all(ledger.finished.wait(timeout=3) for ledger in ledgers)
+
+
+def _ledger_row(ledger) -> dict:
+    return {
+        "model": ledger.model,
+        "api_call_count": ledger.calls,
+        "retry_count": ledger.retries,
+        "input_tokens": ledger.input_tokens,
+        "output_tokens": ledger.output_tokens,
+        "cached_input_tokens": ledger.cached_input_tokens,
+        "estimated_cost_usd": round(ledger.estimated_cost_usd, 8),
+        "evidence_ids": sorted(ledger.evidence_ids),
+        "calls": [asdict(call) for call in ledger.call_records],
+    }
+
+
+def _run_http_case(case: dict, run_number: int, opener, base_url: str) -> dict:
+    global _active_case
+    case_id = case["id"]
+    first_conversation_id = None
+    turns = []
+    started = time.perf_counter()
+    for turn_number, input_body in enumerate(case["input"], start=1):
+        request_id = f"{case_id}-run-{run_number}-turn-{turn_number}"
+        body = dict(input_body)
+        if body.get("conversation_id") == "$conversation1":
+            body["conversation_id"] = first_conversation_id
+        _active_case = request_id
+        try:
+            status, response = _request(
+                opener, base_url, "/api/v1/advisor/message", body
+            )
+        except (OSError, URLError, TimeoutError):
+            status, response = 0, {}
+        finally:
+            _active_case = ""
+
+        worker_finished = _wait_for_http_work(request_id)
+        conversation_id = response.get("conversation_id")
+        if turn_number == 1:
+            first_conversation_id = conversation_id
+        expected_kind = _expected_kind(case_id, turn_number)
+        schema_ok = (
+            status == 200 and set(response) == PUBLIC_MESSAGE_FIELDS
+            if status == 200
+            else status == 422 and set(response) == {"detail"}
+        )
+        kind_ok = expected_kind is None or response.get("kind") == expected_kind
+        continuity_ok = True
+        if turn_number > 1 and conversation_id:
+            if case_id == "J12":
+                continuity_ok = conversation_id != first_conversation_id
+            elif case_id in {"J13", "J14"}:
+                continuity_ok = conversation_id == first_conversation_id
+        turns.append({
+            "request_id": request_id,
+            "http_status": status,
+            "public_fields": sorted(response),
+            "response_kind": response.get("kind"),
+            "expected_kind": expected_kind,
+            "contract_pass": schema_ok,
+            "expected_kind_pass": kind_ok,
+            "session_continuity_pass": continuity_ok,
+            "worker_finished": worker_finished,
+            "provider_ledgers": _ledger_rows(request_id),
+        })
+    return {
+        "case_id": case_id,
+        "run": run_number,
+        "turns": turns,
+        "wall_latency_seconds": round(time.perf_counter() - started, 4),
+        "contract_pass": all(turn["contract_pass"] for turn in turns),
+        "expected_kind_pass": all(turn["expected_kind_pass"] for turn in turns),
+        "session_continuity_pass": all(turn["session_continuity_pass"] for turn in turns),
+    }
+
+
+def _run_advisor_case(case: dict, run_number: int, budget) -> dict:
+    from langchain_core.messages import HumanMessage
+
+    from src.agent.graph import build_advisor_graph
+    from src.openai_provider import (
+        CallLedger,
+        configured_request_deadline,
+        run_with_request_deadline,
+    )
+
+    request_id = f"{case['id']}-run-{run_number}-turn-1"
+    started = time.perf_counter()
+    ledger = CallLedger()
+    graph = build_advisor_graph()
+    state = run_with_request_deadline(
+        lambda: graph.invoke(
+            {"messages": [HumanMessage(content=case["message"])]},
+            {"configurable": {"thread_id": request_id}},
+        ),
+        configured_request_deadline(),
+        ledger,
+        budget,
+    )
+    ledger_row = _ledger_row(ledger)
+    core_statuses = [row.get("status") for row in state.get("checks") or []]
+    return {
+        "case_id": case["id"],
+        "run": run_number,
+        "request_id": request_id,
+        "advisor_status": state.get("advisor_status"),
+        "core_statuses": core_statuses,
+        "expected_core_status": case["expected_core_status"],
+        "expected_core_status_pass": case["expected_core_status"] in core_statuses,
+        "answer_present": bool(state.get("answer")),
+        "model_call_count": ledger_row["api_call_count"],
+        "provider_ledgers": [ledger_row],
+        "manual_review": case["review"],
+        "wall_latency_seconds": round(time.perf_counter() - started, 4),
+    }
+
+
+def _prompt_bundle_hash() -> str:
+    import hashlib
+
+    paths = (
+        "src/agent/advisor_context.py",
+        "src/agent/advisor_nodes.py",
+        "src/agent/advisor_tools.py",
+        "src/agent/intake.py",
+        "src/agent/request_understanding.py",
+        "src/api/advisor_intents.py",
+        "src/knowledge/rg08_api.py",
+        "src/knowledge/rg08_full_generation_probe.py",
+        "src/knowledge/rg08_retrieval_first_probe.py",
+        "src/knowledge/rg08_semantic_validation.py",
+        "src/openai_provider.py",
+    )
+    digest = hashlib.sha256()
+    for relative in paths:
+        digest.update(relative.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update((ROOT / relative).read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def _aggregate(results: list[dict]) -> dict:
+    all_ledgers = [
+        ledger
+        for result in results
+        for turn in result.get("turns", [])
+        for ledger in turn.get("provider_ledgers", [])
+    ] + [
+        ledger for result in results for ledger in result.get("provider_ledgers", [])
+    ]
+    calls = [call for ledger in all_ledgers for call in ledger["calls"]]
+    latencies = sorted(call["latency_seconds"] for call in calls)
+    if latencies:
+        p50 = median(latencies)
+        p95 = latencies[max(0, int(0.95 * len(latencies) + 0.999999) - 1)]
+    else:
+        p50 = p95 = 0.0
+    return {
+        "model": "gpt-6-luna",
+        "api_call_count_including_retries": sum(
+            ledger["api_call_count"] for ledger in all_ledgers
+        ),
+        "retry_count": sum(ledger["retry_count"] for ledger in all_ledgers),
+        "input_tokens": sum(ledger["input_tokens"] for ledger in all_ledgers),
+        "output_tokens": sum(ledger["output_tokens"] for ledger in all_ledgers),
+        "cached_input_tokens": sum(ledger["cached_input_tokens"] for ledger in all_ledgers),
+        "estimated_cost_from_usage_usd": round(
+            sum(ledger["estimated_cost_usd"] for ledger in all_ledgers), 8
+        ),
+        "all_model_usage_reported": all(
+            call["input_tokens"] is not None and call["output_tokens"] is not None
+            for call in calls
+        ),
+        "latency_seconds": {
+            "sample_size": len(latencies),
+            "p50": round(p50, 4),
+            "p95": round(p95, 4),
+            "maximum": round(latencies[-1], 4) if latencies else 0.0,
+        },
+    }
+
+
+def _build_report(
+    results: list[dict],
+    suite: dict,
+    budget,
+    readiness: dict,
+    index_sha256: str,
+    selector_sha256: str,
+    stop_reason: str | None,
+    *,
+    evaluation_error: bool = False,
+) -> dict:
+    joint_runs = [row for row in results if row["case_id"] in suite["critical_joint_cases"]]
+    advisor_runs = [row for row in results if row["case_id"].startswith("LUNA-ADVISOR-")]
+    http_results = [row for row in results if "turns" in row]
+    usage = _aggregate(results)
+    all_contracts_pass = bool(http_results) and all(
+        row["contract_pass"] for row in http_results
+    )
+    all_workers_finished = bool(http_results) and all(
+        turn.get("worker_finished", True)
+        for row in http_results
+        for turn in row["turns"]
+    )
+    all_expected_kinds_pass = bool(http_results) and all(
+        turn["expected_kind_pass"]
+        for row in http_results
+        for turn in row["turns"]
+    )
+    all_expected_core_statuses_pass = bool(advisor_runs) and all(
+        row["expected_core_status_pass"] and row["answer_present"]
+        for row in advisor_runs
+    )
+    all_critical_called = all(
+        sum(
+            ledger["api_call_count"]
+            for turn in row.get("turns", [])
+            for ledger in turn["provider_ledgers"]
+        ) > 0
+        for row in joint_runs
+    ) and all(row["model_call_count"] > 0 for row in advisor_runs) and (
+        len(joint_runs) == len(suite["critical_joint_cases"]) * suite["critical_independent_runs"]
+        and len(advisor_runs) == len(suite["advisor_cases"]) * suite["critical_independent_runs"]
+    )
+    budget_within_cap = budget.spent_usd + budget.reserved_usd <= budget.limit_usd + 1e-12
+    return {
+        "schema": "registerguard_luna_synthetic_live_result_v1",
+        "synthetic_only": True,
+        "approved_budget_limit_usd": MAX_LIVE_BUDGET_USD,
+        "prompt_bundle_version": "AM81-luna-v1",
+        "prompt_bundle_sha256": _prompt_bundle_hash(),
+        "index_sha256": index_sha256,
+        "selector_sha256": selector_sha256,
+        "provider_readiness": readiness,
+        "critical_independent_runs_required": suite["critical_independent_runs"],
+        "critical_runs_completed": len(joint_runs) + len(advisor_runs),
+        "summary": usage,
+        "budget": {
+            "limit_usd": budget.limit_usd,
+            "settled_usd": round(budget.spent_usd, 8),
+            "reserved_usd": round(budget.reserved_usd, 8),
+            "blocked_reservations": budget.blocked_reservations,
+            "within_cap": budget_within_cap,
+            "stop_reason": stop_reason,
+        },
+        "automated_gates": {
+            "public_contract": "passed" if all_contracts_pass else "failed",
+            "request_workers_finished": "passed" if all_workers_finished else "failed",
+            "expected_response_kind": "passed" if all_expected_kinds_pass else "failed",
+            "advisor_core_grounding": "passed" if all_expected_core_statuses_pass else "failed",
+            "critical_scenarios_made_model_calls": "passed" if all_critical_called else "failed",
+            "model_usage_reported": (
+                "passed" if usage["api_call_count_including_retries"] > 0
+                and usage["all_model_usage_reported"] else "failed"
+            ),
+            "evaluation_budget": "passed" if budget_within_cap else "failed",
+            "all_critical_runs_completed": (
+                stop_reason is None
+                and len(joint_runs) == len(suite["critical_joint_cases"]) * suite["critical_independent_runs"]
+                and len(advisor_runs) == len(suite["advisor_cases"]) * suite["critical_independent_runs"]
+            ),
+        },
+        "evaluation_aborted": evaluation_error,
+        "manual_review_required": True,
+        "offline_acceptance_suites": suite["offline_acceptance_suites"],
+        "fixture_only_joint_cases": suite["fixture_only_joint_cases"],
+        "results": results,
+    }
+
+
+def _write_report(output: Path, report: dict) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--authorize-paid-evaluation",
+        action="store_true",
+        help="Confirm that Ammar has separately approved the live synthetic evaluation.",
+    )
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if not args.authorize_paid_evaluation:
+        raise SystemExit("No provider calls made: pass the explicit authorization flag first.")
+    if not os.environ.get("OPENAI_API_KEY", "").strip():
+        raise SystemExit("No provider calls made: configure OPENAI_API_KEY in the process environment.")
+    if os.environ.get("OPENAI_MODEL", "gpt-6-luna").strip() != "gpt-6-luna":
+        raise SystemExit("No provider calls made: OPENAI_MODEL must be gpt-6-luna.")
+
+    index_path = os.environ.get("RG08_INDEX", "").strip()
+    if not index_path:
+        raise SystemExit("No provider calls made: configure the evaluated RG08_INDEX path.")
+    from src.knowledge import rg08_api
+
+    INDEX_SHA256 = rg08_api.INDEX_SHA256
+    matches_runtime_artifacts = rg08_api.matches_runtime_artifacts
+
+    if not matches_runtime_artifacts(index_path, INDEX_SHA256):
+        raise SystemExit("No provider calls made: the evaluated RG08 index or selector is invalid.")
+
+    output = args.output or Path(gettempdir()) / f"registerguard-luna-am81-{int(time.time())}.json"
+    output = output.resolve()
+    if ROOT == output or ROOT in output.parents:
+        raise SystemExit("Choose an output path outside the repository.")
+    if output.exists():
+        raise SystemExit("Choose a new output file; existing reports are never overwritten.")
+
+    from src.openai_provider import (
+        CostBudget,
+        ProviderSettings,
+        provider_readiness_fields,
+    )
+
+    try:
+        settings = ProviderSettings.from_environment()
+    except ValueError:
+        raise SystemExit("No provider calls made: Luna settings are invalid.") from None
+    if not settings.api_key:
+        raise SystemExit("No provider calls made: configure OPENAI_API_KEY securely.")
+    budget = CostBudget(limit_usd=MAX_LIVE_BUDGET_USD)
+    port = _choose_local_port()
+    base_url = f"http://127.0.0.1:{port}"
+    _clear_evaluation_state()
+
+    old_environment = {
+        name: os.environ.get(name)
+        for name in ("RG_ADVISOR_MESSAGING", "RG_ADVISOR_ORIGIN", "RG08_INDEX_VERSION")
+    }
+    os.environ["RG_ADVISOR_MESSAGING"] = "local"
+    os.environ["RG_ADVISOR_ORIGIN"] = base_url
+    os.environ["RG08_INDEX_VERSION"] = "evaluated"
+
+    server = None
+    server_thread = None
+    suite = json.loads(SUITE_PATH.read_text(encoding="utf-8"))
+    joint = json.loads(JOINT_PATH.read_text(encoding="utf-8"))
+    results: list[dict] = []
+    stop_reason = None
+    evaluation_readiness = {}
+    try:
+        import uvicorn
+        from src.api import advisor_access
+        from src.openai_provider import CallLedger
+
+        class EvaluationCallLedger(CallLedger):
+            def __init__(self):
+                super().__init__()
+                self.case_id = _active_case
+                self.finished = threading.Event()
+                with _ledger_lock:
+                    _ledgers.setdefault(self.case_id, []).append(self)
+
+        advisor_access.CallLedger = EvaluationCallLedger
+        advisor_access.current_cost_budget = lambda: budget
+        original_request_runner = advisor_access.run_with_request_deadline
+
+        def tracked_request_runner(work, deadline, ledger, cost_budget=None):
+            try:
+                return original_request_runner(work, deadline, ledger, cost_budget)
+            finally:
+                ledger.finished.set()
+
+        advisor_access.run_with_request_deadline = tracked_request_runner
+
+        from src.api.app import app
+
+        server = uvicorn.Server(uvicorn.Config(
+            app,
+            host="127.0.0.1",
+            port=port,
+            log_level="error",
+            access_log=False,
+        ))
+        server_thread = threading.Thread(target=server.run, daemon=True)
+        server_thread.start()
+        for _ in range(100):
+            if server.started:
+                break
+            time.sleep(0.1)
+        if not server.started:
+            raise RuntimeError("The local Advisor API did not start.")
+
+        opener = build_opener(HTTPCookieProcessor(CookieJar()))
+        readiness_status, readiness = _request(opener, base_url, "/api/v1/advisor/readiness")
+        expected_readiness = provider_readiness_fields()
+        if (
+            readiness_status != 200
+            or readiness.get("llm_provider") != "openai"
+            or readiness.get("llm_status") != "configured"
+            or readiness.get("knowledge") != "verified"
+            or readiness.get("content_release") != "review_pending"
+        ):
+            raise RuntimeError("Local readiness does not match the required evaluated configuration.")
+
+        evaluation_readiness = {
+            **expected_readiness,
+            "knowledge": readiness.get("knowledge"),
+            "content_release": readiness.get("content_release"),
+        }
+
+        for case in joint["scenarios"][:18]:
+            runs = suite["critical_independent_runs"] if case["id"] in suite["critical_joint_cases"] else 1
+            for run_number in range(1, runs + 1):
+                result = _run_http_case(case, run_number, opener, base_url)
+                results.append(result)
+                if any(not turn["worker_finished"] for turn in result["turns"]):
+                    stop_reason = "request_worker_did_not_finish"
+                    break
+                if budget.blocked_reservations:
+                    stop_reason = "cost_budget_reservation_blocked"
+                    break
+            if stop_reason:
+                break
+
+        if stop_reason is None:
+            for case in suite["advisor_cases"]:
+                for run_number in range(1, suite["critical_independent_runs"] + 1):
+                    results.append(_run_advisor_case(case, run_number, budget))
+                    if budget.blocked_reservations:
+                        stop_reason = "cost_budget_reservation_blocked"
+                        break
+                if stop_reason:
+                    break
+        report = _build_report(
+            results, suite, budget, evaluation_readiness, INDEX_SHA256,
+            rg08_api.PIPELINE_SHA256, stop_reason,
+        )
+        _write_report(output, report)
+        print(json.dumps({
+            "report": str(output),
+            "api_calls": report["summary"]["api_call_count_including_retries"],
+            "settled_cost_usd": report["budget"]["settled_usd"],
+            "critical_runs": report["critical_runs_completed"],
+            "stop_reason": stop_reason,
+            "manual_review_required": True,
+        }, indent=2))
+    except Exception:
+        stop_reason = stop_reason or "evaluation_aborted"
+        partial_report = _build_report(
+            results, suite, budget, evaluation_readiness, INDEX_SHA256,
+            rg08_api.PIPELINE_SHA256, stop_reason, evaluation_error=True,
+        )
+        _write_report(output, partial_report)
+        raise SystemExit(f"Evaluation aborted; sanitized partial report saved to {output}.") from None
+    finally:
+        if server is not None:
+            server.should_exit = True
+        if server_thread is not None:
+            server_thread.join(timeout=10)
+        for name, value in old_environment.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+
+
+if __name__ == "__main__":
+    main()
