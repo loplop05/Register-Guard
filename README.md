@@ -25,6 +25,12 @@ or unreviewed information must not become `eligible`.
 
 Python 3.11 is the supported runtime.
 
+The OpenAI SDK (`openai==3.60.0`) and LangChain bridge
+(`langchain-openai==1.8.5`) are pinned directly for the AM-81 Luna migration.
+Installing dependencies and running tests do not call the provider or require
+an API key. Keep any future key in the ignored backend `.env` or process
+environment; never add it to Git or frontend variables.
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1

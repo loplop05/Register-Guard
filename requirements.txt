@@ -3,6 +3,8 @@ python-dotenv
 langgraph
 langchain-core
 langchain-deepseek
+openai==3.60.0
+langchain-openai==1.8.5
 pydantic
 fastapi>=0.115,<1
 uvicorn>=0.34,<1
