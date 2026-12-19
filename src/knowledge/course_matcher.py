@@ -71,8 +71,12 @@ def find_course_mentions(text: str, courses: dict) -> tuple[list[str], list[str]
     def mention_key(value: str) -> str:
         # Fold the definite article only for whole Arabic tokens. Keep all
         # owners of a folded name so collisions remain ambiguous.
-        return re.sub(r"(?<!\w)ال(?=[\u0621-\u064a]{3,}(?!\w))", "", _normalize_name(value))
+        normalized = _normalize_name(value)
+        normalized = re.sub(r"(?<=[\u0621-\u064a])(?=[a-z])", " ", normalized)
+        return re.sub(r"(?<!\w)ال(?=[\u0621-\u064a]{3,}(?!\w))", "", normalized)
 
+    # A joined Arabic conjunction can introduce an English alias or course ID.
+    text = re.sub(r"(?<!\w)و(?=[A-Za-z0-9٠-٩۰-۹])", "و ", text)
     normalized = mention_key(text)
     explicit = re.findall(r"(?<!\w)[0-9]{7}(?!\w)", normalized)
     forms: dict[str, set[str]] = {}
@@ -91,9 +95,10 @@ def find_course_mentions(text: str, courses: dict) -> tuple[list[str], list[str]
             rf"(?<!\w){re.escape(form)}(?!\w)", normalized
         ))
         if re.match(r"[\u0621-\u064a]", form) and not form.startswith("ل"):
-            # The attached Arabic preposition can precede a reviewed name.
+            # Attached conjunctions and prepositions can precede a reviewed
+            # Arabic name, including the article in "بالتعلم العميق".
             matches.extend((m.end() - len(form), m.end(), form, ids) for m in re.finditer(
-                rf"(?<!\w)لل?{re.escape(form)}(?!\w)", normalized
+                rf"(?<!\w)(?:و(?:ال)?|و?[بك](?:ال)?|و?لل?){re.escape(form)}(?!\w)", normalized
             ))
     chosen = []
     for match in sorted(matches, key=lambda m: (m[0] - m[1], m[0])):

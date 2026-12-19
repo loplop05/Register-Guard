@@ -14,6 +14,7 @@ from .rg08_api import INDEX_SHA256, PIPELINE_SHA256
 from .rg08_pilot_approval import ACTIVE_SHA256, COURSE_ID, META_REL, ORIGINAL_FILENAME, ORIGINAL_SHA256, PDF_REL, REVIEW_REL
 from .rg08_local_display import LocalDisplayScope, configured_local_scopes
 from .rg08_release_preparation import project_citations, verify_source_binding
+from .rg08_pilot_translation import arabic_rendering
 
 _PILOT_DECISION = "26dd3431e5bb0f623bb4b63c0b04ea7e31d14253b79a538c57c1b9319bcfbc5a"
 _PILOT_SCOPE = "0114150_local_only_source_grounded_educational_sections_02_03_04_06_07"
@@ -131,7 +132,8 @@ def prepare_pilot_answer(root, api, question, title) -> Presentation | None:
             citation["recorded_original_pages"] = list(original_pages)
         if citation not in references:
             references.append(citation)
-        text = " ".join(item["quote"].split())
+        translation = arabic_rendering(item) if question.language == "ar" else None
+        text = translation or " ".join(item["quote"].split())
         if not text or len(text) > 1600:
             return None
         sections.append({"text": text, "language": answer_language(text), "references": [references.index(citation)+1]})
