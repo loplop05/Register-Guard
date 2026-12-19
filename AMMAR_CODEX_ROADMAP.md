@@ -83,6 +83,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-78 - Publish a scoped GitHub Pages course demo.** Ammar requested a `main` merge and GitHub deployment for a course presentation, then chose a static Pages demo. The build exports 61 one-course, no-facts synthetic results from deterministic Python Core; unsupported inputs are rejected and Advisor/RG08 evidence remains gated. PR #42 released the demo to `main`; PR #43 pinned the missing PyMuPDF 1.28.2 dependency and merged as `2d578e7`. GitHub Actions run `49683410256` passed, and the live page, assets, catalog, and 61 Core result snapshots returned 200 and matched the local export. This presentation does not certify K2/K3 or authorize student-facing Advisor content.
 - [X] **AM-79 — Integrate Khaled PRs #45–#50 into `integration/Ammar`.** GitHub confirms all six PRs are merged to Integration; PR #47's merge commit is `62a703a`. The current integrated tree is verified with the AM-80 regression run below.
 - [X] **AM-80 — Review and merge Khaled PR #53 into `integration/Ammar`.** Reviewed exact head `122b194` against base `ebfeaa7`; merged as `4130696`. The Advisor follow-up, comparison, career, and reviewed-Arabic fixes pass the full Python suite. `content_release` remains `review_pending`; this is an Integration merge, not release approval.
+- [ ] **AM-81 — Migrate the local Advisor and Knowledge runtime to GPT-6 Luna.** In progress on `feat/openai-migration`, fast-forwarded to `origin/integration/Ammar` at `de1343cffcfe9f65a2e2d5f9ba894f9a03fd640`. Baseline verified: Python 846 passed; isolated lockfile frontend baseline 97 passed, lint/typecheck/build passed. No production AI code changed yet. Agent and Knowledge source edits require owner coordination; paid synthetic evaluation requires Ammar's explicit approval and remains capped at $5.
 
 - [X] **AM-03B — Core review items 1–4.** DONE locally on `integration/Ammar` by Ammar's explicit request. Validate placement action order and direct-call catalog records; explain/cite successful conditions using the existing contract. New safety suite: 57 passed; full suite: 159 passed. Uncommitted and not pushed.
 
@@ -408,13 +409,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field | Current value |
 | --- | --- |
-| Current task | AM-80 — PR #53 merged into `integration/Ammar`; recording the current project status. |
-| State | PR #53's application merge is `4130696`; PR #54 published the roadmap-only status record as `62eec00`. PRs #45–#50 are also merged. `origin/main` remains at `db11eaf`. |
-| Active working branch | `integration/Ammar`, synced after PR #54. `codex/am80-pr53-closeout` was the documentation task branch. |
-| Latest verification | Exact PR #53 tree: Python 3.11.8 `pytest -q` — 846 passed; `compileall` and `git diff --check` passed. GitHub reported no CI runs, statuses, submitted reviews, or review threads. Frontend 97 tests and browser checks are PR-author reported; no frontend files changed in #53. |
-| Last PR checked | PR #54 merged the roadmap-only closeout at `62eec00`; PR #53's application changes are integrated at `4130696`. |
-| Next merge gate | Do not promote to `main` yet. Complete the personalized browser journey, rerun the frozen integrated engineering evaluation after the final correction, close independent K2/K3 and source-specific rights review, and finish accessibility review before AM-10. |
-| Current blockers | `content_release=review_pending`; comprehensive academic answer quality and full personalized acceptance remain open. The correction was sampled but the full 1,375-case evaluation was not rerun. |
+| Current task | AM-81 — GPT-6 Luna migration on `feat/openai-migration`; baseline and documentation alignment in progress. |
+| State | Fast-forwarded from `db11eaf` to `de1343cffcfe9f65a2e2d5f9ba894f9a03fd640`, including PR #53. `origin/main` remains at `db11eaf`; no open PRs were found. The supplied architecture documents are preserved under lowercase `docs/architecture/`. |
+| Active working branch | `feat/openai-migration`, currently at the Integration baseline; no production AI source edits yet. |
+| Latest verification | Python 3.11.8 `.venv/Scripts/python.exe -m pytest -q`: **846 passed in 15.02s**. Frontend lockfile install succeeded in an isolated temp copy (168 packages, 0 vulnerabilities); `npm run test:unit`: **97 passed**, lint and typecheck passed, production build passed with the existing >500 KB chunk warning. Workspace `npm ci` was blocked by the active Vite/esbuild process, which was left running. |
+| Last PR checked | Refreshed GitHub search found no open PRs in `loplop05/Register-Guard`. Integration already includes PR #53 and the AM-80 roadmap record. |
+| Next merge gate | Do not promote to `main`. Complete shared-provider, Agent, API, and Knowledge changes; coordinate with Abdullah and Khaled before editing their owned source; finish local regression and safety gates; obtain explicit approval before any paid Luna evaluation. |
+| Current blockers | Owner coordination is still required for `src/agent/**` and `src/knowledge/**`. Live evaluation is blocked until credentials are securely configured and Ammar explicitly approves it. GitHub Pages is static and does not host the Advisor backend. |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -1641,3 +1642,12 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Files:** `AMMAR_CODEX_ROADMAP.md` only for this closeout record; PR #53 supplied the application/data changes.
 - **Documentation follow-up:** PR #54 published the status record to Integration as `62eec00`; local `integration/Ammar` was fast-forwarded afterward.
 - **What Ammar learned:** A merge into Integration proves the reviewed change is integrated, not that academic content is approved for students. The Core validation already on Integration is stricter than the old branch version, so the stale commit should not be copied over it.
+
+### 2026-12-19 - AM-81 - Align migration branch and verify baseline
+
+- **Branch alignment:** Refreshed `origin`; `feat/openai-migration` fast-forwarded from `db11eaf` to `de1343cffcfe9f65a2e2d5f9ba894f9a03fd640`, the current `origin/integration/Ammar` tip. The three supplied architecture documents were preserved and moved to lowercase `docs/architecture/`. No production AI source changed.
+- **Python baseline:** `.venv/Scripts/python.exe -m pytest -q` on the exact aligned tree passed: **846 passed in 15.02s**.
+- **Frontend baseline:** Workspace `npm ci` could not unlink `frontend/node_modules/@esbuild/win32-x64/esbuild.exe` because an active Vite process held it; the process was not stopped. Installed 168 lockfile packages with 0 vulnerabilities in an isolated temporary snapshot. The first snapshot omitted root plan CSVs and produced three `ENOENT` failures; after including `data/plan/courses.csv` and `data/plan/prerequisites.csv`, the suite passed **97/97**. Lint and typecheck passed. Production build passed with the existing >500 KB bundle warning. `frontend/package-lock.json` was unchanged.
+- **Provider verification:** Existing `.venv` has Python 3.11.8, `openai==3.60.0`, `langchain-openai==1.8.5`; package metadata confirms `openai>=2.45.0` compatibility. The installed SDK types include `gpt-6-luna` for Responses. Official docs confirm Responses API, function calling, structured outputs, and `none`/`medium` reasoning. No API call was made.
+- **Integrity and blockers:** Frozen index/selector hashes were recorded in `docs/architecture/ARCHITECTURE_LUNA.md`; candidate remains inactive. No PRs are open. Agent and Knowledge source edits require owner coordination under AGENTS.md. Live evaluation remains blocked pending secure credentials and Ammar's explicit approval; the total approved cap is $5.
+- **Next:** Complete the Ammar-owned shared provider/API/documentation work, request Abdullah/Khaled coordination before their source changes, and keep the task in progress until local gates and the separately approved live evaluation pass.

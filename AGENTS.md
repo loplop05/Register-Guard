@@ -27,3 +27,9 @@ After each task, teach Ammar in basic English: **what**, **why**, **input -> pro
 
 These rules apply **when Codex is running on the repository**. Codex does not continuously watch GitHub while it is closed. Run the before/after checks on every invocation; use GitHub PR checks for automatic checks between sessions if the team later enables them.
 
+## AM-81 OpenAI migration guardrails
+
+- GPT-6 Luna through the OpenAI Responses API is the only production LLM. Do not use DeepSeek or Ollama as a production fallback. Keep the deterministic Python Core as the only eligibility authority.
+- Use `none` for structured classification, extraction, routing, and evidence selection, including KnowledgeAPI generation and overview recovery. Use `medium` only for final Advisor answer drafting.
+- Keep the evaluated RG08 index and selector byte-identical and the candidate index inactive. Use synthetic data only; do not make paid evaluation calls until Ammar explicitly approves them. The live evaluation cap is $5 total and the complete request deadline is 30 seconds.
+
