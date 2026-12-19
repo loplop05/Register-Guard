@@ -340,6 +340,42 @@ def test_arabic_relationship_followup_uses_the_primary_course_in_context(probe):
     assert not probe.calls
 
 
+@pytest.mark.parametrize("question", [
+    "How are Computer Vision and Digital Image Processing related?",
+    "كيف بتفيد معالجة الصور الرقمية الرؤية الحاسوبية؟",
+    "شو الفرق بين الرؤية الحاسوبية ومعالجة الصور الرقمية؟",
+])
+def test_relationship_paraphrases_route_to_academic_comparison(probe, question):
+    _, kind, text = ask(question)
+
+    assert kind == "answer"
+    assert "0142443" in text and "0142338" in text
+    assert "share your plan" not in text.casefold()
+    assert not probe.calls
+
+
+def test_english_and_jordanian_pronoun_followups_keep_the_primary_course(probe):
+    turn, kind, _ = ask("How are Computer Vision and Digital Image Processing related?")
+    assert kind == "answer"
+
+    for question in ("What's the difference between it and Machine Learning?",
+                     "طيب كيف بتختلف بينها وبين Machine Learning؟"):
+        _, kind, text = ask(question, turn)
+        assert kind == "answer"
+        assert "0142443" in text and "0142232" in text
+        assert "0142338" not in text and "0142337" not in text
+        assert not probe.calls
+
+
+def test_jordanian_ai_engineer_paraphrase_returns_staged_guidance(probe):
+    _, kind, text = ask("كيف أجهز حالي عشان أشتغل مهندس ذكاء اصطناعي؟")
+
+    assert kind == "answer"
+    assert "الأسس:" in text and "البرمجة:" in text and "التعلم الآلي:" in text
+    assert "التعلم العميق:" in text and "التخصصات:" in text
+    assert not probe.calls
+
+
 def test_unresolved_course_clarification_preserves_last_valid_followup_context(probe):
     turn, kind, _ = ask("What does Data Security cover?")
     assert kind == "review"
@@ -349,6 +385,19 @@ def test_unresolved_course_clarification_preserves_last_valid_followup_context(p
 
     _, kind, _ = ask("طيب شو مواضيعه؟", turn)
     assert kind == "review" and probe.calls[-1][0] == "0142337"
+
+
+def test_unresolved_code_preserves_comparison_context_for_followup(probe):
+    turn, kind, _ = ask("شو علاقة Computer Vision بمعالجة الصور الرقمية؟")
+    assert kind == "answer"
+
+    _, kind, _ = ask("What does course 9999999 cover?", turn)
+    assert kind == "clarification"
+
+    _, kind, text = ask("وشو الفرق بينها وبين Machine Learning؟", turn)
+    assert kind == "answer"
+    assert "0142443" in text and "0142232" in text
+    assert "0142338" not in text and "0142337" not in text
 
 
 def test_jordanian_conditional_completion_is_hypothetical_with_shared_plan(probe):
@@ -423,7 +472,7 @@ def test_ai_engineer_career_path_is_structured_and_concise(question, stages, mon
     def answer(rows, *_args, **kwargs):
         pattern = kwargs.get("excerpt_pattern")
         if rows and pattern and pattern.search("neural networks deep learning"):
-            return ["- Neural network training uses the documented deep-learning module. [Project KB, course 0142442, section 02, project page 2]"]
+            return ["- Neural network training uses the documented deep-learning module. Internal source-fidelity remark: Week 14 assessment schedule. [Project KB, course 0142442, section 02, project page 2]"]
         return []
 
     monkeypatch.setattr(rg08_project_information, "answer", answer)
@@ -576,6 +625,32 @@ def test_multi_section_request_stays_within_same_course(probe, monkeypatch):
     assert reply.kind == "answer"
     assert [cid for cid, _ in seen] == ["0142436", "0142436"]
     assert len({operation for _, operation in seen}) == 2
+    assert reply.text.count("Machine Learning Applications (0142436)") == 1
+    assert reply.text.count("Educational extract for") == 2
+
+
+def test_arabic_answer_withholds_unreviewed_english_excerpt_and_keeps_locator(probe, monkeypatch):
+    index = {
+        "profiles": {"0142338": {"status": "candidate_content"}},
+        "chunks": [{"course_id": "0142338"}],
+        "reference_bindings": {},
+        "reference_associations": {},
+    }
+    monkeypatch.setattr(advisor_runtime.project_information, "configured_projection", lambda root: index)
+    monkeypatch.setattr(advisor_runtime.project_information, "course_chunks", lambda *args: index["chunks"])
+    monkeypatch.setattr(advisor_runtime, "academic_display_enabled", lambda: True)
+    monkeypatch.setattr(advisor_runtime, "_project_lines", lambda *args, **kwargs: [
+        "- Image processing transforms and enhances images. [Project KB, course 0142338, section 02, project page 4]",
+    ])
+
+    _, reply = advisor_runtime.ask_with_presentation(
+        "ما المواضيع الأساسية في المقرر 0142338؟", None, owner="local", presentation_mode="local_pilot",
+    )
+
+    assert reply.kind == "review"
+    assert "Image processing transforms and enhances images" not in reply.text
+    assert "صياغة عربية مراجعة" in reply.text
+    assert "Project KB, course 0142338, section 02, project page 4" in reply.text
 
 
 def test_arabic_concept_uses_verified_native_mention_when_available(probe, monkeypatch):

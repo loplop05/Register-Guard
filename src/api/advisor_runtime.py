@@ -316,6 +316,22 @@ def _project_lines(index, course_id, question, operation, arabic, *, limit=12):
     return project_information.answer(chunks, question, operation, arabic, limit=limit)
 
 
+def _arabic_evidence_view(excerpts: list[str]) -> tuple[list[str], list[str]]:
+    """Keep approved Arabic renderings; retain locators when English text is withheld."""
+    rendered, withheld = [], []
+    for line in excerpts:
+        quote, _, reference = line.partition(" [")
+        arabic_letters = len(re.findall(r"[\u0621-\u064a]", quote))
+        latin_letters = len(re.findall(r"[A-Za-z]", quote))
+        if arabic_letters >= max(8, latin_letters * 0.45):
+            rendered.append(line)
+        elif reference.endswith("]"):
+            locator = reference[:-1].strip()
+            if locator and locator not in withheld:
+                withheld.append(locator)
+    return rendered, withheld
+
+
 def _content_reply(question, course_id, fields, courses, rules, arabic, presentation_mode=None) -> Guidance:
     def say(en, ar):
         return ar if arabic else en
@@ -365,31 +381,39 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
             mention_only = bool(excerpts)
         if excerpts:
             header = say(
-                "RegisterGuard study notes based on the identified source edition. Catalog and Core supply current registration facts.",
-                "ملخصات دراسية من RegisterGuard مبنية على نسخة المرجع المذكورة. معلومات التسجيل الحالية من الفهرس والقواعد المراجعة.",
-            ) if course_id in index.get("reference_bindings", {}) else say(
-                "RegisterGuard project Knowledge Base excerpts. References identify project PDF pages. Some source excerpts may be in their original language.",
-                "مقتطفات من قاعدة معرفة مشروع RegisterGuard. تشير المراجع إلى صفحات نسخة المشروع، وقد تُعرض بعض المقتطفات بلغتها الأصلية.",
+                "Project informational study note, not an official syllabus release. Citations identify source locations; Catalog/Core provide registration facts.",
+                "مذكرة معلومات تعليمية للمشروع وليست نشراً رسمياً للمنهج. تحدد المراجع مواضع المصدر، ويقدم الفهرس والنواة معلومات التسجيل.",
             )
             association = index.get("reference_associations", {}).get(course_id)
             if association:
                 historical = association["historical_course_id"]
-                source_identity = say(
-                    f"The associated original prints historical course code {historical}." if historical else
-                    "The associated original is an uncoded overview.",
-                    f"يحمل المصدر الأصلي المرتبط بالمشروع الرمز التاريخي {historical}." if historical else
-                    "المصدر الأصلي المرتبط بالمشروع ملخص لا يطبع رمز المقرر.",
-                )
-                header += "\n" + source_identity + " " + say(
-                    "The owner confirmed the project informational association. Formal curriculum equivalence remains under review.",
-                    "أكّد مالك المشروع ارتباط المصدر للمعلومات التعليمية في المشروع، وما زال التكافؤ الرسمي للمنهج قيد المراجعة.",
-                )
+                if historical:
+                    header += " " + say(
+                        f"Owner-confirmed project association; the source prints historical code {historical}, and formal equivalence remains unverified.",
+                        f"ارتباط معلوماتي للمشروع أكده المالك؛ يطبع المصدر الرمز التاريخي {historical}، والتكافؤ الرسمي غير موثق.",
+                    )
+                else:
+                    header += " " + say(
+                        "Owner-confirmed project association; the original is uncoded and formal curriculum identity remains unverified.",
+                        "ارتباط معلوماتي للمشروع أكده المالك؛ لا يطبع المصدر رمزاً، والهوية الرسمية غير موثقة.",
+                    )
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
             if mention_only:
                 header += "\n" + say(
-                    "The documented material mentions these concepts. The general explanation below supplies additional context.",
-                    "تذكر المادة الموثقة هذه المفاهيم، ويقدم الشرح التعليمي العام أدناه سياقاً إضافياً.",
+                    "The source mentions this concept; the explanation below is general background.",
+                    "يذكر المصدر هذا المفهوم؛ والشرح أدناه سياق تعليمي عام.",
                 )
+            if arabic:
+                arabic_excerpts, withheld = _arabic_evidence_view(excerpts)
+                if withheld:
+                    notice = "استُبعد النص الإنجليزي لعدم توفر صياغة عربية مراجعة؛ المراجع أدناه تحدد مواضع المصدر."
+                    locators = [f"- مرجع المصدر: [{locator}]" for locator in withheld]
+                    if not arabic_excerpts:
+                        message = "\n".join([heading, notice, *locators, *([background] if background else [])])
+                        return Guidance("answer" if background else "review", message, course_id)
+                    excerpts = [*arabic_excerpts, notice, *locators]
+                else:
+                    excerpts = arabic_excerpts
             return Guidance("answer", "\n".join([heading, header, *excerpts, *([background] if background else [])]), course_id)
         if index and background and any(chunk["course_id"] == course_id for chunk in index["chunks"]):
             heading = render_catalog_request(course_id, courses, rules, fields or {"identity"}, arabic)
@@ -542,6 +566,20 @@ def _local_comparison_content(course_id, courses, arabic, presentation_mode):
         return None
 
 
+def _combine_distinct_content_lines(texts: list[str]) -> str:
+    blocks, seen = [], set()
+    for text in texts:
+        unique = []
+        for line in text.splitlines():
+            key = " ".join(line.split()).casefold()
+            if key and key not in seen:
+                unique.append(line)
+                seen.add(key)
+        if unique:
+            blocks.append("\n".join(unique))
+    return "\n\n".join(blocks)
+
+
 def _mixed_content_reply(question, selected, previous, student_plan, courses, rules, arabic, presentation_mode):
     parts = split_question(question)
     academic = [part for part in parts if asks_for_content(part)]
@@ -583,9 +621,9 @@ def _mixed_content_reply(question, selected, previous, student_plan, courses, ru
         rows[i] = content
         if content.presentation is not None:
             presentation = content.presentation
-    missing = ("?? ?????? ??????? ?? ??? ???????. ??? ?????? ????? ??????."
+    missing = ("يحتاج جزء من الإجابة إلى سؤال منفصل وأكثر تحديداً."
                if arabic else "One part needs a separate, more specific question.")
-    text = "\n\n".join(dict.fromkeys(row.text if row else missing for row in rows))
+    text = _combine_distinct_content_lines([row.text if row else missing for row in rows])
     clear_topic = bool(not explicit_course and selected and selected != previous and selected in targets)
     return Guidance("answer", text, explicit_course, clear_topic=clear_topic, presentation=presentation)
 
@@ -801,6 +839,7 @@ def ask_with_presentation(
         courses, rules = load_catalog()
         mentions = find_course_mentions(question, courses)
         explicit, unknown, ambiguous = mentions
+        prior_comparison = session.compared_courses
         public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions, presentation_mode)
         if public is not None:
             if public.explicit_course is not None:
@@ -811,7 +850,11 @@ def ask_with_presentation(
             elif public.clear_topic and public.kind == "clarification":
                 # A single unknown code may be corrected in the next turn; an
                 # ambiguous or multi-course request invalidates the old focus.
-                if not (unknown and not explicit and not ambiguous):
+                unknown_only = bool(unknown and not explicit and not ambiguous)
+                if unknown_only:
+                    if not session.compared_courses:
+                        session.compared_courses = prior_comparison
+                else:
                     session.explicit_course_id = None
             session.pending_catalog = public.pending_catalog
             session.turns += 1

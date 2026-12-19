@@ -15,7 +15,10 @@ from src.knowledge.rg08_web_release import Presentation
 from src.knowledge import rg08_project_information
 from src.knowledge.academic_request import AcademicOperation, academic_text
 
-_COMPARE = re.compile(r"\bcompare\b|\bdifferences?\b|\bversus\b|\bin common\b|\bsimilarities\b|قارن|الفرق|اوجه الشبه")
+_COMPARE = re.compile(
+    r"\bcompare\b|\bdifferences?\b|\bdiffer(?:ent|s)?\b|\bcontrast\b|\bversus\b|\bin common\b|\bsimilarities\b"
+    r"|قارن|الفرق|اختلاف|بتختلف|بختلف|تختلف|اوجه الشبه"
+)
 _RELATION = re.compile(
     r"\b(?:relationship|complement)\b|\bhow (?:does|can|is|are)\b.{0,160}\b(?:support|help|prepare|relate|related|connected)\b"
     r"|\bexplain how\b.{0,130}\b(?:support|helps?|prepares?|relates?)\b"
