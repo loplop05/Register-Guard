@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/Register-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-16 (PRs #32 through #35 are merged into `integration/Ammar`; final live acceptance and release gates remain open)
+**Status baseline:** 2026-12-19 (`integration/Ammar` is at `4130696` after PR #53; `main` remains at `db11eaf`; live acceptance and release gates remain open)
 
 ## 1. Mission
 
@@ -81,6 +81,8 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-76 - Run configured local layered acceptance.** Started FastAPI/Vite on loopback, verified configured DeepSeek and pinned Knowledge, exercised observed J01-J18 HTTP requests, J19/J20 runtime checks, J21/J22 fixtures, J23 correlation, and bilingual J24 browser gate. Python 207 + RG08 API 18 and frontend 84 passed. A separate CourseTree checkbox-focus script fails after pointer selection in headless Chrome/Edge; keep UI follow-up open. Local results are not yet written to Khaled's matrix, so the official 5 PASS / 0 FAIL / 19 BLOCKED total remains until owner recording/sign-off. No app/index/selector changes or publication.
 - [X] **AM-77 - Integrate reviewed PRs and record a reproducible technical closeout.** Reviewed Abdullah PR #36 and Khaled PR #37 separately at their exact heads, merged both into `integration/Ammar`, then merged the AM-76/AM-77 closeout through PR #38 as `c3c78e7`. PR #36 resolves the automated CourseTree checkbox-focus failure. A sanitized configured HTTP observer records J01-J18 attempt counts and J23 correlation; direct J19/J20 controls and the bilingual Planner-to-Results-to-gated-Advisor browser journey were rerun. A 320px CourseTree header overflow was corrected. Independent K2/K3 judgments, final team adoption, screen-reader/native-zoom acceptance, and release approval remain open; `content_release` stays `review_pending`.
 - [X] **AM-78 - Publish a scoped GitHub Pages course demo.** Ammar requested a `main` merge and GitHub deployment for a course presentation, then chose a static Pages demo. The build exports 61 one-course, no-facts synthetic results from deterministic Python Core; unsupported inputs are rejected and Advisor/RG08 evidence remains gated. PR #42 released the demo to `main`; PR #43 pinned the missing PyMuPDF 1.28.2 dependency and merged as `2d578e7`. GitHub Actions run `49683410256` passed, and the live page, assets, catalog, and 61 Core result snapshots returned 200 and matched the local export. This presentation does not certify K2/K3 or authorize student-facing Advisor content.
+- [X] **AM-79 — Integrate Khaled PRs #45–#50 into `integration/Ammar`.** GitHub confirms all six PRs are merged to Integration; PR #47's merge commit is `62a703a`. The current integrated tree is verified with the AM-80 regression run below.
+- [X] **AM-80 — Review and merge Khaled PR #53 into `integration/Ammar`.** Reviewed exact head `122b194` against base `ebfeaa7`; merged as `4130696`. The Advisor follow-up, comparison, career, and reviewed-Arabic fixes pass the full Python suite. `content_release` remains `review_pending`; this is an Integration merge, not release approval.
 
 - [X] **AM-03B — Core review items 1–4.** DONE locally on `integration/Ammar` by Ammar's explicit request. Validate placement action order and direct-call catalog records; explain/cite successful conditions using the existing contract. New safety suite: 57 passed; full suite: 159 passed. Uncommitted and not pushed.
 
@@ -406,13 +408,13 @@ Update this table after every approved task. Do not claim a task is done based o
 
 | Field | Current value |
 | --- | --- |
-| Current task | AM-78 deployment verified; recording the release and next project gates. |
-| State | PR #42 released the static Pages demo; PR #43 fixed the missing root PyMuPDF dependency and merged at `2d578e7`. Pages Actions run `49683410256` succeeded. |
-| Active working branch | `docs/ammar-am78-pages-deployment-record`, based on `origin/main` `2d578e7`; no direct edit to `main`. |
-| Latest verification | Python 654 and frontend 86 passed; 61 Core snapshots exported; bilingual local Pages QA passed. Live page, JS/CSS assets, catalog, and eligibility JSON returned HTTP 200; both JSON snapshots matched the local exports. |
-| Last PR checked | PR #43 merged to `main`; GitHub Actions `49683410256` completed successfully and deployed the site. |
-| Next merge gate | The scoped course presentation is deployed. Any broader student-facing release still requires independent K2/K3 judgments, team adoption, source-specific publication approval, and accessibility review. |
-| Current blockers | None for the static course presentation. GitHub Pages does not run the Python API or Advisor; full human K2/K3 and broad accessibility remain open for a student-facing release. |
+| Current task | AM-80 — PR #53 merged into `integration/Ammar`; recording the current project status. |
+| State | `origin/integration/Ammar` and local `integration/Ammar` are at `4130696`; PRs #45–#50 and #53 are merged. No other open PRs were found. `origin/main` remains at `db11eaf`. |
+| Active working branch | `codex/am80-pr53-closeout`, a documentation-only branch from Integration `4130696`. |
+| Latest verification | Exact PR #53 tree: Python 3.11.8 `pytest -q` — 846 passed; `compileall` and `git diff --check` passed. GitHub reported no CI runs, statuses, submitted reviews, or review threads. Frontend 97 tests and browser checks are PR-author reported; no frontend files changed in #53. |
+| Last PR checked | PR #53 merged into `integration/Ammar` at `4130696`; the merge commit adds no content beyond the reviewed PR tree. |
+| Next merge gate | Do not promote to `main` yet. Complete the personalized browser journey, rerun the frozen integrated engineering evaluation after the final correction, close independent K2/K3 and source-specific rights review, and finish accessibility review before AM-10. |
+| Current blockers | `content_release=review_pending`; comprehensive academic answer quality and full personalized acceptance remain open. The correction was sampled but the full 1,375-case evaluation was not rerun. |
 
 After A01, select the **next uncompleted, unblocked** task in order. Never skip a dependency to call something done.
 
@@ -1629,3 +1631,12 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Deployment recovery:** The initial Actions run `49681391628` stopped during collection because seven RG08 tests import `pymupdf`/`fitz` while root requirements omitted PyMuPDF. Added `pymupdf==1.28.2`, matching the evaluated runtime. PR #43 merged this fix at `2d578e7`; Actions run `49683410256` passed dependency install, 654 Python tests, Core export, frontend build, artifact upload, and Pages deploy.
 - **Live verification and limits:** `https://loplop05.github.io/Register-Guard/` returned HTTP 200. Its JavaScript/CSS assets and both public JSON files returned HTTP 200; catalog and all 61 saved Core results matched the local generated snapshots. The demo remains static: it has no live Python API or Advisor, and this publication does not close independent K2/K3, team adoption, source-specific publication approval, or accessibility gates for broader student-facing use.
 - **Documentation follow-up:** Updated the task status and project records on `docs/ammar-am78-pages-deployment-record`, based on current `origin/main`. Documentation-only checks: `git diff --check`; no application tests rerun for this record update.
+
+### 2026-12-19 - AM-80 - Merge PR #53 and record final Integration status
+
+- **Branch and PR review:** Refreshed `origin`; the local `integration/Ammar` fast-forwarded to `4130696`, and `origin/main` remains `db11eaf`. PR #53 targeted Integration at base `ebfeaa7` from exact head `122b194`; GitHub reported it mergeable. The 55-file diff changes Advisor/Knowledge behavior and evaluation/metadata assets; it adds one alias for existing course `0125220` and does not alter course definitions or prerequisite rows. PR #53 merged with a merge commit as `4130696`. After merge, GitHub showed no open PRs.
+- **Branch review:** GitHub confirms PRs #45–#50 are already merged into Integration. Ammar's older Core-validation branch was compared separately: current Integration already rejects malformed course ID containers and preserves the stricter verified-completion filter; applying its stale implementation would weaken that filter. Abdullah's old Agent branch contains explicitly unreviewed course/prerequisite candidates, so it was not integrated. `feat/ui-ammar-design-system`, `feat/ammar-ui-director-skill`, and `feat/ammar-doc-cleanup` have no open PR; their stale UI/documentation changes need separate review before any future integration.
+- **Verification:** On an isolated checkout of exact PR head `122b194`, Python 3.11.8 `pytest -q` passed: **846 passed in 31.26s**. `python -m compileall -q src tests` and `git diff --check` passed. GitHub reported no CI runs/status checks, submitted reviews, or review threads. The PR author's 97 frontend tests, lint/typecheck/build, and Edge results were not rerun here; no frontend files changed in #53.
+- **Safety and limits:** The public API allowlist remains `conversation_id`, `kind`, and `text`; eligibility remains Core-owned; `content_release` remains `review_pending`. Scans of the added evaluation/metadata files for common credential and contact patterns found no matches. The full personalized browser journey and a full rerun of the 1,375-case integrated evaluation after the correction remain outstanding; independent source/K2/K3 and accessibility gates remain open. Do not promote this Integration snapshot to `main` yet.
+- **Files:** `AMMAR_CODEX_ROADMAP.md` only for this closeout record; PR #53 supplied the application/data changes.
+- **What Ammar learned:** A merge into Integration proves the reviewed change is integrated, not that academic content is approved for students. The Core validation already on Integration is stricter than the old branch version, so the stale commit should not be copied over it.
