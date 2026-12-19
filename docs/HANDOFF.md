@@ -2,6 +2,8 @@
 
 **Status:** Internal engineering handoff, pending regression and PR review, 2026-11-26. Not a release approval.
 
+> **Historical handoff:** The setup, provider and readiness observations below describe the November 2026 RG-08 integration baseline. They are not current runtime instructions. The production LLM is GPT-6 Luna through OpenAI Responses; see [the migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
+
 **Audience:** Khaled (RG-08), Abdullah (Agent), Ammar (integration/Core).
 **Source branch:** `feat/khaled-syllabus-rag`
 **PR target:** `integration/Ammar` (Ammar reviews and merges).

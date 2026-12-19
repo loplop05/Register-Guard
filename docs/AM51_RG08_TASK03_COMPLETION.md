@@ -1,6 +1,7 @@
 # AM-51 Task 03 — RG08 Source Verification and Display
 
 - **Date:** 2026-12-12
+- **Runtime note:** Historical pre-AM-81 record. Ollama/DeepSeek observations below are not current setup or fallback instructions; the production LLM is GPT-6 Luna through OpenAI Responses. See [the current migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
 - **Branch:** `feat/khaled-mvp-knowledge-integration`
 - **Pull request:** [#25](https://github.com/loplop05/Register-Guard/pull/25), draft, targets `integration/Ammar`
 **Release state:** student-facing RG08 answers and citations remain disabled.
@@ -229,7 +230,7 @@ Each judgment has id, support (supported, partial, unsupported, uncertain, or no
 
 ### Runtime and joint test checklist
 
-Check Python 3.11, pip check, ollama list, and both exact SHA checks in the [RG08 handoff](../data/knowledge/RG08_API_HANDOFF.md). Use the current loopback Ollama qwen3:4b and intfloat/multilingual-e5-small. The evaluated index and selector hashes verified. The English and Arabic academic calls for 0114150 each gave three pending items, with all six technically verified. One per language was supported_candidate by the model. Both answers remained blank. Missing academic, rights and release approvals disabled preparation. A live 0112110 call produced three candidates, all rejected technically. Unknown, malformed, out-of-scope, cross-course, cross-domain, limited-profile, both eligibility languages and mixed-registration cases returned their safe outcomes. Invalid and missing indexes returned invalid_index and no_index. A closed loopback port returned generation_unavailable and zero evidence. English cold load took 88.25 seconds and Arabic took 6.42 seconds. The prior transient English failure did not recur. Ammar previously confirmed that stopped Ollama caused his separate failure.
+Check Python 3.11, pip check, ollama list, and both exact SHA checks in the [RG08 handoff](../data/knowledge/RG08_API_HANDOFF.md). At that time, the loopback Ollama qwen3:4b and intfloat/multilingual-e5-small. The evaluated index and selector hashes verified. The English and Arabic academic calls for 0114150 each gave three pending items, with all six technically verified. One per language was supported_candidate by the model. Both answers remained blank. Missing academic, rights and release approvals disabled preparation. A live 0112110 call produced three candidates, all rejected technically. Unknown, malformed, out-of-scope, cross-course, cross-domain, limited-profile, both eligibility languages and mixed-registration cases returned their safe outcomes. Invalid and missing indexes returned invalid_index and no_index. A closed loopback port returned generation_unavailable and zero evidence. English cold load took 88.25 seconds and Arabic took 6.42 seconds. The prior transient English failure did not recur. Ammar previously confirmed that stopped Ollama caused his separate failure.
 
 The tested environment uses Python 3.11, sentence-transformers 6.3.0, protobuf 7.36.2, pytest 8.4.2 and Pillow 13.0.0. Pip found no broken requirements. Shared environment conflicts are a separate Ammar check. There is no configured DeepSeek credential in this worktree or process.
 

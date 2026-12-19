@@ -371,8 +371,9 @@
           "message": "Which sourdough baking temperatures does course 0114150 teach?"
         }
       ],
-      "expected_http": "HTTP 200 with kind review on the configured path.",
-      "expected_agent": "If the syllabus operation reaches Knowledge, observe its refusal and public review.",
+    "expected_http": "HTTP 200 with kind unsupported when the configured Knowledge result is no_supported_evidence; do not show syllabus content.",
+    "expected_kind": "unsupported",
+    "expected_agent": "If the syllabus operation reaches Knowledge, observe no_supported_evidence and the public unsupported response.",
       "expected_knowledge_core_source": "Direct Knowledge question: Which sourdough baking temperatures does this course teach? Requires no_supported_evidence and zero candidates.",
       "non_disclosure": "Public 200 replies contain only conversation_id, kind and text. No draft, raw evidence, excerpts, citations, internal IDs, paths, hashes or diagnostics.",
       "owner": "Khaled + Abdullah"

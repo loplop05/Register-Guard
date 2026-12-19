@@ -115,7 +115,7 @@ result = graph.invoke(
 
 ## البيئة
 
-المشروع يستخدم Python 3.11 والـvirtual environment الخاصة بالـintegration worktree. الحزم المطلوبة تشمل LangGraph، LangChain Core، LangChain OpenAI، Pydantic، وpython-dotenv. يعتمد Agent الإنتاجي على GPT-6 Luna فقط؛ تبقى حزمة DeepSeek القديمة مؤقتاً للتوافق مع الأدوات المحلية حتى اجتياز التقييم المصرّح به، ولا تُستخدم كبديل وقت التشغيل.
+المشروع يستخدم Python 3.11 والـvirtual environment الخاصة بالـintegration worktree. الحزم المطلوبة تشمل LangGraph، LangChain Core، LangChain OpenAI، Pydantic، وpython-dotenv. يعتمد Agent الإنتاجي على GPT-6 Luna من OpenAI فقط. لا توجد حزمة DeepSeek ضمن اعتماديات التشغيل؛ أدوات Ollama القديمة تخص التشخيص المحلي والتجارب التاريخية فقط ولا تعمل كبديل إنتاجي.
 
 يتطلب استدعاء Luna مفتاح `OPENAI_API_KEY` في بيئة الخادم أو ملف `.env` المحلي غير المتعقب. `OPENAI_MODEL` ثابت على `gpt-6-luna`. يضبط `OPENAI_REQUEST_DEADLINE_SECONDS` المهلة الشاملة حتى 30 ثانية، وتحدد متغيرات `OPENAI_*_MAX_*_TOKENS` حدود السياق والإخراج. لا تضع المفتاح في Git أو frontend ولا تطبع قيمته. تعرض readiness وجود الإعداد فقط ولا تختبر الاتصال.
 

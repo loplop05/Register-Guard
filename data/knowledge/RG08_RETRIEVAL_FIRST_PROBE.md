@@ -1,4 +1,4 @@
-> **Historical development record — not current setup instructions.** See [current API handoff](RG08_API_HANDOFF.md), [worklog](RG08_WORKLOG.md) and [current evaluation](../../docs/RG08_EVIDENCE_REVIEW.md). Experimental modules may have been archived.
+> **Historical development record — not current setup instructions.** For current provider and release status, see [Luna migration plan](../../docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [current evaluation](../../LUNA_RAG_EVALUATION.md). Historical API and worklog details remain in [RG08 handoff](RG08_API_HANDOFF.md) and [worklog](RG08_WORKLOG.md). Experimental modules may have been archived.
 
 # RG08 retrieval-first / extractive correction (internal development)
 

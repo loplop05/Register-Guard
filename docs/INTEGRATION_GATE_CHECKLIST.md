@@ -1,5 +1,7 @@
 # RegisterGuard Integration Gate Checklist
 
+> **Historical integration snapshots:** Read the dated AM-74–AM-81 entries below as records of their original runs. DeepSeek/Ollama readiness and setup notes are pre-AM-81 history, not current configuration or fallback instructions. The current provider is GPT-6 Luna through the OpenAI Responses API; use [the migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [the roadmap](../AMMAR_CODEX_ROADMAP.md) for current gates.
+
 Use this checklist before reviewing or merging any teammate work. Team PRs
 target `integration/Ammar`; only a reviewed release PR may target `main`.
 Eligibility remains owned by the deterministic Core.
@@ -93,7 +95,7 @@ new coordinated run.
 
 ## AM-74 Knowledge readiness update
 
-Khaled's verified PR #32 report ([comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890)) confirms the pinned index/selector, local Knowledge dependencies/model, Catalog 61/61, and 159 focused tests. Local J02 and J18 checks passed; J23's local safe projection check passed. The shared API still reports `deepseek=missing`; 11 targeted HTTP requests returned 503 `detail`. Configure the authorized DeepSeek setting, rerun the HTTP cases, then record a fresh 24-case disposition. The prior 5 PASS / 0 FAIL / 19 BLOCKED result remains current until then.
+Khaled's verified PR #32 report ([comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890)) confirms the pinned index/selector, local Knowledge dependencies/model, Catalog 61/61, and 159 focused tests. Local J02 and J18 checks passed; J23's local safe projection check passed. The shared API still reports `deepseek=missing`; 11 targeted HTTP requests returned 503 `detail`. Historical AM-74 next step (superseded by AM-81): configure the authorized DeepSeek setting, rerun the HTTP cases, then record a fresh 24-case disposition. This is not current configuration; use the Luna migration plan and roadmap for current gates.
 
 ## AM-73 final closeout order
 

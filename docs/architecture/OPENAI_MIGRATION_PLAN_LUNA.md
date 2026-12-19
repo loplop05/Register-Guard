@@ -6,6 +6,14 @@
 
 Version 1.4 | 20 December 2026 | Authorization record reconciled; synthetic acceptance gates and independent review remain open
 
+## AM-81 execution update — 2026-12-20
+
+The unified synthetic acceptance matrix completed **100/100** scenario runs across LA01–LA40 and LR01–LR40. It used 123 provider calls and settled **$0.026223**; the full-run conservative bound was **$0.556223 of the shared $5 cap**. Follow-up LR diagnostics used 8 calls and settled **$0.00160812**. The highest conservative bound reported after those diagnostics was **$0.73239075 of $5**.
+
+Public API schema, worker completion, session isolation, no-unapproved-academic-payload, Knowledge privacy boundary, candidate-index inactivity, provider usage, budget, and pinned-artifact checks passed. LR source-support and result-stability findings remain unresolved; claim-level grounding and independent K2/K3 review are blocked. GitHub currently has no submitted reviews on PR #57/#58. Keep `content_release=review_pending`. Do not merge or enable student-facing academic answers.
+
+The sanitized full report is outside the repository at `C:\Users\ammar\AppData\Local\Temp\registerguard-luna-matrix-1797718053.json`. Legacy runbooks that name Ollama or DeepSeek describe historical local experiments; they are not current setup instructions or a runtime fallback.
+
 ## Objective and scope
 Replace Ollama/DeepSeek as the runtime language model with the OpenAI Responses API. Preserve all current product workflows, academic rules, contracts, UI, retrieval artifacts and deterministic fallback. OpenAI is the sole production LLM provider; Python remains the eligibility authority. No new features, curriculum changes, embedding migration or framework rewrite in this release.
 

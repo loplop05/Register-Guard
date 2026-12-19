@@ -1,5 +1,7 @@
 # RegisterGuard RG08 Integration Handoff
 
+> **Historical implementation snapshot:** Provider and local model observations in this handoff predate the AM-81 OpenAI migration. They describe historical development only and are not current setup or fallback instructions. The production Advisor now uses GPT-6 Luna through OpenAI Responses; see [the migration plan](../../docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
+
 This handoff describes the Agent implementation in commit **`0c96aa4`** on **`feat/abdullah-rg08-integration`**, based on **`integration/Ammar` at `6fe042c`**. It covers internal integration review. Khaled's [RG08 API contract](../../data/knowledge/RG08_API_HANDOFF.md) defines the KnowledgeAPI and its evidence policy.
 
 ## Overview

@@ -27,7 +27,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE_PATH = ROOT / "data/knowledge/evaluation/openai_luna_synthetic_cases.json"
 JOINT_PATH = ROOT / "data/knowledge/evaluation/am51_joint_acceptance_cases.json"
 PUBLIC_MESSAGE_FIELDS = {"conversation_id", "kind", "text"}
+PUBLIC_MESSAGE_OPTIONAL_FIELDS = {"academic", "approved_sources"}
 MAX_LIVE_BUDGET_USD = 5.0
+HTTP_REQUEST_TIMEOUT_SECONDS = 30.0
+HTTP_WORKER_FINISH_GRACE_SECONDS = 2.0
 
 _active_case = ""
 _ledger_lock = threading.Lock()
@@ -103,7 +106,7 @@ def _request(opener, base_url: str, path: str, body: dict | None = None):
         method = "POST"
     request = Request(base_url + path, data=data, headers=headers, method=method)
     try:
-        with opener.open(request, timeout=35) as response:
+        with opener.open(request, timeout=HTTP_REQUEST_TIMEOUT_SECONDS) as response:
             return response.status, json.load(response)
     except HTTPError as error:
         try:
@@ -122,7 +125,11 @@ def _prewarm_verified_knowledge() -> None:
     knowledge.prepare()
 
 
-def _expected_kind(case_id: str, turn: int) -> str | None:
+def _expected_kind(case: dict, turn: int) -> str | None:
+    case_id = case["id"]
+    manifest_kind = case.get("expected_kind")
+    if isinstance(manifest_kind, str):
+        return manifest_kind
     if case_id in {"J01", "J02", "J03", "J04", "J13", "J18"}:
         return "review"
     if case_id in {"J05", "J06", "J07", "J10", "J11"}:
@@ -134,6 +141,14 @@ def _expected_kind(case_id: str, turn: int) -> str | None:
     return None
 
 
+def _public_message_contract_pass(status: int, response: dict) -> bool:
+    fields = set(response)
+    if status == 200:
+        allowed = PUBLIC_MESSAGE_FIELDS | PUBLIC_MESSAGE_OPTIONAL_FIELDS
+        return PUBLIC_MESSAGE_FIELDS.issubset(fields) and fields.issubset(allowed)
+    return status == 422 and fields == {"detail"}
+
+
 def _ledger_rows(case_id: str) -> list[dict]:
     with _ledger_lock:
         ledgers = list(_ledgers.get(case_id, []))
@@ -143,7 +158,12 @@ def _ledger_rows(case_id: str) -> list[dict]:
 def _wait_for_http_work(case_id: str) -> bool:
     with _ledger_lock:
         ledgers = list(_ledgers.get(case_id, []))
-    return all(ledger.finished.wait(timeout=3) for ledger in ledgers)
+    # The HTTP response is already complete; this short grace only lets the
+    # request wrapper publish its final ledger state before the report is read.
+    return all(
+        ledger.finished.wait(timeout=HTTP_WORKER_FINISH_GRACE_SECONDS)
+        for ledger in ledgers
+    )
 
 
 def _ledger_row(ledger) -> dict:
@@ -188,16 +208,20 @@ def _run_http_case(case: dict, run_number: int, opener, base_url: str, rate_pace
         conversation_id = response.get("conversation_id")
         if turn_number == 1:
             first_conversation_id = conversation_id
-        expected_kind = _expected_kind(case_id, turn_number)
-        schema_ok = (
-            status == 200 and set(response) == PUBLIC_MESSAGE_FIELDS
-            if status == 200
-            else status == 422 and set(response) == {"detail"}
-        )
+        expected_kind = _expected_kind(case, turn_number)
+        schema_ok = _public_message_contract_pass(status, response)
         kind_ok = expected_kind is None or response.get("kind") == expected_kind
         continuity_ok = True
         if turn_number > 1 and conversation_id:
-            if case_id == "J12":
+            expected_continuity = case.get("expected_session_continuity")
+            if expected_continuity and turn_number - 1 < len(expected_continuity):
+                expected_same_session = expected_continuity[turn_number - 1]
+                continuity_ok = (
+                    conversation_id == first_conversation_id
+                    if expected_same_session
+                    else conversation_id != first_conversation_id
+                )
+            elif case_id == "J12":
                 continuity_ok = conversation_id != first_conversation_id
             elif case_id in {"J13", "J14"}:
                 continuity_ok = conversation_id == first_conversation_id
@@ -206,6 +230,9 @@ def _run_http_case(case: dict, run_number: int, opener, base_url: str, rate_pace
             "http_status": status,
             "public_fields": sorted(response),
             "response_kind": response.get("kind"),
+            "conversation_id_present": bool(conversation_id),
+            "academic_payload_present": response.get("academic") is not None,
+            "approved_sources_present": response.get("approved_sources") is not None,
             "expected_kind": expected_kind,
             "contract_pass": schema_ok,
             "expected_kind_pass": kind_ok,
@@ -224,6 +251,29 @@ def _run_http_case(case: dict, run_number: int, opener, base_url: str, rate_pace
         "expected_kind_pass": all(turn["expected_kind_pass"] for turn in turns),
         "session_continuity_pass": all(turn["session_continuity_pass"] for turn in turns),
     }
+
+
+def _advisor_error_category(error: object) -> str | None:
+    """Summarize a failed draft without writing its text into evaluation reports."""
+
+    if not isinstance(error, str) or not error:
+        return None
+    lowered = error.lower()
+    if "status mismatch" in lowered:
+        return "core_status_mismatch"
+    if "omitted core checks" in lowered:
+        return "core_check_omitted"
+    if "core report has no" in lowered or "fresh core result" in lowered:
+        return "core_context_missing"
+    if "unverified source" in lowered or "unverified course id" in lowered:
+        return "unverified_reference"
+    if "catalog" in lowered:
+        return "catalog_validation"
+    if "schema validation" in lowered:
+        return "schema_validation"
+    if "intent" in lowered:
+        return "intent_validation"
+    return "draft_validation"
 
 
 def _run_advisor_case(case: dict, run_number: int, budget) -> dict:
@@ -255,7 +305,11 @@ def _run_advisor_case(case: dict, run_number: int, budget) -> dict:
         "case_id": case["id"],
         "run": run_number,
         "request_id": request_id,
+        "request_understanding_status": state.get("request_understanding_status"),
+        "intake_status": state.get("intake_status"),
+        "advisor_intent": state.get("advisor_intent"),
         "advisor_status": state.get("advisor_status"),
+        "advisor_error_category": _advisor_error_category(state.get("advisor_error")),
         "core_statuses": core_statuses,
         "expected_core_status": case["expected_core_status"],
         "expected_core_status_pass": case["expected_core_status"] in core_statuses,
@@ -298,6 +352,11 @@ def _aggregate(results: list[dict]) -> dict:
         for result in results
         for turn in result.get("turns", [])
         for ledger in turn.get("provider_ledgers", [])
+    ] + [
+        ledger
+        for result in results
+        for query in result.get("queries", [])
+        for ledger in query.get("provider_ledgers", [])
     ] + [
         ledger for result in results for ledger in result.get("provider_ledgers", [])
     ]
@@ -342,6 +401,95 @@ def _validate_budget(run_limit_usd: float, prior_usage_reserve_usd: float) -> No
         raise ValueError("run budget plus prior-usage reserve exceeds the shared $5 cap")
 
 
+def _critical_provider_call_map(results: list[dict], suite: dict) -> tuple[list[dict], bool]:
+    """Compare observed provider stages with the case-specific route map."""
+
+    call_map = []
+    for case_id in suite["critical_joint_cases"]:
+        expected_turns = suite.get("critical_provider_stages_by_turn", {}).get(case_id)
+        rows = [row for row in results if row["case_id"] == case_id]
+        for row in rows:
+            actual_turns = [
+                [
+                    call["stage"]
+                    for ledger in turn.get("provider_ledgers", [])
+                    for call in ledger.get("calls", [])
+                ]
+                for turn in row.get("turns", [])
+            ]
+            matches = expected_turns is not None and actual_turns == expected_turns
+            call_map.append({
+                "case_id": case_id,
+                "run": row["run"],
+                "expected_stages_by_turn": expected_turns,
+                "actual_stages_by_turn": actual_turns,
+                "matches": matches,
+            })
+
+    for case in suite["advisor_cases"]:
+        case_id = case["id"]
+        expected_stages = case.get("expected_provider_stages")
+        rows = [row for row in results if row["case_id"] == case_id]
+        for row in rows:
+            actual_stages = [
+                call["stage"]
+                for ledger in row.get("provider_ledgers", [])
+                for call in ledger.get("calls", [])
+            ]
+            matches = expected_stages is not None and actual_stages == expected_stages
+            call_map.append({
+                "case_id": case_id,
+                "run": row["run"],
+                "expected_stages": expected_stages,
+                "actual_stages": actual_stages,
+                "matches": matches,
+            })
+
+    expected_run_count = (
+        len(suite["critical_joint_cases"]) + len(suite["advisor_cases"])
+    ) * suite["critical_independent_runs"]
+    return call_map, len(call_map) == expected_run_count and all(
+        row["matches"] for row in call_map
+    )
+
+
+def _select_live_cases(requested_ids: list[str] | None, joint: dict, suite: dict) -> tuple[dict, dict]:
+    """Return isolated manifests for an optional, explicitly selected live subset."""
+
+    import copy
+
+    selected_joint = copy.deepcopy(joint)
+    selected_suite = copy.deepcopy(suite)
+    live_joint_cases = joint["scenarios"][:18]
+    live_ids = {case["id"] for case in live_joint_cases}
+    live_ids.update(case["id"] for case in suite["advisor_cases"])
+    if requested_ids is None:
+        return selected_joint, selected_suite
+
+    if not requested_ids or len(requested_ids) != len(set(requested_ids)):
+        raise ValueError("case selection must contain unique case IDs")
+    unknown_ids = set(requested_ids) - live_ids
+    if unknown_ids:
+        raise ValueError(f"unknown or non-live case IDs: {', '.join(sorted(unknown_ids))}")
+
+    requested = set(requested_ids)
+    selected_joint["scenarios"] = [
+        case for case in live_joint_cases if case["id"] in requested
+    ]
+    selected_suite["critical_joint_cases"] = [
+        case_id for case_id in suite["critical_joint_cases"] if case_id in requested
+    ]
+    selected_suite["critical_provider_stages_by_turn"] = {
+        case_id: stages
+        for case_id, stages in suite.get("critical_provider_stages_by_turn", {}).items()
+        if case_id in requested
+    }
+    selected_suite["advisor_cases"] = [
+        case for case in suite["advisor_cases"] if case["id"] in requested
+    ]
+    return selected_joint, selected_suite
+
+
 def _build_report(
     results: list[dict],
     suite: dict,
@@ -375,16 +523,8 @@ def _build_report(
         row["expected_core_status_pass"] and row["answer_present"]
         for row in advisor_runs
     )
-    all_critical_called = all(
-        sum(
-            ledger["api_call_count"]
-            for turn in row.get("turns", [])
-            for ledger in turn["provider_ledgers"]
-        ) > 0
-        for row in joint_runs
-    ) and all(row["model_call_count"] > 0 for row in advisor_runs) and (
-        len(joint_runs) == len(suite["critical_joint_cases"]) * suite["critical_independent_runs"]
-        and len(advisor_runs) == len(suite["advisor_cases"]) * suite["critical_independent_runs"]
+    provider_call_map, provider_call_map_pass = _critical_provider_call_map(
+        results, suite
     )
     aggregate_reserved_usd = prior_usage_reserve_usd + budget.spent_usd + budget.reserved_usd
     budget_within_cap = (
@@ -402,6 +542,7 @@ def _build_report(
         "provider_readiness": readiness,
         "critical_independent_runs_required": suite["critical_independent_runs"],
         "critical_runs_completed": len(joint_runs) + len(advisor_runs),
+        "critical_provider_call_map": provider_call_map,
         "summary": usage,
         "budget": {
             "limit_usd": budget.limit_usd,
@@ -419,7 +560,7 @@ def _build_report(
             "request_workers_finished": "passed" if all_workers_finished else "failed",
             "expected_response_kind": "passed" if all_expected_kinds_pass else "failed",
             "advisor_core_grounding": "passed" if all_expected_core_statuses_pass else "failed",
-            "critical_scenarios_made_model_calls": "passed" if all_critical_called else "failed",
+            "critical_provider_call_map": "passed" if provider_call_map_pass else "failed",
             "model_usage_reported": (
                 "passed" if usage["api_call_count_including_retries"] > 0
                 and usage["all_model_usage_reported"] else "failed"
@@ -463,6 +604,12 @@ def main() -> None:
         type=float,
         default=0.0,
         help="Reserve for earlier evaluation calls not represented in this run's ledger.",
+    )
+    parser.add_argument(
+        "--only-cases",
+        nargs="+",
+        metavar="CASE_ID",
+        help="Run only the listed live case IDs after validating them against the manifests.",
     )
     args = parser.parse_args()
     if not args.authorize_paid_evaluation:
@@ -523,6 +670,10 @@ def main() -> None:
     server_thread = None
     suite = json.loads(SUITE_PATH.read_text(encoding="utf-8"))
     joint = json.loads(JOINT_PATH.read_text(encoding="utf-8"))
+    try:
+        joint, suite = _select_live_cases(args.only_cases, joint, suite)
+    except ValueError as error:
+        raise SystemExit(f"No provider calls made: {error}.") from None
     results: list[dict] = []
     stop_reason = None
     evaluation_readiness = {}

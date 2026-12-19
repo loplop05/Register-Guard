@@ -297,6 +297,27 @@ def build_luna_chat_model(
     )
 
 
+def with_luna_structured_output(
+    model: Any,
+    schema: Any,
+    *,
+    include_raw: bool = True,
+) -> Any:
+    """Use Responses function calling for schema-validated model output.
+
+    Some Agent schemas contain dynamic-key maps. Responses JSON Schema mode
+    rejects those schemas, while function calling supports the existing
+    post-call Pydantic validation and safely falls back when strict mode cannot
+    represent the full schema.
+    """
+
+    return model.with_structured_output(
+        schema,
+        method="function_calling",
+        include_raw=include_raw,
+    )
+
+
 def provider_readiness_fields(
     environ: Mapping[str, str] | None = None,
 ) -> dict[str, str]:
@@ -495,9 +516,7 @@ def generate_structured_json(
         model = build_luna_chat_model(
             stage, deadline=active_deadline, environ=environ
         )
-        structured = model.with_structured_output(
-            model_schema, method="function_calling", include_raw=True
-        )
+        structured = with_luna_structured_output(model, model_schema)
         return structured.invoke(prompt)
 
     response = invoke_with_retry(

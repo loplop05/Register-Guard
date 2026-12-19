@@ -78,28 +78,48 @@ def test_model_factory_uses_responses_api_reasoning_limits_and_no_sdk_retries(mo
 
 
 def test_installed_langchain_bridge_builds_responses_schemas_and_required_tools():
+    from src.agent.intake import IntakeBoundaryDecision, IntakeExtraction
     from src.agent.advisor_tools import lookup_course_details_tool
+    from src.agent.request_understanding import RequestUnderstanding
+    from src.api.advisor_intents import IntentDecision
 
     model = provider.build_luna_chat_model(
         provider.Stage.CLASSIFICATION,
         deadline=provider.RequestDeadline.start(),
         environ={"OPENAI_API_KEY": "sk-synthetic"},
     )
-    structured = model.with_structured_output(
-        {
-            "title": "RegisterGuardIntent",
-            "type": "object",
-            "properties": {"intent": {"type": "string", "enum": ["unknown"]}},
-            "required": ["intent"],
-            "additionalProperties": False,
-        },
-        method="json_schema",
-        include_raw=True,
-    )
+    structured = [
+        provider.with_luna_structured_output(model, schema)
+        for schema in (
+            IntakeBoundaryDecision,
+            IntakeExtraction,
+            RequestUnderstanding,
+            IntentDecision,
+        )
+    ]
     routed = model.bind_tools([lookup_course_details_tool], tool_choice="required")
 
-    assert structured is not None
+    assert all(item is not None for item in structured)
     assert routed is not None
+
+
+def test_agent_structured_output_uses_responses_function_calling():
+    captured = {}
+
+    class CapturingModel:
+        def with_structured_output(self, schema, *, method, include_raw):
+            captured.update(schema=schema, method=method, include_raw=include_raw)
+            return self
+
+    schema = {"type": "object", "properties": {"status": {"type": "string"}}}
+    result = provider.with_luna_structured_output(CapturingModel(), schema)
+
+    assert result is not None
+    assert captured == {
+        "schema": schema,
+        "method": "function_calling",
+        "include_raw": True,
+    }
 
 
 def test_knowledge_stages_use_none_and_smaller_output_limit(monkeypatch):

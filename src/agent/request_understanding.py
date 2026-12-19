@@ -23,7 +23,13 @@ from pydantic import (
 )
 
 from src.knowledge.course_matcher import match_course
-from src.openai_provider import Stage, current_request_deadline, invoke_with_retry, parsed_output
+from src.openai_provider import (
+    Stage,
+    current_request_deadline,
+    invoke_with_retry,
+    parsed_output,
+    with_luna_structured_output,
+)
 
 
 OperationType = Literal["eligibility", "course_information"]
@@ -484,10 +490,8 @@ def call_request_understanding_model(
             return get_intake_llm()
 
         raw_candidate = invoke_with_retry(
-            lambda _timeout: model_factory().with_structured_output(
-                RequestUnderstanding,
-                method="json_schema",
-                include_raw=True,
+            lambda _timeout: with_luna_structured_output(
+                model_factory(), RequestUnderstanding
             ).invoke(messages),
             deadline=current_request_deadline(),
             stage=Stage.CLASSIFICATION,

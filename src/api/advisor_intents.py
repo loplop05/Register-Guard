@@ -7,7 +7,13 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 from src.agent.llm import get_llm
-from src.openai_provider import Stage, current_request_deadline, invoke_with_retry, parsed_output
+from src.openai_provider import (
+    Stage,
+    current_request_deadline,
+    invoke_with_retry,
+    parsed_output,
+    with_luna_structured_output,
+)
 
 _WORDS = frozenset("""
     start new beginner first semester term next plan planning prepare organize arrange
@@ -51,8 +57,8 @@ def classify_intent(question: str) -> str | None:
             ("human", " ".join(cues)),
         ]
         result = invoke_with_retry(
-            lambda _timeout: get_llm().with_structured_output(
-                IntentDecision, include_raw=True
+            lambda _timeout: with_luna_structured_output(
+                get_llm(), IntentDecision
             ).invoke(messages),
             deadline=current_request_deadline(),
             stage=Stage.CLASSIFICATION,

@@ -143,7 +143,7 @@ Its 31 synthetic ground-truth rule cases cover:
 
 `prereq-missing-placement-unknown`, `prereq-met`, `already-done`, `oop-missing`, `oop-met`, `oop-done`, `data-missing`, `data-met`, `data-done`, `ml-missing`, `ml-met`, `ml-done`, `big-data-missing`, `big-data-met`, `big-data-done`, `unknown-course`, `invalid-id`, `final-yes`, `final-no`, `final-unknown`, `hours-89-yes`, `hours-90-yes`, `hours-90-no`, `hours-90-unknown`, `project-89`, `project-90`, `project-approval-unknown`, `ai-missing-placement-unknown`, `ai-met`, `ai-done`, `unknown-completed`.
 
-It also checks inventory, alternative safety, and runner behavior. Its subprocess strips `DEEPSEEK_API_KEY`, `OPENAI_API_KEY`, and `RG08_INDEX`, so the described QA command is local/no-paid by design. These cases are useful deterministic rules and regression anchors, not independent university-policy verification or Luna output-quality evidence. QA project-rule source queue still requires academic review.
+It also checks inventory, alternative safety, and runner behavior. Its subprocess strips `DEEPSEEK_API_KEY`, `OPENAI_API_KEY`, and `RG08_INDEX`, so the described QA command is local/no-paid by design. `DEEPSEEK_API_KEY` is stripped only as legacy defense-in-depth; DeepSeek is not a current runtime or fallback. These cases are useful deterministic rules and regression anchors, not independent university-policy verification or Luna output-quality evidence. QA project-rule source queue still requires academic review.
 
 ### Historical evidence kept separate
 

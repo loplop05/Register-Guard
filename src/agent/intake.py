@@ -16,6 +16,7 @@ from src.openai_provider import (
     current_request_deadline,
     invoke_with_retry,
     parsed_output,
+    with_luna_structured_output,
 )
 from src.knowledge.course_matcher import match_course
 
@@ -798,8 +799,8 @@ def _classify_request_boundary(
         )),
     ]
     raw_decision = invoke_with_retry(
-        lambda _timeout: (llm or get_llm()).with_structured_output(
-            IntakeBoundaryDecision, include_raw=True
+        lambda _timeout: with_luna_structured_output(
+            llm or get_llm(), IntakeBoundaryDecision
         ).invoke(messages),
         deadline=current_request_deadline(),
         stage=Stage.CLASSIFICATION,
@@ -978,8 +979,8 @@ def extract_intake_data(state: AdvisorState) -> dict:
         ]
         try:
             raw_extraction = invoke_with_retry(
-                lambda _timeout: get_llm().with_structured_output(
-                    IntakeExtraction, include_raw=True
+                lambda _timeout: with_luna_structured_output(
+                    get_llm(), IntakeExtraction
                 ).invoke(extraction_messages),
                 deadline=current_request_deadline(),
                 stage=Stage.EXTRACTION,

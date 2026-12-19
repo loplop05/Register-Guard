@@ -14,33 +14,27 @@ The hypothetical checks a named completion without changing the saved plan or ad
 
 Advisor messaging availability and academic publication are separate. The system may retrieve course-content evidence privately and return a review notice. Ordinary academic answers, excerpts, and citations remain gated at `review_pending` until the exact course and claims are approved. The separately labeled local demonstration uses an allowlist of exact course-source decisions on an explicitly configured internal loopback session. The currently recorded display decision covers Professional Ethics only. If the reviewed catalog can answer part of a question, that part can still be shown. A connector failure keeps the draft available for retry. Use **Clear conversation** to reset the active thread.
 
-## Start the combined local candidate
+## Start the current local Advisor
 
-Use the local workspace runtime with Python 3.11, the existing ignored backend `.env`, the authorized evaluated RG08 index, and Ollama serving `qwen3:4b`. The workspace runtime includes the verified sentence-transformers 5.7.0 and multilingual E5 dependencies. Keep the DeepSeek credential in the backend environment.
+The production Advisor uses GPT-6 Luna through the OpenAI Responses API. Set `OPENAI_API_KEY` only in the ignored backend environment, and set `OPENAI_MODEL=gpt-6-luna`. Point `RG08_INDEX` at the evaluated index with SHA256 `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`. Older handoffs contain Ollama and DeepSeek setup notes from local experiments; those notes are historical and are not current setup instructions or runtime fallbacks.
 
-From the final worktree, use two PowerShell terminals:
+From the repository root, use two PowerShell terminals:
 
 ```powershell
 # Terminal 1 — backend
-$python = (Resolve-Path '..\RegisterGuard-Runtime\Scripts\python.exe').Path
-$advisorEnv = (Resolve-Path '..\RegisterGuard-Final-Local\.env').Path
-$env:RG08_INDEX = (Resolve-Path '..\RG08_Backups\RG08_Full_Index_20261127_145013_381330\rg08_full_index.json').Path
-$env:RG08_PREWARM = '1'
+$env:RG08_INDEX = 'C:\path\to\evaluated\rg08_index.json'
+$env:RG08_INDEX_VERSION = 'evaluated'
 $env:RG_ADVISOR_MESSAGING = 'local'
-$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4180'
-# Optional for the authorized local Professional Ethics demonstration
-$env:RG08_LOCAL_PILOT = '0114150'
-$env:RG08_LOCAL_PILOT_ORIGINAL = 'C:\path\to\the\authorized original Professional Ethics PDF.pdf'
-& $python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --env-file $advisorEnv --no-proxy-headers --no-access-log
+$env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:5175'
+& .\.venv\Scripts\python.exe -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --env-file .env --no-proxy-headers --no-access-log
 ```
 
 ```powershell
 # Terminal 2 — frontend
-npm --prefix frontend run build
-npm --prefix frontend run preview -- --host 127.0.0.1 --port 4180 --strictPort
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 5175
 ```
 
-Visit [the local workspace](http://127.0.0.1:4180/). Check `/api/v1/health` and `/api/v1/advisor/readiness` on the same origin. Expect `configured`, `knowledge=verified`, `messaging=available`, and `content_release=review_pending`. Public activation and Pages behavior remain governed by the [frontend runtime documentation](../../../frontend/README.md) and [joint acceptance record](../../AM51_JOINT_ACCEPTANCE.md). Stop each terminal with Ctrl+C. The Ollama service can stay running if another project uses it.
+Visit [the local workspace](http://127.0.0.1:5175/). Check `/api/v1/health` and `/api/v1/advisor/readiness` through the same origin. Readiness should identify OpenAI and `gpt-6-luna`, report `knowledge=verified`, and keep `content_release=review_pending`. Never put the API key in frontend configuration or command output. Public activation and Pages behavior remain governed by the [frontend runtime documentation](../../../frontend/README.md) and [joint acceptance record](../../AM51_JOINT_ACCEPTANCE.md). Stop each terminal with Ctrl+C.
 
 `RG08_PREWARM=1` initializes the verified retrieval encoder in the background
 once per API worker. It does not send a question, call the generator, or
