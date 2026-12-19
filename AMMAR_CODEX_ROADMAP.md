@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/Register-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-19 (`integration/Ammar` is at `4130696` after PR #53; `main` remains at `db11eaf`; live acceptance and release gates remain open)
+**Status baseline:** 2026-12-19 (PR #53's application snapshot is in Integration at `4130696`; `main` remains at `db11eaf`; live acceptance and release gates remain open)
 
 ## 1. Mission
 
@@ -409,10 +409,10 @@ Update this table after every approved task. Do not claim a task is done based o
 | Field | Current value |
 | --- | --- |
 | Current task | AM-80 — PR #53 merged into `integration/Ammar`; recording the current project status. |
-| State | `origin/integration/Ammar` and local `integration/Ammar` are at `4130696`; PRs #45–#50 and #53 are merged. No other open PRs were found. `origin/main` remains at `db11eaf`. |
+| State | PR #53's application merge is `4130696`; PRs #45–#50 are also merged. This closeout changes only the roadmap. `origin/main` remains at `db11eaf`. |
 | Active working branch | `codex/am80-pr53-closeout`, a documentation-only branch from Integration `4130696`. |
 | Latest verification | Exact PR #53 tree: Python 3.11.8 `pytest -q` — 846 passed; `compileall` and `git diff --check` passed. GitHub reported no CI runs, statuses, submitted reviews, or review threads. Frontend 97 tests and browser checks are PR-author reported; no frontend files changed in #53. |
-| Last PR checked | PR #53 merged into `integration/Ammar` at `4130696`; the merge commit adds no content beyond the reviewed PR tree. |
+| Last PR checked | PR #53's application changes merged into `integration/Ammar` at `4130696`; this closeout records that result and changes no application files. |
 | Next merge gate | Do not promote to `main` yet. Complete the personalized browser journey, rerun the frozen integrated engineering evaluation after the final correction, close independent K2/K3 and source-specific rights review, and finish accessibility review before AM-10. |
 | Current blockers | `content_release=review_pending`; comprehensive academic answer quality and full personalized acceptance remain open. The correction was sampled but the full 1,375-case evaluation was not rerun. |
 
