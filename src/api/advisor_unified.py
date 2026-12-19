@@ -24,7 +24,9 @@ _RELATION = re.compile(
     r"|\bexplain how\b.{0,130}\b(?:support|helps?|prepares?|relates?)\b"
     r"|علاق(?:ة|تها)|كيف.{0,100}(?:بتساعد|بتفيد|بساعد|بفيد)|(?:ليش|لماذا).{0,60}مهم"
 )
-_COMPARISON_PRONOUN = re.compile(r"\b(?:it|that course)\b|بينها وبين|بينه وبين")
+_COMPARISON_PRONOUN = re.compile(
+    r"\b(?:it|that course)\b|بينها وبين|بينه وبين|(?:كيف|شو|ايش)\s+(?:بتختلف|بختلف|تختلف)\s+عن\b"
+)
 _PAIR_FIT = re.compile(
     r"\bwhich (?:one|of (?:these|those))\b.{0,70}\b(?:fit|choose|take|better|suit)"
     r"|اي (?:وحدة|واحدة|مادة|مقرر).{0,60}(?:انسب|افضل|اختار|انزل|اخذ)"

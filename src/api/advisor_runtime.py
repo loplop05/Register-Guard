@@ -407,9 +407,9 @@ def _content_reply(question, course_id, fields, courses, rules, arabic, presenta
                 arabic_excerpts, withheld = _arabic_evidence_view(excerpts)
                 if withheld:
                     notice = "استُبعد النص الإنجليزي لعدم توفر صياغة عربية مراجعة؛ المراجع أدناه تحدد مواضع المصدر."
-                    locators = [f"- مرجع المصدر: [{locator}]" for locator in withheld]
+                    locators = [f"- مرجع المصدر: [{locator}] (موضع فقط، دون اقتباس)" for locator in withheld]
                     if not arabic_excerpts:
-                        message = "\n".join([heading, notice, *locators, *([background] if background else [])])
+                        message = "\n".join([heading, header, notice, *locators, *([background] if background else [])])
                         return Guidance("answer" if background else "review", message, course_id)
                     excerpts = [*arabic_excerpts, notice, *locators]
                 else:

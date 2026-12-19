@@ -399,6 +399,13 @@ def test_unresolved_code_preserves_comparison_context_for_followup(probe):
     assert "0142443" in text and "0142232" in text
     assert "0142338" not in text and "0142337" not in text
 
+    _, kind, _ = ask("What does course 9999999 cover?", turn)
+    assert kind == "clarification"
+    _, kind, text = ask("وكيف بتختلف عن Machine Learning؟", turn)
+    assert kind == "answer"
+    assert "0142443" in text and "0142232" in text
+    assert "0142338" not in text and "0142337" not in text
+
 
 def test_jordanian_conditional_completion_is_hypothetical_with_shared_plan(probe):
     from src.api.schemas import AdvisorStudentPlan
@@ -651,6 +658,8 @@ def test_arabic_answer_withholds_unreviewed_english_excerpt_and_keeps_locator(pr
     assert "Image processing transforms and enhances images" not in reply.text
     assert "صياغة عربية مراجعة" in reply.text
     assert "Project KB, course 0142338, section 02, project page 4" in reply.text
+    assert "موضع فقط، دون اقتباس" in reply.text
+    assert "مذكرة معلومات تعليمية للمشروع" in reply.text
 
 
 def test_arabic_concept_uses_verified_native_mention_when_available(probe, monkeypatch):
