@@ -3,7 +3,7 @@
 **Owner:** Ammar
 **Project:** `loplop05/Register-Guard`
 **Working integration branch:** `integration/Ammar`
-**Status baseline:** 2026-12-19 (PR #53's application snapshot is in Integration at `4130696`; `main` remains at `db11eaf`; live acceptance and release gates remain open)
+**Status baseline:** 2026-12-19 (PR #53's application snapshot is in Integration at `4130696`; PR #54 published this status record; `main` remains at `db11eaf`; release gates remain open)
 
 ## 1. Mission
 
@@ -409,10 +409,10 @@ Update this table after every approved task. Do not claim a task is done based o
 | Field | Current value |
 | --- | --- |
 | Current task | AM-80 — PR #53 merged into `integration/Ammar`; recording the current project status. |
-| State | PR #53's application merge is `4130696`; PRs #45–#50 are also merged. This closeout changes only the roadmap. `origin/main` remains at `db11eaf`. |
-| Active working branch | `codex/am80-pr53-closeout`, a documentation-only branch from Integration `4130696`. |
+| State | PR #53's application merge is `4130696`; PR #54 published the roadmap-only status record as `62eec00`. PRs #45–#50 are also merged. `origin/main` remains at `db11eaf`. |
+| Active working branch | `integration/Ammar`, synced after PR #54. `codex/am80-pr53-closeout` was the documentation task branch. |
 | Latest verification | Exact PR #53 tree: Python 3.11.8 `pytest -q` — 846 passed; `compileall` and `git diff --check` passed. GitHub reported no CI runs, statuses, submitted reviews, or review threads. Frontend 97 tests and browser checks are PR-author reported; no frontend files changed in #53. |
-| Last PR checked | PR #53's application changes merged into `integration/Ammar` at `4130696`; this closeout records that result and changes no application files. |
+| Last PR checked | PR #54 merged the roadmap-only closeout at `62eec00`; PR #53's application changes are integrated at `4130696`. |
 | Next merge gate | Do not promote to `main` yet. Complete the personalized browser journey, rerun the frozen integrated engineering evaluation after the final correction, close independent K2/K3 and source-specific rights review, and finish accessibility review before AM-10. |
 | Current blockers | `content_release=review_pending`; comprehensive academic answer quality and full personalized acceptance remain open. The correction was sampled but the full 1,375-case evaluation was not rerun. |
 
@@ -1639,4 +1639,5 @@ This is not a record of completed work yet. Each new entry should include date, 
 - **Verification:** On an isolated checkout of exact PR head `122b194`, Python 3.11.8 `pytest -q` passed: **846 passed in 31.26s**. `python -m compileall -q src tests` and `git diff --check` passed. GitHub reported no CI runs/status checks, submitted reviews, or review threads. The PR author's 97 frontend tests, lint/typecheck/build, and Edge results were not rerun here; no frontend files changed in #53.
 - **Safety and limits:** The public API allowlist remains `conversation_id`, `kind`, and `text`; eligibility remains Core-owned; `content_release` remains `review_pending`. Scans of the added evaluation/metadata files for common credential and contact patterns found no matches. The full personalized browser journey and a full rerun of the 1,375-case integrated evaluation after the correction remain outstanding; independent source/K2/K3 and accessibility gates remain open. Do not promote this Integration snapshot to `main` yet.
 - **Files:** `AMMAR_CODEX_ROADMAP.md` only for this closeout record; PR #53 supplied the application/data changes.
+- **Documentation follow-up:** PR #54 published the status record to Integration as `62eec00`; local `integration/Ammar` was fast-forwarded afterward.
 - **What Ammar learned:** A merge into Integration proves the reviewed change is integrated, not that academic content is approved for students. The Core validation already on Integration is stricter than the old branch version, so the stale commit should not be copied over it.
