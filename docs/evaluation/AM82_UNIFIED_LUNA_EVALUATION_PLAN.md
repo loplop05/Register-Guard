@@ -1,8 +1,8 @@
 # AM-82 — Unified Luna Evaluation Plan (approval draft)
 
-**Date:** 2026-12-19  
-**Scope:** Planning and review only. No API calls, production/prompt/Core/Knowledge/index changes, merges, pushes, or deployment.  
-**Active branch:** `feat/openai-migration` at `6d3cd89ec6ef7ad0ff0eafe4a2f067616e3cb3f8`.  
+**Date:** 2026-12-19
+**Scope:** Planning and review only. No API calls, production/prompt/Core/Knowledge/index changes, merges, pushes, or deployment.
+**Active branch:** `feat/openai-migration` at `6d3cd89ec6ef7ad0ff0eafe4a2f067616e3cb3f8`.
 **Purpose:** Present a concrete plan for Ammar’s approval before evaluator implementation or paid live evaluation.
 
 ## 1. Repository and team snapshot
@@ -280,4 +280,3 @@ Alternatives if the forecast blocks required cases: (1) Ammar separately approve
 - No tests were run. AM-81 totals (873 backend and 97 frontend) are implementation-report claims, not AM-82 rerun evidence. Direct synthetic Core spot checks described in the roadmap are project-source observations, not independent academic review.
 - No paid API calls, merge, push, or deployment occurred. `git diff --check` is the only local check run for this documentation change.
 - **Status:** plan ready for Ammar’s approval. This does not authorize evaluator implementation or live spending.
-

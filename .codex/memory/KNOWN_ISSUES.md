@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-16 (Asia/Amman)
+Updated: 2026-12-19 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -84,3 +84,22 @@ Updated: 2026-12-16 (Asia/Amman)
   84 frontend tests, typecheck, lint, and build passed. This closes the
   specific pointer-to-checkbox focus failure; the broader manual screen-reader
   and native-zoom acceptance under AM-09 remains open.
+
+## KI-009 - QA runner cannot start npm.cmd on Windows
+
+- Status: Confirmed runner portability issue; direct frontend checks pass.
+- `tests/qa/__main__.py` uses Python subprocess to invoke `npm`. On Windows this
+  raises `FileNotFoundError` for the `npm.cmd` shim, so aggregate QA reports its
+  frontend stages as blocked. Direct PowerShell `npm` unit tests, lint,
+  typecheck, and build passed. Coordinate the runner fix with Abdullah, who owns
+  `tests/qa/**`.
+
+## KI-010 - Luna live evaluation awaits source-transfer and release gates
+
+- Status: Open; no paid provider request was made in the AM-81 closeout.
+- Ammar authorized a maximum $5 synthetic evaluation budget. The evaluator may
+  send retrieved RG08 source content to the provider, and explicit approval for
+  that external transfer is not recorded. Independent K2/K3 results,
+  team/manual acceptance, live grounding/quality review, and release approval
+  also remain pending. Keep messaging disabled and `content_release` at
+  `review_pending` until those gates pass.

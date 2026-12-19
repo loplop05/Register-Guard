@@ -1,10 +1,14 @@
 # Implementation status
 
-Updated: 2026-12-16 (Asia/Amman)
+Updated: 2026-12-19 (Asia/Amman)
 
 ## Current Git state
 
-- Active checkout: `docs/ammar-am78-pages-deployment-record`, based on `origin/main` `2d578e7`, to record the scoped Pages deployment. `origin/integration/Ammar` is at `5d2c72b`; this does not promote the full Integration branch.
+- Active checkout (2026-12-19): `feat/openai-migration` at `b591099`, seven commits ahead of its origin branch. `origin/integration/Ammar` is `5bd3fa6`; `origin/main` remains `db11eaf`. PRs #56–#58 are merged into Integration. No migration PR or push was made.
+- AM-81 final local regression: Python 909 passed (Core 118; Agent/API integration 92); QA suite 36 passed. Frontend 97 passed; lint, typecheck, production build, compileall, and `.venv` pip check passed. The build retains a 763.26 kB chunk advisory.
+- QA runner portability issue: its Python subprocess cannot launch Windows `npm.cmd`, so frontend stages are reported blocked in the aggregate runner. Direct `npm` unit tests, lint, typecheck, build, and Chrome CourseTree browser regression passed from the isolated review worktree. Abdullah owns `tests/qa/**`; coordinate the Windows invocation fix with him.
+- Manual local Chrome check covered English/Arabic workspace navigation, synthetic CourseTree/Planner/Results, course detail, and the gated Advisor. It used no provider credentials or RG08 index; Advisor messaging stayed disabled and no paid request occurred. The synthetic selection was cleared. Health was 200; readiness kept `content_release=review_pending`.
+- Frozen evaluated RG08 index and active selector hashes matched; the evaluated `KnowledgeAPI` remains selected. No index, selector, credential, or release setting changed. AM-81 remains open: explicit source-content transfer approval, independent K2/K3, team/manual acceptance, live quality/grounding results, and release approval remain pending.
 - PR #42 released the scoped static course demo to `main`; PR #43 fixed the missing root PyMuPDF dependency and merged at `2d578e7`. GitHub Actions run `49683410256` passed and deployed to https://loplop05.github.io/Register-Guard/ . The live page, JS/CSS assets, catalog, and 61 saved Core results were fetched successfully; public JSON matched the local snapshots.
 - The deployed site is a static course presentation with no Python API or Advisor. The broader student-facing release remains gated on K2/K3, team adoption, source-specific approval, and accessibility review.
 - PR #25 head `1df6d2f` is integrated into `integration/Ammar`. Ammar confirms the department authorized use of course materials, identifiers, and related information within the project scope; independent evidence review and release approval remain pending. GitHub had no Actions runs or status checks on that PR head.
