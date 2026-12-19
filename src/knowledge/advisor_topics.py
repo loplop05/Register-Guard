@@ -172,7 +172,7 @@ TOPICS = {
 # Each path is a study suggestion, not a hiring requirement or an approved degree track.
 _PATHS = (
     (r"\bai engineer\b|artificial intelligence engineer|مهندس (?:ال)?ذكاء اصطناعي|تخصص بالذكاء الاصطناعي",
-     ("programming", "mathematics", "learning")),
+     ("artificial_intelligence", "programming", "algorithms", "mathematics", "learning", "vision", "language")),
     (r"\bdata scientist\b|data science career|عالم بيانات|تحليل البيانات|محلل بيانات",
      ("data", "mathematics", "learning")),
     (r"machine learning engineer|deep learning|neural networks?|مهندس تعلم (?:الي|عميق)|التعلم العميق|الشبكات العصبية",

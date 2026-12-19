@@ -637,7 +637,11 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             return fit_compared_courses(previous_comparison, courses, rules, student_plan, arabic)
         relationship = academic_relation_request(question)
         comparison = comparison_request(question)
-        requested = comparison_courses(question, explicit, session.explicit_course_id)
+        comparison_context = session.explicit_course_id
+        if comparison_context is None and previous_comparison:
+            # Keep the first named course as the comparison's discourse focus.
+            comparison_context = previous_comparison[0]
+        requested = comparison_courses(question, explicit, comparison_context)
         if (comparison or relationship) and not explicit and previous_comparison and re.search(
             r"\b(?:between them|the two courses)\b|بين (?:المادتين|المقررين)|بينهم",
             normalize_question(question),
@@ -799,8 +803,16 @@ def ask_with_presentation(
         explicit, unknown, ambiguous = mentions
         public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions, presentation_mode)
         if public is not None:
-            if public.explicit_course is not None or public.clear_topic:
+            if public.explicit_course is not None:
                 session.explicit_course_id = public.explicit_course
+            elif public.clear_topic and public.kind not in {"clarification", "unsupported"}:
+                # A failed or rejected turn should not erase the last valid entity.
+                session.explicit_course_id = None
+            elif public.clear_topic and public.kind == "clarification":
+                # A single unknown code may be corrected in the next turn; an
+                # ambiguous or multi-course request invalidates the old focus.
+                if not (unknown and not explicit and not ambiguous):
+                    session.explicit_course_id = None
             session.pending_catalog = public.pending_catalog
             session.turns += 1
             return identifier, public
@@ -816,8 +828,6 @@ def ask_with_presentation(
         if explicit or unknown or ambiguous:
             # Let the Agent resolve explicit references without an unrelated UI hint.
             selected_course_id = None
-            if len(explicit) > 1 or unknown or ambiguous:
-                session.explicit_course_id = None
         else:
             selected_course_id = course_context(question, selected_course_id, session.explicit_course_id)
         if selected_course_id is not None:

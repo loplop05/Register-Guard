@@ -328,6 +328,29 @@ def test_arabic_academic_relationship_with_digital_imaging_is_not_private_plan_d
     assert not probe.calls
 
 
+def test_arabic_relationship_followup_uses_the_primary_course_in_context(probe):
+    turn, kind, _ = ask("شو علاقة Computer Vision بمعالجة الصور الرقمية؟")
+    assert kind == "answer"
+
+    _, kind, text = ask("وشو الفرق بينها وبين Machine Learning؟", turn)
+
+    assert kind == "answer"
+    assert "0142443" in text and "0142232" in text
+    assert "0142338" not in text and "0142337" not in text
+    assert not probe.calls
+
+
+def test_unresolved_course_clarification_preserves_last_valid_followup_context(probe):
+    turn, kind, _ = ask("What does Data Security cover?")
+    assert kind == "review"
+
+    _, kind, text = ask("What does course 9999999 cover?", turn)
+    assert kind == "clarification" and "outside the reviewed catalog" in text
+
+    _, kind, _ = ask("طيب شو مواضيعه؟", turn)
+    assert kind == "review" and probe.calls[-1][0] == "0142337"
+
+
 def test_jordanian_conditional_completion_is_hypothetical_with_shared_plan(probe):
     from src.api.schemas import AdvisorStudentPlan
 
@@ -357,7 +380,7 @@ def test_general_concept_comparison_does_not_require_a_course_or_access_private_
 def test_documented_preparation_does_not_use_title_only_matches(probe):
     _, kind, text = ask("Which documented course topics prepare students for neural networks?")
     assert kind == "answer"
-    assert "Course suggestions supported by displayed project excerpts" in text
+    assert "Course suggestions supported by displayed project evidence" in text
     assert "No matching suggestions" in text and not probe.calls
     assert "Deep Learning (" not in text
 
@@ -374,9 +397,44 @@ def test_documented_preparation_stays_evidence_only_when_projection_is_present(p
                  "text": "Neural networks are studied through model training."}]
     reply = career_guidance("Which documented course topics prepare students for neural networks?",
                             courses, rules, None, False, project_chunks=chunks)
-    assert "Course suggestions supported by displayed project excerpts" in reply.text
+    assert "Course suggestions supported by displayed project evidence" in reply.text
     assert "[Project KB, course 0142442" in reply.text
     assert "0101221" not in reply.text
+
+
+@pytest.mark.parametrize(("question", "stages"), [
+    ("Which courses should I take to become an AI Engineer?", (
+        "Foundations", "Programming", "Mathematics", "Machine learning", "Deep learning", "Specializations",
+    )),
+    ("شو المسار المناسب لأصير مهندس ذكاء اصطناعي؟", (
+        "الأسس", "البرمجة", "الرياضيات", "التعلم الآلي", "التعلم العميق", "التخصصات",
+    )),
+])
+def test_ai_engineer_career_path_is_structured_and_concise(question, stages, monkeypatch):
+    from src.api.advisor_unified import career_guidance
+    from src.core.catalog import load_catalog
+    from src.knowledge import rg08_project_information
+
+    courses, rules = load_catalog()
+
+    def chunks(course_id):
+        return [{"course_id": course_id, "section_id": "02"}] if course_id == "0142442" else []
+
+    def answer(rows, *_args, **kwargs):
+        pattern = kwargs.get("excerpt_pattern")
+        if rows and pattern and pattern.search("neural networks deep learning"):
+            return ["- Neural network training uses the documented deep-learning module. [Project KB, course 0142442, section 02, project page 2]"]
+        return []
+
+    monkeypatch.setattr(rg08_project_information, "answer", answer)
+    reply = career_guidance(question, courses, rules, None,
+                            any("\u0600" <= char <= "\u06ff" for char in question), project_chunks=chunks)
+    assert reply is not None and reply.kind == "answer"
+    positions = [reply.text.index(f"\n\n{stage}:") for stage in stages]
+    assert positions == sorted(positions)
+    assert "0142442" in reply.text and "Project KB, course 0142442, section 02, project page 2" in reply.text
+    assert "Neural network training uses" not in reply.text
+    assert "source-fidelity" not in reply.text and "assessment schedule" not in reply.text
 
 
 def test_multi_course_compared_pilot_never_relabels_a_local_reference(probe, monkeypatch):

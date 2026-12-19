@@ -205,6 +205,84 @@ def fit_compared_courses(ids, courses, rules, plan, arabic: bool) -> Guidance:
     return Guidance("answer", "\n".join(lines))
 
 
+_CAREER_STAGE_ORDER = (
+    "foundations", "programming", "mathematics", "machine_learning",
+    "deep_learning", "specializations",
+)
+_CAREER_STAGE_LABELS = {
+    "foundations": ("Foundations", "الأسس"),
+    "programming": ("Programming", "البرمجة"),
+    "mathematics": ("Mathematics", "الرياضيات"),
+    "machine_learning": ("Machine learning", "التعلم الآلي"),
+    "deep_learning": ("Deep learning", "التعلم العميق"),
+    "specializations": ("Specializations", "التخصصات"),
+}
+_CAREER_RATIONALES = {
+    "foundations": ("introduces AI problem-solving and algorithmic foundations.",
+                    "يقدم أسس الذكاء الاصطناعي والخوارزميات وحل المشكلات."),
+    "programming": ("builds a base for implementing and testing computing solutions.",
+                    "يبني أساساً لتنفيذ الحلول الحاسوبية واختبارها."),
+    "mathematics": ("supports representing data and reasoning about models.",
+                    "يدعم تمثيل البيانات والاستدلال بشأن النماذج."),
+    "machine_learning": ("introduces fitting and evaluating models with data.",
+                         "يقدم بناء النماذج بالبيانات وتقييمها."),
+    "deep_learning": ("extends model learning through multi-layer neural methods.",
+                       "يوسع تعلم النماذج باستخدام أساليب الشبكات متعددة الطبقات."),
+    "specializations": ("applies computing ideas to a focused area.",
+                        "يطبق مفاهيم الحوسبة في مجال تخصصي محدد."),
+}
+
+
+def _career_stage(topic: str, course: dict) -> str:
+    title = normalize_question(f"{course.get('name_en', '')} {course.get('name_ar', '')}")
+    if topic in {"mathematics", "data", "decision_models"} or re.search(
+        r"algebra|calculus|statistics|probabilit|mathematics|\u062c\u0628\u0631|\u062a\u0641\u0627\u0636\u0644|\u0627\u062d\u0635\u0627\u0621|\u0627\u062d\u062a\u0645\u0627\u0644", title,
+    ):
+        return "mathematics"
+    if topic in {"artificial_intelligence", "algorithms", "systems"}:
+        return "foundations"
+    if topic == "programming":
+        return "programming"
+    if topic == "learning":
+        if re.search(r"deep learning|neural networks?|التعلم العميق|الشبكات العصبية", title):
+            return "deep_learning"
+        return "machine_learning"
+    return "specializations"
+
+
+def _evidence_locator(excerpts: list[str]) -> str | None:
+    for excerpt in excerpts:
+        match = re.search(r"\[([^\[\]]+)\]\s*$", excerpt)
+        if match:
+            return match.group(1)
+    return None
+
+
+def _career_course_reason(stage: str, key: str, course: dict, arabic: bool) -> str:
+    title = normalize_question(f"{course.get('name_en', '')} {course.get('name_ar', '')}")
+    if stage == "foundations" and re.search(r"data structures|\u062a\u0631\u0627\u0643\u064a\u0628 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a", title):
+        reason = ("organizes information for efficient computing.", "ينظم المعلومات لدعم المعالجة الحاسوبية بكفاءة.")
+    elif stage == "foundations" and re.search(r"algorithm|\u062e\u0648\u0627\u0631\u0632\u0645", title):
+        reason = ("builds ways to design and analyze computational solutions.", "يبني أساليب تصميم الحلول الحاسوبية وتحليلها.")
+    elif stage == "programming" and re.search(r"object oriented|\boop\b|\u0643\u064a\u0646\u0648\u0646\u064a", title):
+        reason = ("supports organizing larger programs into reusable components.", "يدعم تنظيم البرامج الأكبر في مكونات قابلة لإعادة الاستخدام.")
+    elif stage == "mathematics" and re.search(r"probabilit|statistic|\u0627\u062d\u062a\u0645\u0627\u0644|\u0627\u062d\u0635\u0627\u0621", title):
+        reason = ("supports reasoning about uncertainty and evaluating data.", "يدعم الاستدلال بشأن عدم اليقين وتقييم البيانات.")
+    elif stage == "mathematics" and re.search(r"calculus|\u062a\u0641\u0627\u0636\u0644", title):
+        reason = ("supports reasoning about changing quantities and optimization.", "يدعم فهم تغير الكميات والتحسين.")
+    elif stage == "mathematics":
+        reason = ("supports vector and matrix operations used to represent data.", "يدعم عمليات المتجهات والمصفوفات المستخدمة لتمثيل البيانات.")
+    elif stage == "machine_learning" and re.search(r"application|\u062a\u0637\u0628\u064a\u0642", title):
+        reason = ("connects machine-learning methods to applied problems.", "يربط أساليب التعلم الآلي بمشكلات تطبيقية.")
+    elif stage == "specializations" and key == "vision":
+        reason = ("extends the path to image analysis and visual information.", "يوسع المسار إلى تحليل الصور والمعلومات البصرية.")
+    elif stage == "specializations" and key == "language":
+        reason = ("extends the path to language and text-processing applications.", "يوسع المسار إلى تطبيقات اللغة ومعالجة النصوص.")
+    else:
+        reason = _CAREER_RATIONALES[stage]
+    return _say(arabic, *reason)
+
+
 def career_guidance(question, courses, rules, plan, arabic: bool, *, project_chunks=None) -> Guidance | None:
     path = study_path(question)
     if not path:
@@ -243,31 +321,53 @@ def career_guidance(question, courses, rules, plan, arabic: bool, *, project_chu
                 academic_rules=academic_rules,
             )[0]["status"] == "eligible"
         }
-    lines = [_say(
-        arabic, "Study suggestions from reviewed Catalog titles. Use the Planner to confirm registration conditions.",
-        "اقتراحات دراسية من أسماء المقررات في الفهرس المراجع. راجع المخطط للتحقق من شروط التسجيل.",
-    )]
-    if evidence:
-        lines[0] = _say(arabic, "Documented topics from the project Knowledge Base take priority. Other suggestions use Catalog titles.",
-                        "تُعطى الأولوية للموضوعات الموثقة في قاعدة معرفة المشروع. الخيارات الأخرى مبنية على أسماء الفهرس.")
     if documented_only:
-        lines[0] = _say(arabic, "Course suggestions supported by displayed project excerpts.",
-                        "اقتراحات مقررات تدعمها مقتطفات المشروع المعروضة.")
+        introduction = _say(arabic, "Course suggestions supported by displayed project evidence.",
+                            "اقتراحات مقررات تدعمها أدلة مصادر المشروع.")
+    elif evidence:
+        introduction = _say(arabic,
+                            "Study suggestions from reviewed Catalog titles; project references appear where available.",
+                            "اقتراحات دراسية من أسماء المقررات في الفهرس، مع مراجع المشروع عند توفرها.")
+    else:
+        introduction = _say(
+            arabic,
+            "Study path suggestions from reviewed Catalog titles; this is not an official course sequence.",
+            "مسار تعلم مقترح من أسماء المقررات في الفهرس المراجع، وليس تسلسلاً جامعياً رسمياً.",
+        )
+    lines = [introduction, _say(arabic, "Check prerequisites and eligibility in the Planner.",
+                                "تحقق من المتطلبات والأهلية في المخطط.")]
     if checked is not None:
-        lines.append(_say(arabic, "Each suggestion was screened individually with the shared plan.",
-                          "فُحص كل اقتراح على حدة باستخدام الخطة التي شاركتها."))
-    used = set()
+        lines.append(_say(arabic, "Suggestions were screened with the plan you shared.",
+                          "فُحصت الاقتراحات باستخدام الخطة التي شاركتها."))
+    stages: dict[str, list[tuple[str, str]]] = {stage: [] for stage in _CAREER_STAGE_ORDER}
+    used: set[str] = set()
     for key in path:
-        matches = sorted(
+        candidates_for_key = sorted(
             (cid for cid in matched - used if (cid, key) in evidence or (not documented_only and key in candidates[cid])),
             key=lambda cid: (-len(evidence.get((cid, key), ())), cid),
-        )[:2]
-        if matches:
-            used.update(matches)
-            lines.extend(["", _topic_labels((key,), arabic) + ": " + _labels(matches, courses, arabic) + ".",
-                          _say(arabic, TOPICS[key].explanation_en, TOPICS[key].explanation_ar)])
-            for cid in matches:
-                lines.extend(evidence.get((cid, key), [])[:1])
+        )
+        if key == "learning":
+            deep = [cid for cid in candidates_for_key if _career_stage(key, courses[cid]) == "deep_learning"][:2]
+            machine = [cid for cid in candidates_for_key if _career_stage(key, courses[cid]) == "machine_learning"][:2]
+            matches = machine + deep
+        else:
+            matches = candidates_for_key[:2]
+        for cid in matches:
+            used.add(cid)
+            stage = _career_stage(key, courses[cid])
+            stages[stage].append((cid, key))
+    for stage in _CAREER_STAGE_ORDER:
+        entries = stages[stage]
+        if not entries:
+            continue
+        stage_label = _say(arabic, *_CAREER_STAGE_LABELS[stage])
+        lines.extend(["", stage_label + ":"])
+        for cid, key in entries[:3]:
+            reason = _career_course_reason(stage, key, courses[cid], arabic)
+            lines.append(f"- {_labels([cid], courses, arabic)} — {reason}")
+            locator = _evidence_locator(evidence.get((cid, key), []))
+            if locator:
+                lines.append("  " + _say(arabic, "Evidence reference", "مرجع الدليل") + f": [{locator}]")
     if not used:
         lines.append(_say(arabic, "No matching suggestions passed the current check. Review your options in the Planner.",
                           "لم تجتز اقتراحات مطابقة الفحص الحالي. راجع خياراتك في المخطط."))
