@@ -7,6 +7,7 @@ import json
 import os
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -20,6 +21,16 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = ROOT / '.pytest_cache/registerguard-qa'
 STAGES = ('qa', 'core', 'integration', 'python-full', 'frontend-unit',
           'frontend-lint', 'frontend-types', 'frontend-build')
+
+
+def npm_command(*args, windows=None):
+    """Resolve npm on Windows where the Node installer supplies npm.cmd."""
+    if windows is None:
+        windows = os.name == 'nt'
+    executable = shutil.which('npm.cmd') if windows else 'npm'
+    if not executable:
+        raise FileNotFoundError('npm.cmd was not found on PATH')
+    return [executable, *args]
 
 
 def fingerprint():
@@ -123,6 +134,8 @@ def main():
                 (out / (name + '.xml')).unlink(missing_ok=True)
                 command = [*command, f'--junitxml={out / (name + ".xml")}']
             try:
+                if command[0] == 'npm':
+                    command = npm_command(*command[1:])
                 proc = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=1800)
                 (out / (name + '.log')).write_text(proc.stdout + '\n' + proc.stderr)
                 result = {'status': 'PASS' if proc.returncode == 0 else 'FAIL', 'exit_code': proc.returncode}
