@@ -11,6 +11,8 @@ from src.core.catalog import load_catalog
 
 from .course_matcher import find_course_mentions, match_course
 from .rg08_academic_answer import AcademicReviewer, Question
+from .rg08_api import KnowledgeAPI, PIPELINE_SHA256, RecoveredCandidateAPI
+from .rg08_source_verification import check_private_path
 
 
 def resolve(text, selected, catalog):
@@ -61,36 +63,64 @@ def render(result, catalog):
     return "\n".join(lines)
 
 
-def run_batch(reviewer, cases, output, *, include_pinned):
+def run_batch(reviewer, cases, output, *, include_pinned, source_only=False):
     catalog, _ = load_catalog()
     started = perf_counter()
-    reviewer.prepare()
+    if include_pinned:
+        reviewer.prepare()
     startup = round(perf_counter() - started, 3)
     with output.open("x", encoding="utf-8") as stream:
-        stream.write(json.dumps({"encoder_seconds": startup, "student_facing": False}) + "\n")
+        stream.write(json.dumps({
+            "index_sha256": reviewer.api.index_sha256, "selector_sha256": PIPELINE_SHA256,
+            "encoder_seconds": startup if include_pinned else None,
+            "source_only": source_only, "student_facing": False,
+        }) + "\n")
         for case in cases:
             cid = case.get("course_id") or resolve(case["question"], None, catalog)
             question = Question.parse(cid, case.get("query") or case["question"], case["language"])
-            result = reviewer.review(question, include_pinned=include_pinned)
+            result = reviewer.review(question, include_pinned=include_pinned, source_only=source_only)
             stream.write(json.dumps({"case": case, "result": result}, ensure_ascii=False) + "\n")
             stream.flush()
             print(case["id"], cid, result["pinned_status"], result["coverage"], len(result["claims"]),
                   result["reason"], result["seconds"], flush=True)
 
 
+def coverage_cases(course_ids):
+    prompts = {
+        "en": ("What are the main course topics?", "What are the learning outcomes?"),
+        "ar": ("ما مواضيع المقرر؟", "ما مخرجات التعلم؟"),
+    }
+    for course_id in sorted(course_ids):
+        for language, questions in prompts.items():
+            for operation, question in zip(("topics", "outcomes"), questions):
+                yield {"id": f"{course_id}-{language}-{operation}", "course_id": course_id,
+                       "question": question, "language": language}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", required=True, type=Path)
-    parser.add_argument("--cases", type=Path)
+    parser.add_argument("--recovered-index", action="store_true", help="Use the pinned recovered index for private review.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cases", type=Path)
+    mode.add_argument("--all-courses", action="store_true", help="Measure bilingual section availability without model calls.")
     parser.add_argument("--private-output", type=Path)
     parser.add_argument("--candidate-only", action="store_true", help="Reuse the pinned encoder without repeating baseline generation.")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
-    if bool(args.cases) != bool(args.private_output):
-        parser.error("--cases and --private-output must be supplied together")
-    if args.private_output and args.private_output.resolve().is_relative_to(root):
-        parser.error("Private output must be outside the repository")
-    reviewer = AcademicReviewer(args.index, root)
+    if bool(args.cases or args.all_courses) != bool(args.private_output):
+        parser.error("Pass --private-output with --cases or --all-courses")
+    if args.private_output:
+        try:
+            check_private_path(args.private_output, root, new=True)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    api_type = RecoveredCandidateAPI if args.recovered_index else KnowledgeAPI
+    reviewer = AcademicReviewer.from_api(api_type(args.index), root)
+    if args.all_courses:
+        run_batch(reviewer, coverage_cases(reviewer.index["course_profiles"]), args.private_output,
+                  include_pinned=False, source_only=True)
+        return
     if args.cases:
         cases = json.loads(args.cases.read_text(encoding="utf-8-sig"))
         run_batch(reviewer, cases, args.private_output, include_pinned=not args.candidate_only)

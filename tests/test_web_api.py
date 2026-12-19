@@ -419,6 +419,36 @@ def test_am51_public_review_correlates_with_actual_knowledge_routing(monkeypatch
     ]
 
 
+def test_bilingual_relationship_and_pronoun_followup_through_advisor_http(monkeypatch, advisor_client):
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {
+        "status": "configured", "catalog": "available", "deepseek": "configured",
+        "knowledge": "verified", "content_release": "review_pending",
+    })
+
+    readiness = advisor_client.get("/api/v1/advisor/readiness")
+    assert readiness.status_code == 200
+    assert readiness.json()["content_release"] == "review_pending"
+
+    first = advisor_client.post("/api/v1/advisor/message", json={
+        "message": "شو علاقة Computer Vision بمعالجة الصور الرقمية؟",
+    })
+    assert first.status_code == 200
+    payload = first.json()
+    assert payload["kind"] == "answer"
+    assert "0142443" in payload["text"] and "0142338" in payload["text"]
+    assert "شارك خطتك" not in payload["text"]
+
+    followup = advisor_client.post("/api/v1/advisor/message", json={
+        "message": "وشو الفرق بينها وبين Machine Learning؟",
+        "conversation_id": payload["conversation_id"],
+    })
+    assert followup.status_code == 200
+    text = followup.json()["text"]
+    assert "0142443" in text and "0142232" in text
+    assert "0142338" not in text and "0142337" not in text
+
+
 def test_am51_ambiguous_and_followup_conversations_keep_course_context_ephemeral(monkeypatch, advisor_client):
     client = advisor_client
     monkeypatch.setattr(advisor_access, "_per_actor_limit", 12)

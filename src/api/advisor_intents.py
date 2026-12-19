@@ -20,7 +20,8 @@ _WORDS = frozenset("""
 """.split())
 _PRIVATE = re.compile(
     r"@|(?:https?://\S+)|\b[0-9٠-٩]{8,}\b|\b(?:password|api key|student id|my name|address|phone|"
-    r"i (?:have |had |already )?(?:earned|completed|passed))\b|رقمي|اسمي|عنواني|هويتي|سرية|"
+    r"i (?:have |had |already )?(?:earned|completed|passed))\b|"
+    r"(?<![\u0621-\u064a])(?:رقمي|اسمي|عنواني|هويتي|سرية)(?![\u0621-\u064a])|"
     r"(?:معي|عندي|خلصت|ناجح|جبت|معدلي)\s*[0-9٠-٩]|(?:[0-9٠-٩]+)\s*(?:ساع|credits?)|"
     r"\b(?:my (?:gpa|grade)|i (?:got|scored|received)\s+\d)\b",
     re.IGNORECASE,
