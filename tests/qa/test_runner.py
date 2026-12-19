@@ -1,7 +1,7 @@
 """Guard QA evidence against partial runs and environment changes."""
 import json
 
-from tests.qa.__main__ import STAGES, fingerprint, write_report
+from tests.qa.__main__ import STAGES, _command_for_platform, fingerprint, write_report
 
 
 def test_partial_run_marks_every_unfinished_stage(tmp_path):
@@ -18,3 +18,16 @@ def test_pytest_options_invalidate_checkpoint(monkeypatch):
     before = fingerprint()
     monkeypatch.setenv('PYTEST_ADDOPTS', '-k definitely_no_matching_tests')
     assert fingerprint() != before
+
+
+def test_windows_npm_command_uses_cmd_shell(monkeypatch):
+    monkeypatch.setenv('COMSPEC', r'C:\Windows\System32\cmd.exe')
+    command = ['npm', '--prefix', 'frontend', 'run', 'lint']
+    assert _command_for_platform(command, windows=True) == [
+        r'C:\Windows\System32\cmd.exe', '/d', '/c', *command,
+    ]
+
+
+def test_non_windows_npm_command_stays_direct():
+    command = ['npm', '--prefix', 'frontend', 'run', 'lint']
+    assert _command_for_platform(command, windows=False) == command

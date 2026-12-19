@@ -76,6 +76,15 @@ def write_report(out, state, catalog):
                                      'note': 'Failures require triage before being classified as product defects.'})
 
 
+def _command_for_platform(command, *, windows=None):
+    """Run npm.cmd through cmd.exe because Windows cannot spawn batch shims directly."""
+    if windows is None:
+        windows = os.name == 'nt'
+    if windows and command and command[0] == 'npm':
+        return [os.environ.get('COMSPEC', 'cmd.exe'), '/d', '/c', *command]
+    return command
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=DEFAULT)
@@ -123,7 +132,8 @@ def main():
                 (out / (name + '.xml')).unlink(missing_ok=True)
                 command = [*command, f'--junitxml={out / (name + ".xml")}']
             try:
-                proc = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=1800)
+                proc = subprocess.run(_command_for_platform(command), cwd=ROOT, env=env,
+                                      capture_output=True, text=True, timeout=1800)
                 (out / (name + '.log')).write_text(proc.stdout + '\n' + proc.stderr)
                 result = {'status': 'PASS' if proc.returncode == 0 else 'FAIL', 'exit_code': proc.returncode}
                 if name == 'frontend-unit':
