@@ -315,6 +315,19 @@ def test_attached_arabic_preposition_keeps_both_course_names(probe):
     assert not probe.calls
 
 
+def test_arabic_academic_relationship_with_digital_imaging_is_not_private_plan_data(probe):
+    question = "شو علاقة Computer Vision بمعالجة الصور الرقمية؟"
+    assert not advisor_runtime.contains_private_details(question)
+
+    _, kind, text = ask(question)
+
+    assert kind == "answer"
+    assert "0142443" in text and "0142338" in text
+    assert "مقارنة من الفهرس المراجع" in text
+    assert "Share your plan" not in text and "شارك خطتك" not in text
+    assert not probe.calls
+
+
 def test_jordanian_conditional_completion_is_hypothetical_with_shared_plan(probe):
     from src.api.schemas import AdvisorStudentPlan
 
