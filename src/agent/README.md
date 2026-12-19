@@ -4,7 +4,7 @@
 
 Student Advisor هو مسار LangGraph يشرح للطالب معلومات المواد ونتائج الأهلية بطريقة آمنة. هو ليس نظام تسجيل رسمي، ولا يقرر المقاعد أو التسجيل الفعلي.
 
-المبدأ الأساسي: **Core الحتمي هو المصدر الوحيد لقرار الأهلية**. DeepSeek يفهم الطلب، يطلب أدوات القراءة، ويقترح مسودة شرح؛ لكنه لا يستطيع تحويل `needs_review` إلى `eligible`.
+المبدأ الأساسي: **Core الحتمي هو المصدر الوحيد لقرار الأهلية**. GPT-6 Luna يفهم الطلب، يطلب أدوات القراءة، ويقترح مسودة شرح؛ لكنه لا يستطيع تحويل `needs_review` إلى `eligible`.
 
 ## التنفيذ الحالي
 
@@ -29,7 +29,7 @@ HumanMessage
 | الملف | المسؤولية |
 |---|---|
 | `state.py` | `AdvisorState` المشترك، رسائل LangGraph، الطلب الحالي، نتائج Core، fingerprints، عمليات Advisor والأخطاء. Reducer `add_messages` يحافظ على سجل المحادثة. |
-| `llm.py` | إنشاء `ChatDeepSeek` عند الطلب. النموذج الافتراضي `deepseek-flash`، و`DEEPSEEK_MODEL` يسمح بتغييره. لا يحتوي الملف على API key. |
+| `llm.py` | واجهة توافقية تنشئ عميل GPT-6 Luna المشترك من OpenAI Responses API عند الحاجة. اختيار النموذج والاعتماد والمهل مركزية في `src/openai_provider.py`. |
 | `intake.py` | Intake القديم، تطبيع IDs، Matcher resolution، grounding للـAcademicContext، حدود الطلب، structured extraction، وfail-closed errors. `build_intake_graph()` يبني Intake graph بدون توليد ملفات أو اتصال Mermaid. |
 | `request_understanding.py` | Structured Request Understanding، العمليات لكل مادة، request relation، clarification، mapping إلى intent القديم، وحل المراجع deterministic لاحقاً. |
 | `advisor_context.py` | `ADVISOR_SYSTEM_PROMPT` و`build_advisor_context()` لبناء Trusted Context من الحالة. |
@@ -44,9 +44,9 @@ HumanMessage
 | `student_advisor.py` | Compatibility facade لاستيرادات Advisor القديمة، وlegacy deterministic intent helpers. |
 | `workflow.py` | Compatibility facade لـ`run_advisor()` و`run_core_for_ready_intake()` و`build_advisor_graph()`. |
 
-## Request Understanding وDeepSeek
+## Request Understanding وOpenAI
 
-`understand_student_request()` يستعمل structured Pydantic output غير موثوق من DeepSeek. المخرج لا يعتبر Course ID موثقاً؛ كل `course_reference` يمر بعد ذلك عبر Matcher.
+`understand_student_request()` يستعمل structured Pydantic output غير موثوق من GPT-6 Luna. المخرج لا يعتبر Course ID موثقاً؛ كل `course_reference` يمر بعد ذلك عبر Matcher.
 
 العمليات تحفظ بشكل مستقل، مثلاً:
 
@@ -111,15 +111,15 @@ result = graph.invoke(
 )
 ```
 
-`run_advisor(request)` هو adapter deterministic لـCore، وليس مسار DeepSeek. `build_intake_graph()` موجود في `src.agent.intake`; لا تفترض وجوده من `src.agent.workflow` إلا بعد اعتماد compatibility contract من الفريق.
+`run_advisor(request)` هو adapter deterministic لـCore، وليس مسار LLM. `build_intake_graph()` موجود في `src.agent.intake`; لا تفترض وجوده من `src.agent.workflow` إلا بعد اعتماد compatibility contract من الفريق.
 
 ## البيئة
 
-المشروع يستخدم Python 3.11 والـvirtual environment الخاصة بالـintegration worktree. الحزم المطلوبة تشمل LangGraph، LangChain Core، LangChain DeepSeek، Pydantic، وpython-dotenv.
+المشروع يستخدم Python 3.11 والـvirtual environment الخاصة بالـintegration worktree. الحزم المطلوبة تشمل LangGraph، LangChain Core، LangChain OpenAI، Pydantic، وpython-dotenv. يعتمد Agent الإنتاجي على GPT-6 Luna فقط؛ تبقى حزمة DeepSeek القديمة مؤقتاً للتوافق مع الأدوات المحلية حتى اجتياز التقييم المصرّح به، ولا تُستخدم كبديل وقت التشغيل.
 
-يحتاج DeepSeek تشغيلياً إلى `DEEPSEEK_API_KEY` في environment أو `.env` المحلي. لا تضع `.env` في Git ولا تطبع قيمته. يمكن تحديد النموذج عبر `DEEPSEEK_MODEL`; الافتراضي الحالي `deepseek-flash`.
+يتطلب استدعاء Luna مفتاح `OPENAI_API_KEY` في بيئة الخادم أو ملف `.env` المحلي غير المتعقب. `OPENAI_MODEL` ثابت على `gpt-6-luna`. يضبط `OPENAI_REQUEST_DEADLINE_SECONDS` المهلة الشاملة حتى 30 ثانية، وتحدد متغيرات `OPENAI_*_MAX_*_TOKENS` حدود السياق والإخراج. لا تضع المفتاح في Git أو frontend ولا تطبع قيمته. تعرض readiness وجود الإعداد فقط ولا تختبر الاتصال.
 
-الاختبارات الافتراضية لا تستدعي DeepSeek؛ تستخدم Fake LLM حيث يلزم.
+الاختبارات الافتراضية لا تستدعي OpenAI؛ تستخدم Fake LLM حيث يلزم. عند غياب المفتاح أو تعذر المزود، تبقى نتائج Core deterministic وتعرض مسارات fallback الآمنة.
 
 ## الاختبارات والتحقق
 

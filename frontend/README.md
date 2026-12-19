@@ -40,16 +40,22 @@ browser measurements and before/after captures are in
 `docs/frontend/TOP_NAVIGATION_REDESIGN.md` and
 `frontend/artifacts/screenshots/navigation/`.
 Advisor messaging defaults to disabled. For an authorized local full-stack
-session, keep `DEEPSEEK_API_KEY` in the backend process or the ignored root
-`.env`. Set `RG08_INDEX` to the evaluated index and start Ollama with
-`qwen3:4b`. Set these variables in the API PowerShell session before starting
-Uvicorn:
+session, copy `.env.example` to the ignored root `.env` and configure
+`OPENAI_API_KEY` for the backend only. The production model is fixed to
+`gpt-6-luna`; tests and dependency installation do not call OpenAI. Set
+`RG08_INDEX` to the evaluated index when local Knowledge content is needed.
+Set these variables in the API PowerShell session before starting Uvicorn:
 
 ```powershell
 $env:RG_ADVISOR_MESSAGING = 'local'
 $env:RG_ADVISOR_ORIGIN = 'http://127.0.0.1:4180'
 python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
+
+Readiness reports whether the API key is configured; it does not verify live
+provider availability. Missing credentials, provider errors, and invalid
+outputs use the deterministic fallback. Do not place the key in frontend
+variables or browser storage.
 
 Use the same loopback origin in the browser. Set the origin to your actual
 Vite port if it differs. Readiness starts an HttpOnly, same-site local
@@ -74,8 +80,9 @@ build variables, and logs.
 
 Deploy as one API worker until shared quotas and conversation storage are
 available. Admission allows six messages per minute per identity and 30
-total, with two concurrent jobs. An HTTP request expires after 180 seconds
-while its job remains counted until completion. Enforce additional ingress
+total, with two concurrent jobs. The Advisor shares one 30-second deadline
+across routing, lookups, Knowledge generation, retries and drafting. A worker
+slot remains counted until timed-out work finishes. Enforce additional ingress
 rate and body-size limits, access revocation, TLS and log redaction at the
 proxy. Verify header stripping and direct-access prevention, run an
 authenticated acceptance test, and resolve production dependency findings

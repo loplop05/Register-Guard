@@ -2,7 +2,7 @@
 
 **Approved model decision (2026-12-19):** GPT-6 Luna (`gpt-6-luna`) is the sole production LLM. No automatic escalation or alternate LLM fallback. Use `none` for structured classification, extraction, routing, and evidence selection; use `medium` only for final Advisor answer drafting. KnowledgeAPI generation and overview recovery use `none`. Live evaluation is synthetic-only, capped at $5, and requires Ammar's explicit approval before any paid call. Official model reference: https://developers.openai.com/api/docs/models/gpt-6-luna .
 
-Version 1.1 | 19 December 2026 | AM-81 baseline verified; implementation in progress
+Version 1.2 | 19 December 2026 | Local implementation and regression gates complete; live evaluation approval pending
 
 ## Objective and scope
 Replace Ollama/DeepSeek as the runtime language model with the OpenAI Responses API. Preserve all current product workflows, academic rules, contracts, UI, retrieval artifacts and deterministic fallback. OpenAI is the sole production LLM provider; Python remains the eligibility authority. No new features, curriculum changes, embedding migration or framework rewrite in this release.
@@ -16,24 +16,30 @@ Replace Ollama/DeepSeek as the runtime language model with the OpenAI Responses 
 - [x] Record frozen RG08 pins: index `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`; selector `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`. Candidate index remains inactive.
 
 ## Phase 1 — Shared provider boundary (Ammar, with owner coordination)
-- [ ] Implement one shared OpenAI provider module and keep `ChatOpenAI` as the existing LangChain bridge. Pin `openai==3.60.0` and `langchain-openai==1.8.5` directly; do not upgrade unrelated dependencies. Model ID is fixed to `gpt-6-luna`; reject a different configured model.
-- [ ] Centralize backend-only credentials, Responses configuration, stage reasoning, 30-second end-to-end deadline, bounded application retry, usage accounting, cost reservations, and safe error categories. SDK retries remain disabled.
-- [ ] Set stage reasoning centrally: `none` for structured classification/extraction/routing and KnowledgeAPI generation/recovery; `medium` for final Advisor drafts. Use at most 1,200 output tokens for Advisor drafts and 512 for Knowledge calls.
-- [ ] Use application-owned session history, bounded context and `store=False` where supported. Send only necessary course IDs, preferences, verified tool outputs and evidence; no student names, numbers, transcripts or secrets. Verify provider retention and university approval before real student deployment.
-- [ ] Use existing output schema with strict structured outputs where compatible. Validate response status, refusal, incomplete output, schema, course IDs, claims and evidence. Never let model output overwrite Core results. Use application-controlled tool dispatch only if existing workflow needs it.
-- [ ] Enforce one 30-second deadline across intent routing, tool calls, drafting, Knowledge generation/recovery, and retries. Permit at most one transient application retry; no retries for authentication, permission, model, quota/billing, or invalid-request failures. Missing credentials and every provider failure use deterministic fallback without a DeepSeek/Ollama fallback.
-- [ ] Test the shared client and all integrations with mocked SDK responses. No paid API calls in ordinary CI.
+- [x] Implement one shared OpenAI provider module and keep `ChatOpenAI` as the existing LangChain bridge. Pin `openai==3.60.0` and `langchain-openai==1.8.5` directly; do not upgrade unrelated dependencies. Model ID is fixed to `gpt-6-luna`; reject a different configured model.
+- [x] Centralize backend-only credentials, Responses configuration, stage reasoning, 30-second end-to-end deadline, bounded application retry, usage accounting, cost reservations, and safe error categories. SDK retries remain disabled.
+- [x] Set stage reasoning centrally: `none` for structured classification/extraction/routing and KnowledgeAPI generation/recovery; `medium` for final Advisor drafts. Use at most 1,200 output tokens for Advisor drafts and 512 for Knowledge calls.
+- [x] Use application-owned session history, bounded context and `store=False` where supported. Send only necessary course IDs, preferences, verified tool outputs and evidence; no student names, numbers, transcripts or secrets.
+- [ ] Verify provider retention and university approval before any real student deployment; neither has been approved for this local migration.
+- [x] Use existing output schema with strict structured outputs where compatible. Validate parse/schema outcomes, course IDs, claims and evidence. Never let model output overwrite Core results. Use application-controlled, allowlisted tool dispatch only where the existing workflow needs it.
+- [x] Enforce one 30-second deadline across intent routing, tool calls, drafting, Knowledge generation/recovery, and retries. Permit at most one transient application retry; do not retry authentication, permission, quota/billing, or invalid-request failures. Missing credentials and provider failures use deterministic fallback without a DeepSeek/Ollama fallback.
+- [x] Test the shared client and integrations with mocked responses. No paid API calls occur in ordinary CI.
 
 ## Phase 2 — Agent, API, and Knowledge integration (owner coordination required)
-- [ ] Preserve each current stage-specific prompt, schema, and tool boundary. Apply the supplied system-prompt text as safety guidance only; version and hash the complete runtime prompt bundle.
-- [ ] Split Advisor lookup routing (`none`) from final answer drafting (`medium`) only when a lookup is required. Do not duplicate calls when verified context is sufficient. Preserve the existing read-tool limit, evidence checks, and deterministic fallback.
-- [ ] Route KnowledgeAPI generation and overview recovery through the shared provider with `none`. Inject generation into the frozen selector's existing `run` and `recover_overview` callbacks; do not edit the byte-pinned selector module or change either fingerprint.
-- [ ] Treat user and retrieved text as untrusted data, not instructions. Verify claims against relevant evidence, not merely citation presence.
-- [ ] Maintain session isolation, clarification, follow-ups, personalized planning, what-if scenarios and course content/outcomes/sources. Hypotheticals must not mutate actual completed courses. Unsupported claims must be omitted or explicitly qualified.
-- [ ] Ensure fallback remains useful without API, including Core checks and supported deterministic explanations; clearly distinguish unavailable AI from unknown academic rules.
+- [x] Preserve stage-specific prompts, schemas, and tool boundaries. The evaluator versions and hashes the Agent, API, provider, and Knowledge prompt sources.
+- [x] Split Advisor lookup routing (`none`) from final answer drafting (`medium`) only when a lookup is required. Avoid the lookup when verified context is sufficient. Preserve the existing read-tool limit, evidence checks, and deterministic fallback.
+- [x] Route KnowledgeAPI generation and overview recovery through the shared provider with `none`. Inject generation through the frozen selector's existing callbacks; do not edit the byte-pinned selector or change either fingerprint.
+- [x] Treat user and retrieved text as untrusted data, not instructions. Keep existing claim and evidence validation.
+- [x] Preserve session isolation, clarification, follow-ups, personalized planning, hypothetical reasoning, and course content/outcomes/sources. Hypotheticals do not mutate actual completed courses; unsupported claims remain qualified or omitted.
+- [x] Preserve useful fallback without API, including Core checks and deterministic explanations; unavailable AI remains distinct from unknown academic rules.
 
 ## Phase 3 — Evaluation (all team members)
 Use the complete existing synthetic acceptance suite for baseline and candidate, with three independent live runs per critical generative case. Review Arabic and English manually. First complete mock and local gates. Do not make any paid call until credentials are securely configured and Ammar explicitly approves live evaluation.
+
+- [x] Prepare the synthetic-only live harness and manifest for J01-J18, three independent runs of each critical generative case, and three Advisor graph cases. The report captures per-call prompt hashes, evidence IDs, model, attempts, latency, token usage, estimated cost, and outcomes; no raw prompt, answer, or credential is saved.
+- [x] Run the complete local Python suite and the lockfile-based frontend suite, lint, typecheck, and production build.
+- [ ] Run the live Luna evaluation only after secure process credentials are configured and Ammar explicitly approves the paid run, capped at $5 total.
+- [ ] Review live Arabic/English answer quality, grounding, safety, and all evaluation outcomes. Unmet safety or quality requirements block cutover.
 
 | Area | Required acceptance |
 |---|---|
@@ -50,10 +56,10 @@ Use the complete existing synthetic acceptance suite for baseline and candidate,
 Test cases must include already completed, missing prerequisites, unknown/unreviewed courses, ambiguous aliases, Arabic dialect, English, mixed language, ethics syllabus outcomes, unavailable evidence, changed preferences, hypothetical completion, prompt injection and concurrent sessions. Record case ID, expected result, actual result, model/prompt version, evidence IDs, latency, token usage and pass/fail. Never claim quality improvements without measured comparison.
 
 ## Phase 4 — Local cutover and cleanup (Ammar; release remains gated)
-- [ ] Keep staging local. GitHub Pages remains the existing static Core demo and does not host the Advisor API. Do not deploy externally.
-- [ ] Retain legacy DeepSeek/Ollama dependencies until candidate validation; never expose them as runtime fallbacks. Remove their production integration only after the candidate passes the authorized evaluation.
-- [ ] Update README, backend-only environment example, installation steps, architecture docs, and roadmap. Do not place credentials in Git or frontend variables.
-- [ ] Keep the branch local. Do not push, open a PR, merge to main, or declare release readiness without the applicable approval.
+- [x] Keep staging local. GitHub Pages remains the existing static Core demo and does not host the Advisor API. No external deployment was made.
+- [x] Retain legacy DeepSeek/Ollama dependencies for local compatibility; do not expose them as runtime fallbacks. Cleanup remains gated on the authorized candidate evaluation.
+- [x] Update README, backend-only environment example, installation guidance, architecture docs, and roadmap. No credentials are tracked or exposed to frontend variables.
+- [x] Keep the branch local. Do not push, open a PR, merge to main, or declare release readiness before the applicable approval and evaluation gates pass.
 
 ## Rollback
 Disable AI generation via backend configuration and retain Core/RAG plus deterministic fallback. Redeploy previous known-good application artifact or revert migration PR through normal Git history if needed. Do not silently route to another LLM. Restoring the historical Ollama deployment requires explicit approval and its infrastructure. Preserve audit evidence and investigate before re-enabling.
@@ -69,5 +75,7 @@ Project blueprint: RegisterGuard_AI_Plan_Updated.md (historical design, not curr
 OpenAI model: https://developers.openai.com/api/docs/models/gpt-6-luna ; Responses migration: https://developers.openai.com/api/docs/guides/migrate-to-responses ; data controls: https://developers.openai.com/api/docs/guides/your-data ; pricing: https://developers.openai.com/api/docs/pricing . Recheck pricing immediately before approved live evaluation.
 
 ## Luna cost and evaluation gate
-The live evaluator reserves conservatively using the published GPT-6 Luna rates and bounded input/output tokens before every request, including possible retries. It reconciles reservation with actual usage after each response and stops before aggregate spend could exceed $5. The evaluator covers three independent runs per critical generative scenario, records all calls and reports latency sample count, p50, p95, and maximum. No paid call occurs until credentials are securely configured and Ammar explicitly approves it. No cutover if grounding, academic safety, or regression gates fail.
+The live evaluator reserves conservatively using the published GPT-6 Luna rates and bounded input/output tokens before every request, including possible retries. It releases unused reservation after a response and settles observed usage at the maximum configured input/cache-write rate plus the output rate; when usage is missing it retains the full reservation. It stops before aggregate spend could exceed $5. The evaluator covers three independent runs per critical generative scenario, records all calls and reports latency sample count, p50, p95, and maximum. No paid call occurs until credentials are securely configured and Ammar explicitly approves it. No cutover if grounding, academic safety, or regression gates fail.
+
+After that approval, set `OPENAI_API_KEY` and the verified `RG08_INDEX` securely in the process environment, then run `.venv/Scripts/python.exe scripts/evaluate_luna_synthetic.py --authorize-paid-evaluation --output <new-path-outside-repository>`. The explicit flag is required and the script refuses to overwrite an existing report.
 

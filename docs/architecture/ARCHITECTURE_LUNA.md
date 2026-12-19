@@ -50,13 +50,19 @@ Proposed environment names (adapt to existing naming):
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-6-luna
 OPENAI_REQUEST_DEADLINE_SECONDS=30
+OPENAI_ADVISOR_MAX_INPUT_TOKENS=16000
+OPENAI_KNOWLEDGE_MAX_INPUT_TOKENS=96000
 OPENAI_ADVISOR_MAX_OUTPUT_TOKENS=1200
 OPENAI_KNOWLEDGE_MAX_OUTPUT_TOKENS=512
 ```
-The model ID is fixed; a mismatching `OPENAI_MODEL` is an error. Reasoning is stage-configured in the shared provider module: `none` for structured routing/classification/extraction/evidence selection and all KnowledgeAPI generation/recovery; `medium` for final Advisor drafts. Keep keys backend-only, out of Git, prompts, logs, and frontend variables. Use minimal synthetic context and application-owned conversation state. `store=False` prevents Responses API state storage but does not itself guarantee zero retention. Never use real student data for the AM-81 evaluation.
+The checked-in `.env.example` contains blank credentials and disables messaging by default. The model ID is fixed; a mismatching `OPENAI_MODEL` is an error. Readiness reports `llm_status=configured` only when a key is present; it does not test provider availability. Reasoning is stage-configured in the shared provider module: `none` for structured routing/classification/extraction/evidence selection and all KnowledgeAPI generation/recovery; `medium` for final Advisor drafts. Keep keys backend-only, out of Git, prompts, logs, and frontend variables. Use minimal synthetic context and application-owned conversation state. `store=False` prevents Responses API state storage but does not itself guarantee zero retention. Never use real student data for the AM-81 evaluation.
 
 ## Repository integration
 The approved baseline is `origin/integration/Ammar` at `de1343cffcfe9f65a2e2d5f9ba894f9a03fd640`, aligned to `feat/openai-migration` by fast-forward. Keep the message request/reply contract, deterministic Core, LangGraph, evaluated RG08 index (`5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`), selector (`cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`), and inactive candidate index unchanged. The pinned retrieval probe remains byte-identical; KnowledgeAPI injects the shared generator through its existing callback interface. Track these documents under `docs/architecture/` and retain existing repository instructions.
+
+## Local implementation status
+
+The shared Luna provider now backs Agent routing/drafting, Advisor API classification/readiness, and KnowledgeAPI generation/recovery. The local Python regression suite passes **873 tests**. The lockfile-based frontend suite passes **97 tests**, lint and typecheck pass, and the production build succeeds with the existing large-chunk warning. The live synthetic-only evaluation harness is prepared, but has made no provider calls. Keep this branch local and do not treat the migration as release-ready until Ammar approves and the live quality, grounding, safety, and budget gates pass.
 
 ## Observability and operations
 Record request ID, model and prompt version/hash, API-call count, latency, token usage, cost, outcome and fallback reason; redact message bodies, secrets and student identifiers. Readiness reports credential configuration only and never claims a live provider ping. Ordinary CI uses mocks. Live evaluation is local, synthetic-only, requires explicit approval, and stops before the $5 total budget can be exceeded. The static Pages demo remains unchanged and does not host the Advisor backend. Use deterministic fallback for missing credentials and failures; no hidden secondary provider.

@@ -31,6 +31,12 @@ Installing dependencies and running tests do not call the provider or require
 an API key. Keep any future key in the ignored backend `.env` or process
 environment; never add it to Git or frontend variables.
 
+For local backend configuration, copy `.env.example` to `.env` and set
+`OPENAI_API_KEY` only in the backend environment when you intend to use Luna.
+The model is fixed to `gpt-6-luna`. Readiness reports configuration only; it
+does not ping OpenAI. Without a key or when Luna is unavailable, the Advisor
+uses its deterministic safe response paths.
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
