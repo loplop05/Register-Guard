@@ -34,3 +34,59 @@ def test_profile(setup,monkeypatch):
 
 def test_retrieval_scope(setup):
     o,r,c=setup;r['retrieved_ids'].append('other');assert o.query('0114150','ethics','en')['status']=='retrieval_error'
+
+
+def test_query_supplies_shared_generators_for_initial_and_recovery_calls(setup, monkeypatch):
+    from src import openai_provider
+
+    o, raw, _ = setup
+    stages = []
+
+    def fake_generate(prompt, schema, *, stage, **kwargs):
+        stages.append(stage)
+        return '{"ids":[]}'
+
+    def fake_run(index, retriever, course_id, question, language, *, generate):
+        assert json.loads(generate("selection prompt", {"required": ["ids"]})) == {"ids": []}
+        return raw
+
+    def fake_recover(root, index, index_sha256, course_id, question, language, initial, *, generate):
+        assert json.loads(generate("recovery prompt", {"required": ["ids"]})) == {"ids": []}
+        return initial, {"attempted": True, "model_calls": 1}
+
+    monkeypatch.setattr(openai_provider, "generate_structured_json", fake_generate)
+    monkeypatch.setattr(api.pipeline, "run", fake_run)
+    monkeypatch.setattr(api.pipeline, "recover_overview", fake_recover)
+
+    result = o.query("0114150", "ethics", "en")
+
+    assert result["status"] == "evidence_review_pending"
+    assert stages == [
+        openai_provider.Stage.EVIDENCE_SELECTION,
+        openai_provider.Stage.OVERVIEW_RECOVERY,
+    ]
+
+
+def test_luna_generation_failure_maps_to_pinned_safe_status(setup, monkeypatch):
+    from src import openai_provider
+
+    o, _raw, _ = setup
+
+    def missing_key(*_args, **_kwargs):
+        raise openai_provider.MissingCredentialsError("synthetic missing key")
+
+    def fake_run(index, retriever, course_id, question, language, *, generate):
+        try:
+            generate("synthetic prompt", {"required": ["ids"]})
+        except TimeoutError:
+            return {"status": "generation_unavailable"}
+        raise AssertionError("The missing-credential fallback must be used")
+
+    monkeypatch.setattr(openai_provider, "generate_structured_json", missing_key)
+    monkeypatch.setattr(api.pipeline, "run", fake_run)
+
+    result = o.query("0114150", "ethics", "en")
+
+    assert result["status"] == "generation_unavailable"
+    assert result["answer"] == ""
+    assert result["evidence"] == []
