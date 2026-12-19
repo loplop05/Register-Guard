@@ -96,10 +96,16 @@ Updated: 2026-12-19 (Asia/Amman)
 
 ## KI-010 - Luna live evaluation awaits source-transfer and release gates
 
-- Status: Open; no paid provider request was made in the AM-81 closeout.
-- Ammar authorized a maximum $5 synthetic evaluation budget. The evaluator may
-  send retrieved RG08 source content to the provider, and explicit approval for
-  that external transfer is not recorded. Independent K2/K3 results,
-  team/manual acceptance, live grounding/quality review, and release approval
-  also remain pending. Keep messaging disabled and `content_release` at
-  `review_pending` until those gates pass.
+- Status: Open; the synthetic live-provider validation succeeded, but full RG08
+  live acceptance was not run.
+- The loopback application uses one shared $5 request budget. The direct provider
+  and Advisor-classifier probes each used a stricter $0.01 cap and sent only a
+  synthetic prompt or allowlisted public cue words. `RG08_INDEX` was empty, so
+  no RG08 evidence or private records were sent. Readiness reports
+  `knowledge=missing` and `content_release=review_pending`.
+- Explicit approval for external transfer of retrieved RG08 material,
+  independent K2/K3 results, team/manual acceptance, live RG08 grounding/quality
+  review, Abdullah's Windows `npm.cmd` runner fix, and release approval remain
+  pending. Local messaging is available for synthetic manual checks only; keep
+  real student records and restricted sources out of the app until the required
+  gates pass.
