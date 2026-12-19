@@ -93,8 +93,9 @@ def test_semantic_classifier_sends_only_public_cues(monkeypatch):
             if kwargs:
                 assert kwargs["timeout"] == 8 and kwargs["max_retries"] == 0
 
-        def with_structured_output(self, schema):
+        def with_structured_output(self, schema, *, include_raw=False):
             assert schema is advisor_intents.IntentDecision
+            assert include_raw is True
             return self
 
         def bind(self, **kwargs):
