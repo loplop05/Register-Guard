@@ -26,6 +26,7 @@ from src.api.advisor_unified import (
     academic_relation_request, career_guidance, compare_courses, comparison_courses, comparison_request,
     course_orientation, fit_compared_courses, pair_fit_request, related_comparison, relationship_background,
 )
+from src.openai_provider import provider_readiness_fields
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query, weekly_request, resources_request
@@ -67,7 +68,7 @@ def runtime_readiness() -> dict[str, str]:
         catalog = "available"
     except Exception:
         catalog = "unavailable"
-    deepseek = "configured" if os.getenv("DEEPSEEK_API_KEY") else "missing"
+    llm_readiness = provider_readiness_fields()
     index_path = os.getenv("RG08_INDEX")
     knowledge = "missing"
     if index_path:
@@ -78,9 +79,12 @@ def runtime_readiness() -> dict[str, str]:
         except OSError:
             knowledge = "missing"
     return {
-        "status": "configured" if catalog == "available" and deepseek == "configured" else "unavailable",
+        # This is local API/catalog readiness, not a live provider ping.
+        # Missing OpenAI credentials still allow deterministic fallback replies.
+        "status": "configured" if catalog == "available" else "unavailable",
         "catalog": catalog,
-        "deepseek": deepseek,
+        "deepseek": "not_used",
+        **llm_readiness,
         "knowledge": knowledge,
         "content_release": "approved" if knowledge == "verified" and academic_display_enabled() and has_approved_release(ROOT, index_path) else "review_pending",
     }

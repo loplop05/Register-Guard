@@ -629,10 +629,20 @@ def test_approved_sources_contract_rejects_unsafe_or_mismatched_citations():
             ApprovedSourcesBundle.model_validate(invalid_payload)
 
 
-def test_advisor_readiness_reports_configuration_without_secrets():
+def test_advisor_readiness_reports_configuration_without_secrets(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-synthetic-readiness-test")
+    monkeypatch.setenv("OPENAI_MODEL", "gpt-6-luna")
     response = client.get("/api/v1/advisor/readiness")
     assert response.status_code == 200
-    assert set(response.json()) == {"status", "catalog", "deepseek", "knowledge", "content_release", "messaging"}
+    assert set(response.json()) == {
+        "status", "catalog", "deepseek", "llm_provider", "llm_status", "llm_model",
+        "knowledge", "content_release", "messaging",
+    }
+    assert response.json()["llm_provider"] == "openai"
+    assert response.json()["llm_status"] == "configured"
+    assert response.json()["llm_model"] == "gpt-6-luna"
+    assert response.json()["deepseek"] == "not_used"
+    assert "sk-synthetic-readiness-test" not in response.text
     assert "DEEPSEEK_API_KEY" not in response.text
     assert "RG08_INDEX" not in response.text
 
