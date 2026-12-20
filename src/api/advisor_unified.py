@@ -194,7 +194,7 @@ def course_orientation(course: dict, arabic: bool) -> str:
     return "\n".join([label + ":", *background])
 
 
-def fit_compared_courses(ids, courses, rules, plan, arabic: bool) -> Guidance:
+def fit_compared_courses(ids, courses, rules, plan, arabic: bool, *, show_positive_status=False) -> Guidance:
     checked = _checked_plan(plan, courses)
     if checked is None:
         return Guidance("clarification", _say(
@@ -204,7 +204,7 @@ def fit_compared_courses(ids, courses, rules, plan, arabic: bool) -> Guidance:
         ))
     completed, _, facts = checked
     lines = [_say(arabic, "Planning check for the compared courses", "فحص تخطيطي للمقررات المقارنة")]
-    lines.extend(_evaluate_plan(list(ids), completed, facts, courses, rules, arabic, False))
+    lines.extend(_evaluate_plan(list(ids), completed, facts, courses, rules, arabic, False, show_positive_status=show_positive_status))
     lines.append(_say(arabic, "Tell me which skill you want to develop to narrow the choice.",
                       "اذكر المهارة التي ترغب في تطويرها لتضييق الخيارات."))
     return Guidance("answer", "\n".join(lines))

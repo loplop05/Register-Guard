@@ -11,6 +11,128 @@ from src.core.catalog import load_catalog
 from src.core.checker import check_eligibility
 
 
+def test_core_followups_keep_the_plan_and_switch_course(monkeypatch):
+    from src.api import advisor_runtime
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    plan = AdvisorStudentPlan(completed_course_ids=["0125130"], desired_course_ids=["0112220"])
+    conversation, first = advisor_runtime.ask_with_presentation(
+        "Can I take 0112220?", None, owner="synthetic", student_plan=plan
+    )
+    assert first.kind == "answer"
+    _, missing = advisor_runtime.ask_with_presentation(
+        "What am I missing?", conversation, owner="synthetic", student_plan=plan
+    )
+    assert missing.kind == "answer" and "0112120" in missing.text
+
+    switched = AdvisorStudentPlan(completed_course_ids=["0125130"], desired_course_ids=["0142433"])
+    _, second = advisor_runtime.ask_with_presentation(
+        "What about 0142433?", conversation, owner="synthetic", student_plan=switched
+    )
+    assert second.kind == "answer" and "0142433" in second.text
+    assert "0142334" in second.text and "0112120" not in second.text
+    _, fresh = advisor_runtime.ask_with_presentation(
+        "What am I missing?", None, owner="synthetic"
+    )
+    assert fresh.kind == "clarification"
+
+
+def test_comparison_includes_distinct_core_results_only_with_plan(monkeypatch):
+    from src.api import advisor_runtime
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    question = "Compare 0112220 and 0142433 for me"
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220", "0142433"])
+    _, with_plan = advisor_runtime.ask_with_presentation(question, None, owner="synthetic", student_plan=plan)
+    assert "Reviewed Catalog comparison" in with_plan.text
+    assert "Object Oriented Programming (0112220): Core status: eligible under the reviewed rules" in with_plan.text
+    assert "Big Data (0142433): Not eligible" in with_plan.text and "0142334" in with_plan.text
+    assert "0112220" in with_plan.text and "0142433" in with_plan.text
+    _, without_plan = advisor_runtime.ask_with_presentation(question, None, owner="synthetic")
+    assert "Reviewed Catalog comparison" in without_plan.text
+    assert "Not eligible" not in without_plan.text
+    assert "Core status: eligible" not in without_plan.text
+
+
+@pytest.mark.parametrize(("first", "missing", "switch"), [
+    ("Can I take 0112220?", "What am I missing?", "What about 0142433?"),
+    ("بقدر أنزل 0112220؟", "شو ناقصني؟", "وماذا عن 0142433؟"),
+])
+def test_bilingual_core_followup_keeps_current_course_only(monkeypatch, first, missing, switch):
+    from src.api import advisor_runtime
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    before = AdvisorStudentPlan(completed_course_ids=["0125130"], desired_course_ids=["0112220"])
+    after = AdvisorStudentPlan(completed_course_ids=["0125130"], desired_course_ids=["0142433"])
+    conversation, _ = advisor_runtime.ask_with_presentation(first, None, owner="synthetic", student_plan=before)
+    _, explanation = advisor_runtime.ask_with_presentation(missing, conversation, owner="synthetic", student_plan=before)
+    assert explanation.kind == "answer" and "0112120" in explanation.text
+    _, switched = advisor_runtime.ask_with_presentation(switch, conversation, owner="synthetic", student_plan=after)
+    assert switched.kind == "answer" and "0142334" in switched.text
+    assert "0112120" not in switched.text
+
+
+def test_omitted_selection_does_not_reappear_in_followup(monkeypatch):
+    from src.api import advisor_runtime
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    question = "What topics does this course cover?"
+    conversation, first = advisor_runtime.ask_with_presentation(
+        question, None, "0114150", owner="synthetic"
+    )
+    _, second = advisor_runtime.ask_with_presentation(question, conversation, owner="synthetic")
+    assert first.kind == "review" and second.kind == "clarification"
+
+
+def test_core_course_switch_rejects_multiple_references_and_missing_plan(monkeypatch):
+    from src.api import advisor_runtime
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220", "0142433"])
+    conversation, _ = advisor_runtime.ask_with_presentation(
+        "Can I take 0112220?", None, owner="synthetic", student_plan=plan
+    )
+    _, ambiguous = advisor_runtime.ask_with_presentation(
+        "What about 0142433 and 0112220?", conversation, owner="synthetic", student_plan=plan
+    )
+    assert ambiguous.kind == "clarification" and "0142334" not in ambiguous.text
+    _, no_plan = advisor_runtime.ask_with_presentation(
+        "What about 0142433?", None, owner="synthetic"
+    )
+    assert "Core status: eligible" not in no_plan.text
+
+    resumed, _ = advisor_runtime.ask_with_presentation(
+        "Can I take 0112220?", None, owner="other-student", student_plan=plan
+    )
+    _, private = advisor_runtime.ask_with_presentation(
+        "What about 0142433? My GPA is 3.5", resumed, owner="other-student", student_plan=plan
+    )
+    assert "Core status: eligible" not in private.text and "0142334" not in private.text
+    _, without_context = advisor_runtime.ask_with_presentation(
+        "What am I missing?", resumed, owner="other-student"
+    )
+    assert without_context.kind == "clarification"
+    _, after_gap = advisor_runtime.ask_with_presentation(
+        "What about 0142433?", resumed, owner="other-student", student_plan=plan
+    )
+    assert after_gap.text.strip().endswith("(0142433)")
+
+
+def test_explicit_catalog_request_does_not_inherit_eligibility_intent(monkeypatch):
+    from src.api import advisor_runtime
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220"])
+    conversation, _ = advisor_runtime.ask_with_presentation(
+        "Can I take 0112220?", None, owner="synthetic", student_plan=plan
+    )
+    _, credits = advisor_runtime.ask_with_presentation(
+        "What about 0142433 credits?", conversation, owner="synthetic", student_plan=plan
+    )
+    assert "Recorded credits: 3" in credits.text
+    assert "Core status" not in credits.text and "0142334" not in credits.text
+
+
 CASES = json.loads(
     (Path(__file__).parents[1] / "data/demo/advisor_product_cases.json").read_text(encoding="utf-8")
 )

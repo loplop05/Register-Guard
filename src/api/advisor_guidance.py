@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 _PREREQUISITES = (
-    r"\bprerequisites?\b|requires? before|before (?:i |taking)|متطلب|لازم.*قبل|مخلص قبل|"
+    r"\bprerequisites?\b|\bwhat am i missing\b|requires? before|before (?:i |taking)|متطلب|شو ناقصني|لازم.*قبل|مخلص قبل|"
     r"\bwhat does (?:it|this course) depend on\b|(?:شو|ما) (?:اللي |الذي )?(?:بتعتمد|تعتمد) عليه"
 )
 _DEPENDENTS = (
@@ -54,6 +54,7 @@ _LOGISTICS = r"\b(?:available seats?|seat availability|room number|class schedul
 _SELECTED_REFERENCE = r"\b(?:this|selected) (?:course|module)\b|(?:هذا المقرر|هذه المادة|هاي المادة|هالمادة|هالمقرر)"
 _FOLLOWUP = (
     rf"{_SELECTED_REFERENCE}|\b(?:its|that course|it|those)\b|"
+    r"\bwhat am i missing\b|شو ناقصني|"
     r"(?:بتغطي|تغطي|بتشرح) (?:المادة|المقرر|المساق)(?![\w])|"
     r"^(?:شو|ايش) (?:بتغطي|بتدر.س)[؟?]?\s*$|"
     r"^\s*(?:طيب\s+)?و?كم\s+ساع(?:ة|ات)[؟?]?\s*$|"
@@ -73,6 +74,10 @@ def _has(pattern: str, text: str) -> bool:
 
 def normalize_question(question: str) -> str:
     return academic_text(question)
+
+
+def asks_for_eligibility(question: str) -> bool:
+    return _has(_ELIGIBILITY, normalize_question(question))
 
 
 def refers_to_previous_course(question: str) -> bool:
@@ -200,7 +205,7 @@ def _checked_plan(plan, courses):
     return plan.completed_course_ids, plan.desired_course_ids, facts
 
 
-def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_alternatives, *, missing_only=False):
+def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_alternatives, *, missing_only=False, show_positive_status=False):
     academic_rules = load_academic_rules()
     checks = check_eligibility(completed, targets, courses, rules, academic_context=facts, academic_rules=academic_rules)
     if missing_only and not any(check["missing_prerequisites"] or check.get("unmet_conditions") for check in checks):
@@ -211,7 +216,7 @@ def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_al
         if missing_only and not (check["missing_prerequisites"] or check.get("unmet_conditions")):
             continue
         if status == "eligible":
-            yield f'{course}: ' + _say(arabic, "Use the planner to view the Core result. Chat does not confirm a positive eligibility decision.", "اعرض نتيجة النواة في المخطط. المحادثة لا تؤكد قرار أهلية إيجابياً.")
+            yield f'{course}: ' + (_say(arabic, "Core status: eligible under the reviewed rules. This is advisory, not registration approval.", "حالة النواة: مؤهل وفق القواعد المراجعة. هذا فحص استشاري وليس موافقة تسجيل.") if show_positive_status else _say(arabic, "Use the planner to view the Core result. Chat does not confirm a positive eligibility decision.", "اعرض نتيجة النواة في المخطط. المحادثة لا تؤكد قرار أهلية إيجابياً."))
             continue
         if status == "already_completed" and check["course_id"] not in completed:
             yield f'{course}: ' + _say(arabic,
@@ -332,6 +337,7 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
     text = normalize_question(question)
     flags = catalog_flags(text)
     intro, planning, eligibility = (_has(pattern, text) for pattern in (_INTRO, _PLANNING, _ELIGIBILITY))
+    eligibility |= intent == "eligibility"
     first_term = _has(_FIRST_TERM, text)
     planning |= intent == "planning" or (first_term and _has(r"محتار|انزل|ابدا|ساعد|recommend|where|start", text))
     completed_request, desired_request, alternatives, hypothetical = (
