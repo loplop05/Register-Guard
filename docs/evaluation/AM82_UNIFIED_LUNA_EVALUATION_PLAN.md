@@ -6,6 +6,14 @@
 **Branch snapshot:** At the 2026-12-20 plan review, `feat/openai-migration` was active, `integration/Ammar` was `34501cf`, and `main` was `db11eaf`.
 **Purpose:** Keep the proposed LA/LR acceptance criteria and execution gaps visible without treating authorization or the smaller AM-81 live run as a passing result.
 
+## 0. Decision recorded 2026-12-20
+
+- Preserve all prior strict-index live outcomes and the evaluated index/selector pins as historical evidence. Do not rewrite or relabel those results as V6 results.
+- Approve a separate offline V6/local-pilot evaluation using the existing local path, unchanged case rubric, explicit route/context and artifact pins, and a separate output. This run has zero provider calls and is not evidence of live Luna answer quality.
+- Approve a versioned locator overlay correcting the original physical page from 1 to 2 for LR32 and both LR36 anchors. Retain the distinct project-page locator where applicable; do not alter historical scores.
+- Hold the proposed LR23 section change from 02 to 03. The frozen LR23 evidence anchor and current V6 reference note both identify section 02; reconcile this conflict against the authorized source before changing the locator.
+- This decision does not close K2/K3, grounding, repeatability, screen-reader, or release gates. Protected per-attempt traces are still required. Any live rerun needs a separate approval after agreeing on trace capture.
+
 ## 1. Repository and team snapshot
 
 Read-only status: origin fetch/prune succeeded; the active feature is three commits ahead of `origin/feat/openai-migration`. PRs #56–#59 are integrated into `integration/Ammar`; `main` is unchanged. No migration PR has been merged.
