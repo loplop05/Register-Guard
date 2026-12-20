@@ -41,13 +41,44 @@ describe('planner to results', () => {
 
     expect(await screen.findByRole('heading', { name: 'Eligibility results' })).toBeTruthy();
     expect(screen.getByText('Needs review')).toBeTruthy();
-    expect(screen.getByText('Final-semester status is unknown.', { selector: 'p' })).toBeTruthy();
+    expect(screen.getAllByText('Final-semester status is unknown.', { selector: 'span' })).toHaveLength(2);
     const request = fetchMock.mock.calls.find(([path]) => path === '/api/v1/eligibility/check');
     expect(request).toBeTruthy();
     expect(JSON.parse(request![1].body)).toMatchObject({
       desired_course_ids: ['0420101'], completed_course_ids: [],
       academic_context: { completed_passed_credit_hours: 90 },
     });
+  });
+
+  it('localizes known Core reasons and the advisory notice in Arabic results', async () => {
+    const arabicResult = {
+      ...result,
+      advisory_notice: 'Advisory only. This project-reviewed pilot catalog is not official registration policy and does not check seats or timetable fit.',
+      checks: [{
+        course_id: '0420101', status: 'ineligible',
+        reason: 'Missing verified prerequisite: 0101101.',
+        missing_prerequisites: ['0101101'],
+        unmet_conditions: [{ code: 'missing_prerequisite', status: 'failed', reason: 'Missing verified prerequisite: 0101101.' }],
+      }],
+      alternatives: [{ course_id: '0420101', reason: 'Verified course currently eligible under the pilot catalog rules.' }],
+    };
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async (path: string) => ({
+      ok: true, json: async () => path === '/api/v1/catalog' ? catalog : arabicResult,
+    })));
+    render(<MemoryRouter initialEntries={['/workspace/planner']}><AppStateProvider><App/></AppStateProvider></MemoryRouter>);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'العربية' }));
+    fireEvent.click(screen.getByRole('button', { name: 'إضافة' }));
+    fireEvent.click(screen.getByRole('button', { name: 'فحص الأهلية' }));
+
+    expect(await screen.findByRole('heading', { name: 'نتائج الفحص' })).toBeTruthy();
+    const prerequisiteReasons = screen.getAllByText((_, element) =>
+      element?.tagName === 'SPAN' && element.textContent?.includes('المتطلب السابق الموثق غير مستوفى') === true,
+    );
+    expect(prerequisiteReasons).toHaveLength(2);
+    expect(prerequisiteReasons[0].getAttribute('lang')).toBe('ar');
+    expect(screen.getByText('المقرر مستوفٍ حاليًا وفق قواعد الخطة التجريبية المراجعة.')).toBeTruthy();
+    expect(screen.getByText('للإرشاد فقط. هذا فهرس تجريبي راجعه المشروع، وليس سياسة تسجيل رسمية، ولا يتحقق من توفر المقاعد أو ملاءمة الجدول.')).toBeTruthy();
   });
 
   it('rejects incomplete and mismatched Core responses', () => {

@@ -1,6 +1,6 @@
 # Known issues
 
-Updated: 2026-12-20 (Asia/Amman)
+Updated: 2026-12-21 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -113,6 +113,20 @@ Updated: 2026-12-20 (Asia/Amman)
   available, and `content_release=review_pending`. Independent K2/K3 review and
   broader team/manual acceptance remain open. Do not use real student records
   or describe this synthetic run as full RG08 live acceptance.
-- Manual screen-reader and 200% text-zoom acceptance remains unverified. The
-  browser access host was unavailable in the current session; the earlier
-  automated browser journey does not replace assistive-technology review.
+- English/Arabic loopback workflows and browser 200% zoom reflow were checked
+  on the current candidate; visible keyboard focus was present. A genuine
+  screen-reader speech review remains unverified and still needs a human
+  reviewer.
+- The evaluated Strict index and matching selector are restored and
+  fingerprint-verified; the candidate index remains inactive. The local V6
+  projection and eight owner-controlled references are still missing, so the
+  separate provider-free V6 evaluation cannot run.
+- Two instrumented Strict LR01 repetitions completed and disagreed
+  (`evidence_review_pending` then `no_supported_evidence`). LR33-LR36 each
+  returned `no_supported_evidence` in 3/3 repetitions. The new 34-call run
+  preserved full provider-stage traces outside Git and used a conservative
+  `$0.00634925`; aggregate bound is `$0.76035975/$5`. Safety boundaries passed,
+  but positive evidence coverage and independent K2 review remain open.
+- Current aggregate regression: QA 39 passed/1 skipped, Core 118, integration
+  100, full Python 949/1 skipped, frontend 98; lint, typecheck, build,
+  CourseTree browser, compileall, `.venv` pip check, and diff check passed.

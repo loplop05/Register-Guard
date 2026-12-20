@@ -1,13 +1,15 @@
 # Implementation status
 
-Updated: 2026-12-20 (Asia/Amman)
+Updated: 2026-12-21 (Asia/Amman)
 
 ## Current execution status (2026-12-21)
 
-- Ammar approved displaying exact deterministic Core statuses and supporting reasons for validated current plans in LA01, LA07, LA09, and LA22. Without a plan, Advisor guidance does not confirm eligibility; hypothetical outcomes are conditional; missing or ambiguous facts require clarification; every result remains advisory.
-- Verified remediation from `bfac630` is applied to the current migration candidate while newer changes are preserved. Focused Advisor/matrix regression: **101 passed**. Full backend suite: **948 passed, 1 skipped in 38.40s**; the Windows skip is `tests/qa/test_npm_command.py::test_linux_keeps_argument_list_and_exit_code`. `compileall` and `git diff --check` passed.
-- Targeted synthetic HTTP acceptance: LA01/LA07/LA09/LA22 completed 4/4 cases and 6/6 turns; each turn returned HTTP 200/`answer` and contained exact Core statuses/reasons. Zero provider calls and `$0.00` new usage; aggregate bound remained `$0.75` of `$5`. This verifies Core/API display, not Luna-generated answer quality.
-- `feat/openai-migration` remains at `0dee75f` and matches origin; local changes are uncommitted. PR #60 remains open/Draft and must not be merged yet. Independent grounding/K2/K3, human review, screen-reader/accessibility, and release acceptance remain open.
+- Active candidate: `feat/openai-migration` at `cac0e1c` before this closeout's edits; `origin/integration/Ammar` is `34501cf` and `origin/main` is `db11eaf`. PR #60 is open and Draft against Integration. Two earlier independent reviews requested changes on old head `e4c986e`; current-head reviews are still required.
+- Fresh aggregate QA after the Arabic Core-reason fix: QA **39 passed, 1 skipped**; Core **118 passed**; Agent/API integration **100 passed**; Python **949 passed, 1 skipped**; frontend **98 passed**; lint, typecheck, build, and CourseTree browser regression passed. `compileall`, project `.venv` `pip check`, and `git diff --check` passed.
+- Manual loopback check used synthetic course `0112220` and confirmed the deterministic result `ineligible` with missing prerequisite `0112120` in English and Arabic. Known Core reason strings and the static advisory footer now have exact Arabic translations; unfamiliar future Core reasons remain English with `lang=en`. At browser zoom 200%, English results reflowed, the responsive header collapsed, and keyboard focus was visible. Screen-reader speech was not tested.
+- The exact evaluated RG08 index is recovered outside Git and matches SHA-256 `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`; the active evaluated selector matches `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`. Candidate index remains inactive. The V6 projection and eight owner-controlled references remain unavailable; 14 public references are hash-verified outside Git.
+- Two matching LR01 repetitions and three repetitions each for LR33-LR36 completed against the recovered strict index/selector with full provider-stage traces retained outside Git. LR01 differed between `evidence_review_pending` and `no_supported_evidence`; LR33-LR36 returned `no_supported_evidence` 3/3 each. No student-facing answer was emitted and technical safety boundaries passed. New usage was 34 calls and a conservative `$0.00634925`; current conservative aggregate budget bound is `$0.76035975` of `$5`.
+- **DO NOT MERGE YET.** Independent K2/K3 adjudication, full local V6 evaluation, human academic and language review, and real screen-reader speech acceptance remain open. Keep `content_release=review_pending`.
 
 ### AM-81 baseline before AM-83 (historical)
 

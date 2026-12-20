@@ -440,3 +440,13 @@
 - Focused Advisor/matrix suite: 101 passed. Full backend: 948 passed, 1 skipped in 38.40s; the Windows skip is the Linux executable invocation test. Compileall and diff check passed.
 - Targeted synthetic HTTP acceptance completed all four cases and six turns (HTTP 200, `answer`). Every reply included matching Core statuses/reasons. Provider calls/tokens/retries/settled cost were zero; bound remained $0.75/$5. The route subset uses Core and Core-plus-Catalog, so provider usage was correctly recorded as not applicable. This is not evidence of Luna-generated semantic quality.
 - PR #60 remains open/Draft and no merge, commit, or push was performed. K2/K3, grounding, human/source review, screen-reader, and release gates remain pending.
+
+## 2026-12-21 - AM-81 - Final integration and delivery closeout
+
+- Fetched origin and confirmed feat/openai-migration was clean at cac0e1c before closeout edits; integration/Ammar was 34501cf, main was db11eaf, and PR #60 remained Draft with two old-head changes-requested reviews.
+- Recovered and fingerprinted the exact evaluated Strict index (5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf) and confirmed the active selector pin (cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f). Kept the candidate index inactive.
+- Ran 14 protected synthetic scenarios (LR01 twice, LR33-LR36 three times each), 34 calls, 44,410 input and 1,596 output tokens, zero retries. LR01 varied between evidence_review_pending and no_supported_evidence; LR33-LR36 returned no_supported_evidence 3/3. Technical boundaries passed, but expected-positive coverage and repeatability remain open. Full traces remain outside Git.
+- New conservative cost was $0.00634925; aggregate conservative bound is $0.76035975/$5. No provider calls followed.
+- Localized exact known deterministic Core reason and advisory strings in Arabic while preserving unknown reasons as English. Manual English/Arabic loopback and 200% browser reflow/focus checks passed; screen-reader speech remains unverified.
+- Verification: QA 39 passed/1 skipped; Core 118 passed; Agent/API 100 passed; Python 949 passed/1 skipped; frontend 98 passed; lint/typecheck/build/CourseTree browser regression/compileall/pip check/diff check passed.
+- Updated roadmap, unified evaluation plan, K2/K3 artifact status, implementation status, known issues, and this log. The V6 projection, eight owner-associated originals, and separate 0114150.pdf remain missing; K2/K3 templates are blank. PR #60 stays Draft and must not merge. Fresh independent reviews are needed after push; content_release remains review_pending.

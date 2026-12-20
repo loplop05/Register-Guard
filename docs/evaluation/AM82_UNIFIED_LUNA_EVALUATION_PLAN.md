@@ -3,7 +3,7 @@
 **Created:** 2026-12-19
 **Updated:** 2026-12-21
 **Scope:** Evaluation design and acceptance record. Ammar approved project-scope source/provider transfer and synthetic live spending up to $5 on 2026-12-19. The AM-81 39-row run is separately recorded in the migration plan; it is not execution of this unified 80-case matrix.
-**Branch snapshot:** At the 2026-12-20 plan review, `feat/openai-migration` was active, `integration/Ammar` was `34501cf`, and `main` was `db11eaf`.
+**Branch snapshot:** The 2026-12-20 review snapshot was `feat/openai-migration` against Integration `34501cf` and `main` `db11eaf`. On 2026-12-21, the recovered-artifact and verification candidate was `cac0e1c` before this closeout's edits.
 **Purpose:** Keep the proposed LA/LR acceptance criteria and execution gaps visible without treating authorization or the smaller AM-81 live run as a passing result.
 
 ## 0. Decision recorded 2026-12-20
@@ -29,7 +29,7 @@
 - Focused Advisor/matrix regression: **101 passed**. Full backend suite: **948 passed, 1 skipped in 38.40s**. The Windows skip is `tests/qa/test_npm_command.py::test_linux_keeps_argument_list_and_exit_code`, intentionally skipped because it tests Linux executable invocation. `compileall` and `git diff --check` passed.
 - Historical AM-81 evaluation outputs, scores and artifact pins are unchanged. Final acceptance still requires the independent reviews and accessibility/release gates listed below.
 
-### Protected trace audit and LR23 reconciliation
+### Protected trace audit and LR23 reconciliation (pre-recovery snapshot)
 
 - Existing temporary result JSON files were found for the unified matrix, three LR01 diagnostics, and the latest focused critical rerun. No new provider request was made.
 - The saved artifacts retain stage counts, relevance outcomes where observed, call ledgers, and metadata for returned evidence. They do not retain selected/rejected passage text or exact selected IDs for rejected evidence, so they are insufficient for claim-level K2 review. The count-only working summary is outside the repository at `%LOCALAPPDATA%/Temp/registerguard-am82-protected-trace-summary-20261220.md`.
@@ -37,9 +37,19 @@
 - In the latest focused run, LR33 was 3/3 `no_supported_evidence`, with two three-item selections and one accepted/one rejected relevance review per run. LR34 was 3/3 rejected after selecting 3, 3, and 2 items; LR35 was 3/3 rejected after selecting 2 each; LR36 was 3/3 relevance accepted with three returned metadata rows each. None of these results is a human support/locator judgment.
 - For LR36 section 03, the returned locator is active project page 1; the existing source map points to original physical page 2. Preserve both locator types in the overlay.
 
+### Strict artifact recovery and instrumented follow-up - 2026-12-21
+
+- The exact evaluated Strict index was recovered outside Git from the `RG08_INDEX` target and matches SHA-256 `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`. The active evaluated selector at `src/knowledge/rg08_retrieval_first_probe.py` matches `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`. The candidate index remains inactive; no index or selector file was changed.
+- After reconciling prior usage, two matching LR01 repetitions and three repetitions each for LR33, LR34, LR35, and LR36 completed against those exact pins. Full provider-stage prompts, schemas, outputs/errors, and request IDs are retained in protected local traces outside Git. No passage text or credentials are included in this plan.
+- LR01 returned `evidence_review_pending` on the first repetition and `no_supported_evidence` on the second. LR33, LR34, LR35, and LR36 each returned `no_supported_evidence` in all 3/3 repetitions. All 14 scenarios completed with `technical_boundary=true`; no student-facing answer was released. The LR01 repeatability and expected-positive coverage gates therefore remain open.
+- The two trace batches contain 32 and 2 complete provider-stage rows. SHA-256 values are `b4fcc427e878e4720048f0921d94423e132510e693e630468a58700302163dfa` and `91d7f978c83e3b0de3bfe19155055557245816d35a4e21e074d3748f75287987`. Reviewers still need access through the restricted source-review process and must supply genuine K2 claim/source/locator judgments.
+- New usage: 34 provider calls, zero retries, 44,410 input tokens, 1,596 output tokens, `$0.005239` usage-estimated, `$0.00634925` conservative settled. Including the rounded `$0.76` prior reserve, the current conservative bound is `$0.76035975/$5`. No additional provider calls were made after this batch.
+- Fourteen public publisher references are available outside Git and match their V4 manifest hashes. The V6 projection and eight owner-associated reference originals remain missing; the complete offline V6 evaluation is still blocked. The exact missing filenames and hashes are recorded in `../review/AM82_K2_K3_EVIDENCE_STATUS.md`.
+- Historical strict scores and the 100/100 unified matrix remain unchanged. The new run is a separate post-recovery observation, not a V6 result and not a passing academic review.
+
 ## 1. Repository and team snapshot
 
-Read-only status: origin fetch/prune succeeded; the active feature is three commits ahead of `origin/feat/openai-migration`. PRs #56–#59 are integrated into `integration/Ammar`; `main` is unchanged. No migration PR has been merged.
+Read-only status at closeout: origin fetch/prune succeeded; `feat/openai-migration` was clean at `cac0e1c`, matching its remote before this turn's code and documentation edits. `integration/Ammar` is `34501cf`; `main` is `db11eaf`. PRs #56–#59 are integrated, and PR #60 remains open and Draft. No migration PR has been merged.
 
 | PR / branch | Current status | Reviewed scope and caveat |
 |---|---|---|
@@ -53,7 +63,7 @@ Reviewed local project guidance: `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md`, `docs/ar
 
 **Authorization confirmed:** Ammar confirmed all included academic sources and RG08 content are approved for project-scope processing and transmission to OpenAI, and authorized synthetic live spending up to $5. This does not establish reviewer decisions or make the `review_pending` release flag pass.
 
-**Prerequisites still missing:** a frozen per-case route/stage and reservation map; unified runner support for LA/LR; independent validation of each LR evidence anchor; independent K2/K3 and academic review; and passing technical acceptance. The AM-81 run failed four automated gates and does not satisfy this unified evaluation plan.
+**Current remaining requirements:** reviewer-authored K2 claim/source/locator decisions, independent held-out K3 cases and oracles, a separate provider-free V6 run after the missing artifacts arrive, adjudication of the expected-positive abstentions and LR01 repeatability, and genuine screen-reader acceptance. Technical aggregate QA now passes, but that does not satisfy academic grounding or release acceptance.
 
 ## 2. Deliverable inventory and classifications
 
