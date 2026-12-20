@@ -18,7 +18,7 @@ from src.agent.freshness import is_core_result_fresh
 from src.agent.graph import build_advisor_graph
 from src.agent.knowledge_adapter import query_course_content
 from src.api.advisor_guidance import (
-    Guidance, asks_for_content, asks_for_logistics, catalog_flags, course_context, guidance,
+    Guidance, asks_for_content, asks_for_eligibility, asks_for_logistics, catalog_flags, course_context, guidance,
     normalize_question, refers_to_previous_course, render_catalog_request, split_question,
 )
 from src.api.advisor_intents import classify_intent, contains_private_details
@@ -135,6 +135,7 @@ class Conversation:
     turns: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
     compared_courses: tuple[str, ...] = ()
+    eligibility_followup: bool = False
 
 
 class ConversationStore:
@@ -304,6 +305,13 @@ def _course_only(question: str, course_id: str) -> bool:
         if match["course_id"] == course_id:
             return True
     return False
+
+
+def _plain_course_switch(question: str) -> bool:
+    text = normalize_question(question)
+    return bool(re.match(r"^(?:what about|وماذا عن|طيب و)", text, re.I)) and not (
+        asks_for_content(question) or any(value for key, value in catalog_flags(text).items() if key != "identity")
+    )
 
 
 def _project_projection(presentation_mode):
@@ -656,6 +664,14 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             "يمكنني مساعدتك في التخطيط ومعلومات الفهرس ومحتوى المقررات ضمن حدود المراجعة."
             if arabic else "I can help with planning, catalog information, and course content within its review limits."
         ), clear_topic=True)
+    if session.eligibility_followup and student_plan is not None and not private and _plain_course_switch(question):
+        if len(explicit) > 1 or ambiguous:
+            return Guidance("clarification", (
+                "اذكر مقرراً واحداً لفحصه وفق خطتك."
+                if arabic else "Name one course to check against your plan."
+            ), clear_topic=True)
+        if len(explicit) == 1 and not unknown:
+            return guidance(question, selected, session.explicit_course_id, student_plan, intent="eligibility")
 
     if not private and not (unknown or ambiguous):
         if (len(explicit) <= 1 and not _NAMED_CONTENT_SCOPE.search(normalize_question(question))
@@ -710,7 +726,7 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
                 guidance("", student_plan=student_plan)
             session.compared_courses = requested
             index = _project_projection(presentation_mode)
-            return compare_courses(
+            reply = compare_courses(
                 requested, courses, rules, arabic,
                 lambda cid: _local_comparison_content(cid, courses, arabic, presentation_mode),
                 relationship=relationship,
@@ -719,6 +735,11 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
                     operation if paired_content else AcademicOperation.TOPICS, arabic, limit=2,
                 ),
             )
+            if student_plan is not None:
+                reply.text += "\n\n" + fit_compared_courses(
+                    requested, courses, rules, student_plan, arabic,
+                ).text
+            return reply
         relationship_target = single or (
             course_context(question, selected, session.explicit_course_id) if refers_to_previous_course(question) else None
         )
@@ -846,6 +867,14 @@ def ask_with_presentation(
         prior_comparison = session.compared_courses
         public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions, presentation_mode)
         if public is not None:
+            session.eligibility_followup = bool(student_plan is not None and public.kind == "answer" and (
+                asks_for_eligibility(question) or (
+                    session.eligibility_followup and (
+                        (catalog_flags(normalize_question(question))["prerequisites"] and refers_to_previous_course(question))
+                        or (len(explicit) == 1 and _plain_course_switch(question))
+                    )
+                )
+            ))
             if public.explicit_course is not None:
                 session.explicit_course_id = public.explicit_course
             elif public.clear_topic and public.kind not in {"clarification", "unsupported"}:
@@ -864,6 +893,7 @@ def ask_with_presentation(
             session.turns += 1
             return identifier, public
 
+        session.eligibility_followup = False
         if student_plan is not None or contains_private_details(question):
             session.turns += 1
             return identifier, Guidance("clarification", (

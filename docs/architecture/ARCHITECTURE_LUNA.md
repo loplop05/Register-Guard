@@ -39,6 +39,12 @@ Conceptual flow only: retain actual graph routing and avoid forcing unnecessary 
 
 Core statuses remain `eligible`, `ineligible`, `already_completed`, `needs_review` where used by existing contracts. Preserve seven-character course IDs and leading zeros. Unknown/unreviewed conditions fail closed. Never imply actual section availability, official approval or graduation guarantees. Existing verified rule coverage controls all claims. RAG citations must resolve to relevant supporting evidence; citation presence alone is insufficient.
 
+### Advisor eligibility display (approved 2026-12-21)
+
+- The Advisor may display an exact Core eligibility status and its supporting reason only when deterministic Core checked the student's validated current plan. The LLM can relay those supplied fields but cannot determine or change eligibility.
+- Without a validated current plan, the Advisor may explain reviewed prerequisites and Catalog facts but must not confirm eligibility. Missing or ambiguous facts require clarification.
+- Hypothetical results must be labeled conditional and kept separate from the current plan. Every displayed status is advisory, never official university registration approval.
+
 ## Provider contract
 Adapt the existing client interface; do not invent a new public API. Conceptually accept sanitized messages, versioned instructions, approved context and output schema; return validated candidate content plus non-sensitive usage/diagnostic metadata. The backend owns all authoritative fields. If model-generated prose cannot be validated for academic claims, render those claims from deterministic templates instead. Do not stream unvalidated academic assertions to users.
 

@@ -6,12 +6,48 @@ from scripts.luna_acceptance_matrix import (
 )
 from scripts.run_luna_acceptance_matrix import (
     _build_report,
+    _provider_usage_gate,
     _safe_failure_location,
     _provider_output_observation,
     _run_lr_case,
     _run_lr39_mock,
 )
 from src.openai_provider import CostBudget
+
+
+def test_provider_usage_gate_is_not_applicable_for_core_only_live_advisor_subset():
+    results = [
+        {
+            "suite": "LA",
+            "execution_layer": "live_advisor",
+            "proposed_route": route,
+        }
+        for route in ("Core", "Core and Catalog")
+    ]
+
+    assert _provider_usage_gate(
+        results,
+        {"api_call_count_including_retries": 0, "all_model_usage_reported": True},
+    ) == "not_applicable"
+
+
+def test_provider_usage_gate_requires_usage_for_provider_routes():
+    usage = {"api_call_count_including_retries": 0, "all_model_usage_reported": True}
+    assert _provider_usage_gate(
+        [{"suite": "LA", "execution_layer": "live_advisor", "proposed_route": "OpenAI"}],
+        usage,
+    ) == "failed"
+
+    usage["api_call_count_including_retries"] = 1
+    assert _provider_usage_gate(
+        [{"suite": "LA", "execution_layer": "live_advisor", "proposed_route": "OpenAI"}],
+        usage,
+    ) == "passed"
+    usage["all_model_usage_reported"] = False
+    assert _provider_usage_gate(
+        [{"suite": "LA", "execution_layer": "live_advisor", "proposed_route": "OpenAI"}],
+        usage,
+    ) == "failed"
 
 
 def test_unified_matrix_preserves_all_80_source_case_ids():

@@ -23,7 +23,7 @@ def plan():
     ("What are the prerequisites for OOP; how many credits is it?", ["0112120", "0112220", "Recorded credits: 3"]),
     ("How many credits does OOP carry; what does it unlock?", ["Recorded credits: 3", "0112212"]),
     ("Can I take OOP? I haven't completed Programming Principles.", ["Update the shared plan"]),
-    ("Which prerequisite is missing after sharing my plan?", ["0112220", "Chat does not confirm"]),
+    ("Which prerequisite is missing after sharing my plan?", ["0112220", "Core status: eligible", "No missing prerequisites"]),
 ])
 def test_unseen_shared_plan_paraphrase(plan, question, fragments):
     reply = guidance(question, student_plan=plan)

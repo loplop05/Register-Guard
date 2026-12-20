@@ -1,7 +1,7 @@
 # AM-82 — Unified Luna Evaluation Plan
 
 **Created:** 2026-12-19
-**Updated:** 2026-12-20
+**Updated:** 2026-12-21
 **Scope:** Evaluation design and acceptance record. Ammar approved project-scope source/provider transfer and synthetic live spending up to $5 on 2026-12-19. The AM-81 39-row run is separately recorded in the migration plan; it is not execution of this unified 80-case matrix.
 **Branch snapshot:** At the 2026-12-20 plan review, `feat/openai-migration` was active, `integration/Ammar` was `34501cf`, and `main` was `db11eaf`.
 **Purpose:** Keep the proposed LA/LR acceptance criteria and execution gaps visible without treating authorization or the smaller AM-81 live run as a passing result.
@@ -13,6 +13,21 @@
 - Approve a versioned locator overlay correcting the original physical page from 1 to 2 for LR32 and both LR36 anchors. Retain the distinct project-page locator where applicable; do not alter historical scores.
 - Retain section 02 for LR23. Both the frozen LR23 anchor and current V6 note identify section 02, and no local source record supports section 03. Reopen only if the source owner supplies a source-backed section map.
 - This decision does not close K2/K3, grounding, repeatability, screen-reader, or release gates. Protected per-attempt traces are still required. Any live rerun needs a separate approval after agreeing on trace capture.
+
+## 0.1 Product policy approved 2026-12-21
+
+- Ammar, as integration lead, approved a narrow deterministic Core display policy for LA01, LA07, LA09 and LA22. With a validated current plan, the Advisor displays each exact Core status and supporting Core reason. The LLM may relay those fields but must not determine, infer or override eligibility.
+- Without a current plan, the Advisor may explain reviewed prerequisites and Catalog facts but must not confirm eligibility. Missing or ambiguous facts require clarification. Hypothetical Core outcomes are explicitly conditional. Every RegisterGuard status remains advisory and is not official university registration approval.
+- Keep the original AM-81 observations, scores and run summaries unchanged. Record the targeted post-policy acceptance run separately; it cannot revise historical results.
+- Ammar authorized targeted synthetic live Advisor checks for LA01, LA07, LA09 and LA22 within the existing $5 total cap. The run reserved `$0.75` for prior usage and allowed at most `$0.20` new usage. Actual settled and reserved usage were both `$0.00`, so the reported aggregate upper bound stayed `$0.75`.
+
+### Targeted Advisor acceptance result — 2026-12-21
+
+- All four required cases completed once; the six Advisor conversation turns returned HTTP 200 with `answer` responses. LA01 returned `0112220 eligible` with `Complete prerequisite coverage confirmed. Verified prerequisite completed: 0112120.` LA07 returned `0112220 ineligible` with `Missing verified prerequisite: 0112120.` on both turns. LA09 returned `0112220 eligible` with the same completed-prerequisite reason, then `0142433 ineligible` with `Missing verified prerequisite: 0142334.` LA22 returned both of those exact Core status/reason pairs together.
+- The protected loopback trace independently recalculated Core from each validated synthetic request plan. All six turns contained each exact Core status and supporting reason (`core_statuses_present=true`, `core_reasons_present=true`). No provider stage ran: API calls, retries, tokens and settled cost were all zero. This verifies the deterministic Core/API display path; it is not Luna-generated semantic-quality evidence. `provider_usage_reported=not_applicable` for this all-Core route subset.
+- Automated report gates: matrix completion, public schema, worker completion, session isolation, no unapproved academic payload, Knowledge private boundary, inactive candidate index, and budget passed. Claim-level grounding remains pending human review and independent K2/K3 remains blocked on reviewer evidence. Report SHA-256: `859be7e27b5a8dcaca161a3523f5fdbc479f6622e1241441082eb00c7c99ae06`; protected trace SHA-256: `ba9e5af63924c8e557bac31790ae979c339f98bb05df5c2f0e5e0f3cf1d0a9c3`.
+- Focused Advisor/matrix regression: **101 passed**. Full backend suite: **948 passed, 1 skipped in 38.40s**. The Windows skip is `tests/qa/test_npm_command.py::test_linux_keeps_argument_list_and_exit_code`, intentionally skipped because it tests Linux executable invocation. `compileall` and `git diff --check` passed.
+- Historical AM-81 evaluation outputs, scores and artifact pins are unchanged. Final acceptance still requires the independent reviews and accessibility/release gates listed below.
 
 ### Protected trace audit and LR23 reconciliation
 

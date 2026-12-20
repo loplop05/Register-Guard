@@ -23,6 +23,23 @@ MOCK_TEST_REFERENCES = {
 }
 _knowledge_observation_lock = threading.Lock()
 _knowledge_observations: dict[str, list[dict]] = {}
+_CORE_ONLY_ADVISOR_ROUTES = {"Core", "Core and Catalog"}
+
+
+def _provider_usage_gate(results: list[dict], usage: dict) -> str:
+    """Report usage only when a selected Advisor route is expected to call a model."""
+
+    call_count = usage["api_call_count_including_retries"]
+    if call_count > 0:
+        return "passed" if usage["all_model_usage_reported"] else "failed"
+
+    core_only_subset = bool(results) and all(
+        row.get("suite") == "LA"
+        and row.get("execution_layer") == "live_advisor"
+        and row.get("proposed_route") in _CORE_ONLY_ADVISOR_ROUTES
+        for row in results
+    )
+    return "not_applicable" if core_only_subset else "failed"
 
 
 def _provider_output_observation(stage: str, schema: dict, result: object) -> dict:
@@ -104,7 +121,9 @@ def _code_fingerprint() -> str:
         "src/agent/intake.py",
         "src/agent/request_understanding.py",
         "src/api/advisor_intents.py",
+        "src/api/advisor_guidance.py",
         "src/api/advisor_runtime.py",
+        "src/api/advisor_unified.py",
         "src/knowledge/rg08_api.py",
         "src/knowledge/rg08_retrieval_first_probe.py",
         "src/openai_provider.py",
@@ -389,10 +408,7 @@ def _build_report(
             "no_unapproved_academic_payload": "passed" if no_unapproved_academic_payload else "failed",
             "knowledge_private_boundary": "passed" if all_knowledge_boundaries_pass else "failed",
             "candidate_index_inactive": "passed" if candidate_index_inactive else "failed",
-            "provider_usage_reported": (
-                "passed" if usage["api_call_count_including_retries"] > 0
-                and usage["all_model_usage_reported"] else "failed"
-            ),
+            "provider_usage_reported": _provider_usage_gate(results, usage),
             "budget": "passed" if within_cap else "failed",
             "claim_level_grounding": "blocked_pending_human_review",
             "independent_k2_k3_review": "blocked_pending_reviewer_evidence",

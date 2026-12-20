@@ -2,7 +2,14 @@
 
 Updated: 2026-12-20 (Asia/Amman)
 
-## Current execution status (2026-12-20)
+## Current execution status (2026-12-21)
+
+- Ammar approved displaying exact deterministic Core statuses and supporting reasons for validated current plans in LA01, LA07, LA09, and LA22. Without a plan, Advisor guidance does not confirm eligibility; hypothetical outcomes are conditional; missing or ambiguous facts require clarification; every result remains advisory.
+- Verified remediation from `bfac630` is applied to the current migration candidate while newer changes are preserved. Focused Advisor/matrix regression: **101 passed**. Full backend suite: **948 passed, 1 skipped in 38.40s**; the Windows skip is `tests/qa/test_npm_command.py::test_linux_keeps_argument_list_and_exit_code`. `compileall` and `git diff --check` passed.
+- Targeted synthetic HTTP acceptance: LA01/LA07/LA09/LA22 completed 4/4 cases and 6/6 turns; each turn returned HTTP 200/`answer` and contained exact Core statuses/reasons. Zero provider calls and `$0.00` new usage; aggregate bound remained `$0.75` of `$5`. This verifies Core/API display, not Luna-generated answer quality.
+- `feat/openai-migration` remains at `0dee75f` and matches origin; local changes are uncommitted. PR #60 remains open/Draft and must not be merged yet. Independent grounding/K2/K3, human review, screen-reader/accessibility, and release acceptance remain open.
+
+### AM-81 baseline before AM-83 (historical)
 
 - Active feature: `feat/openai-migration` contains the committed AM-81
   stabilization and evidence updates. `integration/Ammar` remains at

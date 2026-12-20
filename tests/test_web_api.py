@@ -723,7 +723,8 @@ def test_advisor_validates_and_recomputes_each_opted_in_snapshot(monkeypatch, ad
     current = {**previous, "completed_course_ids": ["0112120"]}
     followup = {**question, "conversation_id": first["conversation_id"]}
     second = advisor_client.post(path, json={**followup, "student_plan": current}).json()
-    assert "0112120" not in second["text"] and "does not confirm" in second["text"]
+    assert "0112120" in second["text"] and "Core status: eligible." in second["text"]
+    assert "Core reason:" in second["text"] and "official university registration approval" in second["text"]
     assert advisor_client.post(path, json=followup).json()["kind"] == "clarification"
     for invalid in (
         {**current, "audit_result": {"status": "eligible"}},
