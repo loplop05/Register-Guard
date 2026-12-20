@@ -412,10 +412,10 @@ Update this table after every approved task. Do not claim a task is done based o
 | Field | Current value |
 | --- | --- |
 | Current task | AM-81 - complete migration closeout and obtain outstanding evidence/reviews before any merge decision. |
-| State | Recovery, instrumented Strict reruns, code fixes, and aggregate QA are complete locally. PR #60 remains open and Draft; the current candidate requires fresh review before any merge decision. No merge action was taken. |
-| Active working branch | feat/openai-migration at cac0e1c before closeout edits; integration/Ammar at 34501cf; main at db11eaf. The worktree contains the Arabic results fix and current status/evaluation documentation updates. |
+| State | Recovery, protected Strict reruns, localized results, and aggregate QA are complete. PR #60 is open/Draft at d0411ea; fresh reviews are requested from Abdullah and Khaled. No merge action was taken. |
+| Active working branch | feat/openai-migration at d0411ea, matching origin/feat/openai-migration; integration/Ammar at 34501cf; main at db11eaf. |
 | Latest verification | QA 39 passed/1 skipped; Core 118 passed; Agent/API 100 passed; Python 949 passed/1 skipped; frontend 98 passed; lint, typecheck, build, CourseTree browser regression, compileall, .venv pip check, and git diff --check passed. Exact Strict index/selector hashes match their frozen pins. Fourteen public references match V4 hashes; 34 new provider calls used a conservative $0.00634925. |
-| Last PR checked | PR #60 is open and Draft against integration/Ammar at 34501cf; the last pre-closeout published head observed was cac0e1c; fresh reviews are required for the closeout head. Two prior CHANGES_REQUESTED reviews target old head e4c986e. |
+| Last PR checked | PR #60 is open/Draft at d0411ea against integration/Ammar at 34501cf; fresh reviews are requested and no new review has arrived yet. |
 | Next merge gate | DO NOT MERGE YET. Resolve LR01 repeatability and LR33–LR36 positive coverage, receive the missing V6 projection and eight owner-controlled originals, complete provider-free V6 evaluation, obtain independent K2/K3 and academic/language judgments, and verify real screen-reader speech. Keep historical results and content_release=review_pending unchanged. |
 | Current blockers | Missing V6 projection and eight original references; LR01 inconsistency and no supported evidence for LR33–LR36; blank independent K2/K3 decisions; human academic/language review; and unverified screen-reader speech. See docs/review/AM82_K2_K3_EVIDENCE_STATUS.md for artifact hashes and the custodian request. |
 
@@ -1778,7 +1778,7 @@ This section records completed or blocked work with its evidence. Each entry sho
 
 ### 2026-12-21 - AM-81 - Final integration and delivery closeout
 
-- **Branch:** feat/openai-migration (candidate cac0e1c before closeout edits)
+- **Branch:** feat/openai-migration; implementation commit d0411ea pushed to origin
 - **Status:** BLOCKED pending human evidence and review; PR #60 remains Draft
 - **Change:** Recovered and pinned the evaluated Strict artifacts, ran protected follow-up traces, localized known deterministic Core reasons in Arabic, and refreshed delivery records.
 - **Files:** frontend/src/features/results/Results.tsx, frontend/src/features/planner/PlannerResults.test.tsx, evaluation/review documentation, roadmap, and .codex/memory status files.
