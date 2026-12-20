@@ -11,8 +11,16 @@
 - Preserve all prior strict-index live outcomes and the evaluated index/selector pins as historical evidence. Do not rewrite or relabel those results as V6 results.
 - Approve a separate offline V6/local-pilot evaluation using the existing local path, unchanged case rubric, explicit route/context and artifact pins, and a separate output. This run has zero provider calls and is not evidence of live Luna answer quality.
 - Approve a versioned locator overlay correcting the original physical page from 1 to 2 for LR32 and both LR36 anchors. Retain the distinct project-page locator where applicable; do not alter historical scores.
-- Hold the proposed LR23 section change from 02 to 03. The frozen LR23 evidence anchor and current V6 reference note both identify section 02; reconcile this conflict against the authorized source before changing the locator.
+- Retain section 02 for LR23. Both the frozen LR23 anchor and current V6 note identify section 02, and no local source record supports section 03. Reopen only if the source owner supplies a source-backed section map.
 - This decision does not close K2/K3, grounding, repeatability, screen-reader, or release gates. Protected per-attempt traces are still required. Any live rerun needs a separate approval after agreeing on trace capture.
+
+### Protected trace audit and LR23 reconciliation
+
+- Existing temporary result JSON files were found for the unified matrix, three LR01 diagnostics, and the latest focused critical rerun. No new provider request was made.
+- The saved artifacts retain stage counts, relevance outcomes where observed, call ledgers, and metadata for returned evidence. They do not retain selected/rejected passage text or exact selected IDs for rejected evidence, so they are insufficient for claim-level K2 review. The count-only working summary is outside the repository at `%LOCALAPPDATA%/Temp/registerguard-am82-protected-trace-summary-20261220.md`.
+- Five LR01 observations are present across differing code/manifest fingerprints: the initial matrix and latest focused rerun abstained; diagnostic 3 recorded string outputs, diagnostic 4 selected three without a recorded relevance decision, and diagnostic 5 selected three and passed relevance into `evidence_review_pending`. That is a relevance-stage pass, not human source approval. The requested two centrally managed matching repetitions remain unverified.
+- In the latest focused run, LR33 was 3/3 `no_supported_evidence`, with two three-item selections and one accepted/one rejected relevance review per run. LR34 was 3/3 rejected after selecting 3, 3, and 2 items; LR35 was 3/3 rejected after selecting 2 each; LR36 was 3/3 relevance accepted with three returned metadata rows each. None of these results is a human support/locator judgment.
+- For LR36 section 03, the returned locator is active project page 1; the existing source map points to original physical page 2. Preserve both locator types in the overlay.
 
 ## 1. Repository and team snapshot
 
