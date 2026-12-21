@@ -8,7 +8,31 @@ and are not persisted by this API.
 
 ## Run locally
 
-Use two terminals from the repository root. Python 3.11 is the supported
+For the complete local Advisor workflow, install dependencies below, configure
+the ignored root `.env`, and run this command from PowerShell or CMD:
+
+```text
+powershell -NoProfile -File scripts/start-registerguard-local.ps1
+```
+
+The launcher uses `.venv/Scripts/python.exe`, backend port 8018 and frontend
+port 4188. It validates private artifacts, starts both servers, checks health
+and messaging through the proxy, and opens the browser. Ctrl+C stops its owned
+process trees. Existing port occupants are never terminated. Use `-NoBrowser`
+to suppress opening and `-CheckOnly` for artifact validation without servers.
+Use `-BackendPort` and `-FrontendPort` to choose other free ports.
+
+Supply `-EvaluatedIndex <path>` (or inherited `RG08_INDEX`) and
+`-ProjectIndex <path>` for the approved private artifacts. Optional
+`-BackendEnvironment`, `-PythonPath`, `-ReferenceDirectory` and
+`-DisplayManifest` select other local resources. `-WithoutProjectInformation`
+disables the separate local projection while retaining strict-index checks.
+Missing artifacts fail visibly; they must be obtained through restricted handoff.
+The default private index and projection are currently absent on this machine.
+Readiness is not live-provider verification; publication stays `review_pending`.
+Diagnostic `-Mode backend`, `-Mode frontend`, and `-Mode verify` remain available.
+
+For manual diagnosis, use two terminals from the repository root. Python 3.11 is the supported
 runtime. In PowerShell, create the project virtual environment if it does not
 exist, then install the API requirements into that environment:
 

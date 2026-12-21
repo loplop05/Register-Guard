@@ -23,6 +23,13 @@ or unreviewed information must not become `eligible`.
 
 ## Local setup
 
+After dependency installation and restricted runtime artifact handoff, start
+the complete local app from CMD or PowerShell with
+`powershell -NoProfile -File scripts/start-registerguard-local.ps1`.
+See [frontend startup](frontend/README.md#run-locally) for path overrides,
+port selection, validation, and shutdown. Missing approved private artifacts
+block full Advisor startup; readiness is not provider verification.
+
 Python 3.11 is the supported runtime.
 
 The OpenAI SDK (`openai==3.60.0`) and LangChain bridge

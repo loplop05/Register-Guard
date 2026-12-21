@@ -1,5 +1,13 @@
 # Implementation status
 
+## 2026-12-22 release invocation
+
+- Continued AM-81 on feat/openai-migration baseline a6646e9. Integration remains 34501cf; main remains db11eaf after fetch.
+- Existing launcher now coordinates both local processes by default, validates private paths before spawning, checks proxy health/messaging, and rejects occupied ports without stopping their owners. README/startup docs updated.
+- Fresh aggregate: Python 949 passed/1 skipped, frontend 98 passed, QA 39 passed/1 skipped, Core 118 passed, Agent/API 100 passed. Lint/types/build, compileall, pip check PASS. Production npm audit: zero vulnerabilities. CourseTree browser PASS with explicit installed Chrome path.
+- Launcher syntax and occupied-port preservation PASS. Full launcher preflight is BLOCKED by the missing exact private index; successful startup/shutdown and live Advisor acceptance remain unverified here.
+- No paid calls, merges, tags or deployment. Prior conservative evaluation bound $0.76035975/$5 remains historical. GitHub CLI absent and connector failed; exact-head review/check state unverified. Independent K2/K3, source handoff, academic/language and screen-reader acceptance still block release. See roadmap 2026-12-22 entry.
+
 Updated: 2026-12-21 (Asia/Amman)
 
 ## Current execution status (2026-12-21)
