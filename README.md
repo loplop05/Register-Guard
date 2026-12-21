@@ -137,9 +137,12 @@ any academic content becomes student-facing.
 
 ## Branch and PR workflow
 
-Private deployment templates, identity requirements, artifact provisioning and
-rollback are in [deploy/README.md](deploy/README.md). These are preparation
-files; no full-stack staging or production deployment has been performed.
+A single managed service can serve React and FastAPI with individual protected
+preview access and a persistent spending cap. Build, private artifact provisioning
+and rollback are in [deploy/README.md](deploy/README.md). No full-stack deployment
+has been performed. The approved MVP gates are in the
+[integration checklist](docs/INTEGRATION_GATE_CHECKLIST.md); unreviewed syllabus
+answers and citations remain withheld.
 
 Create a feature branch from the current agreed integration base. Team feature
 PRs target `integration/Ammar`; only a reviewed integration/release PR targets

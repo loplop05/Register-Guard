@@ -77,6 +77,10 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
 }
 
 export function App() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.scrollingElement?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
   return <Routes><Route element={<AppShell/>}>
     <Route path="/" element={<Landing/>}/>
     <Route path="/how-it-works" element={<Tutorial/>}/>

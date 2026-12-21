@@ -2,6 +2,14 @@
 
 ## Candidate and report
 
+**Current acceptance:** Ammar approved the 2026-12-22 university MVP rules in
+[the integration checklist](../INTEGRATION_GATE_CHECKLIST.md). The old exhaustive
+K2/K3/repetition and formal screen-reader requirements below are historical,
+not mandatory for this MVP. Review the exact current head for Core authority,
+routing, conversations, safe abstention and bilingual practical behavior.
+Record critical findings and PASS/FAIL independently; never approve unsupported
+syllabus claims. Security-risk acceptance remains a separate explicit decision.
+
 Use the exact commit SHA in this reviewer-specific PR comment. Confirm it matches the current draft PR head before reviewing; report any mismatch before scoring. Read the [sanitized live report](AM81_SANITIZED_LIVE_REPORT.md) for the current matrix and grounding status.
 
 ## Review focus

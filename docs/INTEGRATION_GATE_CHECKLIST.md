@@ -1,5 +1,30 @@
 # RegisterGuard Integration Gate Checklist
 
+## Approved university MVP acceptance (2026-12-22)
+
+Ammar explicitly approved replacing the mandatory 122-case K3 and three-run
+matrix with one focused bilingual browser pass and targeted independent reviews:
+Khaled reviews source/citation boundaries; Abdullah reviews Advisor routing and
+Core safety. Formal screen-reader speech certification is deferred; keyboard,
+control labels, RTL/LTR, mobile reflow and critical accessibility defects remain
+in scope. Historical failed scores and missing evidence remain unchanged.
+
+Required: deterministic Core correctness, existing regressions, real English and
+Arabic messaging, safe Knowledge abstention, source-specific review before any
+syllabus answer/citation, secret protection, authentication, request/rate/spending
+limits, HTTPS, genuine independent approvals and branch protections.
+
+Missing V6 and original LR32/LR36 sources do not block this narrower supported
+scope when affected questions safely abstain. They still block those content
+claims. Keep `content_release=review_pending` until the applicable source-specific
+release evidence is accepted. Do not advertise unavailable syllabus coverage.
+
+No security-risk exception was approved. The orjson audit findings remain visible
+and require either remediation or Ammar's explicit, bounded risk acceptance.
+A single protected managed preview replaces the unused separate-host deployment
+procedure; no enterprise identity service or separate staging environment is
+required. Merge still requires the agreed functional gates and real reviews.
+
 > **Historical integration snapshots:** Read the dated AM-74–AM-81 entries below as records of their original runs. DeepSeek/Ollama readiness and setup notes are pre-AM-81 history, not current configuration or fallback instructions. The current provider is GPT-6 Luna through the OpenAI Responses API; use [the migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [the roadmap](../AMMAR_CODEX_ROADMAP.md) for current gates.
 
 Use this checklist before reviewing or merging any teammate work. Team PRs

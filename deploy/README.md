@@ -1,79 +1,78 @@
-# Private deployment preparation
+# Managed university preview
 
-Status: templates only; no account, service, TLS endpoint or deployment exists.
-The installed dependency audit also reports four unresolved advisories in
-transitive `orjson 3.13.0`; no fixed release is listed by the audit. Deployment
-must wait for an accepted remediation. Do not suppress the findings or downgrade
-blindly. Pip and pytest were updated locally to remove their audit findings.
-Full Knowledge release remains blocked on source artifacts and independent review.
-Disabling the separate V6 projection here does not approve reduced release scope.
-Do not enable student access until the full acceptance gates pass.
+One Railway service builds the React frontend and serves it with FastAPI using
+the root Dockerfile. HTTPS is managed by the host. No Nginx, separate frontend
+host, identity service or staging infrastructure is required. The Dockerfile is
+a build package, not another running service. No hosting account is configured
+and no deployment has occurred.
 
-Use one Linux host, one API worker and Nginx serving the built React app on the
-same HTTPS origin. An existing identity service must authorize every request.
-The API binds loopback only. No browser API base URL or CORS wildcard is needed.
-This avoids a separate frontend host and cross-origin session configuration.
-No host, identity provider, recurring cost or public access has been approved.
+Use one replica and one Uvicorn worker. `src.api.preview:create_app` serves the
+SPA, authenticates individual pilot users with HTTP Basic over HTTPS, and passes
+their validated identity into the existing Advisor proxy boundary. Client identity
+headers are replaced. Health alone is public for managed health checks. No new
+login UI, real student records or university registration is provided.
 
-## Build and provision
+## Required private configuration
 
-Create an immutable release directory under `/opt/registerguard/releases/<commit>`.
-Use Python 3.11 and Node 22; install `requirements.txt`, `requirements-rg08.txt`
-and `sentence-transformers>=3,<6` in its virtual environment. Run the complete
-regression suite before packaging. Run `npm ci`, `npm run test:unit`,
-`npm run lint`, `npm run typecheck` and `npm run build` in `frontend`.
-The regular build uses `/api` on the same origin; do not use Pages mode.
+Set these only as managed runtime secrets, never frontend/build variables:
 
-Provision the approved index separately into `/var/lib/registerguard`, read-only
-to the service. Its SHA-256 must be
-`5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`.
-The deployed selector must match
-`cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`.
-Run `matches_runtime_artifacts` before starting. Prewarm the approved multilingual
-E5 embedding model into `/var/cache/registerguard/huggingface` as the service user;
-offline flags prevent production downloads. Keep private sources, traces, the V6
-projection and credentials out of build artifacts, Git and public web roots.
-Provision the full authorized source set separately once recovered and reviewed.
+| Variable | Value |
+| --- | --- |
+| OPENAI_API_KEY | Backend-only OpenAI project key |
+| OPENAI_MODEL | gpt-6-luna |
+| RG_PREVIEW_USERS_JSON | JSON object of individual usernames and separate random ASCII passwords, each at least 20 characters |
+| RG_ADVISOR_MESSAGING | proxy |
+| RG_ADVISOR_ORIGIN | Exact managed HTTPS origin, without trailing slash |
+| RG_ADVISOR_PROXY_SECRET | Separate random ASCII secret, at least 32 characters |
+| RG08_INDEX | /data/rg08_full_index.json |
+| RG08_INDEX_VERSION | evaluated |
+| RG08_PROJECT_INFORMATION_INDEX | disabled until the authorized projection is available |
+| RG_PREVIEW_LEDGER | /data/openai-budget.json |
+| RG_PREVIEW_BUDGET_USD | Explicit cumulative cap for this preview, e.g. 1 |
 
-Create the unprivileged `registerguard` service account. Install private backend
-configuration from `backend.env.example` into `/etc/registerguard/backend.env`.
-Set the exact HTTPS origin and a separate random ASCII proxy secret of at least
-32 characters. Never reuse the OpenAI key as this secret. Use an isolated provider
-project with an operator-enforced spending limit and billing alerts. The app's
-token/rate/deadline controls do not enforce a durable monetary limit across restarts.
-The synthetic evaluation budget and production billing are separate approvals.
+Attach one persistent volume at `/data`, writable by UID 10001. Privately upload
+the approved index to that volume, outside the image and web root. Do not upload
+raw academic sources or traces to public storage. Factory startup verifies index
+SHA-256 `5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf`
+and selector SHA-256 `cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f`.
+The embedding cache also uses `/data`; the first retrieval may load the approved
+public embedding model. Prewarm before practical Knowledge testing.
 
-## Proxy and activation
+The service reserves cost before provider calls and persists reservations before
+sending. Restarts retain unsettled reservations conservatively. Never delete the
+ledger to reset spend. Do not run multiple replicas/workers against this file.
+Keep the existing 30-second deadline, 16 KB message limit, two concurrent jobs,
+six messages/minute/user and 30 total/minute. Also configure Railway's account
+usage limit/alerts and an isolated provider project. Runtime secrets never enter
+the frontend stage. LangSmith tracing is disabled for privacy and to reduce
+exposure to the transitive orjson dependency.
 
-Install `registerguard.service` and point `/opt/registerguard/current` at the
-verified release. Backend readiness is a loopback operator health check;
-messaging must be verified through the authenticated HTTPS origin.
+## Activation and rollback
 
-Render `nginx.conf.template` into a private root-owned configuration using an
-explicit envsubst allowlist: `RG_HOSTNAME`, `RG_TLS_CERTIFICATE`,
-`RG_TLS_PRIVATE_KEY`, `RG_AUTH_VERIFY_URL`, `RG_ADVISOR_PROXY_SECRET`.
-Do not substitute Nginx variables such as `$host` or `$rg_subject`.
-The auth verification URL must be a trusted private or verified HTTPS endpoint.
-Do not log rendered configuration, proxy headers, keys or message bodies.
-Validate with `nginx -t` before any reload. Install valid TLS certificates;
-never bypass certificate validation. Configure host firewall ingress for the
-approved private audience and HTTPS only; do not expose port 8000.
+After account/cost/access authorization, deploy the reviewed commit using its
+Dockerfile; set managed health path `/api/v1/health`, attach the volume, provision
+secrets/index and generate the HTTPS domain. Update the exact origin and redeploy.
+Verify unauthenticated access is denied, authenticated SPA deep links work,
+forged identity headers cannot impersonate users, wrong origins fail, rate/cost
+limits hold, and real English/Arabic messages work. Verify Core results and
+representative Knowledge answers/abstentions against the approved MVP checklist.
+Source-specific approval is still required before displaying syllabus citations.
 
-An unauthenticated request must fail at the proxy; forged subject/secret headers
-must not gain access. Verify oversized requests fail, ingress limits return 429,
-unapproved origins fail message/reset requests, sessions stay isolated, and
-authorized English/Arabic synthetic messages pass. Verify Core results and
-Knowledge citations against the full accepted release scope. Failure of the
-identity service must deny access. No deployment is ready before these checks.
+Rollback by selecting the previous verified deployment in Railway. Keep the same
+private index and budget volume; verify health, login and critical workflows.
+Conversations are in memory and reset on restart. Revoke preview access by
+removing the affected credentials from the runtime secret and redeploying.
 
-## Rollback
+The dependency audit must remain visible. Four orjson advisories have no fixed
+release listed as of the current audit. App JSON uses standard JSON/Pydantic;
+remote LangGraph SDK endpoints are unused, and tracing is disabled. The full
+regression observed zero orjson loads/dumps calls, which reduces demonstrated
+exposure but does not prove all future paths unreachable. No public launch or
+security exception is implied. A time-bounded protected-preview risk decision
+must be explicit; new reachable usage requires remediation before proceeding.
 
-Record the previous release commit and index fingerprint before activation.
-On failure, stop messaging access at the identity gateway, restore `current` to
-the previous verified release, restart the API and check authenticated health,
-readiness and critical workflows. Keep the prior private artifact versions;
-never overwrite them with a candidate. In-memory conversations are lost on restart.
-
-CI runs in `.github/workflows/release-validation.yml`. Deployment is intentionally
-not automated until a real target, identity service and protected environment
-are supplied and verified. These templates have not been exercised on a Linux host.
+Expected initial budget: roughly $15–30/month depending on measured RAM/CPU,
+plus OpenAI usage. Railway Hobby starts at $5/month with $5 included usage;
+RAM is $10/GB/month, CPU $20/vCPU/month, volume $0.15/GB/month and egress extra.
+Confirm an explicit monthly limit before creating a paid service. Pricing source:
+https://docs.railway.com/pricing/plans . Actual cost is unmeasured.

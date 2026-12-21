@@ -9,6 +9,12 @@ permissions:
   contents: read
 
 jobs:
+  preview-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build --tag registerguard-preview .
+      - run: docker run --rm --entrypoint python registerguard-preview -c "from src.api.preview import create_app; print('Hosted application imports successfully')"
   regression:
     runs-on: ubuntu-latest
     steps:
