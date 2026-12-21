@@ -1,5 +1,13 @@
 # Implementation status
 
+## Latest approved university MVP scope (2026-12-22)
+
+- Ammar approved replacing mandatory 122-case K3/three repetitions with focused bilingual browser acceptance and targeted independent Khaled/Abdullah reviews. Formal speech certification deferred; keyboard/labels/RTL/mobile, Core authority, source-specific publication and essential security remain mandatory. Missing V6/LR source claims safely abstain; no invented content or review approval.
+- Implementation 423f450 provides one managed React/FastAPI preview, individual Basic credentials over HTTPS, trusted per-user identity, restart-safe spending reservations and private volume/index. Removed unused Nginx/systemd templates. Fixed observed route scroll retention.
+- Python 953 passed/1 skipped/355 subtests; five new preview security/budget tests; 41 focused provider/access/preview tests; frontend 98 passed plus lint/types/build/compile/pip check. Ordinary regression observed zero orjson loads/dumps calls. Four audit findings remain visible; no risk exception approved.
+- Real browser positive/missing-prerequisite workflow, completed/desired/Planner/Results, Home/User Guide, English/Arabic Advisor and safe syllabus abstention passed; narrow RTL/LTR navigation checked at 400% zoom and restored to 100%. No paid calls in this pass; budget upper bound remains $0.81038475/$5.
+- Linux CI container build/import PASS at 423f450; regression job fails only pip-audit. Targeted real reviews requested with approved scope. Railway connector available but unconnected; account/cost authorization and separate time-limited orjson protected-preview risk acceptance requested once, pending. No merge/tag/deployment.
+
 ## 2026-12-22 latest runtime and deployment evidence
 
 - Index recovered at C:/Users/ammar/RG08_Backups/RG08_Evaluated_Index_20261127/rg08_full_index.json; process env selects it, index/selector pins match. Protected strict trace batch hashes match; 14 publisher PDFs verified. V6/eight originals/LR32-LR36 original remain missing.
