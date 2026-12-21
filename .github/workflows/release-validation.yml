@@ -22,7 +22,6 @@ jobs:
       - run: python -m pytest -q
       - run: python -m compileall -q src tests
       - run: python -m pip check
-      - run: python -m pip_audit
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
@@ -41,3 +40,4 @@ jobs:
       - run: npm audit --omit=dev
         working-directory: frontend
       - run: git diff --check
+      - run: python -m pip_audit
