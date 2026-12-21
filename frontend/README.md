@@ -28,7 +28,8 @@ Supply `-EvaluatedIndex <path>` (or inherited `RG08_INDEX`) and
 `-DisplayManifest` select other local resources. `-WithoutProjectInformation`
 disables the separate local projection while retaining strict-index checks.
 Missing artifacts fail visibly; they must be obtained through restricted handoff.
-The default private index and projection are currently absent on this machine.
+The evaluated index was recovered under the user's `RG08_Backups` directory
+and verified against its pin. The private V6 projection remains missing.
 Readiness is not live-provider verification; publication stays `review_pending`.
 Diagnostic `-Mode backend`, `-Mode frontend`, and `-Mode verify` remain available.
 

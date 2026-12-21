@@ -128,7 +128,7 @@ try {
     if (!$EvaluatedIndex) {
         $EvaluatedIndex = $env:RG08_INDEX
         if (!$EvaluatedIndex) {
-            $EvaluatedIndex = Join-Path $workspace 'RG08_Backups\RG08_Full_Index_20261127_145013_381330\rg08_full_index.json'
+            $EvaluatedIndex = Join-Path $env:USERPROFILE 'RG08_Backups\RG08_Evaluated_Index_20261127\rg08_full_index.json'
         }
     }
     if (!$ProjectIndex) { $ProjectIndex = Join-Path $private 'rg08-project-information-v2.json' }

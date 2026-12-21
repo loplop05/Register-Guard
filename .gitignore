@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
+frontend/vite.rg08.launch.*.local.config.ts
 *.db
 .DS_Store
 artifacts/acceptance/**/*.png

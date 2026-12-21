@@ -1,5 +1,14 @@
 # Implementation status
 
+## 2026-12-22 latest runtime and deployment evidence
+
+- Index recovered at C:/Users/ammar/RG08_Backups/RG08_Evaluated_Index_20261127/rg08_full_index.json; process env selects it, index/selector pins match. Protected strict trace batch hashes match; 14 publisher PDFs verified. V6/eight originals/LR32-LR36 original remain missing.
+- Real Windows launcher and shutdown verified, with separate projection disabled explicitly for diagnostic testing. Native Chrome English/Arabic messages returned real backend guidance. Full release scope remains required by Ammar; content_release stays review_pending.
+- Model lookup and one bounded Responses smoke PASS (124 input/19 output; $0.000025 conservative). LA03/04/06: 3/3 cases, zero calls. Later UI diagnostic cost export was interrupted: retain its complete $0.05 cap. Aggregate conservative upper bound $0.81038475/$5; not all is settled spending.
+- Added private Linux/Nginx/systemd templates and release-validation workflow; no hosting target/identity/TLS deployment exists. Template/YAML checks pass; Linux runtime checks NOT RUN.
+- Latest Python after local pip/pytest update: 948 passed/1 skipped/355 subtests; frontend 98 passed, lint/types/build/compile/pip check pass. npm production audit zero findings; pip-audit FAIL: four unresolved transitive orjson 3.13.0 advisories, no fixed version listed. No suppression.
+- PR #60 API inspection: open/Draft; both owners requested changes on old e4c986e; current-head approval required. DO NOT MERGE. See roadmap latest AM-81 entry for exact evidence and remaining requirements.
+
 ## 2026-12-22 release invocation
 
 - Continued AM-81 on feat/openai-migration baseline a6646e9. Integration remains 34501cf; main remains db11eaf after fetch.

@@ -137,6 +137,10 @@ any academic content becomes student-facing.
 
 ## Branch and PR workflow
 
+Private deployment templates, identity requirements, artifact provisioning and
+rollback are in [deploy/README.md](deploy/README.md). These are preparation
+files; no full-stack staging or production deployment has been performed.
+
 Create a feature branch from the current agreed integration base. Team feature
 PRs target `integration/Ammar`; only a reviewed integration/release PR targets
 `main`. Refresh the remote state, check ownership and contract changes, and run
