@@ -18,4 +18,3 @@ def test_pytest_options_invalidate_checkpoint(monkeypatch):
     before = fingerprint()
     monkeypatch.setenv('PYTEST_ADDOPTS', '-k definitely_no_matching_tests')
     assert fingerprint() != before
-
