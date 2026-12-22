@@ -12,7 +12,8 @@
 - Both environments: Python 953 passed, 1 platform skip, 355 subtests. Frontend
   98 passed; lint/typecheck/build/compileall/pip check/npm production audit pass.
   Real CourseTree browser regression passes; index/selector hashes still match.
-- PR #60 targets Integration 34501cf; publication triggers exact-head CI.
+- PR #60 targets Integration 34501cf. CI run 51136759217 passed both jobs on
+  27e7be7; the documentation-only status commit also runs the mandatory checks.
   Both actual latest owner reviews remain CHANGES_REQUESTED on e4c986e.
   Do not dismiss or invent approvals. Merge waits for mandatory checks and
   genuine required approvals; content_release remains review_pending.

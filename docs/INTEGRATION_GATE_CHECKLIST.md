@@ -37,7 +37,10 @@ for this integration PR.
   98 frontend tests passed; lint, typecheck, build, compileall and pip check pass.
   Clean-install and project-environment pip-audit find zero known vulnerabilities;
   npm production audit finds zero vulnerabilities. CourseTree browser passes.
-- [ ] Exact-head GitHub release-validation CI passes (see PR #60 checks).
+- [X] GitHub release-validation passed on verified runtime head `27e7be7`:
+  [run 51136759217](https://github.com/loplop05/Register-Guard/actions/runs/51136759217),
+  both regression and image build/import jobs. This documentation closeout also
+  triggers the same mandatory checks; final-head results are tracked on PR #60.
 - [ ] Actual required review approvals are recorded on GitHub. The latest
   inspected reviews from both owners are `CHANGES_REQUESTED` on `e4c986e`;
   Ammar's scope acceptance does not fabricate or dismiss those submissions.

@@ -8,7 +8,9 @@ and recorded Ammar's accepted MVP scope. Python 953 passed/1 skipped/355 subtest
 in both the project and clean environments; frontend 98 passed, lint/types/build,
 compile/pip check, zero-finding Python/npm audits and CourseTree browser pass.
 Evaluated index/selector match. No paid evaluation or teammate source edits.
-Exact-head CI follows publication. Both real owner reviews still request changes;
+CI run 51136759217 passed regression/security and image build/import on 27e7be7;
+the documentation-only status commit also runs the mandatory checks.
+Both real owner reviews still request changes;
 Ammar handles approvals personally. Integration remains 34501cf pending the gate.
 
 ## 2026-11-26 — AM-19 — Persistent memory and initial Ammar audit

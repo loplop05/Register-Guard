@@ -1883,3 +1883,13 @@ This section records completed or blocked work with its evidence. Each entry sho
   Once mandatory checks and genuine approvals pass, mark ready, merge only this
   PR into integration/Ammar and verify both merge parents and the resulting tree.
   Hosting decisions are outside this Integration closeout and are not its blocker.
+- **Verified CI closeout:** Run 51136759217 on 27e7be7 completed successfully:
+  regression (including pip-audit and npm audit) and Linux image build/import
+  both PASS. Full-PR diff check PASS after the formatting cleanup; working tree
+  clean after publication. This documentation-only status commit triggers the
+  same checks; the final exact-head result is recorded on PR #60. Latest actual
+  reviewer states are still CHANGES_REQUESTED for both owners; no review request,
+  dismissal, fabricated approval, ready mutation or merge was performed.
+  Integration remains 34501cfea01481f80f3a3e3a98de9c46f76ea53f. Minimum remaining
+  action: genuine approvals for the final head, handled by Ammar, then the
+  already-authorized conditional merge and integration-commit verification.
