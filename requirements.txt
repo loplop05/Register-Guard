@@ -1,6 +1,9 @@
 pytest>=9.0.3,<10
 python-dotenv
-langgraph
+langgraph==1.3.5
+# Supported orjson-free releases; see https://trust.langchain.com/updates.
+langgraph-sdk==0.4.17
+langsmith==0.16.12
 langchain-core
 openai==3.60.0
 langchain-openai==1.8.5

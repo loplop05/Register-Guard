@@ -83,7 +83,7 @@ Check relevant open PRs, their target branches, and changed files. If fetch or t
 - [X] **AM-78 - Publish a scoped GitHub Pages course demo.** Ammar requested a `main` merge and GitHub deployment for a course presentation, then chose a static Pages demo. The build exports 61 one-course, no-facts synthetic results from deterministic Python Core; unsupported inputs are rejected and Advisor/RG08 evidence remains gated. PR #42 released the demo to `main`; PR #43 pinned the missing PyMuPDF 1.28.2 dependency and merged as `2d578e7`. GitHub Actions run `49683410256` passed, and the live page, assets, catalog, and 61 Core result snapshots returned 200 and matched the local export. This presentation does not certify K2/K3 or authorize student-facing Advisor content.
 - [X] **AM-79 — Integrate Khaled PRs #45–#50 into `integration/Ammar`.** GitHub confirms all six PRs are merged to Integration; PR #47's merge commit is `62a703a`. The current integrated tree is verified with the AM-80 regression run below.
 - [X] **AM-80 — Review and merge Khaled PR #53 into `integration/Ammar`.** Reviewed exact head `122b194` against base `ebfeaa7`; merged as `4130696`. The Advisor follow-up, comparison, career, and reviewed-Arabic fixes pass the full Python suite. `content_release` remains `review_pending`; this is an Integration merge, not release approval.
-- [ ] **AM-81 — Migrate the local Advisor and Knowledge runtime to GPT-6 Luna.** PRs #56–#59 are merged into Integration. Historical matrix and critical rerun results remain unchanged. On 2026-12-21, the exact evaluated Strict index and active selector were recovered and hash-verified outside Git; an additional 34-call instrumented rerun used a conservative $0.00634925, bringing the current conservative budget bound to $0.76035975/$5. LR01 repeated inconsistently (evidence_review_pending, then no_supported_evidence); LR33–LR36 each abstained 3/3. Technical boundaries and aggregate QA pass, but expected-positive coverage, independent K2/K3, missing V6 artifacts, human academic/language review, and screen-reader acceptance remain open. Keep content_release=review_pending; PR #60 stays Draft and must not merge while these gates are open.
+- [ ] **AM-81 — Migrate the local Advisor and Knowledge runtime to GPT-6 Luna.** PRs #56–#59 are merged into Integration. Ammar accepted the current MVP scope on 2026-12-22 and personally handles the independent review requirements; no further team evaluation or review requests are authorized. PR #60 closeout replaces vulnerable orjson through supported LangChain dependency upgrades and reruns regression/CI. Integration merge remains pending actual mandatory checks and required approvals. Historical failed evaluations remain unchanged; missing source claims abstain and content_release stays review_pending. Deployment, Railway and new features are outside this closeout. See the latest dated entry and docs/INTEGRATION_GATE_CHECKLIST.md.
 - [X] **AM-82 - Prepare unified Luna evaluation plan.** Reviewed the 40 LA cases in PR #57 and 40 LR cases in PR #58 against the local synthetic harness/manifest and QA Agent proposal in PR #56. Prepared the unified matrix, overlap map, acceptance gates, manual review, execution order, and shared $5 budget envelope. The matrix was executed under AM-81 on 2026-12-20; its technical boundaries passed, while human grounding and K2/K3 evidence remain separate open release gates.
 - [X] **AM-83 - Apply approved Advisor eligibility display policy and verify remediation.** Integrated the verified bfac630 Advisor remediation into the migration candidate while preserving newer changes. Validated plans display exact deterministic Core statuses and reasons; known Core reason strings and the advisory notice also have exact Arabic renderings, while unknown text stays English. Fresh aggregate QA: Python 949 passed/1 skipped, frontend 98 passed, QA 39 passed/1 skipped; lint, typecheck, build, and CourseTree browser regression passed. The 200% browser reflow and visible keyboard focus were checked. Screen-reader speech remains unverified. PR #60 is still unmerged; release gates remain open.
 
@@ -1828,4 +1828,55 @@ This section records completed or blocked work with its evidence. Each entry sho
 - **Status:** DO NOT MERGE YET. Complete focused practical evidence, obtain targeted real reviews and explicit bounded residual-risk/hosting authorization. Existing artifact hashes and failed historical results remain unchanged. No new milestone or evaluation program created.
 - **Practical closeout:** Actual browser pass completed Home/User Guide, Course Tree, completed/desired selection, Planner, positive and missing-prerequisite Results, English/Arabic Advisor and safe syllabus abstention. The Advisor preserved Core ineligible and prerequisite 0112120; Arabic explicit 0142232 preserved prerequisite 0142210. Ambiguous follow-up asked for clarification. Compact Arabic/English navigation and RTL/LTR reflow checked at 400% zoom, then zoom restored to 100%; formal screen-reader speech remains deferred. Final frontend lint/types/build and 98 unit tests passed. No new paid calls; conservative aggregate remains $0.81038475/$5. Diagnostic servers stopped afterward.
 - **Remote evidence:** Implementation 423f450 built/imported successfully in Linux CI run 50916424112. Regression checks passed through frontend build/audit; only Python pip-audit failed for the four known orjson advisories. Requested targeted reviews from Khaled and Abdullah with approved MVP scope and actual evidence: https://github.com/loplop05/Register-Guard/pull/60#issuecomment-7929161855. No approval or merge claimed.
-- **Remaining decision:** Railway connector is available but unconnected. A single consolidated request asks for workspace/project, protected-preview authorization up to $30/month hosting and a $1 cumulative provider cap within the existing $5 evaluation budget, plus a separate explicit orjson protected-preview risk exception expiring 2027-01-05. No response is approval. Missing V6/LR sources now limit their content only, per Ammar's approved narrowed MVP scope; independent targeted reviews, unresolved security disposition and hosting access still block release/deployment.
+- **Remaining decision at that time:** Railway connector is available but unconnected. A single consolidated request asks for workspace/project, protected-preview authorization up to $30/month hosting and a $1 cumulative provider cap within the existing $5 evaluation budget, plus a separate explicit orjson protected-preview risk exception expiring 2027-01-05. No response is approval. Missing V6/LR sources now limit their content only, per Ammar's approved narrowed MVP scope; independent targeted reviews, unresolved security disposition and hosting access still block release/deployment. The PR-only closeout below supersedes that earlier security/hosting request for Integration.
+
+### 2026-12-22 - AM-81 - Finalize PR #60 security and approved MVP scope
+
+- **Authorization/status:** Ammar accepted the current MVP as integration leader,
+  owns completion of Khaled/Abdullah independent reviews, and authorized this PR's
+  fix, publication and conditional Integration merge. No additional reviews,
+  evaluation cycles, Railway work, deployment or new features are included.
+- **Branch comparison:** Clean feat/openai-migration at a781de8 before edits;
+  origin refreshed successfully. Integration is 34501cf; main is db11eaf. PR #60
+  is open/Draft and mergeable, with no new teammate commits overlapping this fix.
+  Its 91-file migration diff leaves contracts and deterministic Core unchanged.
+  Existing latest reviews by khaledAlzeer and abdullahabutaleb both request changes
+  on e4c986e. Acceptance of scope does not create their approvals.
+- **Cause/fix:** Run 50917804932 passed every functional/frontend/container step
+  and failed only pip-audit. orjson 3.13.0 has no fixed upstream release. Following
+  https://trust.langchain.com/updates, requirements now use LangGraph 1.3.5,
+  langgraph-sdk 0.4.17 and LangSmith 0.16.12, whose supported dependency is
+  meteorjson 3.13.0. orjson was removed from the project environment; no installed
+  package requires it. CI rejects its reintroduction and upgrades bootstrapped
+  setuptools to >=84.1.0. No audit suppression or security exception is used.
+- **Files:** requirements.txt, .github/workflows/release-validation.yml,
+  docs/INTEGRATION_GATE_CHECKLIST.md, this roadmap and affected engineering memory.
+  PR description is updated separately through GitHub. No teammate implementation,
+  shared contract, academic rule, evaluated index or selector was edited.
+- **Exact local outcomes:** Project environment full pytest: 953 passed, 1 skipped,
+  355 subtests passed in 32.38s. Fresh Python 3.11 environment: 953 passed,
+  1 skipped, 355 subtests passed in 21.26s. The skip is the Windows/Linux command
+  branch test. Frontend: 98 passed across 15 files. npm ci, lint, typecheck,
+  build, compileall, pip check, git diff --check and real CourseTree browser
+  regression pass. Clean and project pip-audit both find zero known vulnerabilities;
+  npm production audit finds zero vulnerabilities. The existing 765 kB frontend
+  build warning is non-blocking. Optional local Transformers was upgraded to
+  5.27.1 after its newly reported advisory; no application requirement was added.
+- **Security/academic limits:** Evaluated index and active selector fingerprints
+  match their pins; candidate remains inactive. Synthetic data and Core-only
+  eligibility, source-specific fail-closed publication, public-output allowlists,
+  authentication, privacy and rate/spending controls remain intact. Keep
+  content_release=review_pending. Historical failed evaluations remain unchanged.
+  No paid call or added evaluation phase; conservative prior bound stays
+  $0.81038475/$5. Meteorjson is an upstream-supported interim replacement; its
+  published maintenance horizon is 2027-05-31 and needs normal future tracking.
+- **Team impact/teaching:** Existing graph/API inputs -> supported JSON dependency
+  and unchanged deterministic rules -> the same validated results. Full synthetic
+  tests verify Core, Advisor, LangGraph and Knowledge together; frontend/browser
+  checks verify display behavior. Teammates do not need source or contract edits.
+- **Merge recommendation/next:** Exact-head CI is triggered by publication.
+  DO NOT MERGE YET while actual required owner approvals remain absent. Ammar
+  handles those existing requirements personally; none were requested or bypassed.
+  Once mandatory checks and genuine approvals pass, mark ready, merge only this
+  PR into integration/Ammar and verify both merge parents and the resulting tree.
+  Hosting decisions are outside this Integration closeout and are not its blocker.

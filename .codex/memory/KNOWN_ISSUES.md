@@ -1,5 +1,18 @@
 # Known issues
 
+## PR #60 security closeout (2026-12-22)
+
+The four orjson advisories are remediated by upstream-supported dependency
+replacement through LangGraph 1.3.5, SDK 0.4.17 and LangSmith 0.16.12.
+No orjson remains; clean-install and project-environment pip-audit pass with zero
+known vulnerabilities. The optional local Transformers installation was also
+updated from 5.24.1 to 5.27.1 for its newly reported advisory; it is not a root
+runtime requirement. CI upgrades bootstrapped setuptools to at least 84.1.0.
+Both reviewers' latest actual submissions are still CHANGES_REQUESTED on the old
+head e4c986e. Ammar handles independent reviews; no further review was requested.
+Missing sources continue to block their own claims, not this accepted MVP scope.
+No deployment or additional evaluation phase belongs to PR #60 closeout.
+
 Updated: 2026-12-21 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts

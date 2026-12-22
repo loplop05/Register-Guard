@@ -1,5 +1,23 @@
 # Implementation status
 
+## PR #60 final integration closeout (2026-12-22)
+
+- Ammar accepted the current MVP scope and personally handles independent review
+  requirements. No further team evaluation, review requests, deployment or new
+  features are authorized by this closeout.
+- Supported security upgrade: LangGraph 1.3.5, SDK 0.4.17, LangSmith 0.16.12 use
+  meteorjson 3.13.0. orjson is absent, no installed package requires it, and both
+  clean-install and project-environment audits find zero known vulnerabilities.
+  CI rejects reintroduced orjson and upgrades the setuptools bootstrap tool.
+- Both environments: Python 953 passed, 1 platform skip, 355 subtests. Frontend
+  98 passed; lint/typecheck/build/compileall/pip check/npm production audit pass.
+  Real CourseTree browser regression passes; index/selector hashes still match.
+- PR #60 targets Integration 34501cf; publication triggers exact-head CI.
+  Both actual latest owner reviews remain CHANGES_REQUESTED on e4c986e.
+  Do not dismiss or invent approvals. Merge waits for mandatory checks and
+  genuine required approvals; content_release remains review_pending.
+- Earlier orjson findings and deployment decisions below are historical.
+
 ## Latest approved university MVP scope (2026-12-22)
 
 - Ammar approved replacing mandatory 122-case K3/three repetitions with focused bilingual browser acceptance and targeted independent Khaled/Abdullah reviews. Formal speech certification deferred; keyboard/labels/RTL/mobile, Core authority, source-specific publication and essential security remain mandatory. Missing V6/LR source claims safely abstain; no invented content or review approval.

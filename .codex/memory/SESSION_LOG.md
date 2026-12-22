@@ -1,5 +1,16 @@
 # Session log
 
+## 2026-12-22 - AM-81 / PR #60 security and integration closeout
+
+On feat/openai-migration from a781de8, upgraded the supported LangChain stack to
+remove orjson, added a CI reintroduction guard and safe setuptools bootstrap,
+and recorded Ammar's accepted MVP scope. Python 953 passed/1 skipped/355 subtests
+in both the project and clean environments; frontend 98 passed, lint/types/build,
+compile/pip check, zero-finding Python/npm audits and CourseTree browser pass.
+Evaluated index/selector match. No paid evaluation or teammate source edits.
+Exact-head CI follows publication. Both real owner reviews still request changes;
+Ammar handles approvals personally. Integration remains 34501cf pending the gate.
+
 ## 2026-11-26 — AM-19 — Persistent memory and initial Ammar audit
 
 - Read `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md`, RTK instructions, and the
