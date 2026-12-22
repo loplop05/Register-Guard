@@ -1853,6 +1853,9 @@ This section records completed or blocked work with its evidence. Each entry sho
   docs/INTEGRATION_GATE_CHECKLIST.md, this roadmap and affected engineering memory.
   PR description is updated separately through GitHub. No teammate implementation,
   shared contract, academic rule, evaluated index or selector was edited.
+  Full-PR diff inspection also removed trailing whitespace in the historical
+  AM82_K2_K3_EVIDENCE_STATUS.md and an extra EOF blank line in test_runner.py;
+  test behavior and evidence content are unchanged.
 - **Exact local outcomes:** Project environment full pytest: 953 passed, 1 skipped,
   355 subtests passed in 32.38s. Fresh Python 3.11 environment: 953 passed,
   1 skipped, 355 subtests passed in 21.26s. The skip is the Windows/Linux command

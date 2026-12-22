@@ -1,6 +1,6 @@
 # AM-82 K2/K3 evidence preparation status
 
-**Date:** 2026-12-21  
+**Date:** 2026-12-21
 **Branch:** feat/openai-migration, baseline HEAD cac0e1c before 2026-12-21 closeout edits
 **PR #60:** Open, Draft; pre-closeout published head was cac0e1c; base integration/Ammar at 34501cf
 
