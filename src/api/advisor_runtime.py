@@ -136,6 +136,7 @@ class Conversation:
     lock: threading.Lock = field(default_factory=threading.Lock)
     compared_courses: tuple[str, ...] = ()
     eligibility_followup: bool = False
+    plan_fingerprint: str | None = None
 
 
 class ConversationStore:
@@ -690,7 +691,9 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
                 if explicit:
                     return Guidance("answer", background, single)
                 return Guidance("answer", background, clear_topic=True)
-        if not explicit and previous_comparison and pair_fit_request(question):
+        if not explicit and previous_comparison and (
+            pair_fit_request(question) or (asks_for_eligibility(question) and refers_to_previous_course(question))
+        ):
             session.compared_courses = previous_comparison
             return fit_compared_courses(previous_comparison, courses, rules, student_plan, arabic)
         relationship = academic_relation_request(question)
@@ -862,6 +865,20 @@ def ask_with_presentation(
             raise KeyError("Conversation limit reached. Start a new conversation.")
 
         courses, rules = load_catalog()
+        # The caller can reuse a conversation ID across plan changes. Never
+        # carry a course focus or a graph checkpoint into a different snapshot.
+        from hashlib import sha256
+        fingerprint = sha256(student_plan.model_dump_json().encode()).hexdigest() if student_plan else None
+        if fingerprint != session.plan_fingerprint:
+            session.plan_fingerprint = fingerprint
+            session.explicit_course_id = None
+            session.pending_catalog = frozenset()
+            session.pending_content = None
+            session.compared_courses = ()
+            # Keep only the question type so an explicit course switch can be
+            # checked against the new snapshot. Opt-out clears even that.
+            session.eligibility_followup = bool(student_plan and session.eligibility_followup)
+            session.graph = None
         mentions = find_course_mentions(question, courses)
         explicit, unknown, ambiguous = mentions
         prior_comparison = session.compared_courses

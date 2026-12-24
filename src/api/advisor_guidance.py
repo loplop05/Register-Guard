@@ -37,6 +37,14 @@ _ELIGIBILITY = r"\beligib|\bineligible\b|\bcan i (?:take|enroll|register)\b|\bwh
 _FINAL_SEMESTER = r"final semester|last semester|فصلي الاخير|الفصل الاخير"
 _FIRST_TERM = r"\bnew student\b|\bfirst (?:semester|term)\b|طالب(?:ة)? جديد|اول فصل"
 _PLANNING = r"\bplan(?:ning)?\b.{0,45}\b(?:semester|courses)\b|\bhelp me plan\b|\bplan my courses\b|اخطط|ارتب|خطط لمواد|تخطيط"
+_PLAN_FEEDBACK = re.compile(
+    r"(?:رايك|بتشوف|شو رايك|كيف شايف).{0,35}(?:اختيارات|اخترت|خطة|خطتي|المواد|الفصل|هسا|هلا|الان)"
+    r"|\b(?:review|evaluate|thoughts on|what do you think of|how does|how is)\b.{0,45}"
+    r"\b(?:my|the|these)\b.{0,22}\b(?:plan|selection|courses|schedule|choices)\b"
+)
+_CREDIT_TARGET = re.compile(r"(?<!\d)(\d{1,2})\s*[- ]?\s*(?:credit(?:s| hours?)?\b|ساع(?:ة|ات))")
+_LOAD_REQUEST = re.compile(r"\b(?:plan|semester|term|schedule|build|suggest|recommend)\b|فصل|خطة|انزل|اسجل|اقترح")
+_DIFFICULTY = re.compile(r"\b(?:easy|easier|hard|difficult|difficulty|workload|light)\b|صعب|سهل|خفيف|ضغط")
 _INTRO = r"\b(?:what is|what does|how can).{0,36}\bregisterguard\b|ما هو registerguard|كيف.*registerguard"
 _COMPLETED = r"\b(?:which|what|list|show).{0,32}(?:i completed|i have completed|have i completed|completed courses)\b|(?:شو|ما|اعرض|اذكر).{0,48}(?:مخلص(?!\s+قبل)|خلصت|اكملت|اتممت|المكتملة)"
 _DESIRED = r"\b(?:which|what|list|show).{0,32}(?:i selected|did i select|desired courses|selected courses)\b|(?:شو|ما|اعرض|اذكر).{0,60}(?:اخترت|حاط|رغباتي|المرغوبة)"
@@ -282,9 +290,62 @@ def _recommendations(desired, completed, facts, courses, rules, arabic):
     yield _say(arabic, "Review these options in the planner. Availability and registration are not confirmed.", "راجع هذه الخيارات في المخطط. هذا لا يؤكد توفر المقرر أو الموافقة على التسجيل.")
 
 
+def _plan_feedback(completed, desired, facts, courses, rules, arabic, target):
+    """Review the shared requests, then check any proposed additions together."""
+    academic_rules = load_academic_rules()
+
+    def check(ids):
+        return check_eligibility(completed, ids, courses, rules, academic_context=facts, academic_rules=academic_rules)
+
+    checks = check(desired)
+    eligible = [row["course_id"] for row in checks if row["status"] == "eligible"]
+    if not desired and target is None:
+        return [_say(arabic, "Choose courses in the planner first, or tell me your target credits.",
+                     "اختَر مواد في المخطط أولاً، أو أخبرني بعدد الساعات التي تريدها.")]
+    lines = []
+    if eligible:
+        lines.append(_say(arabic, "You can consider these under the reviewed rules", "حسب القواعد المراجَعة، يمكنك التفكير في هذه المواد")
+                     + ": " + _labels(eligible, courses, arabic) + ".")
+    for row in checks:
+        if row["status"] == "eligible":
+            continue
+        label = _labels([row["course_id"]], courses, arabic)
+        if row["missing_prerequisites"]:
+            reason = _say(arabic, "complete the prerequisite first", "أكمل المتطلب السابق أولاً")
+            reason += " " + _labels(row["missing_prerequisites"], courses, arabic)
+        else:
+            reason = _say(arabic, "check the remaining conditions in the planner", "راجع الشروط المتبقية في المخطط")
+        lines.append(f"- {label}: {reason}.")
+    if target is None:
+        return lines
+    if target == 0:
+        return [_say(arabic, "What credit target would you like me to check?", "كم ساعة تريد أن أفحص لك؟")]
+    proposed = []
+    hours = 0
+    for cid in [*eligible, *sorted(set(courses) - set(desired) - set(completed))]:
+        credits = courses[cid].get("credits")
+        if not credits or hours + credits > target:
+            continue
+        if all(row["status"] == "eligible" for row in check([*proposed, cid])):
+            proposed.append(cid)
+            hours += credits
+        if hours == target:
+            break
+    lines.append(_say(arabic, f"Suggested load: {hours} of {target} requested credits.",
+                      f"الحمل المقترح: {hours} من أصل {target} ساعة طلبتها."))
+    for cid in proposed:
+        lines.append(f"- {_labels([cid], courses, arabic)} — {courses[cid]['credits']} " + _say(arabic, "credits", "ساعات"))
+    if hours < target:
+        lines.append(_say(arabic, "I could not verify a full load for that target.", "لم أتمكن من التحقق من حمل كامل بهذا العدد."))
+    lines.append(_say(arabic, "Check availability and the timetable before registering.", "تحقق من توفر المواد وجدولها قبل التسجيل."))
+    return lines
+
+
 def _hypothetical_changes(desired, completed, assumed, facts, courses, rules, arabic):
-    before = check_eligibility(completed, desired, courses, rules, academic_context=facts)
-    after = check_eligibility(list(dict.fromkeys([*completed, assumed])), desired, courses, rules, academic_context=facts)
+    targets = [cid for cid in desired if cid != assumed]
+    targets.extend(cid for cid in _related(assumed, rules, reverse=True) if cid not in targets and cid not in completed)
+    before = check_eligibility(completed, targets, courses, rules, academic_context=facts)
+    after = check_eligibility(list(dict.fromkeys([*completed, assumed])), targets, courses, rules, academic_context=facts)
     yield _say(arabic, "Hypothetical only. The saved plan and credit hours are unchanged.", "هذا افتراض فقط. لم تتغير الخطة المحفوظة ولا الساعات المعتمدة.")
     changed = False
     for old, new in zip(before, after):
@@ -344,6 +405,12 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
     eligibility |= intent == "eligibility"
     first_term = _has(_FIRST_TERM, text)
     planning |= intent == "planning" or (first_term and _has(r"محتار|انزل|ابدا|ساعد|recommend|where|start", text))
+    load = _CREDIT_TARGET.search(text) if _LOAD_REQUEST.search(text) else None
+    feedback = bool(_PLAN_FEEDBACK.search(text))
+    if load:
+        flags["credits"] = False
+    if feedback or load:
+        planning = True
     completed_request, desired_request, alternatives, hypothetical = (
         _has(pattern, text) for pattern in (_COMPLETED, _DESIRED, _ALTERNATIVES, _HYPOTHETICAL)
     )
@@ -352,6 +419,8 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
     alternatives |= intent == "recommendations"
     if alternatives or hypothetical:
         completed_request = False
+    if feedback:
+        desired_request = False
     passed_hours = intent == "passed_hours" or _has(_PASSED_HOURS, text)
     if passed_hours:
         flags["credits"] = False
@@ -364,6 +433,15 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
     if not (catalog_question or intro or planning or eligibility or plan_question):
         return None
     explicit, unknown, ambiguous = find_course_mentions(text, courses)
+    if (feedback or load) and not (explicit or unknown or ambiguous or hypothetical or eligibility):
+        if not plan:
+            return Guidance("clarification", _say(arabic, "Share your plan so I can check your completed and desired courses.",
+                                                   "شارك خطتك حتى أراجع المواد التي أكملتها والتي ترغب بدراستها."))
+        lines = _plan_feedback(*plan, courses, rules, arabic, int(load[1]) if load else None)
+        if _DIFFICULTY.search(text):
+            lines.append(_say(arabic, "The catalog does not rate difficulty. Which subjects or workload do you prefer?",
+                              "الفهرس لا يقيّم صعوبة المواد. أي مواد تفضّل، وكم وقتاً لديك للدراسة؟"))
+        return Guidance("answer", "\n".join(lines), clear_topic=True)
     current = course_context(text, selected_course_id, previous_course_id)
     targets = explicit or ([current] if current in courses and not (unknown or ambiguous) else [])
     single_explicit = explicit[0] if len(explicit) == 1 and not (unknown or ambiguous) else None
@@ -428,6 +506,8 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
                 lines.append(_say(arabic, "Selected desired courses", "المقررات المرغوبة المحددة") + ": " + (_labels(desired, courses, arabic) or _say(arabic, "none", "لا يوجد")) + ".")
             if hypothetical:
                 assumptions = explicit
+                if not explicit and not flags["prerequisites"] and refers_to_previous_course(text) and len(targets) == 1:
+                    assumptions = targets
                 if not explicit and flags["prerequisites"] and refers_to_previous_course(text) and len(targets) == 1:
                     target = courses[targets[0]]
                     if target["prerequisite_coverage_complete"] and target["prerequisite_review_status"] == "verified":

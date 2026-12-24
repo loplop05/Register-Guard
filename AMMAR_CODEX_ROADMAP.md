@@ -1893,3 +1893,9 @@ This section records completed or blocked work with its evidence. Each entry sho
   Integration remains 34501cfea01481f80f3a3e3a98de9c46f76ea53f. Minimum remaining
   action: genuine approvals for the final head, handled by Ammar, then the
   already-authorized conditional merge and integration-commit verification.
+
+### 2026-12-24 - Final release handover - RG-F01 to RG-F03
+
+- Khaled coordinates the implementation on feat/openai-migration under Ammar's December 24 handover. [Tracker #61](https://github.com/loplop05/Register-Guard/issues/61) records the full scope. PR #60 baseline da7baa6, Integration 34501cf, main db11eaf. Prior approvals cover the baseline only.
+- Real offline Edge checks reproduced generic plan feedback, credit-target clarification and missing hypothetical focus. Fixed deterministic routing, credit proposals, Arabic academic intent and plan snapshot invalidation. Focused checks passed 89 and 56, with overlapping coverage. See [progress](docs/final-release/04_PROGRESS.md) for actual observations and corrected test failures.
+- Live evaluation awaits Ammar's current ledger and applicable source scope. Keep review_pending and obtain new independent reviews and genuine product acceptance before merge. Next verify browser replay and implement RG-F04.

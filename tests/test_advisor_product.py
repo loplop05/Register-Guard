@@ -25,6 +25,61 @@ def _assert_core_report(text, checks):
         assert f"Core reason: {reason}" in text or f"سبب قرار Core: {reason}" in text
 
 
+@pytest.mark.parametrize("question", ["شو رأيك بالمواد اللي اخترتها؟", "How does my course selection look?"])
+def test_plan_feedback_uses_current_core_snapshot(question):
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220", "0112212"])
+    reply = guidance(question, student_plan=plan)
+    assert reply.kind == "answer"
+    assert all(cid in reply.text for cid in ("0112220", "0112212"))
+    assert "0112220" in reply.text.splitlines()[-1]
+    assert guidance(question).kind == "clarification"
+
+
+@pytest.mark.parametrize("question", ["Build a 15-credit semester plan", "بدي فصل ١٥ ساعة بس ما يكون كثير صعب"])
+def test_credit_target_is_a_jointly_checked_proposal(question):
+    import re
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220", "0112212"])
+    reply = guidance(question, student_plan=plan)
+    assert reply.kind == "answer"
+    proposed = re.findall(r"\((\d{7})\) —", reply.text)
+    assert proposed and "0112212" not in proposed
+    assert all(item["status"] == "eligible" for item in _core_checks_for(plan, proposed))
+    courses, _ = load_catalog()
+    assert sum(courses[cid]["credits"] for cid in proposed) == 15
+    if "صعب" in question:
+        assert "صعوبة" in reply.text
+
+
+def test_hypothetical_followup_uses_focused_course_without_mutating_plan():
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220", "0112212"])
+    before = plan.model_dump()
+    reply = guidance("لو نجحت بهاي المادة شو بفتحلي الفصل الجاي؟", previous_course_id="0112220", student_plan=plan)
+    assert reply.kind == "answer" and "0112212" in reply.text and "افتراض" in reply.text
+    assert plan.model_dump() == before
+    assert guidance("لو نجحت بهاي المادة شو بفتحلي الفصل الجاي؟", student_plan=plan).kind == "clarification"
+
+
+@pytest.mark.parametrize("question", ["ما مخرجات تعلم مقرر 0101221؟", "شو مهارات تطبيقات التعلم الآلي 0142436؟"])
+def test_fresh_arabic_academic_intent(question):
+    from src.knowledge.academic_request import AcademicOperation, academic_operation
+    assert academic_operation(question) == AcademicOperation.OUTCOMES
+
+
+def test_plan_change_replaces_stale_conversation_context(monkeypatch):
+    from src.api import advisor_runtime
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    old = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220"])
+    new = AdvisorStudentPlan(completed_course_ids=["0112220"], desired_course_ids=["0112212"])
+    cid, _ = advisor_runtime.ask_with_presentation("Can I take 0112220?", None, owner="synthetic", student_plan=old)
+    _, reply = advisor_runtime.ask_with_presentation("شو صار رأيك هسا؟", cid, owner="synthetic", student_plan=new)
+    assert reply.kind == "answer" and "0112212" in reply.text and "0112220" not in reply.text
+    _, followup = advisor_runtime.ask_with_presentation("What am I missing?", cid, owner="synthetic", student_plan=new)
+    _assert_core_report(followup.text, _core_checks_for(new, ["0112212"]))
+    assert "0112212" in followup.text.splitlines()[0]
+    _, private = advisor_runtime.ask_with_presentation("Which courses did I select?", cid, owner="synthetic")
+    assert private.kind == "clarification" and "0112212" not in private.text
+
+
 def test_la01_prerequisite_answer_shows_core_status_only_with_current_plan():
     question = "شو لازم أكون مخلص قبل ما أنزل 0112220؟"
     plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220"])
