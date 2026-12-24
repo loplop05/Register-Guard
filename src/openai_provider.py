@@ -16,6 +16,7 @@ from time import monotonic, sleep
 from typing import Any, Awaitable, Callable, Mapping, TypeVar
 
 from langchain_openai import ChatOpenAI
+from src.advisor_stream import check_cancelled
 from openai import (
     APIConnectionError,
     APITimeoutError,
@@ -737,6 +738,7 @@ def _run_sync(
         raise ProviderConfigError("Output reservation exceeds the stage limit.")
     cost_budget = cost_budget if cost_budget is not None else current_cost_budget()
     for attempt in range(max_retries + 1):
+        check_cancelled()
         timeout = deadline.remaining(clock=clock)
         reservation = cost_budget.reserve(max_input_tokens, output_limit) if cost_budget else None
         started = clock()
@@ -757,6 +759,7 @@ def _run_sync(
                     error=category,
                     reserved_cost_usd=reservation.amount_usd if reservation else 0.0,
                 )
+            check_cancelled()
             if category in (ErrorCategory.TIMEOUT, ErrorCategory.CONNECTION, ErrorCategory.UPSTREAM) and attempt < max_retries:
                 pause(min(0.2, deadline.remaining(clock=clock) / 10))
                 continue

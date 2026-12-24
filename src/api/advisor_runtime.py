@@ -870,11 +870,15 @@ def ask_with_presentation(
         from hashlib import sha256
         fingerprint = sha256(student_plan.model_dump_json().encode()).hexdigest() if student_plan else None
         if fingerprint != session.plan_fingerprint:
+            # A public course pair can be the subject of a first opt-in.
+            # Recompute its fit from the supplied plan, never carry a prior result.
+            first_opt_in = session.plan_fingerprint is None and student_plan is not None
             session.plan_fingerprint = fingerprint
             session.explicit_course_id = None
             session.pending_catalog = frozenset()
             session.pending_content = None
-            session.compared_courses = ()
+            if not first_opt_in:
+                session.compared_courses = ()
             # Keep only the question type so an explicit course switch can be
             # checked against the new snapshot. Opt-out clears even that.
             session.eligibility_followup = bool(student_plan and session.eligibility_followup)

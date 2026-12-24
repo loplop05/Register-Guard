@@ -45,6 +45,10 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
+      - name: Validate the static demo without publishing
+        run: |
+          python -m scripts.export_pages_demo
+          npm run build --prefix frontend -- --mode pages
       - run: npm audit --omit=dev
         working-directory: frontend
       - run: git diff --check

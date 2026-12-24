@@ -2,6 +2,46 @@ import type { AdvisorGateway, AdvisorReply } from '../features/advisor/Advisor';
 import type { AcademicContext } from './contracts';
 
 type AdvisorWireReply = AdvisorReply & { conversation_id: string };
+export type AdvisorProgress = { event: 'progress' | 'content'; value: string };
+
+async function readAdvisorStream(response: Response, onEvent: (event: AdvisorProgress) => void): Promise<AdvisorWireReply> {
+  if (!response.body || !response.headers.get('content-type')?.startsWith('application/x-ndjson')) {
+    throw new Error('Invalid Advisor stream.');
+  }
+  const reader = response.body.pipeThrough(new TextDecoderStream('utf-8', { fatal: true })).getReader();
+  let buffer = '';
+  let result: AdvisorWireReply | undefined;
+  let total = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.length;
+      if (total > 128_000) throw new Error('Oversized Advisor stream.');
+      buffer += value;
+      const frames = buffer.split('\n');
+      buffer = frames.pop() ?? '';
+      for (const frame of frames) {
+        const event = JSON.parse(frame);
+        if (result || !event || Object.keys(event).length !== 2) throw new Error('Invalid Advisor event.');
+        if (event.event === 'done') {
+          result = event.value;
+        } else if (event.event === 'progress' && ['checking', 'provider'].includes(event.value)) {
+          onEvent(event);
+        } else if (event.event === 'content' && typeof event.value === 'string' && event.value.trim() && event.value.length <= 16000) {
+          onEvent(event);
+        } else {
+          throw new Error('Advisor stream interrupted.');
+        }
+      }
+    }
+    if (buffer || !result) throw new Error('Incomplete Advisor response.');
+    return result;
+  } finally {
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
+  }
+}
 export type AdvisorCourseContext = { course_id: string };
 export type AdvisorStudentPlan = {
   completed_course_ids: string[];
@@ -50,29 +90,33 @@ export function advisorLocalCourses(value: unknown): string[] {
     ? [value.academic_pilot] : [];
 }
 
-export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan, localAcademicCourses: readonly string[] = []): AdvisorGateway {
+export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan, localAcademicCourses: readonly string[] = [], streaming = false): AdvisorGateway {
   let conversationId: string | null = null;
   const safeCourseContext = courseContext && COURSE_ID_PATTERN.test(courseContext.course_id)
     ? { course_id: courseContext.course_id }
     : undefined;
   return {
-    async send(message, signal) {
-      const response = await fetch('/api/v1/advisor/message', {
+    async send(message, signal, onEvent) {
+      const receive = streaming ? onEvent : undefined;
+      const previous = conversationId;
+      if (receive) conversationId = null;
+      const response = await fetch(receive ? '/api/v1/advisor/message/stream' : '/api/v1/advisor/message', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message,
-          conversation_id: conversationId,
+          conversation_id: previous,
           ...(safeCourseContext ? { course_context: safeCourseContext } : {}),
           ...(studentPlan ? { student_plan: studentPlan } : {}),
         }),
-        signal: AbortSignal.any([signal, AbortSignal.timeout(185_000)]),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(35_000)]),
       });
       if (!response.ok) {
         if (response.status === 410) conversationId = null;
         throw new Error('Advisor request failed.');
       }
-      const payload = await response.json() as AdvisorWireReply;
+      const payload = receive ? await readAdvisorStream(response, receive) : await response.json() as AdvisorWireReply;
+      signal.throwIfAborted();
       if (!/^[0-9a-f]{32}$/.test(payload.conversation_id)) throw new Error('Invalid conversation.');
       if (!releaseApproved && Object.prototype.hasOwnProperty.call(payload, 'approved_sources')) {
         throw new Error('Unexpected sources.');

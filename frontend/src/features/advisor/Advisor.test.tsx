@@ -5,6 +5,20 @@ import { MemoryRouter } from 'react-router-dom';
 import { Advisor, type AdvisorGateway } from './Advisor';
 vi.mock('../../app/state/useAppState', () => ({ useAppState: () => ({ locale: 'en' }) }));
 afterEach(cleanup);
+
+it('shows only verified preview units and discards a cancelled response', async () => {
+  const send: AdvisorGateway['send'] = (_message, signal, onEvent) => new Promise((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    onEvent?.({ event: 'content', value: 'Verified course' });
+  });
+  mount({ send, reset: vi.fn() });
+  submit('Review my plan');
+  expect(await screen.findByText('Verified course')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Stop response' }));
+  await waitFor(() => expect(screen.queryByText('Verified course')).toBeNull());
+  expect(screen.queryByRole('alert')).toBeNull();
+  expect(screen.getByRole('textbox')).toHaveProperty('value', 'Review my plan');
+});
 const approvedSources = {
   status: 'approved',
   course_id: '0114150',

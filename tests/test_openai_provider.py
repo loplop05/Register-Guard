@@ -200,6 +200,56 @@ def test_missing_credentials_and_expired_deadline_fail_before_model_creation(mon
         deadline.remaining(clock=lambda: now[0])
 
 
+def test_streamed_model_buffers_raw_output_and_closes_on_cancellation():
+    from threading import Event
+    from langchain_core.messages import AIMessageChunk
+    from src.advisor_stream import TurnStream, invoke_tool_model, stream_scope
+
+    events = []
+    stop = Event()
+    closed = []
+
+    class Model:
+        def stream(self, messages):
+            try:
+                yield AIMessageChunk(content="private draft")
+                yield AIMessageChunk(content=" still private")
+            finally:
+                closed.append(True)
+
+    with stream_scope(TurnStream(lambda *event: events.append(event), stop)):
+        result = invoke_tool_model(Model(), [])
+    assert result.content == "private draft still private"
+    assert events == [("progress", "provider")] and closed == [True]
+    with stream_scope(TurnStream(lambda *_: stop.set(), stop)):
+        with pytest.raises(InterruptedError):
+            invoke_tool_model(Model(), [])
+    assert closed == [True, True]
+
+
+def test_cancelled_stream_settles_reservation_without_retry():
+    from threading import Event
+    from src.advisor_stream import TurnStream, stream_scope
+
+    stop = Event()
+    budget = provider.CostBudget(limit_usd=0.01)
+    ledger = provider.CallLedger()
+    calls = []
+
+    def interrupted(_timeout):
+        calls.append(1)
+        stop.set()
+        raise StatusError(503)
+
+    with stream_scope(TurnStream(lambda *_: None, stop)), pytest.raises(InterruptedError):
+        provider.invoke_with_retry(
+            interrupted, deadline=provider.RequestDeadline.start(10), stage=provider.Stage.ROUTING,
+            request_context={"question": "synthetic"}, cost_budget=budget, ledger=ledger,
+        )
+    assert calls == [1] and ledger.calls == 1 and ledger.retries == 0
+    assert ledger.estimated_cost_usd > 0
+
+
 def test_retry_is_bounded_and_records_each_call_and_retry():
     calls = []
     ledger = provider.CallLedger()

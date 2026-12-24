@@ -80,6 +80,37 @@ def test_plan_change_replaces_stale_conversation_context(monkeypatch):
     assert private.kind == "clarification" and "0112212" not in private.text
 
 
+@pytest.mark.parametrize("followup", [
+    "Compare those two courses; which suits my plan?",
+    "Which of the two fits my schedule?",
+])
+def test_compare_then_plan_fit_keeps_both_courses(monkeypatch, followup):
+    from src.api import advisor_runtime
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    pair = ["0112220", "0112212"]
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=pair)
+    cid = None
+    for question in ("Compare 0112220 and 0112212.", "Which of these two courses can I take?", followup):
+        cid, reply = advisor_runtime.ask_with_presentation(question, cid, owner="synthetic", student_plan=plan)
+        assert reply.kind == "answer"
+        assert all(course in reply.text for course in pair)
+    _assert_core_report(reply.text, _core_checks_for(plan, pair))
+
+
+@pytest.mark.parametrize("question,kind", [
+    ("مرحبا، شو بتقدر تساعدني فيه؟", "answer"),
+    ("Hello! How can you help me?", "answer"),
+    ("What is the final exam date for 0114150?", "unsupported"),
+    ("متى امتحان 0114150؟", "unsupported"),
+])
+def test_simple_introduction_and_unavailable_schedule_need_no_model(monkeypatch, question, kind):
+    from src.api import advisor_runtime
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda: pytest.fail("Unexpected model call"))
+    _, result = advisor_runtime.ask_with_presentation(question, None, owner="synthetic")
+    assert result.kind == kind and result.presentation is None
+
+
 def test_la01_prerequisite_answer_shows_core_status_only_with_current_plan():
     question = "شو لازم أكون مخلص قبل ما أنزل 0112220؟"
     plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220"])

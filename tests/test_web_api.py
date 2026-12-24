@@ -301,6 +301,42 @@ def test_health_endpoint_requires_a_loadable_catalog():
     assert response.json() == {"status": "ok", "catalog": "available"}
 
 
+def test_stream_sends_verified_plan_units_then_one_validated_reply(advisor_client):
+    import json
+    body = {"message": "شو رأيك بالمواد اللي اخترتها؟", "student_plan": {
+        "completed_course_ids": ["0112120"], "desired_course_ids": ["0112220", "0112212"],
+    }}
+    url = "/api/v1/advisor/message/stream"
+    assert advisor_client.get("/api/v1/advisor/readiness").json()["streaming"] == "ndjson"
+    response = advisor_client.post(url, json=body)
+    assert response.status_code == 200 and response.headers["content-type"].startswith("application/x-ndjson")
+    frames = [json.loads(line) for line in response.iter_lines()]
+    assert [frame["event"] for frame in frames] == ["progress", "content", "content", "done"]
+    final = frames[-1]["value"]
+    assert set(final) == {"text", "conversation_id", "kind"}
+    assert all(frame["value"] in final["text"] for frame in frames[1:-1])
+    assert advisor_client.post(url, json=body, headers={"Origin": "https://bad.example"}).status_code == 403
+    assert advisor_client.post(url, json={**body, "status": "eligible"}).status_code == 422
+    other = advisor_client.post(url, json={**body, "conversation_id": final["conversation_id"]},
+                                headers={"x-rg-advisor-subject": "other"})
+    assert json.loads(other.text.splitlines()[-1]) == {"event": "error", "value": 410}
+
+
+def test_stream_failure_never_sends_exception_details(monkeypatch, advisor_client):
+    import json
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("internal provider detail")
+
+    monkeypatch.setattr(advisor_runtime, "ask_with_presentation", fail)
+    url = "/api/v1/advisor/message/stream"
+    response = advisor_client.post(url, json={"message": "Hello"})
+    assert [json.loads(line) for line in response.iter_lines()] == [
+        {"event": "progress", "value": "checking"}, {"event": "error", "value": 503},
+    ]
+    assert response.headers["cache-control"] == "no-store"
+
+
 def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversation(monkeypatch, advisor_client):
     client = advisor_client
     class FakeGraph:
@@ -636,8 +672,9 @@ def test_advisor_readiness_reports_configuration_without_secrets(monkeypatch):
     assert response.status_code == 200
     assert set(response.json()) == {
         "status", "catalog", "deepseek", "llm_provider", "llm_status", "llm_model",
-        "knowledge", "content_release", "messaging",
+        "knowledge", "content_release", "messaging", "streaming",
     }
+    assert response.json()["streaming"] == ("ndjson" if response.json()["messaging"] == "available" else "disabled")
     assert response.json()["llm_provider"] == "openai"
     assert response.json()["llm_status"] == "configured"
     assert response.json()["llm_model"] == "gpt-6-luna"

@@ -8,6 +8,31 @@ import {
 
 afterEach(() => vi.unstubAllGlobals());
 
+it('decodes fragmented UTF-8 stream frames and requires a single terminal reply', async () => {
+  const bytes = new TextEncoder().encode([
+    { event: 'progress', value: 'checking' },
+    { event: 'content', value: 'تراكيب البيانات' },
+    { event: 'done', value: { conversation_id: 'a'.repeat(32), kind: 'answer', text: 'تراكيب البيانات' } },
+  ].map(frame => JSON.stringify(frame) + '\n').join(''));
+  const response = new Response(new ReadableStream({
+    start(controller) {
+      for (const byte of bytes) controller.enqueue(Uint8Array.of(byte));
+      controller.close();
+    },
+  }), { headers: { 'Content-Type': 'application/x-ndjson' } });
+  const fetchMock = vi.fn().mockResolvedValueOnce(response).mockResolvedValueOnce(
+    new Response('{"event":"progress","value":"checking"}\n', { headers: { 'Content-Type': 'application/x-ndjson' } }),
+  );
+  vi.stubGlobal('fetch', fetchMock);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const receive = vi.fn();
+  const signal = new AbortController().signal;
+  expect(await gateway.send('Question', signal, receive)).toEqual({ kind: 'answer', text: 'تراكيب البيانات' });
+  expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/advisor/message/stream');
+  expect(receive).toHaveBeenLastCalledWith({ event: 'content', value: 'تراكيب البيانات' });
+  await expect(gateway.send('Another', signal, receive)).rejects.toThrow('Incomplete');
+});
+
 it('keeps the conversation id in the gateway and sends only safe reply fields to the UI', async () => {
   const identifier = 'a'.repeat(32);
   const fetchMock = vi.fn()

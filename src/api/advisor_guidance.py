@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import re
 
 from src.core.academic_rules import load_academic_rules
+from src.advisor_stream import check_cancelled, publish_verified
 from src.core.alternatives import find_alternatives
 from src.core.catalog import load_catalog
 from src.core.checker import check_eligibility
@@ -46,6 +47,11 @@ _CREDIT_TARGET = re.compile(r"(?<!\d)(\d{1,2})\s*[- ]?\s*(?:credit(?:s| hours?)?
 _LOAD_REQUEST = re.compile(r"\b(?:plan|semester|term|schedule|build|suggest|recommend)\b|فصل|خطة|انزل|اسجل|اقترح")
 _DIFFICULTY = re.compile(r"\b(?:easy|easier|hard|difficult|difficulty|workload|light)\b|صعب|سهل|خفيف|ضغط")
 _INTRO = r"\b(?:what is|what does|how can).{0,36}\bregisterguard\b|ما هو registerguard|كيف.*registerguard"
+_GREETING = re.compile(
+    r"(?:(?:hello|hi|hey|مرحبا|اهلا|السلام عليكم|هلا)[!،,\s]*)?"
+    r"(?:what can you (?:do|help me with)|how can you help(?: me)?|"
+    r"(?:شو|ايش|كيف) (?:بتقدر|ممكن|تقدر) (?:تساعدني|تفيدني)(?: فيه| في ايش)?)?[؟?!\s]*"
+)
 _COMPLETED = r"\b(?:which|what|list|show).{0,32}(?:i completed|i have completed|have i completed|completed courses)\b|(?:شو|ما|اعرض|اذكر).{0,48}(?:مخلص(?!\s+قبل)|خلصت|اكملت|اتممت|المكتملة)"
 _DESIRED = r"\b(?:which|what|list|show).{0,32}(?:i selected|did i select|desired courses|selected courses)\b|(?:شو|ما|اعرض|اذكر).{0,60}(?:اخترت|حاط|رغباتي|المرغوبة)"
 _ALTERNATIVES = (
@@ -58,7 +64,11 @@ _FACT_ASSERTION = (
     r"\bi (?:am|have)\b.{0,35}(?:semester|credits)|انا.{0,35}(?:نجحت|خلصت|ساعات|فصل)|"
     r"(?:ما|مش) (?:خلصت|نجحت|اكملت)"
 )
-_LOGISTICS = r"\b(?:available seats?|seat availability|room number|class schedule|timetable|instructor|teachers?|who teaches|tuition)\b|مقاعد|مدرس|جدول الدوام|رسوم"
+_LOGISTICS = (
+    r"\b(?:available seats?|seat availability|room number|class schedule|timetable|instructor|teachers?|who teaches|tuition)\b"
+    r"|\b(?:exam|midterm|final|test) (?:date|time|schedule)\b|\bwhen (?:is|are) (?:the )?(?:final |midterm )?exams?\b"
+    r"|مقاعد|مدرس|جدول الدوام|رسوم|(?:موعد|متى|وقت).{0,24}(?:امتحان|اختبار)"
+)
 _SELECTED_REFERENCE = r"\b(?:this|selected) (?:course|module)\b|(?:هذا المقرر|هذه المادة|هاي المادة|هالمادة|هالمقرر)"
 _FOLLOWUP = (
     rf"{_SELECTED_REFERENCE}|\b(?:its|that course|it|those)\b|"
@@ -221,6 +231,7 @@ def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_al
     for check in checks:
         course = _labels([check["course_id"]], courses, arabic)
         status = check["status"]
+        publish_verified(f'{course}: ' + _say(arabic, f"Core status: {status}.", f"حالة Core: {status}."))
         yield f'{course}: ' + _say(arabic, f"Core status: {status}.", f"حالة Core: {status}.")
         yield _say(arabic, "Core reason", "سبب قرار Core") + f': {check["reason"]}'
         if status == "eligible":
@@ -298,6 +309,8 @@ def _plan_feedback(completed, desired, facts, courses, rules, arabic, target):
         return check_eligibility(completed, ids, courses, rules, academic_context=facts, academic_rules=academic_rules)
 
     checks = check(desired)
+    if target == 0:
+        return [_say(arabic, "What credit target would you like me to check?", "كم ساعة تريد أن أفحص لك؟")]
     eligible = [row["course_id"] for row in checks if row["status"] == "eligible"]
     if not desired and target is None:
         return [_say(arabic, "Choose courses in the planner first, or tell me your target credits.",
@@ -306,6 +319,7 @@ def _plan_feedback(completed, desired, facts, courses, rules, arabic, target):
     if eligible:
         lines.append(_say(arabic, "You can consider these under the reviewed rules", "حسب القواعد المراجَعة، يمكنك التفكير في هذه المواد")
                      + ": " + _labels(eligible, courses, arabic) + ".")
+        publish_verified(lines[-1])
     for row in checks:
         if row["status"] == "eligible":
             continue
@@ -316,13 +330,13 @@ def _plan_feedback(completed, desired, facts, courses, rules, arabic, target):
         else:
             reason = _say(arabic, "check the remaining conditions in the planner", "راجع الشروط المتبقية في المخطط")
         lines.append(f"- {label}: {reason}.")
+        publish_verified(lines[-1])
     if target is None:
         return lines
-    if target == 0:
-        return [_say(arabic, "What credit target would you like me to check?", "كم ساعة تريد أن أفحص لك؟")]
     proposed = []
     hours = 0
     for cid in [*eligible, *sorted(set(courses) - set(desired) - set(completed))]:
+        check_cancelled()
         credits = courses[cid].get("credits")
         if not credits or hours + credits > target:
             continue
@@ -400,6 +414,12 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
             return Guidance(kind, "\n".join(lines), explicit_topic, clear_topic, pending_catalog)
     arabic = bool(re.search(r"[\u0600-\u06ff]", question))
     text = normalize_question(question)
+    if text.strip("؟?! ") and _GREETING.fullmatch(text):
+        return Guidance("answer", _say(
+            arabic,
+            "Hi! I can explain prerequisites, compare courses, or check your choices against the reviewed rules. Which course or plan would you like to discuss?",
+            "أهلًا! بقدر أوضّح المتطلبات السابقة، أقارن بين مادتين، أو أراجع اختياراتك حسب القواعد الموثّقة. أي مادة أو خطة بدك نراجع؟",
+        ))
     flags = catalog_flags(text)
     intro, planning, eligibility = (_has(pattern, text) for pattern in (_INTRO, _PLANNING, _ELIGIBILITY))
     eligibility |= intent == "eligibility"

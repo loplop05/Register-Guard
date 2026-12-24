@@ -1,14 +1,17 @@
 """Local HTTP API that reads the reviewed catalog and delegates decisions to Core."""
 
 from collections import defaultdict
+import asyncio
+import json
 from contextlib import asynccontextmanager
 from functools import partial
 import os
 import re
-from threading import Thread
+from threading import Event, Thread
 from typing import get_args
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from src.api.schemas import (
@@ -23,6 +26,7 @@ from src.api.schemas import (
     EligibilityResponse,
 )
 from src.api import advisor_access, advisor_runtime
+from src.advisor_stream import TurnStream, check_cancelled, stream_scope
 from src.api.advisor_guidance import InvalidStudentPlan
 from src.contracts import EnglishNameClassification
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
@@ -77,7 +81,7 @@ def advisor_readiness(request: Request, response: Response) -> dict[str, str | l
             pilot["academic_pilot"] = courses[0]
     if runtime["status"] != "configured":
         messaging = "unavailable" if runtime.get("catalog") == "unavailable" else "missing_configuration"
-    return {**runtime, **pilot, "messaging": messaging}
+    return {**runtime, **pilot, "messaging": messaging, "streaming": "ndjson" if messaging == "available" else "disabled"}
 
 
 @app.post(
@@ -86,29 +90,35 @@ def advisor_readiness(request: Request, response: Response) -> dict[str, str | l
     response_model_exclude_none=True,
 )
 async def advisor_message(http: Request, response: Response) -> AdvisorMessageResponse:
+    actor, _, work = await _prepare_message(http)
+    response.headers["Cache-Control"] = "no-store"
+    return await _run_message(actor, work)
+
+
+async def _prepare_message(http: Request):
     actor = advisor_access.require_access(http)
     request = await advisor_access.read_json(http, AdvisorMessageRequest)
-    response.headers["Cache-Control"] = "no-store"
     message = request.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Enter a question.")
     if (await run_in_threadpool(advisor_runtime.runtime_readiness))["status"] != "configured":
         raise HTTPException(status_code=503, detail="The advisor is unavailable.")
+    selected_course_id = request.course_context.course_id if request.course_context else None
+    work = partial(
+        advisor_runtime.ask_with_presentation,
+        message,
+        request.conversation_id,
+        selected_course_id=selected_course_id,
+        owner=actor,
+        student_plan=request.student_plan,
+        presentation_mode="local_pilot" if _local_academic_pilot(http, actor) else "released",
+    )
+    return actor, request, work
+
+
+async def _run_message(actor, work):
     try:
-        selected_course_id = (
-            request.course_context.course_id
-            if request.course_context is not None
-            else None
-        )
-        conversation_id, reply = await advisor_access.run_message(actor, partial(
-            advisor_runtime.ask_with_presentation,
-            message,
-            request.conversation_id,
-            selected_course_id=selected_course_id,
-            owner=actor,
-            student_plan=request.student_plan,
-            presentation_mode="local_pilot" if _local_academic_pilot(http, actor) else "released",
-        ))
+        conversation_id, reply = await advisor_access.run_message(actor, work)
     except HTTPException:
         raise
     except InvalidStudentPlan as exc:
@@ -124,6 +134,62 @@ async def advisor_message(http: Request, response: Response) -> AdvisorMessageRe
         academic=reply.presentation.academic if reply.presentation else None,
         approved_sources=reply.presentation.approved_sources if reply.presentation else None,
     )
+
+
+@app.post("/api/v1/advisor/message/stream")
+async def advisor_message_stream(http: Request):
+    actor, request, work = await _prepare_message(http)
+    loop = asyncio.get_running_loop()
+    events = asyncio.Queue()
+    cancelled = Event()
+
+    def emit(kind, value):
+        if not cancelled.is_set():
+            loop.call_soon_threadsafe(events.put_nowait, {"event": kind, "value": value})
+
+    def produce():
+        with stream_scope(TurnStream(emit, cancelled)):
+            check_cancelled()
+            result = work()
+            if cancelled.is_set():
+                advisor_runtime.conversations.reset(result[0], actor)
+            return result
+
+    def frame(event):
+        return json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+    async def generate():
+        task = asyncio.create_task(_run_message(actor, produce))
+        receive = None
+        delivered = False
+        try:
+            yield frame({"event": "progress", "value": "checking"})
+            while not task.done():
+                receive = asyncio.create_task(events.get())
+                await asyncio.wait((task, receive), return_when=asyncio.FIRST_COMPLETED)
+                if receive.done():
+                    yield frame(receive.result())
+                else:
+                    receive.cancel()
+            while not events.empty():
+                yield frame(events.get_nowait())
+            result = task.result()
+            yield frame({"event": "done", "value": result.model_dump(mode="json", exclude_none=True)})
+            delivered = True
+        except HTTPException as error:
+            yield frame({"event": "error", "value": error.status_code})
+        finally:
+            if receive:
+                receive.cancel()
+            if not delivered:
+                cancelled.set()
+                task.cancel()
+                if request.conversation_id:
+                    advisor_runtime.conversations.reset(request.conversation_id, actor)
+
+    return StreamingResponse(generate(), media_type="application/x-ndjson", headers={
+        "Cache-Control": "no-store", "X-Accel-Buffering": "no",
+    })
 
 
 @app.post("/api/v1/advisor/reset", status_code=204)

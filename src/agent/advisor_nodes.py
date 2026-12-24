@@ -22,6 +22,7 @@ from src.agent.advisor_tools import (
 from src.agent.freshness import has_fresh_core_context
 from src.agent.llm import get_llm
 from src.agent.state import AdvisorState
+from src.advisor_stream import invoke_tool_model, publish_verified
 from src.agent.advisor_validation import parse_catalog_tool_results
 from src.openai_provider import (
     Stage,
@@ -120,10 +121,18 @@ def _catalog_lookup_state(state: AdvisorState) -> tuple[str, list[str]]:
     if not required:
         return "complete", []
     try:
-        retrieved = {course["course_id"] for course in parse_catalog_tool_results(state)}
+        results = parse_catalog_tool_results(state)
+        retrieved = {course["course_id"] for course in results}
     except Exception:
         return "invalid", []
     if set(required) <= retrieved:
+        # Only the validated current Catalog may supply early visible facts.
+        # The model's draft remains buffered until the existing validator runs.
+        arabic = any("\u0600" <= char <= "\u06ff" for char in str(state.get("active_request_messages", [])[-1:]))
+        for course in results:
+            if course["course_id"] in required:
+                name = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
+                publish_verified(f'{name} ({course["course_id"]})')
         ledger = current_call_ledger()
         if ledger is not None:
             ledger.record_evidence_ids([f"course:{course_id}" for course_id in sorted(retrieved)])
@@ -195,9 +204,9 @@ def call_student_advisor_model(state: AdvisorState) -> dict[str, object]:
         if missing_course_ids:
             route_messages = _route_messages(missing_course_ids)
             response = invoke_with_retry(
-                lambda _timeout: get_llm().bind_tools(
+                lambda _timeout: invoke_tool_model(get_llm().bind_tools(
                     [lookup_course_details_tool], tool_choice="required"
-                ).invoke(route_messages),
+                ), route_messages),
                 deadline=current_request_deadline(),
                 stage=Stage.ROUTING,
                 request_context={
@@ -212,9 +221,9 @@ def call_student_advisor_model(state: AdvisorState) -> dict[str, object]:
         else:
             draft_messages = _draft_messages(state)
             response = invoke_with_retry(
-                lambda _timeout: get_llm().bind_tools(
+                lambda _timeout: invoke_tool_model(get_llm().bind_tools(
                     [submit_advisor_answer_tool], tool_choice="required"
-                ).invoke(draft_messages),
+                ), draft_messages),
                 deadline=current_request_deadline(),
                 stage=Stage.ANSWER_DRAFTING,
                 request_context={
