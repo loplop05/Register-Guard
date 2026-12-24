@@ -1,5 +1,22 @@
 # Implementation status
 
+## Current final release continuation — 24 December 2026
+
+The December 24 handover authorizes Khaled's scoped cross-module implementation,
+normal commits/pushes and release coordination on feat/openai-migration / PR #60.
+Earlier closeout-only restrictions below are historical. Read docs/final-release/
+04_PROGRESS.md and tracker #61 for current gates and reproducible offline startup.
+Continued 0954aeb with bilingual Guide corrections, owned-session cancellation
+cleanup and stale-response regression. Final backend 973 passed, 355 subtests,
+one Linux-only skip. Frontend 101 passed with one worker after a concurrent run
+failed 20 cases under contention. Builds, audits, lint/types and dependencies pass.
+Actual mobile/plan-change/ambiguity/Guide and parallel HTTP checks passed offline.
+Checkpoint CI 51604367226 includes successful container build/import. Final
+publication CI still needs verification in #61. Paid checks await Ammar's current
+ledger and transfer scope. Abdullah's changed-scope review and Ammar's product
+acceptance remain pending. Keep review_pending, candidate inactive and primary
+local settings/private report preserved. No merge, deployment or paid request.
+
 ## PR #60 final integration closeout (2026-12-22)
 
 - Ammar accepted the current MVP scope and personally handles independent review

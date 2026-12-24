@@ -337,6 +337,59 @@ def test_stream_failure_never_sends_exception_details(monkeypatch, advisor_clien
     assert response.headers["cache-control"] == "no-store"
 
 
+@pytest.mark.parametrize("disconnect", [True, False])
+def test_stream_disconnect_and_timeout_stop_the_worker(monkeypatch, advisor_client, disconnect):
+    import asyncio
+    import importlib
+    import json
+    from threading import Event
+    from types import SimpleNamespace
+    from src.advisor_stream import check_cancelled, publish_verified
+    from src.openai_provider import RequestDeadline
+
+    api = importlib.import_module("src.api.app")
+    finished = Event()
+    pause = Event()
+
+    store = advisor_runtime.ConversationStore()
+
+    def blocked_turn(*args, **kwargs):
+        try:
+            publish_verified("Validated synthetic result")
+            while not pause.wait(0.005):
+                check_cancelled()
+        finally:
+            finished.set()
+
+    async def prepare(_request):
+        work = lambda: advisor_runtime.ask_with_presentation("Review plan", None, owner="synthetic-stream")
+        return "synthetic-stream", SimpleNamespace(conversation_id=None), work
+
+    monkeypatch.setattr(api, "_prepare_message", prepare)
+    monkeypatch.setattr(advisor_runtime, "_public_turn", blocked_turn)
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    monkeypatch.setattr(advisor_access, "configured_request_deadline",
+                        lambda: RequestDeadline.start(2 if disconnect else 1))
+
+    async def exercise():
+        response = await api.advisor_message_stream(None)
+        frames = response.body_iterator
+        assert json.loads(await anext(frames)) == {"event": "progress", "value": "checking"}
+        assert json.loads(await anext(frames)) == {"event": "content", "value": "Validated synthetic result"}
+        if disconnect:
+            await frames.aclose()
+        else:
+            remaining = [json.loads(frame) async for frame in frames]
+            assert remaining == [{"event": "error", "value": 504}]
+        assert await asyncio.to_thread(finished.wait, 2)
+        assert not store._items, "A cancelled first turn must not retain its new session"
+
+    try:
+        asyncio.run(exercise())
+    finally:
+        pause.set()
+
+
 def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversation(monkeypatch, advisor_client):
     client = advisor_client
     class FakeGraph:

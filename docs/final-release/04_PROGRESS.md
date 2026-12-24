@@ -13,20 +13,20 @@
 | Task | State | Evidence / next action |
 |---|---|---|
 | RG-F01 | PASS | Refreshed exact baseline, PR approvals, CI and real offline browser behavior. Paid checks blocked pending ledger. |
-| RG-F02 | IN PROGRESS | Offline before/after verified. Paid quality checks blocked. |
-| RG-F03 | IN PROGRESS | Changed selection verified on re-entry in Edge and within a session in HTTP/tests. Verify an in-flight plan change. |
-| RG-F04 | IN PROGRESS | Verified NDJSON, browser preview and Stop. Live provider stream blocked. |
-| RG-F05 | IN PROGRESS | Graph tool trace with synthetic model and actual Catalog. Live provider results pending. |
-| RG-F06 | IN PROGRESS | Evaluated fingerprints, V6 admission and pilot locators verified. Preserve existing scope. |
-| RG-F07 | IN PROGRESS | Focused offline cases below. Live judgments and Ammar acceptance outstanding. |
-| RG-F08 | IN PROGRESS | Edge Planner, CourseTree, mobile Arabic and keyboard checks passed. Finish Guide and remaining accessibility checks. |
-| RG-F09 | IN PROGRESS | Offline failure, cancellation, limits and isolation checks. Reconcile ledger before paid verification. |
-| RG-F10 | IN PROGRESS | Local regression and audits passed on implementation checkpoint. Exact PR CI and container check required. |
+| RG-F02 | BLOCKED | Offline corrections verified. Live quality judgments require Ammar's current ledger and transfer scope. |
+| RG-F03 | PASS | Actual in-flight consent revocation and changed completed/desired selections invalidate stale responses. Fresh HTTP snapshot and parallel isolation verified. |
+| RG-F04 | BLOCKED | Desktop and paced mobile rendering, Stop, timeout and new-session cleanup verified offline. Live provider stream pending. |
+| RG-F05 | BLOCKED | Existing synthetic graph and tool trace applies. Actual Luna trace requires the ledger. |
+| RG-F06 | PASS | Approved narrow MVP boundaries preserved. Evaluated hashes and V6 admission reverified. Historical coverage limitations remain. |
+| RG-F07 | BLOCKED | Remaining offline browser cases passed. Live judgments and Ammar acceptance outstanding. |
+| RG-F08 | PASS | Guide, ambiguity, keyboard, RTL/mobile and existing Planner/CourseTree evidence verified. Formal speech certification remains deferred. |
+| RG-F09 | BLOCKED | Offline limits, errors, cleanup and parallel-session checks passed. Live accounting requires reconciled ledger. |
+| RG-F10 | IN PROGRESS | Final local regression and audits passed. Prior exact checkpoint CI and image passed. Record newly published head CI in #61. |
 | RG-F11 | BLOCKED | Baseline approvals are historical. Obtain independent changed-scope review and Ammar acceptance. |
-| RG-F12 | IN PROGRESS | Pages now manual on candidate. Ammar must verify external deployment settings and protections. |
-| RG-F13 | OPEN | Integrate approved final work. |
-| RG-F14 | OPEN | Merge verified integration into main. |
-| RG-F15 | OPEN | Record final evidence and status. |
+| RG-F12 | BLOCKED | Pages manual on candidate. External deployment settings need Ammar's confirmation. Branch metadata reports protected=false. |
+| RG-F13 | BLOCKED | Await live acceptance, independent changed-scope review and Ammar's product decision. |
+| RG-F14 | BLOCKED | Depends on verified Integration and authorized release gates. |
+| RG-F15 | IN PROGRESS | Resumable evidence saved. Keep tracker open until verified main. |
 
 ## 24 December 2026 — RG-F01–F03
 
@@ -47,6 +47,45 @@ Local changes route feedback and credit requests through fresh Core checks, pres
 - **RG-F10–F12.** Python 3.11 isolated `.venv`, `python -m pytest -q -rs --tb=short` initially found a first-opt-in comparison regression. Preserved the public pair only on first opt-in and recomputed against the new plan. The 160 affected tests passed, then **971 passed, 355 subtests, 1 Windows skip** (Linux executable invocation in tests/qa/test_npm_command.py). Frontend `test:unit` **100 passed**. Lint, typecheck, Python compilation, pip check, pip-audit, npm audit --omit=dev, production build, 61-record Pages export, Pages build and Git whitespace checks passed. Vite reported a bundle-size warning. Docker unavailable locally. Pages deployment is manual, with both builds in validation. No deployment triggered.
 
 **Resume:** Keep the private report untracked. For offline work use the existing local offline guard and verified runtime on 8023, with the local Vite proxy on 4193. Check PR #60 head, CI and reviews first. Finish the remaining mobile preview, midstream plan invalidation, Guide, ambiguity and isolated parallel-session checks using synthetic inputs. Ammar must provide the reconciled ledger and permitted transfer scope before any live batch. Obtain independent review and Ammar's explicit product decision. Confirm branch protections and external automatic deployment settings before any merge. Only then proceed through Integration smoke/CI and the protected main PR. Keep #61 open.
+
+## 24 December 2026 — Continued offline acceptance and cancellation correction
+
+Resumed from `0954aeb98448a851e0d46df399371cc5d156f8e1` without repeating the original development. Refreshed remote refs, PR discussion, tracker and reviews. No newer teammate commits, ledger or applicable transfer confirmation found. Both baseline reviews remain historical; Abdullah's changed-scope review is requested. [Checkpoint CI 51604367226](https://github.com/loplop05/Register-Guard/actions/runs/51604367226) passed regression/security, production and Pages builds, and Linux container build/import.
+
+**Completed now**
+- **A08 / A17.** Edge 159.0.4402.78 revoked plan consent during an arriving response. Preview and old transcript disappeared, late delivery stayed discarded, and the next payload omitted the plan and old conversation ID. A second case navigated away during a response, changed completed courses to `0112120` and desired courses to `0112212`, and returned to Advisor. The next request contained exactly those selections in a new conversation. A frontend regression also delivers old content and completion after gateway replacement and verifies that neither appears.
+- **A16.** At 390×844, Arabic text, labels, seven-digit IDs and verified preview rendered before completion with no horizontal overflow. The private browser harness paced original NDJSON frame delivery to exercise the intermediate state reliably. Unpaced responses sometimes coalesced, with an earlier observer recording a brief preview and another attempt observing none. This is offline transport/UI evidence, not a live-provider streaming claim. Early harness navigation, node serialization and base64 decoding errors were corrected in the private harness. Original attempt artifacts remain preserved.
+- **Guide / A09.** The real Guide completed, restarted and switched to Arabic without practice POSTs. Its Advisor note incorrectly coupled messaging to academic publication approval. English and Arabic now explain operator/access requirements separately from academic permissions, plan consent and Core authority. The regression checks all three boundaries. A compound ambiguous reference requested the specific course.
+- **A15.** Two simultaneous real HTTP requests with separate same-origin cookie jars and different synthetic plans returned `eligible` and `ineligible` for `0112220`, respectively. Reusing the first conversation from the other session returned 410. No provider was used.
+- **A17 / A18 defect and fix.** Stronger disconnect/timeout tests first reproduced two failures: the worker stopped but its newly allocated first-turn conversation remained in memory. A cancellation callback now binds the owned conversation to its stream. Both the HTTP exit and worker exit perform idempotent cleanup, including cancellation before registration. The tests exercise the actual runtime session store and require the worker to stop and the new session to disappear. Six focused stream/provider checks passed. A test-only timeout was changed from 50 ms to one second after contention allowed it to expire before the test worker started. The production 30-second deadline is unchanged.
+
+**Final verification**
+- Python 3.11 isolated `.venv`, `python -m pytest -q -rs --tb=short`: **973 passed, 355 subtests passed, one Linux-only skip** after the cleanup correction.
+- Frontend `npm run test:unit --prefix frontend -- --maxWorkers=1`: **101 passed in 15 files**. The earlier concurrent attempt had **20 failed / 81 passed**, including five-second timeouts under contention. The rerun retained all cases, assertions and original time limits. The changed Advisor/Guide tests separately passed 19 cases.
+- Lint, typecheck, production build, 61-record static Core export, Pages build, compilation, pip check, zero-finding pip-audit, zero-finding npm production audit and Git whitespace checks passed. Vite still reports its existing large-bundle warning. Frontend build results apply to the final frontend tree; the subsequent correction affected backend cancellation only.
+- Evaluated index and selector still match the approved hashes. V6 SHA256 `2453c4d305d5e6117443b87aebac6bb97c8edbf3ccec474999ad201d8ea3591d`, 399 admitted records, 61 profiles (56 candidate-content and five profile-only). Candidate inactive. Current offline readiness reports messaging available, Knowledge verified, missing provider credentials and `content_release=review_pending`. The preserved untracked authorization report retains SHA256 `EF0F315800C28879065AEE0CC57DAE695158F053E428930C0D926C19FE9ECA70`.
+- GitHub branch metadata reports `protected=false` for main, Integration and the feature branch; the repository rulesets list is empty. Direct main protection inspection returned 403 with this connection. No settings were changed. Pages is manual in the candidate; external automatic deployment settings remain unverified.
+
+**Reproduce offline locally** — run each block from the primary repository, in separate PowerShell terminals. These commands disable provider credentials and external Python socket connections for acceptance. They use existing protected local settings without printing secrets.
+
+```powershell
+Set-Location C:\Users\LOQ\Desktop\RegisterGuard-Workspace\RegisterGuard
+. .\.luna-preview-local\offline.ps1
+& ..\RegisterGuard-Runtime\Scripts\python.exe -m uvicorn src.api.app:app --host 127.0.0.1 --port 8023 --no-proxy-headers --no-access-log
+```
+
+```powershell
+Set-Location C:\Users\LOQ\Desktop\RegisterGuard-Workspace\RegisterGuard\frontend
+node .\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 4193 --strictPort --config vite.rg08.launch.8023.local.config.ts
+```
+
+Website `http://127.0.0.1:4193/`. Private reproducible browser/HTTP probes and sanitized outcomes are in the existing protected `RG-Final-20261224-165852` directory. No new ledger, paid call, protected transfer, deployment or merge.
+
+**Exact next actions**
+1. Verify this publication's SHA and CI/container jobs through PR #60 and tracker #61. Earlier checks are identified above. Do not repeat completed local suites without a new failure or change.
+2. Ammar supplies the authoritative reconciled ledger, outstanding reservations and applicable source-transfer permission. Then Khaled runs the minimum approved real Luna cases for helpful bilingual answers, Agent tools, streaming, cancellation and accounting. The 90/100 diagnostic remains unscored.
+3. Abdullah independently reviews the final changed scope. Ammar confirms product acceptance and external deployment/protection policy. Existing approvals do not cover these new changes.
+4. When those gates pass, use the authorized PR workflow for Integration, verify its actual tree/runtime and CI, then the final Integration-to-main PR. Keep main synchronization and tracker closure pending until the main release is verified.
 
 ## Decision and limitation record
 - 22 Dec approved narrower MVP: focused bilingual pass and targeted reviews; exhaustive K3/repetitions and formal screen-reader certification deferred. Mandatory academic correctness, privacy, security, accessibility basics and branch protection preserved.

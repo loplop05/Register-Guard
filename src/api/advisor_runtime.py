@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage
+from src.advisor_stream import register_cancel_cleanup
 
 from src.agent.freshness import is_core_result_fresh
 from src.agent.graph import build_advisor_graph
@@ -859,6 +860,7 @@ def ask_with_presentation(
     presentation_mode=None,
 ) -> tuple[str, Guidance]:
     identifier, session = conversations.get(conversation_id, owner)
+    register_cancel_cleanup(lambda: conversations.reset(identifier, owner))
     with session.lock:
         if session.turns >= MAX_TURNS:
             conversations.reset(identifier, owner)

@@ -147,13 +147,16 @@ async def advisor_message_stream(http: Request):
         if not cancelled.is_set():
             loop.call_soon_threadsafe(events.put_nowait, {"event": kind, "value": value})
 
+    stream = TurnStream(emit, cancelled)
+
     def produce():
-        with stream_scope(TurnStream(emit, cancelled)):
-            check_cancelled()
-            result = work()
+        try:
+            with stream_scope(stream):
+                check_cancelled()
+                return work()
+        finally:
             if cancelled.is_set():
-                advisor_runtime.conversations.reset(result[0], actor)
-            return result
+                stream.cancel()
 
     def frame(event):
         return json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n"
@@ -182,7 +185,7 @@ async def advisor_message_stream(http: Request):
             if receive:
                 receive.cancel()
             if not delivered:
-                cancelled.set()
+                stream.cancel()
                 task.cancel()
                 if request.conversation_id:
                     advisor_runtime.conversations.reset(request.conversation_id, actor)

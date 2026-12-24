@@ -1,5 +1,21 @@
 # Session log
 
+## 2026-12-24 — Final release continuation
+
+Resumed PR #60 checkpoint 0954aeb, refreshed refs, tracker #61 and real reviews.
+Verified its green CI and Linux container build/import. Completed offline mobile
+rendering, in-flight consent and selection changes, Guide and ambiguity checks,
+plus parallel HTTP session isolation. Frame pacing in the private browser probe
+tests UI behavior and provides no live-provider quality claim. Corrected the
+Guide's messaging/publication wording. Stronger cancellation tests reproduced
+retained first-turn sessions, then passed after owned cleanup registration.
+Final backend 973 passed/355 subtests/one platform skip. Frontend 101 passed
+with one worker after 20 failures under concurrent load. Tests were retained.
+Both builds, audits, types/lint, compile and dependency consistency passed.
+Index/selector/V6 and the untracked report preserved. Live paid acceptance awaits
+Ammar's ledger and transfer scope. Required fresh review and product acceptance
+remain open. See final-release/04_PROGRESS.md for exact resume and startup steps.
+
 ## 2026-12-22 - AM-81 / PR #60 security and integration closeout
 
 On feat/openai-migration from a781de8, upgraded the supported LangChain stack to

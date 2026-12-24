@@ -13,6 +13,12 @@ from langchain_core.messages import message_chunk_to_message
 class TurnStream:
     emit: Callable[[str, str], None]
     cancelled: Event
+    cleanup: Callable[[], None] | None = None
+
+    def cancel(self):
+        self.cancelled.set()
+        if self.cleanup:
+            self.cleanup()
 
 
 _stream: ContextVar[TurnStream | None] = ContextVar("advisor_turn_stream", default=None)
@@ -31,6 +37,15 @@ def check_cancelled():
     stream = _stream.get()
     if stream and stream.cancelled.is_set():
         raise InterruptedError("Advisor turn cancelled")
+
+
+def register_cancel_cleanup(cleanup: Callable[[], None]):
+    stream = _stream.get()
+    if stream:
+        stream.cleanup = cleanup
+        if stream.cancelled.is_set():
+            stream.cancel()
+            check_cancelled()
 
 
 def publish_verified(text: str):
