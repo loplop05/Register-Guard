@@ -21,7 +21,7 @@
 | RG-F07 | BLOCKED | Remaining offline browser cases passed. Live judgments and Ammar acceptance outstanding. |
 | RG-F08 | PASS | Guide, ambiguity, keyboard, RTL/mobile and existing Planner/CourseTree evidence verified. Formal speech certification remains deferred. |
 | RG-F09 | BLOCKED | Offline limits, errors, cleanup and parallel-session checks passed. Live accounting requires reconciled ledger. |
-| RG-F10 | IN PROGRESS | Final local regression and audits passed. Prior exact checkpoint CI and image passed. Record newly published head CI in #61. |
+| RG-F10 | PASS | Implementation 91e093b CI 51664689716 passed regression/security and container build/import. Current documentation publication checks recorded in #61. |
 | RG-F11 | BLOCKED | Baseline approvals are historical. Obtain independent changed-scope review and Ammar acceptance. |
 | RG-F12 | BLOCKED | Pages manual on candidate. External deployment settings need Ammar's confirmation. Branch metadata reports protected=false. |
 | RG-F13 | BLOCKED | Await live acceptance, independent changed-scope review and Ammar's product decision. |
@@ -86,6 +86,12 @@ Website `http://127.0.0.1:4193/`. Private reproducible browser/HTTP probes and s
 2. Ammar supplies the authoritative reconciled ledger, outstanding reservations and applicable source-transfer permission. Then Khaled runs the minimum approved real Luna cases for helpful bilingual answers, Agent tools, streaming, cancellation and accounting. The 90/100 diagnostic remains unscored.
 3. Abdullah independently reviews the final changed scope. Ammar confirms product acceptance and external deployment/protection policy. Existing approvals do not cover these new changes.
 4. When those gates pass, use the authorized PR workflow for Integration, verify its actual tree/runtime and CI, then the final Integration-to-main PR. Keep main synchronization and tracker closure pending until the main release is verified.
+
+## Verified implementation CI — 91e093b
+
+[CI run 51664689716](https://github.com/loplop05/Register-Guard/actions/runs/51664689716) completed successfully on `91e093bfef0f20a78fb95084df64b34bc97ea715`. Both regression/security and preview-image jobs passed, including Linux Docker build and hosted import. The Linux backend log reports **974 passed and 355 subtests**, accounting for the local Linux-only skip. All frontend checks, both build modes and zero-finding audits passed. This final status correction changes documentation only. Verify its publication SHA and checks through PR #60 and tracker #61 before any merge.
+
+The remaining gates are external: reconciled budget/reservations and source-transfer confirmation for the minimum live Luna batch, independent changed-scope review, Ammar's product acceptance and confirmation of external deployment/protection policy. No additional offline development is planned without a new defect or review finding.
 
 ## Decision and limitation record
 - 22 Dec approved narrower MVP: focused bilingual pass and targeted reviews; exhaustive K3/repetitions and formal screen-reader certification deferred. Mandatory academic correctness, privacy, security, accessibility basics and branch protection preserved.
