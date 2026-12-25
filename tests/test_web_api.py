@@ -301,13 +301,14 @@ def test_health_endpoint_requires_a_loadable_catalog():
     assert response.json() == {"status": "ok", "catalog": "available"}
 
 
-@pytest.mark.parametrize("scenario", ["disconnect", "superseded", "newer_cancelled"])
+@pytest.mark.parametrize("scenario", ["disconnect", "superseded", "newer_cancelled", "readiness", "legacy_readiness"])
 def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_client, scenario):
     """Hold the first worker before registration and disconnect its real HTTP socket."""
     import importlib
     import json
     import socket
     from contextlib import contextmanager
+    from concurrent.futures import ThreadPoolExecutor
     from threading import Event, Thread
 
     import httpx
@@ -322,6 +323,18 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
     original = advisor_runtime.ask_with_presentation
     scope = api.stream_scope
     cancellation = []
+    preparing = scenario in {"readiness", "legacy_readiness"}
+    checks = 0
+
+    def readiness():
+        nonlocal checks
+        checks += 1
+        if preparing and checks == 2:
+            entered.set()
+            assert release.wait(10)
+        return {"status": "configured"}
+
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", readiness)
 
     @contextmanager
     def observe(stream):
@@ -333,7 +346,7 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
         if scenario == "newer_cancelled" and "0142232" in message:
             newer_entered.set()
             assert newer_release.wait(10)
-        if message != "What are the prerequisites for 0112220?":
+        if preparing or message != "What are the prerequisites for 0112220?":
             return original(message, *args, **kwargs)
         entered.set()
         try:
@@ -357,6 +370,33 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
                 cid = json.loads(first.text.splitlines()[-1])["value"]["conversation_id"]
                 r0 = first.headers["X-RG-Advisor-Revision"]
                 headers = {"X-RG-Advisor-Revision": r0}
+                if preparing:
+                    with ThreadPoolExecutor(max_workers=1) as pool:
+                        older_url = url if scenario == "legacy_readiness" else url + "/stream"
+                        older = pool.submit(http.post, older_url, headers=headers, json={
+                            "conversation_id": cid, "message": "What are the prerequisites for 0112220?",
+                        })
+                        try:
+                            assert entered.wait(5)
+                            newer = http.post(url + "/stream", headers=headers, json={
+                                "conversation_id": cid, "message": "What are the prerequisites for 0142232?",
+                            })
+                            assert json.loads(newer.text.splitlines()[-1])["event"] == "done"
+                            revision = newer.headers["X-RG-Advisor-Revision"]
+                        finally:
+                            release.set()
+                        stale = older.result(timeout=10)
+                    followup = http.post(url + "/stream", headers={"X-RG-Advisor-Revision": revision}, json={
+                        "conversation_id": cid, "message": "What are its prerequisites?",
+                    })
+                    final = json.loads(followup.text.splitlines()[-1])
+                    assert final["event"] == "done", final
+                    assert "0142210" in final["value"]["text"] and "0112120" not in final["value"]["text"]
+                    if scenario == "legacy_readiness":
+                        assert stale.status_code == 409
+                    else:
+                        assert json.loads(stale.text.splitlines()[-1])["value"] == 409
+                    return
                 with http.stream("POST", url + "/stream", json={
                     "conversation_id": cid, "message": "What are the prerequisites for 0112220?",
                 }, headers=headers) as old:
@@ -566,6 +606,61 @@ def test_overlapping_agent_turns_isolate_langgraph_checkpoints(monkeypatch):
     assert [msg.content for msg in state.values["messages"]] == ["First", "Newer", "Follow-up"]
 
 
+@pytest.mark.parametrize("rejection", ["unauthorized", "malformed", "plan", "revision", "rate", "capacity", "readiness"])
+def test_rejected_request_cannot_displace_an_admitted_turn(monkeypatch, advisor_client, rejection):
+    import json
+    from threading import BoundedSemaphore
+
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    owner = "proxy:synthetic-student"
+    cid, _, _ = advisor_runtime.ask("Hello", None, owner=owner)
+    ticket = store.admit(cid, owner)
+    body = {"conversation_id": cid, "message": "What are the prerequisites for 0112212?"}
+    headers = {}
+    if rejection == "unauthorized":
+        headers["origin"] = "https://invalid.example"
+    elif rejection == "malformed":
+        body["status"] = "eligible"
+    elif rejection == "plan":
+        body["student_plan"] = {"completed_course_ids": [], "desired_course_ids": ["9999999"]}
+    elif rejection == "revision":
+        headers["X-RG-Advisor-Revision"] = "f" * 32
+    elif rejection == "rate":
+        monkeypatch.setattr(advisor_access, "_per_actor_limit", 0)
+    elif rejection == "capacity":
+        monkeypatch.setattr(advisor_access, "_slots", BoundedSemaphore(0))
+    elif rejection == "readiness":
+        monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "unavailable"})
+    response = advisor_client.post("/api/v1/advisor/message/stream", json=body, headers=headers)
+    status = response.status_code if response.status_code != 200 else json.loads(response.text.splitlines()[-1])["value"]
+    assert status == {"unauthorized": 403, "malformed": 422, "plan": 422, "revision": 410,
+                      "rate": 429, "capacity": 429, "readiness": 503}[rejection]
+    _, reply = advisor_runtime.ask_with_presentation(body["message"], cid, owner=owner, admission=ticket)
+    assert "0112220" in reply.text
+
+
+def test_rollback_preserves_order_for_delayed_requests_and_resets(monkeypatch):
+    from threading import Event
+    from src.advisor_stream import TurnStream, stream_scope
+
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    owner = "synthetic"
+    cid, _, _ = advisor_runtime.ask("What are the prerequisites for 0112212?", None, owner=owner)
+    delayed = store.issue_order()
+    stream = TurnStream(lambda *_: None, Event())
+    with stream_scope(stream):
+        advisor_runtime.ask("What are the prerequisites for 0142232?", cid, owner=owner)
+    stream.cancel()
+    with pytest.raises(advisor_runtime.SupersededTurn):
+        store.admit(cid, owner, order=delayed)
+    with pytest.raises(advisor_runtime.SupersededTurn):
+        store.reset(cid, owner, order=delayed)
+    _, _, text = advisor_runtime.ask("What are its prerequisites?", cid, owner=owner)
+    assert "0112220" in text and "0142210" not in text
+
+
 def test_rapid_admissions_and_turn_limit_are_fenced(monkeypatch):
     store = advisor_runtime.ConversationStore()
     monkeypatch.setattr(advisor_runtime, "conversations", store)
@@ -662,7 +757,7 @@ def test_stream_disconnect_and_timeout_stop_the_worker(monkeypatch, advisor_clie
 
     async def prepare(_request):
         work = lambda: advisor_runtime.ask_with_presentation("Review plan", None, owner="synthetic-stream")
-        return "synthetic-stream", SimpleNamespace(conversation_id=None), work
+        return "synthetic-stream", SimpleNamespace(conversation_id=None, student_plan=None), work, store.issue_order()
 
     monkeypatch.setattr(api, "_prepare_message", prepare)
     monkeypatch.setattr(advisor_runtime, "_public_turn", blocked_turn)
@@ -1103,6 +1198,36 @@ def test_advisor_isolates_sessions_and_limits_requests(monkeypatch, advisor_clie
     again = advisor_client.post(message, json=payload)
     assert again.status_code == 200 and again.json()["conversation_id"] == first["conversation_id"]
     assert advisor_client.post(message, json=payload).status_code == 429
+
+
+@pytest.mark.parametrize("question, prerequisite", [
+    ("Can you give me a catalog summary of 0112212?", "Object Oriented Programming"),
+    ("شو قصة مادة تراكيب البيانات 0112212؟", "برمجة كينونية"),
+])
+def test_agent_catalog_summary_includes_verified_prerequisites(question, prerequisite):
+    kind, text = advisor_runtime._reply({
+        "advisor_status": "ready", "advisor_intent": "course_information",
+        "answer": "PRIVATE_SOURCE_REF",
+        "resolved_course_operations": [{"operation": "course_information", "canonical_course_id": "0112212"}],
+    }, question)
+    assert kind == "answer" and "0112212" in text and "0112220" in text
+    assert prerequisite in text and "3" in text and "PRIVATE_SOURCE_REF" not in text
+
+
+def test_colloquial_catalog_introduction_recovers_from_agent_clarification(monkeypatch):
+    class ClarifyingAgent:
+        def invoke(self, payload, config):
+            return {"needs_clarification": True}
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: ClarifyingAgent())
+    monkeypatch.setattr(advisor_runtime, "classify_intent", lambda question: None)
+    owner = "synthetic"
+    cid, _, _ = advisor_runtime.ask("Can I take 0142232?", None, owner=owner)
+    _, kind, text = advisor_runtime.ask("شو قصة مادة تراكيب البيانات 0112212؟", cid, owner=owner)
+    assert kind == "answer" and "0112220" in text and "برمجة كينونية" in text
+    _, _, followup = advisor_runtime.ask("شو متطلباتها؟", cid, owner=owner)
+    assert "0112220" in followup and "0142210" not in followup
 
 
 def test_advisor_projects_catalog_fields_without_rendered_sources():

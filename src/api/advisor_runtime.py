@@ -160,19 +160,28 @@ class ConversationStore:
         self._lock = threading.Lock()
         self._next = 0
 
-    def admit(self, identifier, owner, acknowledged=None):
-        """Order valid requests before dispatch, independently of worker scheduling."""
+    def issue_order(self):
+        """Reserve an ingress position without granting any conversation rights."""
+        with self._lock:
+            self._next += 1
+            return self._next
+
+    def admit(self, identifier, owner, acknowledged=None, *, order=None):
+        """Only an authenticated, validated request with capacity may take ownership."""
+        if order is None:
+            order = self.issue_order()
         with self._lock:
             session = self._items.get(identifier)
             if not session or session.owner != owner or time.monotonic() - session.touched >= SESSION_SECONDS:
                 raise KeyError("Conversation expired or was cleared.")
+            if order <= session.admission:
+                raise SupersededTurn()
             if acknowledged and acknowledged != session.revision:
                 if not session.prior or session.prior.revision != acknowledged:
                     raise KeyError("Conversation expired or was cleared.")
-            self._next += 1
-            session.admission = self._next
+            session.admission = order
             session.touched = time.monotonic()
-            return Admission(identifier, self._next)
+            return Admission(identifier, order)
 
     def get(self, conversation_id: str | None, owner: str) -> tuple[str, Conversation]:
         now = time.monotonic()
@@ -202,9 +211,11 @@ class ConversationStore:
         def rollback():
             with self._lock:
                 current = self._items.get(identifier)
-                if new and (current is previous or current is draft):
+                if new and (current is previous or current is draft) and current.admission == number:
                     del self._items[identifier]
                 elif current is draft and current.admission == number:
+                    # Roll back content, never the ordering boundary.
+                    previous.admission = number
                     self._items[identifier] = previous
 
         stream.register_cleanup(rollback)
@@ -234,11 +245,13 @@ class ConversationStore:
             if self._items.get(identifier) is initial and initial.admission == 0:
                 del self._items[identifier]
 
-    def reset(self, conversation_id: str, owner: str, revision: str | None = None) -> None:
+    def reset(self, conversation_id: str, owner: str, revision: str | None = None, *, order=None) -> None:
         with self._lock:
             session = self._items.get(conversation_id)
             if session is not None and session.owner == owner:
-                if revision is not None and revision != session.revision:
+                if (order is not None and order <= session.admission) or (
+                    revision is not None and revision != session.revision
+                ):
                     raise SupersededTurn()
                 del self._items[conversation_id]
 
@@ -314,7 +327,7 @@ def _public_guidance(state: dict, arabic: bool) -> str:
                     lines.append("راجع نتيجة الفحص في المخطط لمعرفة الشروط." if arabic else
                                  "Check the planner result for rule details and conditions.")
     if intent in {"course_information", "mixed"}:
-        courses, _ = load_catalog()
+        courses, rules = load_catalog()
         for operation in state.get("resolved_course_operations") or []:
             if operation.get("operation") != "course_information":
                 continue
@@ -322,13 +335,7 @@ def _public_guidance(state: dict, arabic: bool) -> str:
             course = courses.get(course_id)
             if course is None:
                 continue
-            name = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
-            lines.append(f"{name} ({course_id}).")
-            if course.get("credits") is not None:
-                label = "الساعات المسجلة في الخطة" if arabic else "Credits recorded in the plan"
-                lines.append(f'{label}: {course["credits"]}.')
-            lines.append("راجع شجرة المقررات لمزيد من التفاصيل." if arabic else
-                         "See the course tree for prerequisite details.")
+            lines.append(render_catalog_request(course_id, courses, rules, {"credits", "prerequisites"}, arabic))
     return "\n".join(lines)
 
 
@@ -1072,4 +1079,17 @@ def _run_turn(question, identifier, session, selected_course_id, student_plan, p
         session.explicit_course_id = explicit[0]
     session.turns += 1
     kind, text = _reply(state, question)
+    # A broad catalog introduction can be answered even when the model asks
+    # for clarification. Never turn a syllabus or eligibility query into one.
+    if (kind == "clarification" and len(explicit) == 1 and not (unknown or ambiguous)
+            and re.match(r"^(?:شو قصة|ايش قصة|احكيلي عن|عرفني على|tell me about|introduce)\s",
+                         normalize_question(question))
+            and not asks_for_content(question) and not asks_for_eligibility(question)
+            and not is_core_question(question) and not EXTRA_CORE.search(question)):
+        course_id = explicit[0]
+        session.explicit_course_id = course_id
+        arabic = bool(re.search(r"[\u0600-\u06ff]", question))
+        return identifier, Guidance("answer", render_catalog_request(
+            course_id, courses, rules, {"credits", "prerequisites"}, arabic,
+        ), course_id)
     return identifier, Guidance(kind, text)

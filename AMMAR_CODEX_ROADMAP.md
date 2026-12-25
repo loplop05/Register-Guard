@@ -1917,3 +1917,7 @@ This section records completed or blocked work with its evidence. Each entry sho
 ### 2026-12-25 — RG-F03/F04/F05/F09 revision race
 - Reproduced Abdullah's 410 on 8c77828. Admission ordering now rejects superseded workers with 409 and preserves the accepted course and graph checkpoints. The real HTTP replay, cancellation, recovery, plan changes, reset and expiry tests passed.
 - Local regression passed 987 Python tests, 355 subtests, one Linux-only skip and 117 frontend tests. Both builds and audits passed. Ammar authorized up to $4 additional. Missing backend credentials block live acceptance. See [evidence](docs/final-release/04_PROGRESS.md) and [tracker #61](https://github.com/loplop05/Register-Guard/issues/61).
+
+### 2026-12-25 — RG-F02–F11 readiness ordering and live acceptance
+- Fixed the pre-admission race on `a0b3835` using ingress order and validated ownership. Real HTTP tests preserved the newer revision across both endpoints. Live bilingual summaries now include verified prerequisites. Live streaming and Stop passed.
+- Local regression passed 1,000 backend tests, 355 subtests, one platform skip and 117 frontend tests. Both builds and audits passed. Conservative live usage settled at $0.005189. See [evidence](docs/final-release/04_PROGRESS.md) and [tracker #61](https://github.com/loplop05/Register-Guard/issues/61) for CI, independent review and remaining decisions.

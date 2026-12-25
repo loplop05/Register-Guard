@@ -27,7 +27,7 @@ from src.api.schemas import (
 )
 from src.api import advisor_access, advisor_runtime
 from src.advisor_stream import TurnStream, check_cancelled, stream_scope
-from src.api.advisor_guidance import InvalidStudentPlan
+from src.api.advisor_guidance import InvalidStudentPlan, _checked_plan
 from src.contracts import EnglishNameClassification
 from src.core.academic_rules import AcademicRulesValidationError, load_academic_rules
 from src.core.alternatives import find_alternatives
@@ -90,19 +90,22 @@ def advisor_readiness(request: Request, response: Response) -> dict[str, str | l
     response_model_exclude_none=True,
 )
 async def advisor_message(http: Request, response: Response) -> AdvisorMessageResponse:
-    actor, request, work = await _prepare_message(http)
+    actor, request, work, order = await _prepare_message(http)
     response.headers["Cache-Control"] = "no-store"
-    return await _run_message(actor, request, work)
+    return await _run_message(actor, request, work, order)
 
 
 async def _prepare_message(http: Request):
     actor = advisor_access.require_access(http)
+    order = advisor_runtime.conversations.issue_order()
     request = await advisor_access.read_json(http, AdvisorMessageRequest)
     message = request.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Enter a question.")
     if (await run_in_threadpool(advisor_runtime.runtime_readiness))["status"] != "configured":
         raise HTTPException(status_code=503, detail="The advisor is unavailable.")
+    if await http.is_disconnected():
+        raise HTTPException(499, detail="The request was disconnected.")
     selected_course_id = request.course_context.course_id if request.course_context else None
     work = partial(
         advisor_runtime.ask_with_presentation,
@@ -113,15 +116,18 @@ async def _prepare_message(http: Request):
         student_plan=request.student_plan,
         presentation_mode="local_pilot" if _local_academic_pilot(http, actor) else "released",
     )
-    return actor, request, work
+    return actor, request, work, order
 
 
-async def _run_message(actor, request, work, stream=None):
+async def _run_message(actor, request, work, order, stream=None):
     def admit():
         turn = work
+        if request.student_plan is not None:
+            _checked_plan(request.student_plan, load_catalog()[0])
         if request.conversation_id:
             ticket = advisor_runtime.conversations.admit(
                 request.conversation_id, actor, stream.acknowledged if stream else None,
+                order=order,
             )
             turn = partial(work, admission=ticket)
         if stream is None:
@@ -157,9 +163,11 @@ async def _run_message(actor, request, work, stream=None):
 
 @app.post("/api/v1/advisor/message/stream")
 async def advisor_message_stream(http: Request):
-    actor, request, work = await _prepare_message(http)
+    actor, request, work, order = await _prepare_message(http)
     acknowledged = http.headers.get("X-RG-Advisor-Revision")
-    if acknowledged is not None and not re.fullmatch(r"[0-9a-f]{32}", acknowledged):
+    if acknowledged is not None and (
+        not request.conversation_id or not re.fullmatch(r"[0-9a-f]{32}", acknowledged)
+    ):
         raise HTTPException(422, "Invalid conversation revision.")
     loop = asyncio.get_running_loop()
     events = asyncio.Queue()
@@ -179,7 +187,7 @@ async def advisor_message_stream(http: Request):
         return json.dumps({**event, "sequence": sequence}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
     async def generate():
-        task = asyncio.create_task(_run_message(actor, request, work, stream))
+        task = asyncio.create_task(_run_message(actor, request, work, order, stream))
         receive = None
         delivered = False
         try:
@@ -214,10 +222,13 @@ async def advisor_message_stream(http: Request):
 @app.post("/api/v1/advisor/reset", status_code=204)
 async def advisor_reset(http: Request) -> None:
     actor = advisor_access.require_access(http)
+    order = advisor_runtime.conversations.issue_order()
     request = await advisor_access.read_json(http, AdvisorResetRequest)
+    if await http.is_disconnected():
+        raise HTTPException(499, detail="The request was disconnected.")
     try:
         advisor_runtime.conversations.reset(
-            request.conversation_id, actor, http.headers.get("X-RG-Advisor-Revision"),
+            request.conversation_id, actor, http.headers.get("X-RG-Advisor-Revision"), order=order,
         )
     except advisor_runtime.SupersededTurn as exc:
         raise HTTPException(409, "A newer turn superseded this reset.") from exc
