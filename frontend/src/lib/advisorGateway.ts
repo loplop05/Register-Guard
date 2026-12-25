@@ -193,7 +193,10 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
       if (previous) {
         const response = await fetch('/api/v1/advisor/reset', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            ...(revision ? { 'X-RG-Advisor-Revision': revision } : {}),
+          },
           body: JSON.stringify({ conversation_id: previous }),
           signal: AbortSignal.timeout(10_000),
         });

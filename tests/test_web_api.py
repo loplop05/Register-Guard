@@ -301,7 +301,8 @@ def test_health_endpoint_requires_a_loadable_catalog():
     assert response.json() == {"status": "ok", "catalog": "available"}
 
 
-def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_client):
+@pytest.mark.parametrize("scenario", ["disconnect", "superseded", "newer_cancelled"])
+def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_client, scenario):
     """Hold the first worker before registration and disconnect its real HTTP socket."""
     import importlib
     import json
@@ -317,6 +318,7 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
     monkeypatch.setattr(advisor_runtime, "conversations", store)
     monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
     entered, release, finished = Event(), Event(), Event()
+    newer_entered, newer_release = Event(), Event()
     original = advisor_runtime.ask_with_presentation
     scope = api.stream_scope
     cancellation = []
@@ -328,7 +330,10 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
             yield
 
     def hold(message, *args, **kwargs):
-        if message != "How many credits is 0112220?":
+        if scenario == "newer_cancelled" and "0142232" in message:
+            newer_entered.set()
+            assert newer_release.wait(10)
+        if message != "What are the prerequisites for 0112220?":
             return original(message, *args, **kwargs)
         entered.set()
         try:
@@ -347,27 +352,52 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
         thread.start()
         try:
             with httpx.Client(headers=dict(advisor_client.headers), timeout=10, trust_env=False) as http:
-                first = http.post(url, json={"message": "What are the prerequisites for 0112212?"})
+                first = http.post(url + "/stream", json={"message": "What are the prerequisites for 0112212?"})
                 first.raise_for_status()
-                cid = first.json()["conversation_id"]
+                cid = json.loads(first.text.splitlines()[-1])["value"]["conversation_id"]
+                r0 = first.headers["X-RG-Advisor-Revision"]
+                headers = {"X-RG-Advisor-Revision": r0}
                 with http.stream("POST", url + "/stream", json={
-                    "conversation_id": cid, "message": "How many credits is 0112220?",
-                }) as old:
+                    "conversation_id": cid, "message": "What are the prerequisites for 0112220?",
+                }, headers=headers) as old:
                     lines = old.iter_lines()
                     assert json.loads(next(lines))["event"] == "progress"
                     assert entered.wait(5)
-                    assert not cancellation[0].is_set()
-                    newer = http.post(url, json={"conversation_id": cid, "message": "What are the prerequisites for 0142232?"})
-                    assert newer.status_code == 200 and "0142210" in newer.json()["text"]
+                    assert not cancellation[1].is_set()
+                    body = {"conversation_id": cid, "message": "What are the prerequisites for 0142232?"}
+                    if scenario == "newer_cancelled":
+                        with http.stream("POST", url + "/stream", json=body, headers=headers) as newer:
+                            assert json.loads(next(newer.iter_lines()))["event"] == "progress"
+                            assert newer_entered.wait(5)
+                        assert cancellation[2].wait(5)
+                        newer_release.set()
+                        revision = r0
+                    else:
+                        newer = http.post(url + "/stream", json=body, headers=headers)
+                        assert newer.status_code == 200 and "0142210" in newer.text
+                        assert json.loads(newer.text.splitlines()[-1])["event"] == "done"
+                        revision = newer.headers["X-RG-Advisor-Revision"]
                     assert cid in store._items
-                assert cancellation[0].wait(5)
+                    if scenario != "disconnect":
+                        release.set()
+                        assert finished.wait(5)
+                        terminal = json.loads(list(lines)[-1])
+                if scenario == "disconnect":
+                    assert cancellation[1].wait(5)
                 release.set()
                 assert finished.wait(5)
-                response = http.post(url, json={"conversation_id": cid, "message": "What are its prerequisites?"})
+                response = http.post(url + "/stream", json={"conversation_id": cid, "message": "What are its prerequisites?"},
+                                     headers={"X-RG-Advisor-Revision": revision})
                 assert response.status_code == 200
-                assert "0142210" in response.json()["text"] and "0112120" not in response.json()["text"]
+                final = json.loads(response.text.splitlines()[-1])
+                assert final["event"] == "done", final
+                if scenario != "disconnect":
+                    assert terminal["event"] == "error" and terminal["value"] == 409
+                assert ("0112220" if scenario == "newer_cancelled" else "0142210") in final["value"]["text"]
+                assert "0112120" not in final["value"]["text"]
         finally:
             release.set()
+            newer_release.set()
             server.should_exit = True
             thread.join(10)
 
@@ -428,6 +458,132 @@ def test_cancelled_in_flight_followup_does_not_mutate_committed_context(monkeypa
             older.result(timeout=5)
     _, _, text = advisor_runtime.ask("What are its prerequisites?", cid, owner=owner)
     assert "0112220" in text and "0142210" not in text
+
+
+@pytest.mark.parametrize("operation", ["newer", "opt_out", "reset", "expire"])
+def test_inflight_worker_cannot_publish_over_a_newer_snapshot(monkeypatch, operation):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from src.advisor_stream import TurnStream, stream_scope
+    from src.api.schemas import AdvisorStudentPlan
+
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    owner = "synthetic"
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112220"])
+    base = TurnStream(lambda *_: None, Event())
+    with stream_scope(base):
+        cid, _, _ = advisor_runtime.ask("Can I take 0112220?", None, owner=owner, student_plan=plan)
+    entered, release = Event(), Event()
+    original = advisor_runtime._run_turn
+    old = TurnStream(lambda *_: None, Event(), acknowledged=base.revision)
+    newer = TurnStream(lambda *_: None, Event(), acknowledged=base.revision)
+
+    def hold(*args):
+        result = original(*args)
+        if args[0] == "Can I take 0112212?":
+            entered.set()
+            assert release.wait(10)
+        return result
+
+    def followup():
+        with stream_scope(old):
+            advisor_runtime.ask("Can I take 0112212?", cid, owner=owner, student_plan=plan)
+
+    monkeypatch.setattr(advisor_runtime, "_run_turn", hold)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        worker = pool.submit(followup)
+        try:
+            assert entered.wait(5)
+            if operation == "reset":
+                store.reset(cid, owner)
+            elif operation == "expire":
+                store._items[cid].touched -= advisor_runtime.SESSION_SECONDS + 1
+                with pytest.raises(KeyError):
+                    store.get(cid, owner)
+            else:
+                with stream_scope(newer):
+                    if operation == "opt_out":
+                        advisor_runtime.ask("What are the prerequisites for 0142232?", cid, owner=owner)
+                    else:
+                        updated = AdvisorStudentPlan(completed_course_ids=[], desired_course_ids=["0142232"])
+                        advisor_runtime.ask("Can I take 0142232?", cid, owner=owner, student_plan=updated)
+        finally:
+            release.set()
+        with pytest.raises((advisor_runtime.SupersededTurn, KeyError)):
+            worker.result(timeout=5)
+    old.cancel()
+    if operation in {"reset", "expire"}:
+        assert cid not in store._items
+    else:
+        _, session = store.get(cid, owner)
+        assert session.revision == newer.revision and session.explicit_course_id == "0142232"
+        assert (session.plan_fingerprint is None) == (operation == "opt_out")
+        with pytest.raises(advisor_runtime.SupersededTurn):
+            store.reset(cid, owner, base.revision)
+        assert store.get(cid, owner)[1] is session
+
+
+def test_overlapping_agent_turns_isolate_langgraph_checkpoints(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from langgraph.checkpoint.memory import InMemorySaver
+    from langgraph.graph import START, StateGraph
+    from langgraph.graph.message import MessagesState
+
+    entered, release = Event(), Event()
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    monkeypatch.setattr(advisor_runtime, "_public_turn", lambda *args: None)
+
+    def agent(state):
+        if state["messages"][-1].content == "Older":
+            entered.set()
+            assert release.wait(10)
+        return {}
+
+    graph = StateGraph(MessagesState)
+    graph.add_node("agent", agent)
+    graph.add_edge(START, "agent")
+    compiled = graph.compile(checkpointer=InMemorySaver())
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: compiled)
+    owner = "synthetic"
+    cid, _, _ = advisor_runtime.ask("First", None, owner=owner)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        older = pool.submit(advisor_runtime.ask, "Older", cid, owner=owner)
+        try:
+            assert entered.wait(5)
+            advisor_runtime.ask("Newer", cid, owner=owner)
+        finally:
+            release.set()
+        with pytest.raises(advisor_runtime.SupersededTurn):
+            older.result(timeout=5)
+    advisor_runtime.ask("Follow-up", cid, owner=owner)
+    session = store.get(cid, owner)[1]
+    config = {"configurable": {"thread_id": cid}}
+    state = session.graph.get_state(config)
+    assert state.config["configurable"]["checkpoint_id"] == session.graph_checkpoint
+    assert [msg.content for msg in state.values["messages"]] == ["First", "Newer", "Follow-up"]
+
+
+def test_rapid_admissions_and_turn_limit_are_fenced(monkeypatch):
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    owner = "synthetic"
+    cid, _, _ = advisor_runtime.ask("Hello", None, owner=owner)
+    tickets = [store.admit(cid, owner) for _ in range(4)]
+    for ticket in reversed(tickets[:-1]):
+        with pytest.raises(advisor_runtime.SupersededTurn):
+            advisor_runtime.ask_with_presentation("Hello", cid, owner=owner, admission=ticket)
+    advisor_runtime.ask_with_presentation("Hello", cid, owner=owner, admission=tickets[-1])
+    assert store.get(cid, owner)[1].turns == 2
+    monkeypatch.setattr(advisor_runtime, "MAX_TURNS", 2)
+    with pytest.raises(advisor_runtime.SupersededTurn):
+        advisor_runtime.ask_with_presentation("Hello", cid, owner=owner, admission=tickets[0])
+    assert cid in store._items
+    with pytest.raises(KeyError, match="limit"):
+        advisor_runtime.ask("Hello", cid, owner=owner)
+    assert cid not in store._items
 
 
 def test_pre_cancelled_stream_cannot_allocate_a_session(monkeypatch):

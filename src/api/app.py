@@ -90,9 +90,9 @@ def advisor_readiness(request: Request, response: Response) -> dict[str, str | l
     response_model_exclude_none=True,
 )
 async def advisor_message(http: Request, response: Response) -> AdvisorMessageResponse:
-    actor, _, work = await _prepare_message(http)
+    actor, request, work = await _prepare_message(http)
     response.headers["Cache-Control"] = "no-store"
-    return await _run_message(actor, work)
+    return await _run_message(actor, request, work)
 
 
 async def _prepare_message(http: Request):
@@ -116,9 +116,28 @@ async def _prepare_message(http: Request):
     return actor, request, work
 
 
-async def _run_message(actor, work):
+async def _run_message(actor, request, work, stream=None):
+    def admit():
+        turn = work
+        if request.conversation_id:
+            ticket = advisor_runtime.conversations.admit(
+                request.conversation_id, actor, stream.acknowledged if stream else None,
+            )
+            turn = partial(work, admission=ticket)
+        if stream is None:
+            return turn
+
+        def produce():
+            with stream_scope(stream):
+                check_cancelled()
+                return turn()
+
+        return produce
+
     try:
-        conversation_id, reply = await advisor_access.run_message(actor, work)
+        conversation_id, reply = await advisor_access.run_message(actor, work, admit=admit)
+    except advisor_runtime.SupersededTurn as exc:
+        raise HTTPException(409, "A newer turn superseded this request.") from exc
     except HTTPException:
         raise
     except InvalidStudentPlan as exc:
@@ -138,7 +157,7 @@ async def _run_message(actor, work):
 
 @app.post("/api/v1/advisor/message/stream")
 async def advisor_message_stream(http: Request):
-    actor, _, work = await _prepare_message(http)
+    actor, request, work = await _prepare_message(http)
     acknowledged = http.headers.get("X-RG-Advisor-Revision")
     if acknowledged is not None and not re.fullmatch(r"[0-9a-f]{32}", acknowledged):
         raise HTTPException(422, "Invalid conversation revision.")
@@ -152,11 +171,6 @@ async def advisor_message_stream(http: Request):
 
     stream = TurnStream(emit, cancelled, acknowledged=acknowledged)
 
-    def produce():
-        with stream_scope(stream):
-            check_cancelled()
-            return work()
-
     sequence = 0
 
     def frame(event):
@@ -165,7 +179,7 @@ async def advisor_message_stream(http: Request):
         return json.dumps({**event, "sequence": sequence}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
     async def generate():
-        task = asyncio.create_task(_run_message(actor, produce))
+        task = asyncio.create_task(_run_message(actor, request, work, stream))
         receive = None
         delivered = False
         try:
@@ -201,7 +215,12 @@ async def advisor_message_stream(http: Request):
 async def advisor_reset(http: Request) -> None:
     actor = advisor_access.require_access(http)
     request = await advisor_access.read_json(http, AdvisorResetRequest)
-    advisor_runtime.conversations.reset(request.conversation_id, actor)
+    try:
+        advisor_runtime.conversations.reset(
+            request.conversation_id, actor, http.headers.get("X-RG-Advisor-Revision"),
+        )
+    except advisor_runtime.SupersededTurn as exc:
+        raise HTTPException(409, "A newer turn superseded this reset.") from exc
 
 
 @app.get("/api/v1/health")

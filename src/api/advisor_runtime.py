@@ -6,7 +6,7 @@ import os
 import re
 import threading
 import time
-from copy import copy
+from copy import copy, deepcopy
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -28,7 +28,7 @@ from src.api.advisor_unified import (
     academic_relation_request, career_guidance, compare_courses, comparison_courses, comparison_request,
     course_orientation, fit_compared_courses, pair_fit_request, related_comparison, relationship_background,
 )
-from src.openai_provider import provider_readiness_fields
+from src.openai_provider import current_request_deadline, provider_readiness_fields
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query, weekly_request, resources_request
@@ -126,6 +126,16 @@ def prewarm_knowledge() -> None:
         _knowledge_warming.clear()
 
 
+class SupersededTurn(Exception):
+    """A later request owns this conversation."""
+
+
+@dataclass(frozen=True)
+class Admission:
+    identifier: str
+    number: int
+
+
 @dataclass
 class Conversation:
     graph: object | None
@@ -134,11 +144,11 @@ class Conversation:
     graph_checkpoint: str | None = None
     revision: str | None = None
     prior: Conversation | None = field(default=None, repr=False)
+    admission: int = 0
     explicit_course_id: str | None = None
     pending_catalog: frozenset[str] = frozenset()
     pending_content: str | None = None
     turns: int = 0
-    lock: threading.Lock = field(default_factory=threading.Lock)
     compared_courses: tuple[str, ...] = ()
     eligibility_followup: bool = False
     plan_fingerprint: str | None = None
@@ -148,6 +158,21 @@ class ConversationStore:
     def __init__(self):
         self._items: dict[str, Conversation] = {}
         self._lock = threading.Lock()
+        self._next = 0
+
+    def admit(self, identifier, owner, acknowledged=None):
+        """Order valid requests before dispatch, independently of worker scheduling."""
+        with self._lock:
+            session = self._items.get(identifier)
+            if not session or session.owner != owner or time.monotonic() - session.touched >= SESSION_SECONDS:
+                raise KeyError("Conversation expired or was cleared.")
+            if acknowledged and acknowledged != session.revision:
+                if not session.prior or session.prior.revision != acknowledged:
+                    raise KeyError("Conversation expired or was cleared.")
+            self._next += 1
+            session.admission = self._next
+            session.touched = time.monotonic()
+            return Admission(identifier, self._next)
 
     def get(self, conversation_id: str | None, owner: str) -> tuple[str, Conversation]:
         now = time.monotonic()
@@ -160,7 +185,6 @@ class ConversationStore:
                 session = self._items.get(conversation_id)
                 if session is None or session.owner != owner:
                     raise KeyError("Conversation expired or was cleared.")
-                session.touched = now
                 return conversation_id, session
             if len(self._items) >= MAX_SESSIONS:
                 raise OverflowError("The advisor is busy. Try again later.")
@@ -173,12 +197,14 @@ class ConversationStore:
 
     def track_turn(self, identifier, previous, draft, *, new, stream):
         # A late disconnect may undo only the version published by this turn.
+        number = draft.admission
+
         def rollback():
             with self._lock:
                 current = self._items.get(identifier)
                 if new and (current is previous or current is draft):
                     del self._items[identifier]
-                elif current is draft:
+                elif current is draft and current.admission == number:
                     self._items[identifier] = previous
 
         stream.register_cleanup(rollback)
@@ -186,14 +212,34 @@ class ConversationStore:
     def commit(self, identifier, previous, draft):
         with self._lock:
             check_cancelled()
-            if self._items.get(identifier) is not previous:
+            current_request_deadline().remaining()
+            current = self._items.get(identifier)
+            if current is None:
                 raise KeyError("Conversation expired or was cleared.")
+            if current is not previous or current.admission != draft.admission:
+                raise SupersededTurn()
+            draft.touched = time.monotonic()
             self._items[identifier] = draft
 
-    def reset(self, conversation_id: str, owner: str) -> None:
+    def expire_at_limit(self, identifier, previous, draft):
+        with self._lock:
+            check_cancelled()
+            if self._items.get(identifier) is previous and previous.admission == draft.admission:
+                del self._items[identifier]
+            else:
+                raise SupersededTurn()
+
+    def discard_unpublished(self, identifier, initial):
+        with self._lock:
+            if self._items.get(identifier) is initial and initial.admission == 0:
+                del self._items[identifier]
+
+    def reset(self, conversation_id: str, owner: str, revision: str | None = None) -> None:
         with self._lock:
             session = self._items.get(conversation_id)
             if session is not None and session.owner == owner:
+                if revision is not None and revision != session.revision:
+                    raise SupersededTurn()
                 del self._items[conversation_id]
 
 
@@ -881,39 +927,46 @@ def ask_with_presentation(
     owner: str,
     student_plan=None,
     presentation_mode=None,
+    admission: Admission | None = None,
 ) -> tuple[str, Guidance]:
     check_cancelled()
-    identifier, original = conversations.get(conversation_id, owner)
     new = conversation_id is None
-    with original.lock:
-        _, previous = conversations.get(identifier, owner)
-        stream = current_stream()
-        base = previous
-        if stream and stream.acknowledged and stream.acknowledged != previous.revision:
-            # The browser can stop after the HTTP server already finished sending.
-            # Only the immediately preceding accepted revision may be resumed.
-            if not previous.prior or previous.prior.revision != stream.acknowledged:
-                raise KeyError("Conversation expired or was cleared.")
-            base = previous.prior
-        draft = copy(base)
-        draft.prior = None
-        draft.revision = stream.revision if stream else None
-        if stream:
-            if not new:
-                draft.prior = base if base.prior is None else copy(base)
-                draft.prior.prior = None
-            conversations.track_turn(identifier, previous, draft, new=new, stream=stream)
-        check_cancelled()
+    stream = current_stream()
+    if not new and admission is None:
+        admission = conversations.admit(conversation_id, owner, stream.acknowledged if stream else None)
+    identifier, previous = conversations.get(conversation_id, owner)
+    if admission and (admission.identifier != identifier or admission.number != previous.admission):
+        raise SupersededTurn()
+    base = previous
+    if stream and stream.acknowledged and stream.acknowledged != previous.revision:
+        # Only the immediately preceding accepted snapshot can recover an unread reply.
+        if not previous.prior or previous.prior.revision != stream.acknowledged:
+            raise KeyError("Conversation expired or was cleared.")
+        base = previous.prior
+    draft = copy(base)
+    draft.admission = admission.number if admission else 0
+    draft.prior = None
+    draft.revision = stream.revision if stream else None
+    if stream:
+        if not new:
+            draft.prior = copy(base)
+            draft.prior.prior = None
+        conversations.track_turn(identifier, previous, draft, new=new, stream=stream)
+    check_cancelled()
+    if draft.turns >= MAX_TURNS:
+        conversations.expire_at_limit(identifier, previous, draft)
+        raise KeyError("Conversation limit reached. Start a new conversation.")
+    try:
         result = _run_turn(question, identifier, draft, selected_course_id, student_plan, presentation_mode)
         conversations.commit(identifier, previous, draft)
         return result
+    except Exception:
+        if new:
+            conversations.discard_unpublished(identifier, previous)
+        raise
 
 
 def _run_turn(question, identifier, session, selected_course_id, student_plan, presentation_mode):
-    if session.turns >= MAX_TURNS:
-        conversations.reset(identifier, session.owner)
-        raise KeyError("Conversation limit reached. Start a new conversation.")
-
     courses, rules = load_catalog()
     # The caller can reuse a conversation ID across plan changes. Never
     # carry a course focus or a graph checkpoint into a different snapshot.
@@ -1000,6 +1053,10 @@ def _run_turn(question, identifier, session, selected_course_id, student_plan, p
         payload["selected_course_id"] = selected_course_id
     if session.graph is None:
         session.graph = build_advisor_graph(knowledge=_knowledge_api())
+    elif hasattr(session.graph, "checkpointer"):
+        # InMemorySaver writes during invoke. A losing turn must never write into
+        # the committed graph, even if it finishes after its successor.
+        session.graph = session.graph.copy({"checkpointer": deepcopy(session.graph.checkpointer)})
     config = {"configurable": {"thread_id": identifier}}
     if session.graph_checkpoint:
         config["configurable"]["checkpoint_id"] = session.graph_checkpoint

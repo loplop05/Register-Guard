@@ -1913,3 +1913,7 @@ This section records completed or blocked work with its evidence. Each entry sho
 ### 2026-12-25 — RG-F03/F04/F08/F09 review remediation
 - PR #60 now guards each turn against stale cancellation, preserves the last accepted browser revision and validates ordered NDJSON. Extended the compact header breakpoint to 375 px. Real loopback race and Edge continuity checks passed. Local regression passed 979 Python tests, 355 subtests, one Linux-only skip and 116 frontend tests. Both builds and audits passed.
 - See [evidence](docs/final-release/04_PROGRESS.md) and [tracker #61](https://github.com/loplop05/Register-Guard/issues/61) for CI, re-review and remaining live acceptance gates.
+
+### 2026-12-25 — RG-F03/F04/F05/F09 revision race
+- Reproduced Abdullah's 410 on 8c77828. Admission ordering now rejects superseded workers with 409 and preserves the accepted course and graph checkpoints. The real HTTP replay, cancellation, recovery, plan changes, reset and expiry tests passed.
+- Local regression passed 987 Python tests, 355 subtests, one Linux-only skip and 117 frontend tests. Both builds and audits passed. Ammar authorized up to $4 additional. Missing backend credentials block live acceptance. See [evidence](docs/final-release/04_PROGRESS.md) and [tracker #61](https://github.com/loplop05/Register-Guard/issues/61).

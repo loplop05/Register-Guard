@@ -94,6 +94,33 @@ it('keeps the last successful ID through first-turn failure, Stop and late compl
     .toEqual([null, null, reply.conversation_id, reply.conversation_id, reply.conversation_id, null]);
 });
 
+it('retains the newest accepted revision across a late conflict and sends it on reset', async () => {
+  let finish!: (response: Response) => void;
+  const held = new Promise<Response>(resolve => { finish = resolve; });
+  const result = (revision: string) => {
+    const response = stream(done);
+    response.headers.set('X-RG-Advisor-Revision', revision);
+    return response;
+  };
+  const first = '0'.repeat(32);
+  const latest = 'b'.repeat(32);
+  const transport = vi.fn().mockResolvedValueOnce(result(first)).mockReturnValueOnce(held)
+    .mockResolvedValueOnce(result(latest)).mockResolvedValueOnce(stream({ event: 'error', value: 409 }))
+    .mockResolvedValueOnce(new Response(null, { status: 204 }));
+  vi.stubGlobal('fetch', transport);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const send = () => gateway.send('Question', new AbortController().signal, vi.fn());
+  await send();
+  const old = send();
+  await send();
+  finish(result('c'.repeat(32)));
+  await expect(old).rejects.toThrow('Superseded');
+  await expect(send()).rejects.toThrow();
+  await gateway.reset();
+  expect(transport.mock.calls.map(([, options]) => options.headers['X-RG-Advisor-Revision']))
+    .toEqual([undefined, first, first, latest, latest]);
+});
+
 it('invalidates continuity only on a confirmed expired session', async () => {
   const transport = vi.fn().mockResolvedValueOnce(stream(done))
     .mockResolvedValueOnce(stream({ event: 'error', value: 410 })).mockResolvedValueOnce(stream(done));

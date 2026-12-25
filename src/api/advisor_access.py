@@ -109,7 +109,7 @@ async def read_json(request: Request, schema):
         raise HTTPException(422, "Invalid Advisor request.") from None
 
 
-async def run_message(actor: str, work):
+async def run_message(actor: str, work, *, admit=None):
     """Bound complete upstream work even after an HTTP timeout or disconnect."""
     global _total, _window_started
     deadline = configured_request_deadline()
@@ -127,6 +127,8 @@ async def run_message(actor: str, work):
         _per_actor[rate_actor] += 1
         _total += 1
     try:
+        if admit is not None:
+            work = admit()
         future = _workers.submit(run_with_request_deadline, work, deadline, ledger, cost_budget)
     except Exception:
         _slots.release()
