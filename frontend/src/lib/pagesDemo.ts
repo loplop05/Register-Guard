@@ -17,7 +17,8 @@ async function loadJson<T>(name: string): Promise<T> {
 export const pagesDemoApi = {
   getCatalog: () => loadJson<CatalogResponse>('catalog.json'),
   getAdvisorReadiness: async () => ({
-    status: 'unavailable', catalog: 'available', deepseek: 'missing',
+    status: 'unavailable', catalog: 'available',
+    llm_provider: 'openai', llm_model: 'gpt-6-luna', llm_status: 'missing',
     knowledge: 'unavailable', content_release: 'review_pending', messaging: 'disabled',
   }),
   async checkEligibility(payload: EligibilityRequest): Promise<BrowserAuditResult> {

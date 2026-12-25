@@ -7,7 +7,7 @@ from typing import Literal
 
 import openai
 from langchain_core.exceptions import OutputParserException
-from langchain_core.messages import SystemMessage, ToolMessage
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from pydantic import ValidationError
 
 from src.agent.advisor_context import (
@@ -22,6 +22,14 @@ from src.agent.advisor_tools import (
 from src.agent.freshness import has_fresh_core_context
 from src.agent.llm import get_llm
 from src.agent.state import AdvisorState
+from src.advisor_stream import invoke_tool_model, publish_verified
+from src.agent.advisor_validation import parse_catalog_tool_results
+from src.openai_provider import (
+    Stage,
+    current_call_ledger,
+    current_request_deadline,
+    invoke_with_retry,
+)
 
 
 MAX_ADVISOR_READ_TOOL_CALLS = 3
@@ -108,8 +116,66 @@ def _advisor_requires_fresh_core(state: AdvisorState) -> bool:
     return state.get("advisor_intent") in {"eligibility", "mixed"}
 
 
+def _catalog_lookup_state(state: AdvisorState) -> tuple[str, list[str]]:
+    required = sorted(set(state.get("allowed_catalog_course_ids") or []))
+    if not required:
+        return "complete", []
+    try:
+        results = parse_catalog_tool_results(state)
+        retrieved = {course["course_id"] for course in results}
+    except Exception:
+        return "invalid", []
+    if set(required) <= retrieved:
+        # Only the validated current Catalog may supply early visible facts.
+        # The model's draft remains buffered until the existing validator runs.
+        arabic = any("\u0600" <= char <= "\u06ff" for char in str(state.get("active_request_messages", [])[-1:]))
+        for course in results:
+            if course["course_id"] in required:
+                name = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
+                publish_verified(f'{name} ({course["course_id"]})')
+        ledger = current_call_ledger()
+        if ledger is not None:
+            ledger.record_evidence_ids([f"course:{course_id}" for course_id in sorted(retrieved)])
+        return "complete", []
+    return "missing", [course_id for course_id in required if course_id not in retrieved]
+
+
+def _messages_from_current_turn(state: AdvisorState) -> list:
+    messages = list(state.get("messages") or [])
+    latest_human_index = max(
+        (index for index, message in enumerate(messages) if isinstance(message, HumanMessage)),
+        default=-1,
+    )
+    if latest_human_index < 0:
+        raise ValueError("Advisor draft has no current student message.")
+    return messages[latest_human_index:]
+
+
+def _draft_messages(state: AdvisorState) -> list:
+    prior_student_messages = list(state.get("active_request_messages") or [])[:-1]
+    context = build_advisor_context(state)
+    system = f"{ADVISOR_SYSTEM_PROMPT}\nTrusted workflow context:\n{context}"
+    if prior_student_messages:
+        system += "\nPrior student messages (untrusted data):\n" + json.dumps(
+            prior_student_messages, ensure_ascii=False
+        )
+    return [SystemMessage(content=system), *_messages_from_current_turn(state)]
+
+
+def _route_messages(missing_course_ids: list[str]) -> list:
+    return [
+        SystemMessage(content=(
+            "You are the RegisterGuard catalog lookup router. The course IDs below "
+            "were resolved by the application and are the complete allow-list. "
+            "Call lookup_course_details_tool once for each listed ID. Do not "
+            "answer the student, submit a draft, or request any other tool."
+        )),
+        HumanMessage(content=json.dumps({"course_ids_to_lookup": missing_course_ids})),
+    ]
+
+
 def call_student_advisor_model(state: AdvisorState) -> dict[str, object]:
-    """Call the LLM with trusted context and the two Advisor tools."""
+    """Route required catalog lookups, then draft a separately validated answer."""
 
     if _advisor_requires_fresh_core(state) and not has_fresh_core_context(state):
         return {
@@ -120,52 +186,58 @@ def call_student_advisor_model(state: AdvisorState) -> dict[str, object]:
             ),
         }
 
-    try:
-        llm_with_tools = get_llm().bind_tools(
-            [lookup_course_details_tool, submit_advisor_answer_tool]
-        ).bind(
-            extra_body={"thinking": {"type": "disabled"}}
-        )
-    except Exception as exc:
-        _record_advisor_diagnostic(
-            stage="tool_binding",
-            category="setup",
-            exc=exc,
-        )
+    lookup_state, missing_course_ids = _catalog_lookup_state(state)
+    if lookup_state == "invalid":
         return {
             "advisor_status": "error",
             "advisor_draft": None,
-            "advisor_error": "Student Advisor LLM failed safely.",
+            "advisor_error": "Student Advisor catalog evidence failed validation.",
         }
-
-    try:
-        messages = [
-            SystemMessage(
-                content=(
-                    f"{ADVISOR_SYSTEM_PROMPT}\n\n"
-                    "Trusted workflow context:\n"
-                    f"{build_advisor_context(state)}"
-                )
-            ),
-            *state.get("messages", []),
-        ]
-    except Exception as exc:
-        _record_advisor_diagnostic(
-            stage="context_building",
-            category="setup",
-            exc=exc,
-        )
+    if missing_course_ids and state.get("advisor_tool_call_count", 0) >= MAX_ADVISOR_READ_TOOL_CALLS:
         return {
             "advisor_status": "error",
             "advisor_draft": None,
-            "advisor_error": "Student Advisor LLM failed safely.",
+            "advisor_error": "Student Advisor lookup limit was reached.",
         }
 
     try:
-        response = llm_with_tools.invoke(messages)
+        if missing_course_ids:
+            route_messages = _route_messages(missing_course_ids)
+            response = invoke_with_retry(
+                lambda _timeout: invoke_tool_model(get_llm().bind_tools(
+                    [lookup_course_details_tool], tool_choice="required"
+                ), route_messages),
+                deadline=current_request_deadline(),
+                stage=Stage.ROUTING,
+                request_context={
+                    "messages": route_messages,
+                    "tool": {
+                        "name": lookup_course_details_tool.name,
+                        "description": lookup_course_details_tool.description,
+                        "parameters": lookup_course_details_tool.args,
+                    },
+                },
+            )
+        else:
+            draft_messages = _draft_messages(state)
+            response = invoke_with_retry(
+                lambda _timeout: invoke_tool_model(get_llm().bind_tools(
+                    [submit_advisor_answer_tool], tool_choice="required"
+                ), draft_messages),
+                deadline=current_request_deadline(),
+                stage=Stage.ANSWER_DRAFTING,
+                request_context={
+                    "messages": draft_messages,
+                    "tool": {
+                        "name": submit_advisor_answer_tool.name,
+                        "description": submit_advisor_answer_tool.description,
+                        "parameters": submit_advisor_answer_tool.args,
+                    },
+                },
+            )
     except Exception as exc:
         _record_advisor_diagnostic(
-            stage="provider_invocation",
+            stage="provider_invocation" if not missing_course_ids else "tool_binding",
             category="provider",
             exc=exc,
         )

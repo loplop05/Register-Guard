@@ -1,6 +1,6 @@
 # RG08 — Evidence review and held-out evaluation
 
-The merged AM60 selector is active internally. The [current runtime and review gate](../data/knowledge/RG08_API_HANDOFF.md#2026-12-15--am-69-k1k4-evidence-gates) identifies the evaluated pins. The 76-case AM60 comparison and the results below are development observations. Independent K-2 judgments and frozen K-3 inputs remain pending.
+The merged AM60 selector remains an internally pinned artifact. The 76-case AM60 comparison and results below are historical development observations. Current provider, evaluated-artifact, LA/LR matrix, and release status are recorded in the [Luna migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [current evaluation handoff](../LUNA_RAG_EVALUATION.md). As of 2026-12-20, PRs #57 and #58 have no submitted review records; independent K-2/K-3 judgments and claim-level grounding remain pending.
 
 ## Historical development results
 

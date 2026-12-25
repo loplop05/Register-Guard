@@ -6,6 +6,7 @@ import os
 import re
 import threading
 import time
+from copy import copy, deepcopy
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -13,12 +14,13 @@ from uuid import uuid4
 
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage
+from src.advisor_stream import check_cancelled, current_stream
 
 from src.agent.freshness import is_core_result_fresh
 from src.agent.graph import build_advisor_graph
 from src.agent.knowledge_adapter import query_course_content
 from src.api.advisor_guidance import (
-    Guidance, asks_for_content, asks_for_logistics, catalog_flags, course_context, guidance,
+    Guidance, asks_for_content, asks_for_eligibility, asks_for_logistics, catalog_flags, course_context, guidance,
     normalize_question, refers_to_previous_course, render_catalog_request, split_question,
 )
 from src.api.advisor_intents import classify_intent, contains_private_details
@@ -26,6 +28,7 @@ from src.api.advisor_unified import (
     academic_relation_request, career_guidance, compare_courses, comparison_courses, comparison_request,
     course_orientation, fit_compared_courses, pair_fit_request, related_comparison, relationship_background,
 )
+from src.openai_provider import current_request_deadline, provider_readiness_fields
 from src.core.academic_rules import load_academic_rules
 from src.core.catalog import load_catalog
 from src.knowledge.academic_request import AcademicOperation, academic_operation, focused_recovery_query, syllabus_query, weekly_request, resources_request
@@ -67,7 +70,7 @@ def runtime_readiness() -> dict[str, str]:
         catalog = "available"
     except Exception:
         catalog = "unavailable"
-    deepseek = "configured" if os.getenv("DEEPSEEK_API_KEY") else "missing"
+    llm_readiness = provider_readiness_fields()
     index_path = os.getenv("RG08_INDEX")
     knowledge = "missing"
     if index_path:
@@ -78,9 +81,12 @@ def runtime_readiness() -> dict[str, str]:
         except OSError:
             knowledge = "missing"
     return {
-        "status": "configured" if catalog == "available" and deepseek == "configured" else "unavailable",
+        # This is local API/catalog readiness, not a live provider ping.
+        # Missing OpenAI credentials still allow deterministic fallback replies.
+        "status": "configured" if catalog == "available" else "unavailable",
         "catalog": catalog,
-        "deepseek": deepseek,
+        "deepseek": "not_used",
+        **llm_readiness,
         "knowledge": knowledge,
         "content_release": "approved" if knowledge == "verified" and academic_display_enabled() and has_approved_release(ROOT, index_path) else "review_pending",
     }
@@ -120,23 +126,62 @@ def prewarm_knowledge() -> None:
         _knowledge_warming.clear()
 
 
+class SupersededTurn(Exception):
+    """A later request owns this conversation."""
+
+
+@dataclass(frozen=True)
+class Admission:
+    identifier: str
+    number: int
+
+
 @dataclass
 class Conversation:
     graph: object | None
     touched: float
     owner: str
+    graph_checkpoint: str | None = None
+    revision: str | None = None
+    prior: Conversation | None = field(default=None, repr=False)
+    admission: int = 0
     explicit_course_id: str | None = None
     pending_catalog: frozenset[str] = frozenset()
     pending_content: str | None = None
     turns: int = 0
-    lock: threading.Lock = field(default_factory=threading.Lock)
     compared_courses: tuple[str, ...] = ()
+    eligibility_followup: bool = False
+    plan_fingerprint: str | None = None
 
 
 class ConversationStore:
     def __init__(self):
         self._items: dict[str, Conversation] = {}
         self._lock = threading.Lock()
+        self._next = 0
+
+    def issue_order(self):
+        """Reserve an ingress position without granting any conversation rights."""
+        with self._lock:
+            self._next += 1
+            return self._next
+
+    def admit(self, identifier, owner, acknowledged=None, *, order=None):
+        """Only an authenticated, validated request with capacity may take ownership."""
+        if order is None:
+            order = self.issue_order()
+        with self._lock:
+            session = self._items.get(identifier)
+            if not session or session.owner != owner or time.monotonic() - session.touched >= SESSION_SECONDS:
+                raise KeyError("Conversation expired or was cleared.")
+            if order <= session.admission:
+                raise SupersededTurn()
+            if acknowledged and acknowledged != session.revision:
+                if not session.prior or session.prior.revision != acknowledged:
+                    raise KeyError("Conversation expired or was cleared.")
+            session.admission = order
+            session.touched = time.monotonic()
+            return Admission(identifier, order)
 
     def get(self, conversation_id: str | None, owner: str) -> tuple[str, Conversation]:
         now = time.monotonic()
@@ -149,7 +194,6 @@ class ConversationStore:
                 session = self._items.get(conversation_id)
                 if session is None or session.owner != owner:
                     raise KeyError("Conversation expired or was cleared.")
-                session.touched = now
                 return conversation_id, session
             if len(self._items) >= MAX_SESSIONS:
                 raise OverflowError("The advisor is busy. Try again later.")
@@ -160,10 +204,55 @@ class ConversationStore:
             self._items[new_id] = session
             return new_id, session
 
-    def reset(self, conversation_id: str, owner: str) -> None:
+    def track_turn(self, identifier, previous, draft, *, new, stream):
+        # A late disconnect may undo only the version published by this turn.
+        number = draft.admission
+
+        def rollback():
+            with self._lock:
+                current = self._items.get(identifier)
+                if new and (current is previous or current is draft) and current.admission == number:
+                    del self._items[identifier]
+                elif current is draft and current.admission == number:
+                    # Roll back content, never the ordering boundary.
+                    previous.admission = number
+                    self._items[identifier] = previous
+
+        stream.register_cleanup(rollback)
+
+    def commit(self, identifier, previous, draft):
+        with self._lock:
+            check_cancelled()
+            current_request_deadline().remaining()
+            current = self._items.get(identifier)
+            if current is None:
+                raise KeyError("Conversation expired or was cleared.")
+            if current is not previous or current.admission != draft.admission:
+                raise SupersededTurn()
+            draft.touched = time.monotonic()
+            self._items[identifier] = draft
+
+    def expire_at_limit(self, identifier, previous, draft):
+        with self._lock:
+            check_cancelled()
+            if self._items.get(identifier) is previous and previous.admission == draft.admission:
+                del self._items[identifier]
+            else:
+                raise SupersededTurn()
+
+    def discard_unpublished(self, identifier, initial):
+        with self._lock:
+            if self._items.get(identifier) is initial and initial.admission == 0:
+                del self._items[identifier]
+
+    def reset(self, conversation_id: str, owner: str, revision: str | None = None, *, order=None) -> None:
         with self._lock:
             session = self._items.get(conversation_id)
             if session is not None and session.owner == owner:
+                if (order is not None and order <= session.admission) or (
+                    revision is not None and revision != session.revision
+                ):
+                    raise SupersededTurn()
                 del self._items[conversation_id]
 
 
@@ -238,7 +327,7 @@ def _public_guidance(state: dict, arabic: bool) -> str:
                     lines.append("راجع نتيجة الفحص في المخطط لمعرفة الشروط." if arabic else
                                  "Check the planner result for rule details and conditions.")
     if intent in {"course_information", "mixed"}:
-        courses, _ = load_catalog()
+        courses, rules = load_catalog()
         for operation in state.get("resolved_course_operations") or []:
             if operation.get("operation") != "course_information":
                 continue
@@ -246,13 +335,7 @@ def _public_guidance(state: dict, arabic: bool) -> str:
             course = courses.get(course_id)
             if course is None:
                 continue
-            name = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
-            lines.append(f"{name} ({course_id}).")
-            if course.get("credits") is not None:
-                label = "الساعات المسجلة في الخطة" if arabic else "Credits recorded in the plan"
-                lines.append(f'{label}: {course["credits"]}.')
-            lines.append("راجع شجرة المقررات لمزيد من التفاصيل." if arabic else
-                         "See the course tree for prerequisite details.")
+            lines.append(render_catalog_request(course_id, courses, rules, {"credits", "prerequisites"}, arabic))
     return "\n".join(lines)
 
 
@@ -300,6 +383,13 @@ def _course_only(question: str, course_id: str) -> bool:
         if match["course_id"] == course_id:
             return True
     return False
+
+
+def _plain_course_switch(question: str) -> bool:
+    text = normalize_question(question)
+    return bool(re.match(r"^(?:what about|وماذا عن|طيب و)", text, re.I)) and not (
+        asks_for_content(question) or any(value for key, value in catalog_flags(text).items() if key != "identity")
+    )
 
 
 def _project_projection(presentation_mode):
@@ -652,6 +742,14 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
             "يمكنني مساعدتك في التخطيط ومعلومات الفهرس ومحتوى المقررات ضمن حدود المراجعة."
             if arabic else "I can help with planning, catalog information, and course content within its review limits."
         ), clear_topic=True)
+    if session.eligibility_followup and student_plan is not None and not private and _plain_course_switch(question):
+        if len(explicit) > 1 or ambiguous:
+            return Guidance("clarification", (
+                "اذكر مقرراً واحداً لفحصه وفق خطتك."
+                if arabic else "Name one course to check against your plan."
+            ), clear_topic=True)
+        if len(explicit) == 1 and not unknown:
+            return guidance(question, selected, session.explicit_course_id, student_plan, intent="eligibility")
 
     if not private and not (unknown or ambiguous):
         if (len(explicit) <= 1 and not _NAMED_CONTENT_SCOPE.search(normalize_question(question))
@@ -670,7 +768,9 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
                 if explicit:
                     return Guidance("answer", background, single)
                 return Guidance("answer", background, clear_topic=True)
-        if not explicit and previous_comparison and pair_fit_request(question):
+        if not explicit and previous_comparison and (
+            pair_fit_request(question) or (asks_for_eligibility(question) and refers_to_previous_course(question))
+        ):
             session.compared_courses = previous_comparison
             return fit_compared_courses(previous_comparison, courses, rules, student_plan, arabic)
         relationship = academic_relation_request(question)
@@ -706,7 +806,7 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
                 guidance("", student_plan=student_plan)
             session.compared_courses = requested
             index = _project_projection(presentation_mode)
-            return compare_courses(
+            reply = compare_courses(
                 requested, courses, rules, arabic,
                 lambda cid: _local_comparison_content(cid, courses, arabic, presentation_mode),
                 relationship=relationship,
@@ -715,6 +815,11 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
                     operation if paired_content else AcademicOperation.TOPICS, arabic, limit=2,
                 ),
             )
+            if student_plan is not None:
+                reply.text += "\n\n" + fit_compared_courses(
+                    requested, courses, rules, student_plan, arabic,
+                ).text
+            return reply
         relationship_target = single or (
             course_context(question, selected, session.explicit_course_id) if refers_to_previous_course(question) else None
         )
@@ -829,79 +934,162 @@ def ask_with_presentation(
     owner: str,
     student_plan=None,
     presentation_mode=None,
+    admission: Admission | None = None,
 ) -> tuple[str, Guidance]:
-    identifier, session = conversations.get(conversation_id, owner)
-    with session.lock:
-        if session.turns >= MAX_TURNS:
-            conversations.reset(identifier, owner)
-            raise KeyError("Conversation limit reached. Start a new conversation.")
+    check_cancelled()
+    new = conversation_id is None
+    stream = current_stream()
+    if not new and admission is None:
+        admission = conversations.admit(conversation_id, owner, stream.acknowledged if stream else None)
+    identifier, previous = conversations.get(conversation_id, owner)
+    if admission and (admission.identifier != identifier or admission.number != previous.admission):
+        raise SupersededTurn()
+    base = previous
+    if stream and stream.acknowledged and stream.acknowledged != previous.revision:
+        # Only the immediately preceding accepted snapshot can recover an unread reply.
+        if not previous.prior or previous.prior.revision != stream.acknowledged:
+            raise KeyError("Conversation expired or was cleared.")
+        base = previous.prior
+    draft = copy(base)
+    draft.admission = admission.number if admission else 0
+    draft.prior = None
+    draft.revision = stream.revision if stream else None
+    if stream:
+        if not new:
+            draft.prior = copy(base)
+            draft.prior.prior = None
+        conversations.track_turn(identifier, previous, draft, new=new, stream=stream)
+    check_cancelled()
+    if draft.turns >= MAX_TURNS:
+        conversations.expire_at_limit(identifier, previous, draft)
+        raise KeyError("Conversation limit reached. Start a new conversation.")
+    try:
+        result = _run_turn(question, identifier, draft, selected_course_id, student_plan, presentation_mode)
+        conversations.commit(identifier, previous, draft)
+        return result
+    except Exception:
+        if new:
+            conversations.discard_unpublished(identifier, previous)
+        raise
 
-        courses, rules = load_catalog()
-        mentions = find_course_mentions(question, courses)
-        explicit, unknown, ambiguous = mentions
-        prior_comparison = session.compared_courses
-        public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions, presentation_mode)
-        if public is not None:
-            if public.explicit_course is not None:
-                session.explicit_course_id = public.explicit_course
-            elif public.clear_topic and public.kind not in {"clarification", "unsupported"}:
-                # A failed or rejected turn should not erase the last valid entity.
-                session.explicit_course_id = None
-            elif public.clear_topic and public.kind == "clarification":
-                # A single unknown code may be corrected in the next turn; an
-                # ambiguous or multi-course request invalidates the old focus.
-                unknown_only = bool(unknown and not explicit and not ambiguous)
-                if unknown_only:
-                    if not session.compared_courses:
-                        session.compared_courses = prior_comparison
-                else:
-                    session.explicit_course_id = None
-            session.pending_catalog = public.pending_catalog
-            session.turns += 1
-            return identifier, public
 
-        if student_plan is not None or contains_private_details(question):
-            session.turns += 1
-            return identifier, Guidance("clarification", (
-                "اختر سؤالاً عن الخطة، أو اكتب السؤال العام دون مشاركة الخطة أو إرفاق معلومات شخصية."
-                if re.search(r"[\u0600-\u06ff]", question)
-                else "Choose a planning question, or ask a general question without sharing your plan or including personal details."
-            ))
-
-        if explicit or unknown or ambiguous:
-            # Let the Agent resolve explicit references without an unrelated UI hint.
-            selected_course_id = None
-        else:
-            selected_course_id = course_context(question, selected_course_id, session.explicit_course_id)
-        if selected_course_id is not None:
-            if (
-                not re.fullmatch(r"[0-9]{7}", selected_course_id)
-                or selected_course_id not in courses
-            ):
-                session.turns += 1
-                arabic = any("\u0600" <= char <= "\u06ff" for char in question)
-                clarification = (
-                    "يرجى تحديد مقرر واحد باستخدام رمز صحيح من سبعة أرقام."
-                    if arabic
-                    else "Please select one course using a valid seven-digit course code."
+def _run_turn(question, identifier, session, selected_course_id, student_plan, presentation_mode):
+    courses, rules = load_catalog()
+    # The caller can reuse a conversation ID across plan changes. Never
+    # carry a course focus or a graph checkpoint into a different snapshot.
+    from hashlib import sha256
+    fingerprint = sha256(student_plan.model_dump_json().encode()).hexdigest() if student_plan else None
+    if fingerprint != session.plan_fingerprint:
+        # A public course pair can be the subject of a first opt-in.
+        # Recompute its fit from the supplied plan, never carry a prior result.
+        first_opt_in = session.plan_fingerprint is None and student_plan is not None
+        session.plan_fingerprint = fingerprint
+        session.explicit_course_id = None
+        session.pending_catalog = frozenset()
+        session.pending_content = None
+        if not first_opt_in:
+            session.compared_courses = ()
+        # Keep only the question type so an explicit course switch can be
+        # checked against the new snapshot. Opt-out clears even that.
+        session.eligibility_followup = bool(student_plan and session.eligibility_followup)
+        session.graph = None
+        session.graph_checkpoint = None
+    mentions = find_course_mentions(question, courses)
+    explicit, unknown, ambiguous = mentions
+    prior_comparison = session.compared_courses
+    public = _public_turn(question, selected_course_id, session, student_plan, courses, rules, mentions, presentation_mode)
+    if public is not None:
+        session.eligibility_followup = bool(student_plan is not None and public.kind == "answer" and (
+            asks_for_eligibility(question) or (
+                session.eligibility_followup and (
+                    (catalog_flags(normalize_question(question))["prerequisites"] and refers_to_previous_course(question))
+                    or (len(explicit) == 1 and _plain_course_switch(question))
                 )
-                return identifier, Guidance("clarification", clarification)
-
-        payload: dict[str, object] = {
-            "messages": [HumanMessage(content=question)]
-        }
-        if selected_course_id is not None:
-            payload["selected_course_id"] = selected_course_id
-        if session.graph is None:
-            session.graph = build_advisor_graph(knowledge=_knowledge_api())
-        state = session.graph.invoke(
-            payload,
-            {"configurable": {"thread_id": identifier}},
-        )
-        if len(explicit) == 1 and not (unknown or ambiguous) and any(
-            item.get("canonical_course_id") == explicit[0] for item in state.get("resolved_course_operations") or []
-        ):
-            session.explicit_course_id = explicit[0]
+            )
+        ))
+        if public.explicit_course is not None:
+            session.explicit_course_id = public.explicit_course
+        elif public.clear_topic and public.kind not in {"clarification", "unsupported"}:
+            # A failed or rejected turn should not erase the last valid entity.
+            session.explicit_course_id = None
+        elif public.clear_topic and public.kind == "clarification":
+            # A single unknown code may be corrected in the next turn; an
+            # ambiguous or multi-course request invalidates the old focus.
+            unknown_only = bool(unknown and not explicit and not ambiguous)
+            if unknown_only:
+                if not session.compared_courses:
+                    session.compared_courses = prior_comparison
+            else:
+                session.explicit_course_id = None
+        session.pending_catalog = public.pending_catalog
         session.turns += 1
-        kind, text = _reply(state, question)
-        return identifier, Guidance(kind, text)
+        return identifier, public
+
+    session.eligibility_followup = False
+    if student_plan is not None or contains_private_details(question):
+        session.turns += 1
+        return identifier, Guidance("clarification", (
+            "اختر سؤالاً عن الخطة، أو اكتب السؤال العام دون مشاركة الخطة أو إرفاق معلومات شخصية."
+            if re.search(r"[\u0600-\u06ff]", question)
+            else "Choose a planning question, or ask a general question without sharing your plan or including personal details."
+        ))
+
+    if explicit or unknown or ambiguous:
+        # Let the Agent resolve explicit references without an unrelated UI hint.
+        selected_course_id = None
+    else:
+        selected_course_id = course_context(question, selected_course_id, session.explicit_course_id)
+    if selected_course_id is not None:
+        if (
+            not re.fullmatch(r"[0-9]{7}", selected_course_id)
+            or selected_course_id not in courses
+        ):
+            session.turns += 1
+            arabic = any("\u0600" <= char <= "\u06ff" for char in question)
+            clarification = (
+                "يرجى تحديد مقرر واحد باستخدام رمز صحيح من سبعة أرقام."
+                if arabic
+                else "Please select one course using a valid seven-digit course code."
+            )
+            return identifier, Guidance("clarification", clarification)
+
+    payload: dict[str, object] = {
+        "messages": [HumanMessage(content=question)]
+    }
+    if selected_course_id is not None:
+        payload["selected_course_id"] = selected_course_id
+    if session.graph is None:
+        session.graph = build_advisor_graph(knowledge=_knowledge_api())
+    elif hasattr(session.graph, "checkpointer"):
+        # InMemorySaver writes during invoke. A losing turn must never write into
+        # the committed graph, even if it finishes after its successor.
+        session.graph = session.graph.copy({"checkpointer": deepcopy(session.graph.checkpointer)})
+    config = {"configurable": {"thread_id": identifier}}
+    if session.graph_checkpoint:
+        config["configurable"]["checkpoint_id"] = session.graph_checkpoint
+    state = session.graph.invoke(payload, config)
+    if hasattr(session.graph, "get_state"):
+        # Resume from the committed branch even if an abandoned turn wrote later checkpoints.
+        session.graph_checkpoint = session.graph.get_state(
+            {"configurable": {"thread_id": identifier}}
+        ).config["configurable"]["checkpoint_id"]
+    if len(explicit) == 1 and not (unknown or ambiguous) and any(
+        item.get("canonical_course_id") == explicit[0] for item in state.get("resolved_course_operations") or []
+    ):
+        session.explicit_course_id = explicit[0]
+    session.turns += 1
+    kind, text = _reply(state, question)
+    # A broad catalog introduction can be answered even when the model asks
+    # for clarification. Never turn a syllabus or eligibility query into one.
+    if (kind == "clarification" and len(explicit) == 1 and not (unknown or ambiguous)
+            and re.match(r"^(?:شو قصة|ايش قصة|احكيلي عن|عرفني على|tell me about|introduce)\s",
+                         normalize_question(question))
+            and not asks_for_content(question) and not asks_for_eligibility(question)
+            and not is_core_question(question) and not EXTRA_CORE.search(question)):
+        course_id = explicit[0]
+        session.explicit_course_id = course_id
+        arabic = bool(re.search(r"[\u0600-\u06ff]", question))
+        return identifier, Guidance("answer", render_catalog_request(
+            course_id, courses, rules, {"credits", "prerequisites"}, arabic,
+        ), course_id)
+    return identifier, Guidance(kind, text)

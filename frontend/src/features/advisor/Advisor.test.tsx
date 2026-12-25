@@ -5,6 +5,49 @@ import { MemoryRouter } from 'react-router-dom';
 import { Advisor, type AdvisorGateway } from './Advisor';
 vi.mock('../../app/state/useAppState', () => ({ useAppState: () => ({ locale: 'en' }) }));
 afterEach(cleanup);
+
+it('shows only verified preview units and discards a cancelled response', async () => {
+  const send: AdvisorGateway['send'] = (_message, signal, onEvent) => new Promise((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    onEvent?.({ event: 'content', value: 'Verified course' });
+  });
+  mount({ send, reset: vi.fn() });
+  submit('Review my plan');
+  expect(await screen.findByText('Verified course')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Stop response' }));
+  await waitFor(() => expect(screen.queryByText('Verified course')).toBeNull());
+  expect(screen.queryByRole('alert')).toBeNull();
+  expect(screen.getByRole('textbox')).toHaveProperty('value', 'Review my plan');
+});
+it('aborts an old snapshot and ignores its late content and completion', async () => {
+  let oldSignal: AbortSignal | undefined;
+  let receiveOld: Parameters<AdvisorGateway['send']>[2];
+  let finishOld: ((reply: { kind: 'answer'; text: string }) => void) | undefined;
+  const oldGateway: AdvisorGateway = {
+    send: (_message, signal, onEvent) => {
+      oldSignal = signal;
+      receiveOld = onEvent;
+      return new Promise(resolve => { finishOld = resolve; });
+    },
+    reset: vi.fn(),
+  };
+  const freshGateway: AdvisorGateway = {
+    send: vi.fn().mockResolvedValue({ kind: 'answer', text: 'Fresh checked plan' }),
+    reset: vi.fn(),
+  };
+  const view = render(<MemoryRouter><Advisor gateway={oldGateway}/></MemoryRouter>);
+  submit('Review my old plan');
+  view.rerender(<MemoryRouter><Advisor gateway={freshGateway}/></MemoryRouter>);
+  expect(oldSignal?.aborted).toBe(true);
+  receiveOld?.({ event: 'content', value: 'Stale course recommendation' });
+  finishOld?.({ kind: 'answer', text: 'Stale course recommendation' });
+  submit('Review my current plan');
+  expect(await screen.findByText('Fresh checked plan')).toBeTruthy();
+  expect(screen.queryByText('Stale course recommendation')).toBeNull();
+  expect(screen.queryByText('Review my old plan')).toBeNull();
+  expect(freshGateway.send).toHaveBeenCalledTimes(1);
+});
+
 const approvedSources = {
   status: 'approved',
   course_id: '0114150',

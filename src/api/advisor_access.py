@@ -5,6 +5,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from hmac import compare_digest
 from ipaddress import ip_address
+import logging
 import os
 from pathlib import Path
 import re
@@ -17,6 +18,13 @@ from fastapi import HTTPException, Request, Response
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
+from src.openai_provider import (
+    CallLedger,
+    configured_request_deadline,
+    current_cost_budget,
+    run_with_request_deadline,
+)
+
 _COOKIE = "rg_advisor_session"
 _SESSION_ID = re.compile(r"[0-9a-f]{32}")
 _SUBJECT = re.compile(r"[A-Za-z0-9_.:@-]{1,128}")
@@ -28,6 +36,7 @@ _per_actor_limit = 6
 _window_started = monotonic()
 _total = 0
 _per_actor: dict[str, int] = defaultdict(int)
+_logger = logging.getLogger(__name__)
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 
@@ -100,9 +109,12 @@ async def read_json(request: Request, schema):
         raise HTTPException(422, "Invalid Advisor request.") from None
 
 
-async def run_message(actor: str, work):
-    """Bound upstream work even after an HTTP timeout or client disconnect."""
+async def run_message(actor: str, work, *, admit=None):
+    """Bound complete upstream work even after an HTTP timeout or disconnect."""
     global _total, _window_started
+    deadline = configured_request_deadline()
+    ledger = CallLedger()
+    cost_budget = current_cost_budget()
     rate_actor = "local" if actor.startswith("local:") else actor
     with _rate_lock:
         now = monotonic()
@@ -115,15 +127,39 @@ async def run_message(actor: str, work):
         _per_actor[rate_actor] += 1
         _total += 1
     try:
-        future = _workers.submit(work)
+        if admit is not None:
+            work = admit()
+        future = _workers.submit(run_with_request_deadline, work, deadline, ledger, cost_budget)
     except Exception:
         _slots.release()
         raise
-    future.add_done_callback(lambda _: _slots.release())
+    def record_completion(_future):
+        _slots.release()
+        if not ledger.calls:
+            return
+        latency = ledger.latency_summary()
+        _logger.info(
+            "advisor_openai_usage model=%s calls=%d retries=%d input_tokens=%d "
+            "output_tokens=%d cached_input_tokens=%d estimated_cost_usd=%.8f "
+            "latency_samples=%d latency_p50=%.3f latency_p95=%.3f latency_max=%.3f",
+            ledger.model,
+            ledger.calls,
+            ledger.retries,
+            ledger.input_tokens,
+            ledger.output_tokens,
+            ledger.cached_input_tokens,
+            ledger.estimated_cost_usd,
+            latency["sample_size"],
+            latency["p50_seconds"],
+            latency["p95_seconds"],
+            latency["max_seconds"],
+        )
+
+    future.add_done_callback(record_completion)
     pending = asyncio.wrap_future(future)
     # Consume eventual exceptions if the browser has already stopped waiting.
     pending.add_done_callback(lambda result: None if result.cancelled() else result.exception())
     try:
-        return await asyncio.wait_for(asyncio.shield(pending), timeout=180)
+        return await asyncio.wait_for(asyncio.shield(pending), timeout=deadline.remaining())
     except TimeoutError:
         raise HTTPException(504, "The advisor timed out.") from None

@@ -1,5 +1,34 @@
 # Session log
 
+## 2026-12-24 — Final release continuation
+
+Resumed PR #60 checkpoint 0954aeb, refreshed refs, tracker #61 and real reviews.
+Verified its green CI and Linux container build/import. Completed offline mobile
+rendering, in-flight consent and selection changes, Guide and ambiguity checks,
+plus parallel HTTP session isolation. Frame pacing in the private browser probe
+tests UI behavior and provides no live-provider quality claim. Corrected the
+Guide's messaging/publication wording. Stronger cancellation tests reproduced
+retained first-turn sessions, then passed after owned cleanup registration.
+Final backend 973 passed/355 subtests/one platform skip. Frontend 101 passed
+with one worker after 20 failures under concurrent load. Tests were retained.
+Both builds, audits, types/lint, compile and dependency consistency passed.
+Index/selector/V6 and the untracked report preserved. Live paid acceptance awaits
+Ammar's ledger and transfer scope. Required fresh review and product acceptance
+remain open. See final-release/04_PROGRESS.md for exact resume and startup steps.
+
+## 2026-12-22 - AM-81 / PR #60 security and integration closeout
+
+On feat/openai-migration from a781de8, upgraded the supported LangChain stack to
+remove orjson, added a CI reintroduction guard and safe setuptools bootstrap,
+and recorded Ammar's accepted MVP scope. Python 953 passed/1 skipped/355 subtests
+in both the project and clean environments; frontend 98 passed, lint/types/build,
+compile/pip check, zero-finding Python/npm audits and CourseTree browser pass.
+Evaluated index/selector match. No paid evaluation or teammate source edits.
+CI run 51136759217 passed regression/security and image build/import on 27e7be7;
+the documentation-only status commit also runs the mandatory checks.
+Both real owner reviews still request changes;
+Ammar handles approvals personally. Integration remains 34501cf pending the gate.
+
 ## 2026-11-26 — AM-19 — Persistent memory and initial Ammar audit
 
 - Read `AGENTS.md`, `AMMAR_CODEX_ROADMAP.md`, RTK instructions, and the
@@ -388,3 +417,65 @@
 - Actions run `49683410256` passed dependency installation, all Python tests and export, frontend build, Pages artifact upload, and deploy. The live URL returned HTTP 200; JS/CSS assets and both catalog/eligibility JSON files returned HTTP 200 and matched local generated snapshots.
 - The deployed site remains a static course presentation with no Python API or Advisor. K2/K3, team adoption, source-specific publication approval, native zoom/screen-reader review, and broader student-facing release approval remain open; no course status or release gate changed.
 - Updated roadmap, implementation status, integration checklist, team alignment, and this log on `docs/ammar-am78-pages-deployment-record`. This documentation-only follow-up uses `git diff --check`; no application tests were rerun for documentation.
+
+## 2026-12-19 - AM-81 - Final Integration, Stabilization & Project Delivery
+
+- Refreshed origin/prune. PR #56 QA Agent, #57 Advisor cases, and #58 RAG cases were reviewed separately and merged into `origin/integration/Ammar` as `698d257`, `8499799`, and `5bd3fa6`. `origin/main` remains `db11eaf`. Merged current Integration into `feat/openai-migration` as local commit `b591099`; branch is seven commits ahead of origin. No migration PR or push was made.
+- Verification: Python 909 passed (Core 118; Agent/API integration 92); QA 36 passed. Frontend 97 passed; lint, typecheck, production build, compileall, `.venv` pip check, and `git diff --check origin/main` passed. Production build retains the 763.26 kB chunk advisory. The aggregate QA runner's frontend stages are blocked on Windows because Python subprocess cannot launch `npm.cmd`; direct frontend gates and Chrome CourseTree regression passed.
+- Local Chrome walk-through covered English/Arabic navigation, guide, CourseTree, Planner, deterministic Results, and course details using synthetic state. Advisor remained disabled with credentials/index removed; no API request was made. Cleared selection was verified at 0 completed / 0 desired / 0 exempted; local API and Vite services were stopped. Health was 200; readiness kept messaging disabled and `content_release=review_pending`.
+- Evaluated index/selector hashes still match and `KnowledgeAPI` remains active; the recovered candidate is not selected. No index, selector, credential, release setting, or product source changed during closeout.
+- Ammar authorized up to $5 for synthetic evaluation, but no paid request was made. External source-content transfer approval, independent K2/K3 review, team/manual acceptance, live quality/grounding, and release approval remain open. **DO NOT MERGE YET.**
+- Updated the roadmap, implementation status, known issues, and session log; removed whitespace findings from two Ammar-owned evaluation documents. Next: close source, academic, and team gates before running the authorized synthetic evaluation and proposing any migration PR or release.
+
+## 2026-12-19 - AM-81 - Safe synthetic runtime validation
+
+- Refreshed Git after the smoke checks: `feat/openai-migration` and `origin/feat/openai-migration` are both `17342fa`; `origin/integration/Ammar` is `5bd3fa6`, `origin/main` is `db11eaf`, and GitHub has no migration PR. The working tree was clean before this status update. The six reviewed documentation files remain committed in `17342fa`.
+- The existing ignored `.env` already held the backend OpenAI key and `gpt-6-luna` setting; the key was never printed or exposed to the frontend. One bounded Responses API call succeeded (45 input / 48 output tokens, estimated $0.0000285). The Advisor intent classifier also succeeded on only the public cue words `first term organize classes` (101 input / 13 output tokens, estimated $0.0000166). The two direct checks each had a $0.01 hard cap. No course plan or Knowledge evidence was included in either provider request.
+- Started Vite at `http://127.0.0.1:5175/` and FastAPI at `http://127.0.0.1:8000/`. Frontend returned HTTP 200; `/api/v1/health` returned `ok` and `catalog=available`; Advisor readiness returned OpenAI configured, `knowledge=missing`, and `content_release=review_pending`. Two synthetic Advisor message POSTs returned HTTP 200 (one `answer`, one `review`).
+- A synthetic HTTP eligibility check used one desired-course ID from the local 61-course project pilot catalog and returned one `eligible` Core result. This is not an official eligibility or registration decision. No index or selector was changed, `RG08_INDEX` was empty, and no RG08 evidence, private records, or academic source content was sent to the provider.
+- Asked Abdullah on PR #56 to own the Windows `npm.cmd` subprocess fix in `tests/qa/**`; asked Khaled on PR #58 to confirm source-transfer scope, authorized Knowledge fixtures, and K2/K3 status. Neither had replied at the final check. The aggregate Windows runner issue remains open; direct npm frontend gates remain the accepted baseline.
+- **Disposition:** Synthetic provider connectivity and local app/Core smoke checks passed. Full RG08 live acceptance and main cutover remain blocked by owner authorization/review, K2/K3, team/manual acceptance, QA portability, and release approval. Keep `content_release=review_pending`; leave the app running for synthetic manual tests only.
+
+## 2026-12-19 - AM-81 - Windows aggregate QA runner fix
+
+- Active branch is `feat/openai-migration`; before the change it was clean at local commit `56775fe`, tracking the same remote tip plus one local documentation commit. The related PR #56 change is already integrated at `origin/integration/Ammar` (`5bd3fa6`); no open migration PR exists.
+- Updated shared `tests/qa/__main__.py` to route Windows npm stages through `%COMSPEC% /d /c`; added Windows/non-Windows command construction tests in `tests/qa/test_runner.py`. No code in `src/**`, index, selector, or release configuration changed.
+- Focused runner tests: **4 passed**. Aggregate `python -m tests.qa --fresh`: QA **38**, Core **118**, Agent/API integration **92**, full Python **911**, frontend unit **97**, frontend lint, typecheck, and build all **PASS**. Browser stage reported `NOT_RUN`; the runner did not certify manual academic gates.
+- Abdullah was asked on PR #56 to coordinate the runner fix. The fix is locally verified but not committed, pushed, or integrated. The live frontend/backend remain available for synthetic testing at `http://127.0.0.1:5175/` and `http://127.0.0.1:8000/`.
+- **Disposition:** The Windows `npm.cmd` runner defect is resolved locally. Final RG08 acceptance/cutover still requires Khaled's source-transfer and Knowledge authorization/review, independent K2/K3, team/manual acceptance, and release approval. Keep `content_release=review_pending` and **DO NOT MERGE YET**.
+
+## 2026-12-19 - AM-81 - Live acceptance and provider compatibility follow-up
+
+- PRs #56, #57, and #58 are integrated at `698d257`, `8499799`, and `5bd3fa6`; Abdullah's Windows QA fix PR #59 is merged at `34501cf`. The feature branch is `a7deb0f`, three commits ahead of origin, with current provider/evaluator/docs changes uncommitted. `main` remains `db11eaf`; no migration PR exists.
+- Ammar explicitly confirmed project-scope permission for all included academic sources and RG08 content, including processing and transmission to OpenAI, synthetic live evaluation, and in-scope release. This confirmation does not certify K2/K3 review. Abdullah was contacted about the Agent structured-output failure; Khaled was contacted about J01/J18 Knowledge semantics and the independent review records. Neither had replied at the latest check.
+- The configured synthetic AM-81 suite completed 39 result rows and all 27 configured critical repetitions across 24 API calls. Settled cost was `$0.0224195` with a `$0.20` prior-usage reserve, for a conservative reported bound of `$0.2224195`. It passed public contract, worker completion, budget, and run-count checks; expected kind, Advisor/Core grounding, required-call-map, and complete-usage-reporting checks failed. J01 run 2 and J18 runs 1–3 returned `unsupported` instead of expected `review`. All nine Advisor graph rows failed structured classification with `invalid_request`; usage fields were absent.
+- Seven distinct live evidence IDs resolve into the frozen index and have course, section, page, and active-PDF-hash fields. The index and selector remain byte-pinned. This lookup does not pass claim-level grounding or independent citation review.
+- Updated shared `generate_structured_json` to use function calling after the OpenAI bridge warned that JSON Schema was invalid for its structured-output feature. A separate synthetic live compatibility smoke returned the requested JSON in one call (131 input / 19 output tokens; `$0.0000226`). The updated conservative aggregate bound is `$0.2224421` of the shared `$5` cap. Agent-owned direct structured-output call sites still require owner review and fresh graph evaluation.
+- Focused OpenAI/evaluator tests: **30 passed**. Full Python suite after the provider adjustment: **916 passed, 1 skipped in 23.27s**. Earlier fresh Windows aggregate/browser QA on the integrated tree passed all automated stages and browser verification.
+- The manual app is available at `http://127.0.0.1:5175/`; frontend HTTP returned 200, health returned `ok`, and readiness reports OpenAI configured, Knowledge verified, messaging available, and `content_release=review_pending`. No real student facts were used.
+- Removed the unused `langchain-deepseek` production requirement. The six existing AM-81/AM-82 documentation edits are preserved in commit `17342fa`; current status and source authorization were reviewed and updated. `pip check`, final whitespace check, and remaining owner coordination are still pending.
+- **Disposition:** **DO NOT MERGE YET.** Resolve the live technical failures, rerun required verification, and obtain genuine K2/K3 and broader team acceptance. Keep the release gate at `review_pending`.
+
+## 2026-12-20 - AM-81 - Authorization and current-state record
+
+- Reconciled the migration and AM-82 documents with Ammar's 2026-12-19 confirmation of source/provider transfer, in-scope content release, integration workflow, and the shared $5 synthetic evaluation limit. The prior “source transfer approval pending” and “live approval pending” statements no longer describe current authorization.
+- Kept technical acceptance and independent academic review separate. The synthetic run's four failed gates and the outstanding K2/K3 evidence remain unchanged; no reviewer approval was inferred. `content_release` remains `review_pending`.
+- Removed `langchain-deepseek` from the production requirements. `pip check` reported `No broken requirements found`; `compileall` and full Python regression (916 passed, 1 skipped) passed. The final diff check found trailing whitespace in the AM-82 header; it was removed, and the final whitespace check now passes. No API calls were made during this documentation/dependency reconciliation.
+- Attempted a live accessibility inspection, but the browser-control host was unavailable and Edge reported user input during tab switching. No app state was changed. The earlier automated browser journey remains passed; manual screen-reader and 200% text-zoom checks are unverified.
+
+## 2026-12-21 - AM-83 - Approved Advisor policy and targeted acceptance
+
+- Ammar approved displaying exact deterministic Core statuses and supporting reasons for validated current plans in LA01/LA07/LA09/LA22. No-plan requests do not confirm eligibility; hypothetical results are conditional; missing/ambiguous facts require clarification; RegisterGuard results are not official registration approvals. Integrated verified remediation from `bfac630` into the migration candidate without overwriting newer work.
+- Focused Advisor/matrix suite: 101 passed. Full backend: 948 passed, 1 skipped in 38.40s; the Windows skip is the Linux executable invocation test. Compileall and diff check passed.
+- Targeted synthetic HTTP acceptance completed all four cases and six turns (HTTP 200, `answer`). Every reply included matching Core statuses/reasons. Provider calls/tokens/retries/settled cost were zero; bound remained $0.75/$5. The route subset uses Core and Core-plus-Catalog, so provider usage was correctly recorded as not applicable. This is not evidence of Luna-generated semantic quality.
+- PR #60 remains open/Draft and no merge, commit, or push was performed. K2/K3, grounding, human/source review, screen-reader, and release gates remain pending.
+
+## 2026-12-21 - AM-81 - Final integration and delivery closeout
+
+- Fetched origin and confirmed feat/openai-migration was clean at cac0e1c before closeout edits; integration/Ammar was 34501cf, main was db11eaf, and PR #60 remained Draft with two old-head changes-requested reviews.
+- Recovered and fingerprinted the exact evaluated Strict index (5112242e7dc452d3239be330b273cc9d1fb3d9266a71c6e7c19a877c9c8628bf) and confirmed the active selector pin (cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f). Kept the candidate index inactive.
+- Ran 14 protected synthetic scenarios (LR01 twice, LR33-LR36 three times each), 34 calls, 44,410 input and 1,596 output tokens, zero retries. LR01 varied between evidence_review_pending and no_supported_evidence; LR33-LR36 returned no_supported_evidence 3/3. Technical boundaries passed, but expected-positive coverage and repeatability remain open. Full traces remain outside Git.
+- New conservative cost was $0.00634925; aggregate conservative bound is $0.76035975/$5. No provider calls followed.
+- Localized exact known deterministic Core reason and advisory strings in Arabic while preserving unknown reasons as English. Manual English/Arabic loopback and 200% browser reflow/focus checks passed; screen-reader speech remains unverified.
+- Verification: QA 39 passed/1 skipped; Core 118 passed; Agent/API 100 passed; Python 949 passed/1 skipped; frontend 98 passed; lint/typecheck/build/CourseTree browser regression/compileall/pip check/diff check passed.
+- Updated roadmap, unified evaluation plan, K2/K3 artifact status, implementation status, known issues, and this log. The V6 projection, eight owner-associated originals, and separate 0114150.pdf remain missing; K2/K3 templates are blank. PR #60 stays Draft and must not merge. Fresh independent reviews are needed after push; content_release remains review_pending.

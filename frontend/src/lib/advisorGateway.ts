@@ -1,7 +1,76 @@
 import type { AdvisorGateway, AdvisorReply } from '../features/advisor/Advisor';
 import type { AcademicContext } from './contracts';
+import { parseAcademicPresentation } from '../features/advisor/academicPresentation';
+import { parseApprovedSourceBundle } from '../features/advisor/sourceBundle';
 
 type AdvisorWireReply = AdvisorReply & { conversation_id: string };
+export type AdvisorProgress = { event: 'progress' | 'content'; value: string };
+
+export class ConversationExpired extends Error {}
+
+function terminalReply(value: unknown): AdvisorWireReply {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid Advisor reply.');
+  const reply = value as AdvisorWireReply;
+  if (Object.keys(reply).some(key => !['conversation_id', 'kind', 'text', 'academic', 'approved_sources'].includes(key))
+      || typeof reply.conversation_id !== 'string' || !/^[0-9a-f]{32}$/.test(reply.conversation_id)
+      || !['answer', 'clarification', 'review', 'unsupported'].includes(reply.kind)
+      || typeof reply.text !== 'string' || !reply.text.trim() || reply.text.length > 16000) {
+    throw new Error('Invalid Advisor reply.');
+  }
+  const sources = parseApprovedSourceBundle(reply.approved_sources);
+  const academic = parseAcademicPresentation(reply.academic, sources?.citations.length ?? 0);
+  if (('approved_sources' in reply && !sources) || ('academic' in reply && !academic)
+      || ((sources || academic) && reply.kind !== 'answer')
+      || (sources && academic && sources.course_id !== academic.course_id)) {
+    throw new Error('Invalid Advisor evidence.');
+  }
+  return reply;
+}
+
+async function readAdvisorStream(response: Response, onEvent: (event: AdvisorProgress) => void): Promise<AdvisorWireReply> {
+  if (!response.body || !response.headers.get('content-type')?.startsWith('application/x-ndjson')) {
+    throw new Error('Invalid Advisor stream.');
+  }
+  const reader = response.body.pipeThrough(new TextDecoderStream('utf-8', { fatal: true })).getReader();
+  let buffer = '';
+  let result: AdvisorWireReply | undefined;
+  let total = 0;
+  let sequence = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.length;
+      if (total > 128_000) throw new Error('Oversized Advisor stream.');
+      buffer += value;
+      const frames = buffer.split('\n');
+      buffer = frames.pop() ?? '';
+      for (const frame of frames) {
+        const event = JSON.parse(frame);
+        if (result || !event || Object.keys(event).length !== 3 || event.sequence !== ++sequence
+            || !('value' in event) || (sequence === 1 && (event.event !== 'progress' || event.value !== 'checking'))) {
+          throw new Error('Invalid Advisor event.');
+        }
+        if (event.event === 'done') {
+          result = terminalReply(event.value);
+        } else if (event.event === 'progress' && (sequence === 1 || event.value === 'provider')) {
+          onEvent({ event: 'progress', value: event.value });
+        } else if (event.event === 'content' && typeof event.value === 'string' && event.value.trim() && event.value.length <= 16000) {
+          onEvent({ event: 'content', value: event.value });
+        } else if (event.event === 'error' && event.value === 410) {
+          throw new ConversationExpired();
+        } else {
+          throw new Error('Advisor stream interrupted.');
+        }
+      }
+    }
+    if (buffer || !result) throw new Error('Incomplete Advisor response.');
+    return result;
+  } finally {
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
+  }
+}
 export type AdvisorCourseContext = { course_id: string };
 export type AdvisorStudentPlan = {
   completed_course_ids: string[];
@@ -50,30 +119,56 @@ export function advisorLocalCourses(value: unknown): string[] {
     ? [value.academic_pilot] : [];
 }
 
-export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan, localAcademicCourses: readonly string[] = []): AdvisorGateway {
+export function createAdvisorGateway(courseContext?: AdvisorCourseContext, releaseApproved = false, studentPlan?: AdvisorStudentPlan, localAcademicCourses: readonly string[] = [], streaming = false): AdvisorGateway {
   let conversationId: string | null = null;
+  let revision: string | null = null;
+  let generation = 0;
   const safeCourseContext = courseContext && COURSE_ID_PATTERN.test(courseContext.course_id)
     ? { course_id: courseContext.course_id }
     : undefined;
   return {
-    async send(message, signal) {
-      const response = await fetch('/api/v1/advisor/message', {
+    async send(message, signal, onEvent) {
+      const turn = ++generation;
+      const active = () => turn === generation && !signal.aborted;
+      const receive = streaming && onEvent ? (event: AdvisorProgress) => {
+        if (active()) onEvent(event);
+      } : undefined;
+      const previous = conversationId;
+      const response = await fetch(receive ? '/api/v1/advisor/message/stream' : '/api/v1/advisor/message', {
         method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        headers: {
+          Accept: 'application/json', 'Content-Type': 'application/json',
+          ...(receive && revision ? { 'X-RG-Advisor-Revision': revision } : {}),
+        },
         body: JSON.stringify({
           message,
-          conversation_id: conversationId,
+          conversation_id: previous,
           ...(safeCourseContext ? { course_context: safeCourseContext } : {}),
           ...(studentPlan ? { student_plan: studentPlan } : {}),
         }),
-        signal: AbortSignal.any([signal, AbortSignal.timeout(185_000)]),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(35_000)]),
       });
       if (!response.ok) {
-        if (response.status === 410) conversationId = null;
+        if (response.status === 410 && active()) {
+          conversationId = null;
+          revision = null;
+          throw new ConversationExpired();
+        }
         throw new Error('Advisor request failed.');
       }
-      const payload = await response.json() as AdvisorWireReply;
-      if (!/^[0-9a-f]{32}$/.test(payload.conversation_id)) throw new Error('Invalid conversation.');
+      const payload = await (receive ? readAdvisorStream(response, receive) : response.json() as Promise<AdvisorWireReply>)
+        .catch(error => {
+          if (active() && error instanceof ConversationExpired) {
+            conversationId = null;
+            revision = null;
+          }
+          throw error;
+        });
+      signal.throwIfAborted();
+      if (!active()) throw new Error('Superseded Advisor request.');
+      if (!/^[0-9a-f]{32}$/.test(payload.conversation_id) || (receive && previous && payload.conversation_id !== previous)) {
+        throw new Error('Invalid conversation.');
+      }
       if (!releaseApproved && Object.prototype.hasOwnProperty.call(payload, 'approved_sources')) {
         throw new Error('Unexpected sources.');
       }
@@ -82,6 +177,7 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
         throw new Error('Unexpected academic display scope.');
       }
       conversationId = payload.conversation_id;
+      revision = receive ? response.headers.get('X-RG-Advisor-Revision') : null;
       return {
         kind: payload.kind,
         text: payload.text,
@@ -92,17 +188,24 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
       };
     },
     async reset() {
+      const turn = ++generation;
       const previous = conversationId;
       if (previous) {
         const response = await fetch('/api/v1/advisor/reset', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            ...(revision ? { 'X-RG-Advisor-Revision': revision } : {}),
+          },
           body: JSON.stringify({ conversation_id: previous }),
           signal: AbortSignal.timeout(10_000),
         });
         if (!response.ok) throw new Error('Could not clear conversation.');
       }
-      conversationId = null;
+      if (turn === generation) {
+        conversationId = null;
+        revision = null;
+      }
     },
   };
 }

@@ -142,12 +142,14 @@ class AgentIntegrationTests(unittest.TestCase):
                 _schema: object,
                 *,
                 method: str,
+                include_raw: bool = False,
             ) -> FakeStructuredModel:
                 self.method = method
+                self.include_raw = include_raw
                 return FakeStructuredModel()
 
         class FakeAdvisorModel:
-            def bind_tools(self, _tools: object) -> "FakeAdvisorModel":
+            def bind_tools(self, _tools: object, **_kwargs: object) -> "FakeAdvisorModel":
                 return self
 
             def bind(self, **_: object) -> "FakeAdvisorModel":

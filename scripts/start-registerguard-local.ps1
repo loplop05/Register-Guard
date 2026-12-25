@@ -1,7 +1,6 @@
 param(
-    [Parameter(Mandatory)]
-    [ValidateSet('backend', 'frontend', 'verify')]
-    [string]$Mode,
+    [ValidateSet('all', 'backend', 'frontend', 'verify')]
+    [string]$Mode = 'all',
     [ValidateRange(1024,65535)]
     [int]$BackendPort = 8018,
     [ValidateRange(1024,65535)]
@@ -12,7 +11,9 @@ param(
     [string]$ProjectIndex = '',
     [string]$ReferenceDirectory = '',
     [string]$DisplayManifest = '',
-    [switch]$WithoutProjectInformation
+    [switch]$WithoutProjectInformation,
+    [switch]$NoBrowser,
+    [switch]$CheckOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,6 +23,71 @@ $private = Join-Path $env:LOCALAPPDATA 'RegisterGuard-Private-RAG-1797458080721'
 $origin = "http://127.0.0.1:$FrontendPort"
 if ($FrontendPort -eq $BackendPort) {
     throw 'The frontend and backend ports must differ.'
+}
+
+if ($Mode -eq 'all') {
+    foreach ($requiredPort in @($BackendPort, $FrontendPort)) {
+        if (Get-NetTCPConnection -LocalPort $requiredPort -State Listen -ErrorAction SilentlyContinue) {
+            throw "Port $requiredPort is occupied. Choose another port; no process was stopped."
+        }
+    }
+    if (!(Get-Command node -ErrorAction SilentlyContinue) -or
+        !(Test-Path (Join-Path $repo 'frontend/node_modules/vite/package.json'))) {
+        throw 'Install Node.js and run npm ci --prefix frontend before starting.'
+    }
+    # Encode only launcher arguments, never environment contents or credentials.
+    $arguments = @('-BackendPort', $BackendPort, '-FrontendPort', $FrontendPort)
+    foreach ($name in @('PythonPath', 'BackendEnvironment', 'EvaluatedIndex', 'ProjectIndex', 'ReferenceDirectory', 'DisplayManifest')) {
+        $value = Get-Variable -Name $name -ValueOnly
+        if ($value) { $arguments += @("-$name", "'" + $value.Replace("'", "''") + "'") }
+    }
+    if ($WithoutProjectInformation) { $arguments += '-WithoutProjectInformation' }
+    # Validate synchronously so missing files and artifact errors are visible.
+    $validation = @{
+        Mode = 'backend'; BackendPort = $BackendPort; FrontendPort = $FrontendPort
+        PythonPath = $PythonPath; BackendEnvironment = $BackendEnvironment
+        EvaluatedIndex = $EvaluatedIndex; ProjectIndex = $ProjectIndex
+        ReferenceDirectory = $ReferenceDirectory; DisplayManifest = $DisplayManifest
+        WithoutProjectInformation = $WithoutProjectInformation; CheckOnly = $true
+    }
+    & $PSCommandPath @validation
+    if ($CheckOnly) { return }
+    $children = @()
+    try {
+        foreach ($childMode in @('backend', 'frontend')) {
+            $command = "& '" + $PSCommandPath.Replace("'", "''") + "' -Mode $childMode " + ($arguments -join ' ')
+            $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+            $children += Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList @('-NoProfile', '-EncodedCommand', $encoded)
+        }
+        $deadline = (Get-Date).AddSeconds(45)
+        $ready = $false
+        while ((Get-Date) -lt $deadline) {
+            foreach ($child in $children) {
+                if ($child.HasExited) { throw 'A startup process exited. Run its backend/frontend mode to see the configuration error.' }
+            }
+            try {
+                $health = Invoke-RestMethod "$origin/api/v1/health" -TimeoutSec 2
+                $readiness = Invoke-RestMethod "$origin/api/v1/advisor/readiness" -TimeoutSec 2 -SessionVariable localSession
+                if ($health.status -eq 'ok' -and $readiness.messaging -eq 'available') { $ready = $true; break }
+            } catch { Start-Sleep -Milliseconds 300 }
+        }
+        if (!$ready) { throw 'Startup timed out. Run backend mode to inspect required environment and artifact paths.' }
+        Write-Host "RegisterGuard: $origin"
+        $readiness | Select-Object status, knowledge, content_release, messaging | Format-List
+        Write-Host 'Press Ctrl+C to stop both owned process trees.'
+        if (!$NoBrowser) { Start-Process $origin }
+        while ($true) {
+            foreach ($child in $children) {
+                if ($child.HasExited) { throw 'An application process exited; stopping the other owned process.' }
+            }
+            Start-Sleep -Seconds 1
+        }
+    } finally {
+        foreach ($child in $children) {
+            if (!$child.HasExited) { & taskkill.exe /PID $child.Id /T /F | Out-Null }
+        }
+    }
+    return
 }
 
 if ($Mode -eq 'verify') {
@@ -57,10 +123,13 @@ try {
         exit $LASTEXITCODE
     }
 
-    if (!$PythonPath) { $PythonPath = Join-Path $workspace 'RegisterGuard-Runtime\Scripts\python.exe' }
-    if (!$BackendEnvironment) { $BackendEnvironment = Join-Path $workspace 'RegisterGuard-Final-Local\.env' }
+    if (!$PythonPath) { $PythonPath = Join-Path $repo '.venv\Scripts\python.exe' }
+    if (!$BackendEnvironment) { $BackendEnvironment = Join-Path $repo '.env' }
     if (!$EvaluatedIndex) {
-        $EvaluatedIndex = Join-Path $workspace 'RG08_Backups\RG08_Full_Index_20261127_145013_381330\rg08_full_index.json'
+        $EvaluatedIndex = $env:RG08_INDEX
+        if (!$EvaluatedIndex) {
+            $EvaluatedIndex = Join-Path $env:USERPROFILE 'RG08_Backups\RG08_Evaluated_Index_20261127\rg08_full_index.json'
+        }
     }
     if (!$ProjectIndex) { $ProjectIndex = Join-Path $private 'rg08-project-information-v2.json' }
     if (!$DisplayManifest) { $DisplayManifest = Join-Path $private 'local-display-manifest.json' }
@@ -72,7 +141,7 @@ try {
     if (!$WithoutProjectInformation) { $runtimePaths += $ProjectIndex }
     foreach ($path in $runtimePaths) {
         if (!(Test-Path -LiteralPath $path -PathType Leaf)) {
-            throw 'A required runtime file is missing. Check the supplied Python, environment and index paths.'
+            throw "Required runtime file missing: $path. Supply the matching launcher path parameter."
         }
     }
     $env:RG08_INDEX = (Resolve-Path -LiteralPath $EvaluatedIndex).Path
@@ -100,6 +169,7 @@ raise SystemExit(0 if configured_projection(Path.cwd()) else 1)
     }
     $env:RG_ADVISOR_MESSAGING = 'local'
     $env:RG_ADVISOR_ORIGIN = $origin
+    if ($CheckOnly) { Write-Host 'Runtime paths and artifact fingerprints verified.'; return }
     & $PythonPath -m uvicorn src.api.app:app --host 127.0.0.1 --port $BackendPort --env-file $BackendEnvironment --no-proxy-headers --no-access-log
     exit $LASTEXITCODE
 } finally {

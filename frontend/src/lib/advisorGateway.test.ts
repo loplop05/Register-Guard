@@ -8,6 +8,156 @@ import {
 
 afterEach(() => vi.unstubAllGlobals());
 
+const reply = { conversation_id: 'a'.repeat(32), kind: 'answer', text: 'Checked' };
+const done = { event: 'done', value: reply };
+const content = { event: 'content', value: 'Checked' };
+function stream(...frames: unknown[]) {
+  return new Response([{ event: 'progress', value: 'checking' }, ...frames].map((frame, i) =>
+    JSON.stringify({ sequence: i + 1, ...frame as object }) + '\n').join(''), {
+    headers: { 'Content-Type': 'application/x-ndjson' },
+  });
+}
+
+it('rejects a null terminal immediately even when another terminal follows', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(stream({ event: 'done', value: null }, done)));
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  await expect(gateway.send('Question', new AbortController().signal, vi.fn())).rejects.toThrow();
+});
+
+it('does not render a duplicated content frame twice', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(stream(content, { ...content, sequence: 2 }, done)));
+  const receive = vi.fn();
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  await expect(gateway.send('Question', new AbortController().signal, receive)).rejects.toThrow();
+  expect(receive.mock.calls.filter(([e]) => e.event === 'content')).toHaveLength(1);
+});
+
+it('keeps the committed conversation after a failed follow-up', async () => {
+  const transport = vi.fn().mockResolvedValueOnce(stream(done))
+    .mockResolvedValueOnce(stream({ event: 'error', value: 503 })).mockResolvedValueOnce(stream(done));
+  vi.stubGlobal('fetch', transport);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const send = () => gateway.send('Question', new AbortController().signal, vi.fn());
+  await send();
+  await expect(send()).rejects.toThrow();
+  await send();
+  expect(JSON.parse(transport.mock.calls[2][1].body).conversation_id).toBe(reply.conversation_id);
+});
+
+it.each([
+  [done, done], [done, content], [{ ...content, sequence: 4 }, done],
+  [{ event: 'progress', value: 'checking' }, done], [{ event: 'content', value: null }, done],
+  [{ event: 'done', value: { ...reply, kind: 'unknown' } }],
+  [{ event: 'done', value: { ...reply, academic: {} } }],
+  [{ event: 'done', value: { ...reply, conversation_id: 'bad' } }],
+  [{ event: 'done', value: { ...reply, private: 'raw' } }],
+].map(frames => ({ frames })))('rejects malformed or out-of-order frames %#', async ({ frames }) => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(stream(...frames)));
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  await expect(gateway.send('Question', new AbortController().signal, vi.fn())).rejects.toThrow();
+});
+
+it('keeps identical text at distinct positions and rejects a truncated final line', async () => {
+  const transport = vi.fn().mockResolvedValueOnce(stream(content, content, done))
+    .mockResolvedValueOnce(new Response((await stream(done).text()).trimEnd(), {
+      headers: { 'Content-Type': 'application/x-ndjson' },
+    }));
+  vi.stubGlobal('fetch', transport);
+  const receive = vi.fn();
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  await gateway.send('First', new AbortController().signal, receive);
+  expect(receive.mock.calls.filter(([e]) => e.event === 'content')).toHaveLength(2);
+  await expect(gateway.send('Second', new AbortController().signal, receive)).rejects.toThrow('Incomplete');
+});
+
+it('keeps the last successful ID through first-turn failure, Stop and late completion until reset', async () => {
+  let complete!: (response: Response) => void;
+  const delayed = new Promise<Response>(resolve => { complete = resolve; });
+  const transport = vi.fn().mockRejectedValueOnce(new Error('Offline'))
+    .mockResolvedValueOnce(stream(done)).mockReturnValueOnce(delayed)
+    .mockResolvedValueOnce(stream(done)).mockResolvedValueOnce(new Response(null, { status: 204 }))
+    .mockResolvedValueOnce(stream(done));
+  vi.stubGlobal('fetch', transport);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const send = (signal = new AbortController().signal) => gateway.send('Question', signal, vi.fn());
+  await expect(send()).rejects.toThrow('Offline');
+  await send();
+  const controller = new AbortController();
+  const old = send(controller.signal);
+  controller.abort();
+  await send();
+  complete(stream({ event: 'done', value: { ...reply, conversation_id: 'b'.repeat(32) } }));
+  await expect(old).rejects.toThrow();
+  await gateway.reset();
+  await send();
+  expect(transport.mock.calls.map(([, options]) => JSON.parse(options.body).conversation_id))
+    .toEqual([null, null, reply.conversation_id, reply.conversation_id, reply.conversation_id, null]);
+});
+
+it('retains the newest accepted revision across a late conflict and sends it on reset', async () => {
+  let finish!: (response: Response) => void;
+  const held = new Promise<Response>(resolve => { finish = resolve; });
+  const result = (revision: string) => {
+    const response = stream(done);
+    response.headers.set('X-RG-Advisor-Revision', revision);
+    return response;
+  };
+  const first = '0'.repeat(32);
+  const latest = 'b'.repeat(32);
+  const transport = vi.fn().mockResolvedValueOnce(result(first)).mockReturnValueOnce(held)
+    .mockResolvedValueOnce(result(latest)).mockResolvedValueOnce(stream({ event: 'error', value: 409 }))
+    .mockResolvedValueOnce(new Response(null, { status: 204 }));
+  vi.stubGlobal('fetch', transport);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const send = () => gateway.send('Question', new AbortController().signal, vi.fn());
+  await send();
+  const old = send();
+  await send();
+  finish(result('c'.repeat(32)));
+  await expect(old).rejects.toThrow('Superseded');
+  await expect(send()).rejects.toThrow();
+  await gateway.reset();
+  expect(transport.mock.calls.map(([, options]) => options.headers['X-RG-Advisor-Revision']))
+    .toEqual([undefined, first, first, latest, latest]);
+});
+
+it('invalidates continuity only on a confirmed expired session', async () => {
+  const transport = vi.fn().mockResolvedValueOnce(stream(done))
+    .mockResolvedValueOnce(stream({ event: 'error', value: 410 })).mockResolvedValueOnce(stream(done));
+  vi.stubGlobal('fetch', transport);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const send = () => gateway.send('Question', new AbortController().signal, vi.fn());
+  await send();
+  await expect(send()).rejects.toThrow();
+  await send();
+  expect(JSON.parse(transport.mock.calls[2][1].body).conversation_id).toBeNull();
+});
+
+it('decodes fragmented UTF-8 stream frames and requires a single terminal reply', async () => {
+  const bytes = new TextEncoder().encode([
+    { event: 'progress', value: 'checking' },
+    { event: 'content', value: 'تراكيب البيانات' },
+    { event: 'done', value: { conversation_id: 'a'.repeat(32), kind: 'answer', text: 'تراكيب البيانات' } },
+  ].map((frame, i) => JSON.stringify({ ...frame, sequence: i + 1 }) + '\n').join(''));
+  const response = new Response(new ReadableStream({
+    start(controller) {
+      for (const byte of bytes) controller.enqueue(Uint8Array.of(byte));
+      controller.close();
+    },
+  }), { headers: { 'Content-Type': 'application/x-ndjson' } });
+  const fetchMock = vi.fn().mockResolvedValueOnce(response).mockResolvedValueOnce(
+    stream(),
+  );
+  vi.stubGlobal('fetch', fetchMock);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const receive = vi.fn();
+  const signal = new AbortController().signal;
+  expect(await gateway.send('Question', signal, receive)).toEqual({ kind: 'answer', text: 'تراكيب البيانات' });
+  expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/advisor/message/stream');
+  expect(receive).toHaveBeenLastCalledWith({ event: 'content', value: 'تراكيب البيانات' });
+  await expect(gateway.send('Another', signal, receive)).rejects.toThrow('Incomplete');
+});
+
 it('keeps the conversation id in the gateway and sends only safe reply fields to the UI', async () => {
   const identifier = 'a'.repeat(32);
   const fetchMock = vi.fn()

@@ -1,5 +1,62 @@
 # RegisterGuard Integration Gate Checklist
 
+## Approved university MVP acceptance (2026-12-22)
+
+Ammar explicitly approved replacing the mandatory 122-case K3 and three-run
+matrix with one focused bilingual browser pass and targeted independent reviews:
+Khaled reviews source/citation boundaries; Abdullah reviews Advisor routing and
+Core safety. Formal screen-reader speech certification is deferred; keyboard,
+control labels, RTL/LTR, mobile reflow and critical accessibility defects remain
+in scope. Historical failed scores and missing evidence remain unchanged.
+
+Required: deterministic Core correctness, existing regressions, real English and
+Arabic messaging, safe Knowledge abstention, source-specific review before any
+syllabus answer/citation, secret protection, authentication, request/rate/spending
+limits, HTTPS, genuine independent approvals and branch protections.
+
+Missing V6 and original LR32/LR36 sources do not block this narrower supported
+scope when affected questions safely abstain. They still block those content
+claims. Keep `content_release=review_pending` until the applicable source-specific
+release evidence is accepted. Do not advertise unavailable syllabus coverage.
+
+## PR #60 integration closeout (2026-12-22)
+
+Ammar accepted the current MVP scope as integration leader and will personally
+handle Khaled's and Abdullah's independent review requirements. Do not start
+another team evaluation cycle or request reviews on his behalf. This closeout
+targets `integration/Ammar` only. Deployment, Railway, new features, and further
+evaluation phases are outside this task; hosting authorization is not a blocker
+for this integration PR.
+
+- [X] Approved MVP scope and existing focused bilingual browser evidence recorded.
+- [X] Security remediation uses the supported LangChain releases: LangGraph
+  1.3.5, SDK 0.4.17, and LangSmith 0.16.12 replace orjson with meteorjson.
+  See [the upstream security advisory](https://trust.langchain.com/updates).
+  No advisory suppression, vulnerable downgrade, or risk exception is used.
+- [X] Fresh regression: 953 Python tests passed, 1 platform skip, 355 subtests;
+  98 frontend tests passed; lint, typecheck, build, compileall and pip check pass.
+  Clean-install and project-environment pip-audit find zero known vulnerabilities;
+  npm production audit finds zero vulnerabilities. CourseTree browser passes.
+- [X] GitHub release-validation passed on verified runtime head `27e7be7`:
+  [run 51136759217](https://github.com/loplop05/Register-Guard/actions/runs/51136759217),
+  both regression and image build/import jobs. This documentation closeout also
+  triggers the same mandatory checks; final-head results are tracked on PR #60.
+- [ ] Actual required review approvals are recorded on GitHub. The latest
+  inspected reviews from both owners are `CHANGES_REQUESTED` on `e4c986e`;
+  Ammar's scope acceptance does not fabricate or dismiss those submissions.
+- [ ] Refresh PR head/base, inspect the final diff and overlapping changes,
+  mark ready and merge only after mandatory checks and approvals pass.
+- [ ] Verify the resulting Integration commit and tree against the accepted head.
+
+Core remains the only eligibility authority. Synthetic data, private credentials,
+allowlisted public output, fail-closed source review, rate/spending limits, and
+unchanged evaluated index/selector pins remain mandatory. Keep
+`content_release=review_pending`; unsupported or unapproved source claims abstain.
+HTTPS and access controls remain requirements for any future operation, which
+this integration task does not authorize or perform.
+
+> **Historical integration snapshots:** Read the dated AM-74–AM-81 entries below as records of their original runs. DeepSeek/Ollama readiness and setup notes are pre-AM-81 history, not current configuration or fallback instructions. The current provider is GPT-6 Luna through the OpenAI Responses API; use [the migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [the roadmap](../AMMAR_CODEX_ROADMAP.md) for current gates.
+
 Use this checklist before reviewing or merging any teammate work. Team PRs
 target `integration/Ammar`; only a reviewed release PR may target `main`.
 Eligibility remains owned by the deterministic Core.
@@ -93,7 +150,7 @@ new coordinated run.
 
 ## AM-74 Knowledge readiness update
 
-Khaled's verified PR #32 report ([comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890)) confirms the pinned index/selector, local Knowledge dependencies/model, Catalog 61/61, and 159 focused tests. Local J02 and J18 checks passed; J23's local safe projection check passed. The shared API still reports `deepseek=missing`; 11 targeted HTTP requests returned 503 `detail`. Configure the authorized DeepSeek setting, rerun the HTTP cases, then record a fresh 24-case disposition. The prior 5 PASS / 0 FAIL / 19 BLOCKED result remains current until then.
+Khaled's verified PR #32 report ([comment](https://github.com/loplop05/Register-Guard/pull/32#issuecomment-7750503890)) confirms the pinned index/selector, local Knowledge dependencies/model, Catalog 61/61, and 159 focused tests. Local J02 and J18 checks passed; J23's local safe projection check passed. The shared API still reports `deepseek=missing`; 11 targeted HTTP requests returned 503 `detail`. Historical AM-74 next step (superseded by AM-81): configure the authorized DeepSeek setting, rerun the HTTP cases, then record a fresh 24-case disposition. This is not current configuration; use the Luna migration plan and roadmap for current gates.
 
 ## AM-73 final closeout order
 

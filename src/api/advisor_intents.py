@@ -7,6 +7,13 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 from src.agent.llm import get_llm
+from src.openai_provider import (
+    Stage,
+    current_request_deadline,
+    invoke_with_retry,
+    parsed_output,
+    with_luna_structured_output,
+)
 
 _WORDS = frozenset("""
     start new beginner first semester term next plan planning prepare organize arrange
@@ -44,19 +51,20 @@ def classify_intent(question: str) -> str | None:
     if len(cues) < 2:
         return None
     try:
-        # Override the shared client's request budget for this optional, single classification.
-        model = get_llm()
-        bounded = type(model)(model=model.model_name, api_key=model.openai_api_key,
-                              timeout=8, max_retries=0, temperature=0)
-        classifier = bounded.with_structured_output(IntentDecision).bind(
-            extra_body={"thinking": {"type": "disabled"}}
-        )
-        result = classifier.invoke([
+        messages = [
             ("system", "Classify the public task words into one of the permitted planning or course content intents. "
              "Use unknown unless the cues are sufficient. Return only the structured intent. Never infer student facts."),
             ("human", " ".join(cues)),
-        ])
-        decision = IntentDecision.model_validate(result)
+        ]
+        result = invoke_with_retry(
+            lambda _timeout: with_luna_structured_output(
+                get_llm(), IntentDecision
+            ).invoke(messages),
+            deadline=current_request_deadline(),
+            stage=Stage.CLASSIFICATION,
+            request_context={"messages": messages, "schema": IntentDecision.model_json_schema()},
+        )
+        decision = IntentDecision.model_validate(parsed_output(result))
     except Exception:
         return None
     if decision.intent == "course_content" and not set(cues).intersection({

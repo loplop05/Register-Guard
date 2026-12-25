@@ -23,7 +23,26 @@ or unreviewed information must not become `eligible`.
 
 ## Local setup
 
+After dependency installation and restricted runtime artifact handoff, start
+the complete local app from CMD or PowerShell with
+`powershell -NoProfile -File scripts/start-registerguard-local.ps1`.
+See [frontend startup](frontend/README.md#run-locally) for path overrides,
+port selection, validation, and shutdown. Missing approved private artifacts
+block full Advisor startup; readiness is not provider verification.
+
 Python 3.11 is the supported runtime.
+
+The OpenAI SDK (`openai==3.60.0`) and LangChain bridge
+(`langchain-openai==1.8.5`) are pinned directly for the AM-81 Luna migration.
+Installing dependencies and running tests do not call the provider or require
+an API key. Keep any future key in the ignored backend `.env` or process
+environment; never add it to Git or frontend variables.
+
+For local backend configuration, copy `.env.example` to `.env` and set
+`OPENAI_API_KEY` only in the backend environment when you intend to use Luna.
+The model is fixed to `gpt-6-luna`. Readiness reports configuration only; it
+does not ping OpenAI. Without a key or when Luna is unavailable, the Advisor
+uses its deterministic safe response paths.
 
 ```powershell
 python -m venv .venv
@@ -117,6 +136,13 @@ Source authorization and independent evidence review are still required before
 any academic content becomes student-facing.
 
 ## Branch and PR workflow
+
+A single managed service can serve React and FastAPI with individual protected
+preview access and a persistent spending cap. Build, private artifact provisioning
+and rollback are in [deploy/README.md](deploy/README.md). No full-stack deployment
+has been performed. The approved MVP gates are in the
+[integration checklist](docs/INTEGRATION_GATE_CHECKLIST.md); unreviewed syllabus
+answers and citations remain withheld.
 
 Create a feature branch from the current agreed integration base. Team feature
 PRs target `integration/Ammar`; only a reviewed integration/release PR targets

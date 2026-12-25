@@ -1,5 +1,7 @@
 # AM-51 joint MVP acceptance
 
+> **Historical acceptance package:** These J01–J24 procedures and provider observations predate the AM-81 OpenAI migration. Keep the IDs as regression references, but use the current LA/LR matrix and Luna migration plan for provider setup and present acceptance status. Older Ollama/DeepSeek notes are not runtime or fallback instructions.
+
 Use this package to run the existing release boundary and establish whether an academic request actually reached RG08. The 24 identifiers expand the grouped checklist in [AM-51 Task 03](AM51_RG08_TASK03_COMPLETION.md#runtime-and-joint-test-checklist).
 
 - [J01–J24 expected inputs and outcomes](../data/knowledge/evaluation/am51_joint_acceptance_cases.json)
