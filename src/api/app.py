@@ -138,7 +138,10 @@ async def _run_message(actor, work):
 
 @app.post("/api/v1/advisor/message/stream")
 async def advisor_message_stream(http: Request):
-    actor, request, work = await _prepare_message(http)
+    actor, _, work = await _prepare_message(http)
+    acknowledged = http.headers.get("X-RG-Advisor-Revision")
+    if acknowledged is not None and not re.fullmatch(r"[0-9a-f]{32}", acknowledged):
+        raise HTTPException(422, "Invalid conversation revision.")
     loop = asyncio.get_running_loop()
     events = asyncio.Queue()
     cancelled = Event()
@@ -147,19 +150,19 @@ async def advisor_message_stream(http: Request):
         if not cancelled.is_set():
             loop.call_soon_threadsafe(events.put_nowait, {"event": kind, "value": value})
 
-    stream = TurnStream(emit, cancelled)
+    stream = TurnStream(emit, cancelled, acknowledged=acknowledged)
 
     def produce():
-        try:
-            with stream_scope(stream):
-                check_cancelled()
-                return work()
-        finally:
-            if cancelled.is_set():
-                stream.cancel()
+        with stream_scope(stream):
+            check_cancelled()
+            return work()
+
+    sequence = 0
 
     def frame(event):
-        return json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n"
+        nonlocal sequence
+        sequence += 1
+        return json.dumps({**event, "sequence": sequence}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
     async def generate():
         task = asyncio.create_task(_run_message(actor, produce))
@@ -187,11 +190,10 @@ async def advisor_message_stream(http: Request):
             if not delivered:
                 stream.cancel()
                 task.cancel()
-                if request.conversation_id:
-                    advisor_runtime.conversations.reset(request.conversation_id, actor)
 
     return StreamingResponse(generate(), media_type="application/x-ndjson", headers={
         "Cache-Control": "no-store", "X-Accel-Buffering": "no",
+        "X-RG-Advisor-Revision": stream.revision,
     })
 
 

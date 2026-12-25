@@ -2,9 +2,10 @@
 
 from contextlib import contextmanager, closing
 from contextvars import ContextVar
-from dataclasses import dataclass
-from threading import Event
+from dataclasses import dataclass, field
+from threading import Event, Lock
 from typing import Callable
+from uuid import uuid4
 
 from langchain_core.messages import message_chunk_to_message
 
@@ -14,11 +15,24 @@ class TurnStream:
     emit: Callable[[str, str], None]
     cancelled: Event
     cleanup: Callable[[], None] | None = None
+    lock: Lock = field(default_factory=Lock)
+    acknowledged: str | None = None
+    revision: str = field(default_factory=lambda: uuid4().hex)
 
     def cancel(self):
-        self.cancelled.set()
-        if self.cleanup:
-            self.cleanup()
+        with self.lock:
+            self.cancelled.set()
+            cleanup, self.cleanup = self.cleanup, None
+        if cleanup:
+            cleanup()
+
+    def register_cleanup(self, cleanup):
+        with self.lock:
+            if not self.cancelled.is_set():
+                self.cleanup = cleanup
+                return
+        cleanup()
+        check_cancelled()
 
 
 _stream: ContextVar[TurnStream | None] = ContextVar("advisor_turn_stream", default=None)
@@ -39,13 +53,8 @@ def check_cancelled():
         raise InterruptedError("Advisor turn cancelled")
 
 
-def register_cancel_cleanup(cleanup: Callable[[], None]):
-    stream = _stream.get()
-    if stream:
-        stream.cleanup = cleanup
-        if stream.cancelled.is_set():
-            stream.cancel()
-            check_cancelled()
+def current_stream() -> TurnStream | None:
+    return _stream.get()
 
 
 def publish_verified(text: str):

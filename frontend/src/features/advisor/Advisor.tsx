@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppState } from '../../app/state/useAppState';
 import { Button } from '../../components/ui/Button';
-import type { AdvisorMessaging } from '../../lib/advisorGateway';
+import { ConversationExpired, type AdvisorMessaging } from '../../lib/advisorGateway';
 import { AcademicAnswer } from './AcademicAnswer';
 import { parseAcademicPresentation, type AcademicPresentation } from './academicPresentation';
 import { ApprovedSources } from './ApprovedSources';
@@ -126,8 +126,11 @@ export function Advisor({ gateway, selectedCourseId, messaging = gateway ? 'avai
       }), selectedCourseId);
       if (request.current !== controller || controller.signal.aborted) return;
       setTurns(old => [...old, { question, reply }]); setDraft('');
-    } catch {
-      if (request.current === controller && !controller.signal.aborted) setError(true);
+    } catch (failure) {
+      if (request.current === controller && !controller.signal.aborted) {
+        if (failure instanceof ConversationExpired) setTurns([]);
+        setError(true);
+      }
     } finally {
       if (request.current === controller) {
         request.current = null; pending.current = false; restoreFocus.current = true;

@@ -301,6 +301,148 @@ def test_health_endpoint_requires_a_loadable_catalog():
     assert response.json() == {"status": "ok", "catalog": "available"}
 
 
+def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_client):
+    """Hold the first worker before registration and disconnect its real HTTP socket."""
+    import importlib
+    import json
+    import socket
+    from contextlib import contextmanager
+    from threading import Event, Thread
+
+    import httpx
+    import uvicorn
+
+    api = importlib.import_module("src.api.app")
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    entered, release, finished = Event(), Event(), Event()
+    original = advisor_runtime.ask_with_presentation
+    scope = api.stream_scope
+    cancellation = []
+
+    @contextmanager
+    def observe(stream):
+        cancellation.append(stream.cancelled)
+        with scope(stream):
+            yield
+
+    def hold(message, *args, **kwargs):
+        if message != "How many credits is 0112220?":
+            return original(message, *args, **kwargs)
+        entered.set()
+        try:
+            assert release.wait(10)
+            return original(message, *args, **kwargs)
+        finally:
+            finished.set()
+
+    monkeypatch.setattr(api, "stream_scope", observe)
+    monkeypatch.setattr(advisor_runtime, "ask_with_presentation", hold)
+    server = uvicorn.Server(uvicorn.Config(app, log_level="error", lifespan="off", access_log=False))
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        url = f"http://127.0.0.1:{listener.getsockname()[1]}/api/v1/advisor/message"
+        thread = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+        thread.start()
+        try:
+            with httpx.Client(headers=dict(advisor_client.headers), timeout=10, trust_env=False) as http:
+                first = http.post(url, json={"message": "What are the prerequisites for 0112212?"})
+                first.raise_for_status()
+                cid = first.json()["conversation_id"]
+                with http.stream("POST", url + "/stream", json={
+                    "conversation_id": cid, "message": "How many credits is 0112220?",
+                }) as old:
+                    lines = old.iter_lines()
+                    assert json.loads(next(lines))["event"] == "progress"
+                    assert entered.wait(5)
+                    assert not cancellation[0].is_set()
+                    newer = http.post(url, json={"conversation_id": cid, "message": "What are the prerequisites for 0142232?"})
+                    assert newer.status_code == 200 and "0142210" in newer.json()["text"]
+                    assert cid in store._items
+                assert cancellation[0].wait(5)
+                release.set()
+                assert finished.wait(5)
+                response = http.post(url, json={"conversation_id": cid, "message": "What are its prerequisites?"})
+                assert response.status_code == 200
+                assert "0142210" in response.json()["text"] and "0112120" not in response.json()["text"]
+        finally:
+            release.set()
+            server.should_exit = True
+            thread.join(10)
+
+
+@pytest.mark.parametrize("newer", [False, True])
+def test_cancellation_after_worker_completion_only_reverts_its_own_turn(monkeypatch, newer):
+    from threading import Event
+    from src.advisor_stream import TurnStream, stream_scope
+
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    owner = "synthetic"
+    cid, _, _ = advisor_runtime.ask("What are the prerequisites for 0112212?", None, owner=owner)
+    stream = TurnStream(lambda *_: None, Event())
+    with stream_scope(stream):
+        advisor_runtime.ask("What are the prerequisites for 0112220?", cid, owner=owner)
+    if newer:
+        advisor_runtime.ask("What are the prerequisites for 0142232?", cid, owner=owner)
+    stream.cancel()
+    stream.cancel()
+    _, _, text = advisor_runtime.ask("What are its prerequisites?", cid, owner=owner)
+    assert ("0142210" if newer else "0112220") in text
+    assert "0112120" not in text
+
+
+def test_cancelled_in_flight_followup_does_not_mutate_committed_context(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+    from src.advisor_stream import TurnStream, stream_scope
+
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    owner = "synthetic"
+    cid, _, _ = advisor_runtime.ask("What are the prerequisites for 0112212?", None, owner=owner)
+    stream = TurnStream(lambda *_: None, Event())
+    entered, release = Event(), Event()
+    original = advisor_runtime._public_turn
+
+    def held_turn(*args, **kwargs):
+        result = original(*args, **kwargs)
+        entered.set()
+        assert release.wait(5)
+        return result
+
+    def followup():
+        with stream_scope(stream):
+            advisor_runtime.ask("What are the prerequisites for 0142232?", cid, owner=owner)
+
+    monkeypatch.setattr(advisor_runtime, "_public_turn", held_turn)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        older = pool.submit(followup)
+        try:
+            assert entered.wait(5)
+            stream.cancel()
+        finally:
+            release.set()
+        with pytest.raises(InterruptedError):
+            older.result(timeout=5)
+    _, _, text = advisor_runtime.ask("What are its prerequisites?", cid, owner=owner)
+    assert "0112220" in text and "0142210" not in text
+
+
+def test_pre_cancelled_stream_cannot_allocate_a_session(monkeypatch):
+    from threading import Event
+    from src.advisor_stream import TurnStream, stream_scope
+
+    store = advisor_runtime.ConversationStore()
+    monkeypatch.setattr(advisor_runtime, "conversations", store)
+    stream = TurnStream(lambda *_: None, Event())
+    stream.cancel()
+    with stream_scope(stream), pytest.raises(InterruptedError):
+        advisor_runtime.ask("Hello", None, owner="synthetic")
+    assert not store._items
+
+
 def test_stream_sends_verified_plan_units_then_one_validated_reply(advisor_client):
     import json
     body = {"message": "شو رأيك بالمواد اللي اخترتها؟", "student_plan": {
@@ -312,6 +454,7 @@ def test_stream_sends_verified_plan_units_then_one_validated_reply(advisor_clien
     assert response.status_code == 200 and response.headers["content-type"].startswith("application/x-ndjson")
     frames = [json.loads(line) for line in response.iter_lines()]
     assert [frame["event"] for frame in frames] == ["progress", "content", "content", "done"]
+    assert [frame["sequence"] for frame in frames] == [1, 2, 3, 4]
     final = frames[-1]["value"]
     assert set(final) == {"text", "conversation_id", "kind"}
     assert all(frame["value"] in final["text"] for frame in frames[1:-1])
@@ -319,7 +462,7 @@ def test_stream_sends_verified_plan_units_then_one_validated_reply(advisor_clien
     assert advisor_client.post(url, json={**body, "status": "eligible"}).status_code == 422
     other = advisor_client.post(url, json={**body, "conversation_id": final["conversation_id"]},
                                 headers={"x-rg-advisor-subject": "other"})
-    assert json.loads(other.text.splitlines()[-1]) == {"event": "error", "value": 410}
+    assert json.loads(other.text.splitlines()[-1]) == {"event": "error", "value": 410, "sequence": 2}
 
 
 def test_stream_failure_never_sends_exception_details(monkeypatch, advisor_client):
@@ -332,7 +475,7 @@ def test_stream_failure_never_sends_exception_details(monkeypatch, advisor_clien
     url = "/api/v1/advisor/message/stream"
     response = advisor_client.post(url, json={"message": "Hello"})
     assert [json.loads(line) for line in response.iter_lines()] == [
-        {"event": "progress", "value": "checking"}, {"event": "error", "value": 503},
+        {"event": "progress", "value": "checking", "sequence": 1}, {"event": "error", "value": 503, "sequence": 2},
     ]
     assert response.headers["cache-control"] == "no-store"
 
@@ -372,15 +515,15 @@ def test_stream_disconnect_and_timeout_stop_the_worker(monkeypatch, advisor_clie
                         lambda: RequestDeadline.start(2 if disconnect else 1))
 
     async def exercise():
-        response = await api.advisor_message_stream(None)
+        response = await api.advisor_message_stream(SimpleNamespace(headers={}))
         frames = response.body_iterator
-        assert json.loads(await anext(frames)) == {"event": "progress", "value": "checking"}
-        assert json.loads(await anext(frames)) == {"event": "content", "value": "Validated synthetic result"}
+        assert json.loads(await anext(frames)) == {"event": "progress", "value": "checking", "sequence": 1}
+        assert json.loads(await anext(frames)) == {"event": "content", "value": "Validated synthetic result", "sequence": 2}
         if disconnect:
             await frames.aclose()
         else:
             remaining = [json.loads(frame) async for frame in frames]
-            assert remaining == [{"event": "error", "value": 504}]
+            assert remaining == [{"event": "error", "value": 504, "sequence": 3}]
         assert await asyncio.to_thread(finished.wait, 2)
         assert not store._items, "A cancelled first turn must not retain its new session"
 
@@ -388,6 +531,27 @@ def test_stream_disconnect_and_timeout_stop_the_worker(monkeypatch, advisor_clie
         asyncio.run(exercise())
     finally:
         pause.set()
+
+
+def test_followup_uses_last_displayed_revision_after_an_unread_completion(monkeypatch, advisor_client):
+    import json
+
+    monkeypatch.setattr(advisor_runtime, "conversations", advisor_runtime.ConversationStore())
+    monkeypatch.setattr(advisor_runtime, "runtime_readiness", lambda: {"status": "configured"})
+    url = "/api/v1/advisor/message/stream"
+    first = advisor_client.post(url, json={"message": "What are the prerequisites for 0112212?"})
+    cid = json.loads(first.text.splitlines()[-1])["value"]["conversation_id"]
+    headers = {"X-RG-Advisor-Revision": first.headers["X-RG-Advisor-Revision"]}
+    ignored = advisor_client.post(url, json={"message": "What are the prerequisites for 0142232?",
+                                             "conversation_id": cid}, headers=headers)
+    assert "0142210" in ignored.text
+    followup = advisor_client.post(url, json={"message": "What are its prerequisites?", "conversation_id": cid},
+                                  headers=headers)
+    assert "0112220" in followup.text and "0142210" not in followup.text
+    assert followup.headers["X-RG-Advisor-Revision"] != ignored.headers["X-RG-Advisor-Revision"]
+    expired = advisor_client.post(url, json={"message": "What are its prerequisites?", "conversation_id": cid},
+                                  headers={"X-RG-Advisor-Revision": "f" * 32})
+    assert json.loads(expired.text.splitlines()[-1])["value"] == 410
 
 
 def test_advisor_endpoint_keeps_private_state_server_side_and_clears_conversation(monkeypatch, advisor_client):
