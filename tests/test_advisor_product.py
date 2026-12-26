@@ -21,8 +21,15 @@ def _assert_core_report(text, checks):
     for check in checks:
         status = check["status"]
         reason = check["reason"]
-        assert f"Core status: {status}." in text or f"حالة Core: {status}." in text
-        assert f"Core reason: {reason}" in text or f"سبب قرار Core: {reason}" in text
+        if "نتيجة فحص الأهلية" in text:
+            labels = {"eligible": "مؤهل حسب القواعد المراجعة", "ineligible": "غير مؤهل حسب القواعد المراجعة",
+                      "needs_review": "تحتاج الأهلية إلى مراجعة", "already_completed": "المتطلب مستوفى"}
+            assert f"نتيجة فحص الأهلية: {labels[status]}." in text
+            assert "السبب:" in text and all(cid in text for cid in check["missing_prerequisites"])
+            assert status not in text and reason not in text
+        else:
+            assert f"Core status: {status}." in text
+            assert f"Core reason: {reason}" in text
 
 
 @pytest.mark.parametrize("question", ["شو رأيك بالمواد اللي اخترتها؟", "How does my course selection look?"])
@@ -63,6 +70,18 @@ def test_hypothetical_followup_uses_focused_course_without_mutating_plan():
 def test_fresh_arabic_academic_intent(question):
     from src.knowledge.academic_request import AcademicOperation, academic_operation
     assert academic_operation(question) == AcademicOperation.OUTCOMES
+
+
+def test_arabic_plan_recommends_an_eligible_missing_prerequisite():
+    plan = AdvisorStudentPlan(completed_course_ids=["0112120"], desired_course_ids=["0112212"])
+    reply = guidance("طيب شو البديل المناسب؟", student_plan=plan)
+    assert "0112220" in reply.text and "0112212" in reply.text
+    assert "متطلبًا ناقصًا" in reply.text
+    assert _core_checks_for(plan, ["0112220"])[0]["status"] == "eligible"
+    hypothetical = guidance("لو نجحت بهاي المادة شو بفتحلي الفصل الجاي؟",
+                            previous_course_id="0112220", student_plan=plan)
+    assert "الأهلية في هذا الافتراض: مؤهل" in hypothetical.text
+    assert "Core" not in hypothetical.text and "eligible" not in hypothetical.text
 
 
 def test_plan_change_replaces_stale_conversation_context(monkeypatch):

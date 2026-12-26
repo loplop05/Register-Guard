@@ -138,7 +138,7 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
         method: 'POST',
         headers: {
           Accept: 'application/json', 'Content-Type': 'application/json',
-          ...(receive && revision ? { 'X-RG-Advisor-Revision': revision } : {}),
+          ...(revision ? { 'X-RG-Advisor-Revision': revision } : {}),
         },
         body: JSON.stringify({
           message,
@@ -166,7 +166,7 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
         });
       signal.throwIfAborted();
       if (!active()) throw new Error('Superseded Advisor request.');
-      if (!/^[0-9a-f]{32}$/.test(payload.conversation_id) || (receive && previous && payload.conversation_id !== previous)) {
+      if (!/^[0-9a-f]{32}$/.test(payload.conversation_id) || (previous && payload.conversation_id !== previous)) {
         throw new Error('Invalid conversation.');
       }
       if (!releaseApproved && Object.prototype.hasOwnProperty.call(payload, 'approved_sources')) {
@@ -176,8 +176,12 @@ export function createAdvisorGateway(courseContext?: AdvisorCourseContext, relea
         : payload.academic.scope !== 'released' || !releaseApproved)) {
         throw new Error('Unexpected academic display scope.');
       }
+      const nextRevision = response.headers?.get('X-RG-Advisor-Revision') ?? null;
+      if (nextRevision !== null && !/^[0-9a-f]{32}$/.test(nextRevision)) {
+        throw new Error('Invalid conversation revision.');
+      }
       conversationId = payload.conversation_id;
-      revision = receive ? response.headers.get('X-RG-Advisor-Revision') : null;
+      revision = nextRevision;
       return {
         kind: payload.kind,
         text: payload.text,

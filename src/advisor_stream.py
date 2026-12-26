@@ -18,6 +18,7 @@ class TurnStream:
     lock: Lock = field(default_factory=Lock)
     acknowledged: str | None = None
     revision: str = field(default_factory=lambda: uuid4().hex)
+    previewed_courses: set[str] = field(default_factory=set)
 
     def cancel(self):
         with self.lock:
@@ -62,6 +63,20 @@ def publish_verified(text: str):
     if stream and text:
         check_cancelled()
         stream.emit("content", text)
+
+
+def publish_catalog_preview(course, arabic):
+    """Emit a verified identity and credits once, even if a later tool confirms them."""
+    stream = current_stream()
+    if not stream or course["course_id"] in stream.previewed_courses:
+        return
+    name = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
+    preview = f'{name} ({course["course_id"]})'
+    if course["credits"] is not None:
+        unit = "ساعات معتمدة" if arabic else "credits"
+        preview += f' — {course["credits"]} {unit}'
+    publish_verified(preview)
+    stream.previewed_courses.add(course["course_id"])
 
 
 def invoke_tool_model(model, messages):

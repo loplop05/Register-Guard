@@ -22,7 +22,7 @@ from src.agent.advisor_tools import (
 from src.agent.freshness import has_fresh_core_context
 from src.agent.llm import get_llm
 from src.agent.state import AdvisorState
-from src.advisor_stream import invoke_tool_model, publish_verified
+from src.advisor_stream import invoke_tool_model, publish_catalog_preview
 from src.agent.advisor_validation import parse_catalog_tool_results
 from src.openai_provider import (
     Stage,
@@ -131,8 +131,7 @@ def _catalog_lookup_state(state: AdvisorState) -> tuple[str, list[str]]:
         arabic = any("\u0600" <= char <= "\u06ff" for char in str(state.get("active_request_messages", [])[-1:]))
         for course in results:
             if course["course_id"] in required:
-                name = course["name_ar"] if arabic else course.get("name_en") or course["name_ar"]
-                publish_verified(f'{name} ({course["course_id"]})')
+                publish_catalog_preview(course, arabic)
         ledger = current_call_ledger()
         if ledger is not None:
             ledger.record_evidence_ids([f"course:{course_id}" for course_id in sorted(retrieved)])

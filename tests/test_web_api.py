@@ -301,7 +301,9 @@ def test_health_endpoint_requires_a_loadable_catalog():
     assert response.json() == {"status": "ok", "catalog": "available"}
 
 
-@pytest.mark.parametrize("scenario", ["disconnect", "superseded", "newer_cancelled", "readiness", "legacy_readiness"])
+@pytest.mark.parametrize("scenario", ["disconnect", "superseded", "newer_cancelled", "readiness", "legacy_readiness",
+    "held_legacy_stream", "held_json_stream", "held_stream_json", "held_json_json", "held_stream_stream",
+])
 def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_client, scenario):
     """Hold the first worker before registration and disconnect its real HTTP socket."""
     import importlib
@@ -346,7 +348,7 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
         if scenario == "newer_cancelled" and "0142232" in message:
             newer_entered.set()
             assert newer_release.wait(10)
-        if preparing or message != "What are the prerequisites for 0112220?":
+        if preparing or scenario.startswith("held_") or message != "What are the prerequisites for 0112220?":
             return original(message, *args, **kwargs)
         entered.set()
         try:
@@ -357,6 +359,19 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
 
     monkeypatch.setattr(api, "stream_scope", observe)
     monkeypatch.setattr(advisor_runtime, "ask_with_presentation", hold)
+    if scenario.startswith("held_"):
+        import asyncio
+        run = api._run_message
+
+        async def hold_response(*args, **kwargs):
+            result = await run(*args, **kwargs)
+            if "0112220" in args[1].message:
+                entered.set()
+                assert await asyncio.to_thread(release.wait, 10)
+            return result
+
+        monkeypatch.setattr(api, "_run_message", hold_response)
+
     server = uvicorn.Server(uvicorn.Config(app, log_level="error", lifespan="off", access_log=False))
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -370,6 +385,42 @@ def test_cancelled_older_http_stream_preserves_newer_turn(monkeypatch, advisor_c
                 cid = json.loads(first.text.splitlines()[-1])["value"]["conversation_id"]
                 r0 = first.headers["X-RG-Advisor-Revision"]
                 headers = {"X-RG-Advisor-Revision": r0}
+                if scenario.startswith("held_"):
+                    _, old_transport, new_transport = scenario.split("_")
+                    older_url = url + "/stream" if old_transport == "stream" else url
+                    newer_url = url + "/stream" if new_transport == "stream" else url
+                    with ThreadPoolExecutor(max_workers=1) as pool:
+                        older = pool.submit(http.post, older_url, headers={} if old_transport == "legacy" else headers,
+                                            json={"conversation_id": cid, "message": "What are the prerequisites for 0112220?"})
+                        try:
+                            assert entered.wait(5)
+                            recovered = http.post(newer_url, headers=headers, json={
+                                "conversation_id": cid, "message": "What are its prerequisites?",
+                            })
+                            assert recovered.status_code == 200, recovered.text
+                            if new_transport == "stream":
+                                final = json.loads(recovered.text.splitlines()[-1])
+                                assert final["event"] == "done", final
+                                payload = final["value"]
+                            else:
+                                payload = recovered.json()
+                        finally:
+                            release.set()
+                        held = older.result(timeout=10)
+                    assert held.status_code == 200
+                    assert "0112220" in payload["text"] and "0112120" not in payload["text"]
+                    accepted = recovered.headers["X-RG-Advisor-Revision"]
+                    assert accepted != r0
+                    followup = http.post(url, headers={"X-RG-Advisor-Revision": accepted}, json={
+                        "conversation_id": cid, "message": "What are its prerequisites?",
+                    })
+                    assert followup.status_code == 200 and "0112220" in followup.json()["text"]
+                    assert set(followup.json()) == {"conversation_id", "kind", "text"}
+                    stale = http.post(url, headers=headers, json={
+                        "conversation_id": cid, "message": "What are the prerequisites for 0142232?",
+                    })
+                    assert stale.status_code == 410
+                    return
                 if preparing:
                     with ThreadPoolExecutor(max_workers=1) as pool:
                         older_url = url if scenario == "legacy_readiness" else url + "/stream"
@@ -756,8 +807,8 @@ def test_stream_disconnect_and_timeout_stop_the_worker(monkeypatch, advisor_clie
             finished.set()
 
     async def prepare(_request):
-        work = lambda: advisor_runtime.ask_with_presentation("Review plan", None, owner="synthetic-stream")
-        return "synthetic-stream", SimpleNamespace(conversation_id=None, student_plan=None), work, store.issue_order()
+        work = lambda **kwargs: advisor_runtime.ask_with_presentation("Review plan", None, owner="synthetic-stream", **kwargs)
+        return "synthetic-stream", SimpleNamespace(conversation_id=None, student_plan=None), work, store.issue_order(), None
 
     monkeypatch.setattr(api, "_prepare_message", prepare)
     monkeypatch.setattr(advisor_runtime, "_public_turn", blocked_turn)
@@ -1212,6 +1263,29 @@ def test_agent_catalog_summary_includes_verified_prerequisites(question, prerequ
     }, question)
     assert kind == "answer" and "0112212" in text and "0112220" in text
     assert prerequisite in text and "3" in text and "PRIVATE_SOURCE_REF" not in text
+
+
+def test_catalog_preview_precedes_agent_and_is_not_duplicated(monkeypatch, advisor_client):
+    import json
+    from src.advisor_stream import publish_catalog_preview
+
+    class Agent:
+        def invoke(self, payload, config):
+            from src.advisor_stream import current_stream
+            assert current_stream().previewed_courses == {"0112212"}
+            publish_catalog_preview(advisor_runtime.load_catalog()[0]["0112212"], False)
+            return {"advisor_status": "ready", "advisor_intent": "course_information",
+                    "resolved_course_operations": [{"operation": "course_information", "canonical_course_id": "0112212"}]}
+
+    monkeypatch.setattr(advisor_runtime, "build_advisor_graph", lambda **kwargs: Agent())
+    monkeypatch.setattr(advisor_runtime, "classify_intent", lambda question: None)
+    response = advisor_client.post("/api/v1/advisor/message/stream", json={
+        "message": "Can you give me a catalog summary of 0112212?",
+    })
+    frames = [json.loads(line) for line in response.iter_lines()]
+    assert [frame["event"] for frame in frames] == ["progress", "content", "done"]
+    assert "0112212" in frames[1]["value"] and "3 credits" in frames[1]["value"]
+    assert "0112220" in frames[-1]["value"]["text"]
 
 
 def test_colloquial_catalog_introduction_recovers_from_agent_clarification(monkeypatch):

@@ -14,7 +14,7 @@ from uuid import uuid4
 
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage
-from src.advisor_stream import check_cancelled, current_stream
+from src.advisor_stream import check_cancelled, current_stream, publish_catalog_preview
 
 from src.agent.freshness import is_core_result_fresh
 from src.agent.graph import build_advisor_graph
@@ -134,6 +134,7 @@ class SupersededTurn(Exception):
 class Admission:
     identifier: str
     number: int
+    acknowledged: str | None = None
 
 
 @dataclass
@@ -181,7 +182,7 @@ class ConversationStore:
                     raise KeyError("Conversation expired or was cleared.")
             session.admission = order
             session.touched = time.monotonic()
-            return Admission(identifier, order)
+            return Admission(identifier, order, acknowledged)
 
     def get(self, conversation_id: str | None, owner: str) -> tuple[str, Conversation]:
         now = time.monotonic()
@@ -858,6 +859,26 @@ def _public_turn(question, selected, session, student_plan, courses, rules, ment
         return Guidance("answer", render_catalog_request(single, courses, rules, pending_catalog or {"identity"}, arabic), single)
 
     normalized = normalize_question(question).strip()
+    # A plain introduction with a single verified identity needs no model
+    # classification. Leave other requests (including syllabus queries) alone.
+    if single and arabic and not private and student_plan is None:
+        intro = re.fullmatch(r"(?:شو قصة|ايش قصة|احكيلي عن|عرفني على)\s+(?:(?:مادة|مقرر|مساق)\s+)?(.+?)[؟?!.]*", normalized)
+        if intro and not asks_for_content(question) and not is_core_question(question) and not EXTRA_CORE.search(question):
+            name = intro.group(1).removesuffix(single).strip()
+            course = courses[single]
+            if name in {"", normalize_question(course["name_ar"]), normalize_question(course.get("name_en") or "")}:
+                answer = render_catalog_request(single, courses, rules, {"credits", "prerequisites"}, True)
+                publish_catalog_preview(course, True)
+                return Guidance("answer", answer, single)
+    if single and not arabic and not private and student_plan is None:
+        # A verified Catalog fact can be shown while the Agent prepares its reply.
+        # Only an unambiguous, standalone catalog summary gets this early path.
+        summary = re.fullmatch(
+            r"(?:(?:can|could) you (?:give|show) me (?:a )?)?catalog (?:summary|overview) (?:of|for) (.+?)[?.!]*",
+            normalized,
+        )
+        if summary and _course_only(summary.group(1), single):
+            publish_catalog_preview(courses[single], False)
     unresolved_topic = _UNRESOLVED_CONTENT_TOPIC.fullmatch(normalized)
     if not (asks_for_content(question) or (session.explicit_course_id and unresolved_topic)):
         public = guidance(question, selected, session.explicit_course_id, student_plan)
@@ -935,6 +956,7 @@ def ask_with_presentation(
     student_plan=None,
     presentation_mode=None,
     admission: Admission | None = None,
+    revision: str | None = None,
 ) -> tuple[str, Guidance]:
     check_cancelled()
     new = conversation_id is None
@@ -945,19 +967,22 @@ def ask_with_presentation(
     if admission and (admission.identifier != identifier or admission.number != previous.admission):
         raise SupersededTurn()
     base = previous
-    if stream and stream.acknowledged and stream.acknowledged != previous.revision:
+    acknowledged = admission.acknowledged if admission else None
+    if acknowledged and acknowledged != previous.revision:
         # Only the immediately preceding accepted snapshot can recover an unread reply.
-        if not previous.prior or previous.prior.revision != stream.acknowledged:
+        if not previous.prior or previous.prior.revision != acknowledged:
             raise KeyError("Conversation expired or was cleared.")
         base = previous.prior
     draft = copy(base)
     draft.admission = admission.number if admission else 0
     draft.prior = None
-    draft.revision = stream.revision if stream else None
+    draft.revision = stream.revision if stream else revision or uuid4().hex
+    # A successful HTTP write is not proof that the client accepted the reply.
+    # Keep one recovery point for either transport, never a chain of old turns.
+    if not new:
+        draft.prior = copy(base)
+        draft.prior.prior = None
     if stream:
-        if not new:
-            draft.prior = copy(base)
-            draft.prior.prior = None
         conversations.track_turn(identifier, previous, draft, new=new, stream=stream)
     check_cancelled()
     if draft.turns >= MAX_TURNS:

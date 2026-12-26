@@ -1921,3 +1921,8 @@ This section records completed or blocked work with its evidence. Each entry sho
 ### 2026-12-25 — RG-F02–F11 readiness ordering and live acceptance
 - Fixed the pre-admission race on `a0b3835` using ingress order and validated ownership. Real HTTP tests preserved the newer revision across both endpoints. Live bilingual summaries now include verified prerequisites. Live streaming and Stop passed.
 - Local regression passed 1,000 backend tests, 355 subtests, one platform skip and 117 frontend tests. Both builds and audits passed. Conservative live usage settled at $0.005189. See [evidence](docs/final-release/04_PROGRESS.md) and [tracker #61](https://github.com/loplop05/Register-Guard/issues/61) for CI, independent review and remaining decisions.
+
+### 2026-12-26 — RG-F02–F12 mixed transport and product review
+- Khaled reports Ammar's subsequent delegation for product acceptance and release coordination, subject to independent review and repository permissions. Repository merge and deployment controls remain in force.
+- Reproduced the held JSON to stream 410 on `9181040`. Both transports now share revision acknowledgments and bounded recovery. Restored Arabic status and prerequisite explanations, individualized alternatives and early verified Catalog previews. Focused diagnostic 92.5/100. Conservative incremental spend $0.00609650 with zero reservations.
+- Windows passed 1,007 tests, 355 subtests, one Linux-only skip and 118 frontend tests. Builds and audits passed. See [evidence](docs/final-release/04_PROGRESS.md) and [tracker #61](https://github.com/loplop05/Register-Guard/issues/61) for exact-head CI and review. Integration and main remain blocked on independent review and repository/deployment gates.

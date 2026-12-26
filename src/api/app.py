@@ -9,6 +9,7 @@ import os
 import re
 from threading import Event, Thread
 from typing import get_args
+from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
@@ -90,15 +91,23 @@ def advisor_readiness(request: Request, response: Response) -> dict[str, str | l
     response_model_exclude_none=True,
 )
 async def advisor_message(http: Request, response: Response) -> AdvisorMessageResponse:
-    actor, request, work, order = await _prepare_message(http)
+    actor, request, work, order, acknowledged = await _prepare_message(http)
     response.headers["Cache-Control"] = "no-store"
-    return await _run_message(actor, request, work, order)
+    revision = uuid4().hex
+    result = await _run_message(actor, request, work, order, acknowledged, revision)
+    response.headers["X-RG-Advisor-Revision"] = revision
+    return result
 
 
 async def _prepare_message(http: Request):
     actor = advisor_access.require_access(http)
     order = advisor_runtime.conversations.issue_order()
     request = await advisor_access.read_json(http, AdvisorMessageRequest)
+    acknowledged = http.headers.get("X-RG-Advisor-Revision")
+    if acknowledged is not None and (
+        not request.conversation_id or not re.fullmatch(r"[0-9a-f]{32}", acknowledged)
+    ):
+        raise HTTPException(422, "Invalid conversation revision.")
     message = request.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Enter a question.")
@@ -116,20 +125,20 @@ async def _prepare_message(http: Request):
         student_plan=request.student_plan,
         presentation_mode="local_pilot" if _local_academic_pilot(http, actor) else "released",
     )
-    return actor, request, work, order
+    return actor, request, work, order, acknowledged
 
 
-async def _run_message(actor, request, work, order, stream=None):
+async def _run_message(actor, request, work, order, acknowledged, revision, stream=None):
     def admit():
-        turn = work
+        turn = partial(work, revision=revision)
         if request.student_plan is not None:
             _checked_plan(request.student_plan, load_catalog()[0])
         if request.conversation_id:
             ticket = advisor_runtime.conversations.admit(
-                request.conversation_id, actor, stream.acknowledged if stream else None,
+                request.conversation_id, actor, acknowledged,
                 order=order,
             )
-            turn = partial(work, admission=ticket)
+            turn = partial(turn, admission=ticket)
         if stream is None:
             return turn
 
@@ -163,12 +172,7 @@ async def _run_message(actor, request, work, order, stream=None):
 
 @app.post("/api/v1/advisor/message/stream")
 async def advisor_message_stream(http: Request):
-    actor, request, work, order = await _prepare_message(http)
-    acknowledged = http.headers.get("X-RG-Advisor-Revision")
-    if acknowledged is not None and (
-        not request.conversation_id or not re.fullmatch(r"[0-9a-f]{32}", acknowledged)
-    ):
-        raise HTTPException(422, "Invalid conversation revision.")
+    actor, request, work, order, acknowledged = await _prepare_message(http)
     loop = asyncio.get_running_loop()
     events = asyncio.Queue()
     cancelled = Event()
@@ -187,7 +191,7 @@ async def advisor_message_stream(http: Request):
         return json.dumps({**event, "sequence": sequence}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
     async def generate():
-        task = asyncio.create_task(_run_message(actor, request, work, order, stream))
+        task = asyncio.create_task(_run_message(actor, request, work, order, acknowledged, stream.revision, stream))
         receive = None
         delivered = False
         try:

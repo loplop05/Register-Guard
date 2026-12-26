@@ -121,6 +121,29 @@ it('retains the newest accepted revision across a late conflict and sends it on 
     .toEqual([undefined, first, first, latest, latest]);
 });
 
+it('acknowledges only accepted replies when switching between JSON and streaming', async () => {
+  const first = '1'.repeat(32);
+  const next = '2'.repeat(32);
+  const result = (revision: string, response: Response) => {
+    response.headers.set('X-RG-Advisor-Revision', revision);
+    return response;
+  };
+  const transport = vi.fn()
+    .mockResolvedValueOnce(result(first, new Response(JSON.stringify(reply))))
+    .mockResolvedValueOnce(result('bad', new Response(JSON.stringify(reply))))
+    .mockResolvedValueOnce(result(next, stream(done)))
+    .mockResolvedValueOnce(new Response(JSON.stringify(reply)));
+  vi.stubGlobal('fetch', transport);
+  const gateway = createAdvisorGateway(undefined, false, undefined, [], true);
+  const signal = new AbortController().signal;
+  await gateway.send('First', signal);
+  await expect(gateway.send('Invalid', signal)).rejects.toThrow('Invalid conversation revision');
+  await gateway.send('Follow-up', signal, vi.fn());
+  await gateway.send('Last', signal);
+  expect(transport.mock.calls.map(([, options]) => options.headers['X-RG-Advisor-Revision']))
+    .toEqual([undefined, first, first, next]);
+});
+
 it('invalidates continuity only on a confirmed expired session', async () => {
   const transport = vi.fn().mockResolvedValueOnce(stream(done))
     .mockResolvedValueOnce(stream({ event: 'error', value: 410 })).mockResolvedValueOnce(stream(done));

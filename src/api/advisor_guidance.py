@@ -223,6 +223,46 @@ def _checked_plan(plan, courses):
     return plan.completed_course_ids, plan.desired_course_ids, facts
 
 
+_CONDITIONS_AR = {
+    "academic_context": "البيانات الدراسية", "course_review": "مراجعة المقرر",
+    "prerequisite_coverage": "تغطية المتطلبات السابقة", "prerequisite_rule": "حكم المتطلب السابق",
+    "missing_prerequisite": "المتطلبات السابقة", "completed_passed_credit_hours": "الساعات المكتملة والناجحة",
+    "department_approval": "موافقة القسم", "final_semester": "الفصل الأخير",
+    "placement_exam_score": "علامة امتحان المستوى", "placement_exam_exemption": "إعفاء امتحان المستوى",
+    "major_elective_limit": "الحد الأقصى لمقررات اختياري التخصص",
+}
+
+_STATUS_AR = {
+    "eligible": "مؤهل حسب القواعد المراجعة",
+    "ineligible": "غير مؤهل حسب القواعد المراجعة",
+    "already_completed": "المتطلب مستوفى",
+    "needs_review": "تحتاج الأهلية إلى مراجعة",
+}
+
+
+def _core_lines(check, completed, courses, arabic, *, conditional=False):
+    status = check["status"]
+    if not arabic:
+        prefix = "Conditional " if conditional else ""
+        return f"{prefix}Core status: {status}.", f'{prefix}Core reason: {check["reason"]}'
+    heading = "الأهلية في هذا الافتراض" if conditional else "نتيجة فحص الأهلية"
+    if status == "eligible":
+        reason = "متطلبات المقرر مستوفاة وفق البيانات التي شاركتها"
+    elif status == "already_completed":
+        reason = "أنهيت هذه المادة" if check["course_id"] in completed else "إعفاء امتحان المستوى يستوفي المتطلب"
+    elif check["missing_prerequisites"]:
+        reason = "المتطلبات السابقة الموثقة غير المستوفاة: " + _labels(check["missing_prerequisites"], courses, True)
+    else:
+        reasons = []
+        for state, label in (("unknown", "شروط غير معروفة"), ("failed", "شروط أخرى غير مستوفاة")):
+            names = dict.fromkeys(_CONDITIONS_AR.get(item["code"], "شروط المقرر")
+                                  for item in check.get("unmet_conditions", []) if item["status"] == state)
+            if names:
+                reasons.append(f'{label}: {"، ".join(names)}')
+        reason = "؛ ".join(reasons) or "راجع شروط المقرر في المخطط"
+    return f"{heading}: {_STATUS_AR[status]}.", f"السبب: {reason}."
+
+
 def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_alternatives, *, missing_only=False):
     academic_rules = load_academic_rules()
     checks = check_eligibility(completed, targets, courses, rules, academic_context=facts, academic_rules=academic_rules)
@@ -231,9 +271,10 @@ def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_al
     for check in checks:
         course = _labels([check["course_id"]], courses, arabic)
         status = check["status"]
-        publish_verified(f'{course}: ' + _say(arabic, f"Core status: {status}.", f"حالة Core: {status}."))
-        yield f'{course}: ' + _say(arabic, f"Core status: {status}.", f"حالة Core: {status}.")
-        yield _say(arabic, "Core reason", "سبب قرار Core") + f': {check["reason"]}'
+        decision, reason = _core_lines(check, completed, courses, arabic)
+        publish_verified(f"{course}: {decision} {reason}")
+        yield f"{course}: {decision}"
+        yield reason
         if status == "eligible":
             yield _say(arabic, "This is advisory, not official university registration approval.", "هذه نتيجة استشارية وليست موافقة تسجيل رسمية من الجامعة.")
             continue
@@ -242,62 +283,69 @@ def _evaluate_plan(targets, completed, facts, courses, rules, arabic, include_al
                 "A reviewed placement exemption satisfies this requirement. It adds no passed credit hours.",
                 "يحقق إعفاء موثق من امتحان المستوى هذا المتطلب ولا يضيف ساعات ناجحة.")
             continue
-        labels = {
-            "ineligible": ("Not eligible under the reviewed rules", "غير مؤهل وفق القواعد المراجعة"),
-            "already_completed": ("Already marked completed", "محدد كمكتمل"),
-            "needs_review": ("Needs review", "تحتاج مراجعة"),
-        }
-        if status in labels:
-            yield _say(arabic, *labels[status]) + "."
-        if check["missing_prerequisites"]:
+        if check["missing_prerequisites"] and not arabic:
             heading = _say(arabic, "Missing verified prerequisites", "المتطلبات السابقة الموثقة غير المستوفاة")
             yield f'{heading}: {_labels(check["missing_prerequisites"], courses, arabic)}.'
-        if check.get("unmet_conditions"):
-            labels_ar = {
-                "academic_context": "البيانات الدراسية", "course_review": "مراجعة المقرر",
-                "prerequisite_coverage": "تغطية المتطلبات السابقة", "prerequisite_rule": "حكم المتطلب السابق",
-                "missing_prerequisite": "المتطلبات السابقة", "completed_passed_credit_hours": "الساعات المكتملة والناجحة",
-                "department_approval": "موافقة القسم", "final_semester": "الفصل الأخير",
-                "placement_exam_score": "علامة امتحان المستوى", "placement_exam_exemption": "إعفاء امتحان المستوى",
-                "major_elective_limit": "الحد الأقصى لمقررات اختياري التخصص",
-            }
+        if check.get("unmet_conditions") and (not arabic or check["missing_prerequisites"]):
             issues = [item for item in check["unmet_conditions"] if item["code"] != "missing_prerequisite"]
             for issue_status, heading in (
                 ("unknown", _say(arabic, "Unknown conditions", "شروط غير معروفة")),
                 ("failed", _say(arabic, "Other unmet conditions", "شروط أخرى غير مستوفاة")),
             ):
                 names = dict.fromkeys(
-                    labels_ar.get(item["code"], "شروط المقرر") if arabic else item["code"].replace("_", " ")
+                    _CONDITIONS_AR.get(item["code"], "شروط المقرر") if arabic else item["code"].replace("_", " ")
                     for item in issues if item["status"] == issue_status
                 )
                 if names:
                     yield f'{heading}: {", ".join(names)}.'
     if include_alternatives:
-        yield from _recommendations(targets, completed, facts, courses, rules, arabic)
+        yield from _recommendations(targets, completed, facts, courses, rules, arabic, explain_gaps=True)
 
 
-def _recommendations(desired, completed, facts, courses, rules, arabic):
-    options = find_alternatives(completed, desired, courses, rules, academic_context=facts)
+def _recommendations(desired, completed, facts, courses, rules, arabic, *, explain_gaps=False):
+    blocked = check_eligibility(completed, desired, courses, rules, academic_context=facts)
+    missing = {cid for row in blocked for cid in row["missing_prerequisites"]}
+    # Check missing prerequisites first, then fill the remaining slots from Core.
+    candidates = sorted(missing - set(completed) - set(desired))
+    options = []
+    for cid in candidates:
+        row = check_eligibility(completed, [*desired, cid], courses, rules, academic_context=facts)[-1]
+        if row["status"] == "eligible":
+            options.append(row)
+        if len(options) == 3:
+            break
+    if len(options) < 3:
+        options.extend(find_alternatives(completed, desired, courses, rules, academic_context=facts))
+    options = list({row["course_id"]: row for row in options}.values())[:3]
     if not options:
         yield _say(arabic, "No additional options found under the reviewed rules.", "لم توجد خيارات إضافية وفق القواعد المراجعة.")
         return
     yield _say(arabic, "Options to review in the planner", "خيارات للمراجعة في المخطط") + ":"
     for item in options:
         course_id = item["course_id"]
-        course = courses[course_id]
-        yield _labels([course_id], courses, arabic)
-        hours = course.get("credits")
-        yield _say(arabic, "Recorded credits", "الساعات المعتمدة المسجلة") + ": " + str(hours if hours is not None else _say(arabic, "unknown", "غير معروفة")) + "."
+        label = _labels([course_id], courses, arabic)
+        hours = courses[course_id].get("credits")
+        if hours is not None:
+            label += _say(arabic, f" — {hours} credits", f" — الساعات المعتمدة المسجلة: {hours}")
         direct = _related(course_id, rules)
-        if direct:
-            yield _say(arabic, "Verified direct prerequisites", "المتطلبات السابقة المباشرة الموثقة") + ": " + _labels(direct, courses, arabic) + "."
-            done = [item for item in direct if item in completed]
-            if done:
-                yield _say(arabic, "Marked completed in your plan", "محددة كمكتملة في خطتك") + ": " + _labels(done, courses, arabic) + "."
-            if set(direct) - set(done):
-                yield _say(arabic, "Check how exemptions or placement satisfy the remaining prerequisites in the planner.", "راجع كيف استوفى المخطط المتطلبات المتبقية عبر الإعفاءات أو تحديد المستوى.")
+        if course_id in missing and not explain_gaps:
+            reason = _say(arabic, "This covers a missing prerequisite in your selected courses",
+                          "هالمادة بتغطي واحد من المتطلبات السابقة الناقصة في اختياراتك")
+        elif course_id in missing:
+            targets = [row["course_id"] for row in blocked if course_id in row["missing_prerequisites"]]
+            reason = _say(arabic, "Completing it would cover a missing prerequisite for ",
+                          "إذا أنهيتها بتستوفي متطلبًا ناقصًا لمادة ") + _labels(targets, courses, arabic)
+        elif direct and set(direct) <= set(completed):
+            reason = _say(arabic, "You already completed ", "من المتطلبات السابقة اللي خلّصتها: ") + _labels(direct, courses, arabic)
+        elif direct:
+            reason = _say(arabic, "The plan satisfies the prerequisite check for ",
+                          "خطتك تستوفي فحص المتطلبات السابقة لمادة ") + _labels(direct, courses, arabic)
         else:
-            yield _say(arabic, "No direct prerequisites recorded in the reviewed catalog.", "لا توجد متطلبات سابقة مباشرة مسجلة في الفهرس المراجع.")
+            reason = _say(arabic, "No direct prerequisites are recorded for this course",
+                          "ما إلها متطلبات سابقة مباشرة مسجّلة في الفهرس")
+        yield f"- {label}. {reason}."
+    yield _say(arabic, "Each option passed the eligibility check separately with your current selections.",
+               "كل خيار اجتاز فحص الأهلية على حدة مع المواد اللي اخترتها.")
     yield _say(arabic, "Review these options in the planner. Availability and registration are not confirmed.", "راجع هذه الخيارات في المخطط. هذا لا يؤكد توفر المقرر أو الموافقة على التسجيل.")
 
 
@@ -364,20 +412,19 @@ def _hypothetical_changes(desired, completed, assumed, facts, courses, rules, ar
     changed = False
     for old, new in zip(before, after):
         satisfied = [cid for cid in old["missing_prerequisites"] if cid not in new["missing_prerequisites"]]
-        if satisfied:
+        if satisfied or old["status"] != new["status"]:
             changed = True
-            yield _labels([new["course_id"]], courses, arabic) + ": " + _say(arabic, "Would satisfy the prerequisite", "سيتم استيفاء المتطلب السابق") + " " + _labels(satisfied, courses, arabic) + "."
-            yield _say(arabic, f"Conditional Core status: {new['status']}.", f"حالة Core الافتراضية: {new['status']}.")
-            yield _say(arabic, "Conditional Core reason", "سبب Core الافتراضي") + f': {new["reason"]}'
-        elif old["status"] != new["status"]:
-            changed = True
-            yield _labels([new["course_id"]], courses, arabic) + ": " + _say(arabic, f"Conditional Core status: {new['status']}.", f"حالة Core الافتراضية: {new['status']}.")
-            yield _say(arabic, "Conditional Core reason", "سبب Core الافتراضي") + f': {new["reason"]}'
+            label = _labels([new["course_id"]], courses, arabic)
+            if satisfied:
+                yield label + ": " + _say(arabic, "Would satisfy the prerequisite", "سيتم استيفاء المتطلب السابق") + " " + _labels(satisfied, courses, arabic) + "."
+            decision, reason = _core_lines(new, completed, courses, arabic, conditional=True)
+            yield decision if satisfied else f"{label}: {decision}"
+            yield reason
     if not changed:
         yield _say(arabic, "No change was found for the desired courses.", "لم يتغير شيء للمقررات المرغوبة.")
     yield _say(arabic,
         "Any changed Core status is conditional. It is not the current plan result or official registration approval.",
-        "أي تغيير في حالة Core افتراضي ومشروط. لا يمثل نتيجة الخطة الحالية أو موافقة تسجيل رسمية.")
+        "أي تغيير في الأهلية هنا افتراضي ومشروط. لا يمثل نتيجة الخطة الحالية أو موافقة تسجيل رسمية.")
 
 
 def render_catalog_request(course_id, courses, rules, fields, arabic) -> str:
@@ -536,7 +583,8 @@ def guidance(question, selected_course_id=None, previous_course_id=None, student
                     return Guidance("clarification", _say(arabic, "Name one prerequisite you want to assume completed.", "اذكر مقرراً واحداً تريد افتراض إكماله."))
                 lines.extend(_hypothetical_changes(desired, completed, assumptions[0], facts, courses, rules, arabic))
             elif alternatives and not (eligibility or missing_plan):
-                lines.extend(_recommendations(desired, completed, facts, courses, rules, arabic))
+                lines.extend(_recommendations(desired, completed, facts, courses, rules, arabic,
+                                              explain_gaps=not _has(r"بناء|خلصت|completed|finished", text)))
             elif eligibility or planning or missing_plan or current_plan_prerequisite_check:
                 checked = targets or desired
                 if checked or alternatives:
