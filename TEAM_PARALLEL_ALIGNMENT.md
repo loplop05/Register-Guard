@@ -1,3 +1,5 @@
+> Final owner authorization, 2026-12-26: Ammar approved final Integration/main merge and the temporary review-only exception for #62/#63, with immediate restoration and CI still mandatory. This is an audit snapshot; final merge SHAs and verified closure are recorded in GitHub tracker #61 and the v1.0 release record. No deployment or new academic publication permission.
+
 # RegisterGuard team alignment
 
 ## Verified integration update — 26 December 2026

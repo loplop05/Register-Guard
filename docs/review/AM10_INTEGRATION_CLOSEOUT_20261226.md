@@ -1,6 +1,6 @@
 # AM-10 integration closeout — 26 December 2026
 
-Status: PR #60 integrated; historical consolidation prepared for protected review; main pending.
+Status: release audit complete; owner-authorized final merge execution. This file is the pre-merge evidence snapshot. Verified final SHAs and execution outcome are recorded in [tracker #61](https://github.com/loplop05/Register-Guard/issues/61) and the [v1.0 release record](https://github.com/loplop05/Register-Guard/releases).
 
 ## Authorization and baseline
 
@@ -56,3 +56,9 @@ No paid model calls, protected source transfers, fabricated reviews, review dism
 The historical consolidation must pass its own CI and receive a genuine independent approval before it can merge into Integration. The new protection applies to this work too. Then verify all branch tips are ancestors of remote Integration and refresh the final Integration-to-main PR. Main merge needs its required checks/review and Ammar's explicit authorization. Keep tracker #61 and the draft release pending until main is verified.
 
 Input: reviewed release plus historical Git branches. Processing: compare content, preserve newer verified behavior, retain original histories and check the protected result. Output: integrated MVP and a reviewable consolidation, with deployment disabled. Teammates' working branches are never rewritten.
+
+## Final owner authorization
+
+Ammar explicitly approved merging #62 and #63 and a temporary exception to `required_approving_review_count` and `require_last_push_approval` for those two merge operations. The original protection is saved and restored immediately after each operation, including on failure. Administrator enforcement, strict CI, conversation resolution and force-push/deletion restrictions are preserved. No GitHub reviewer approval is claimed for this owner-approved exception.
+
+Final execution is verified against actual GitHub merge results, exact-head CI and final branch state before tracker closure. Main remains undeployed. This dated audit does not claim a future merge SHA; the final execution record links above contain the verified outcome.
