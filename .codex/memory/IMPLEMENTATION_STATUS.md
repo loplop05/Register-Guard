@@ -1,3 +1,9 @@
+> Final owner authorization, 2026-12-26: Ammar approved final Integration/main merge and the temporary review-only exception for #62/#63, with immediate restoration and CI still mandatory. This is an audit snapshot; final merge SHAs and verified closure are recorded in GitHub tracker #61 and the v1.0 release record. No deployment or new academic publication permission.
+
+# Current integration closeout — 2026-12-26
+
+PR #60 merged into Integration at `89ca509ac814de8ac4144970525006f078324fb8` from approved `5b1928ab28d49a821306e9e5cd4155e2016191f2`; same product tree. Main remains `db11eafd30acf285f469426eefadfc954a6a0dbb`. Both branches enforce review/strict Actions checks/admin protection, Pages deployment is disabled and manual, repository hooks are empty and the accessible Railway workspace has zero projects. Historical consolidation preserves current code and retains six branch histories; it is pending protected review/CI on `codex/am83-integration-closeout`. Local Python 1007 passed/1 platform skip/355 subtests; frontend 118 passed; lint/types/build/compile/dependencies and zero-finding audits passed. No deployment or paid calls. See `docs/review/AM10_INTEGRATION_CLOSEOUT_20261226.md`. Older entries below are historical snapshots.
+
 # Implementation status
 
 ## Current final release continuation — 24 December 2026
