@@ -1,4 +1,4 @@
-> **Current runtime note:** The evaluated owner index contains 486 chunks; 487 below is a historical reconstructed-environment count. Full API now exists; see [API handoff](RG08_API_HANDOFF.md). Policy boundaries remain in force.
+> **Historical index note:** The evaluated owner index contains 486 chunks; 487 below is a historical reconstructed-environment count. For current provider and review status, see the [Luna migration plan](../../docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [evaluation handoff](../../LUNA_RAG_EVALUATION.md). Policy boundaries remain in force.
 
 # RG08 Full Corpus — Project Knowledge Base Policy
 

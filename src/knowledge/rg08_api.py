@@ -12,6 +12,44 @@ _ROOT = Path(__file__).resolve().parents[2]
 PIPELINE_SHA256 = 'cbda0a83dad6fe8eb0c2bba3f60f0164c3ddc268890d2700e8f0282f94b62c7f'
 
 
+def _luna_generator(stage):
+    """Adapt the pinned callback interface to the shared structured provider."""
+    from src.openai_provider import (
+        Stage,
+        current_request_deadline,
+        generate_structured_json,
+        normalize_provider_error,
+    )
+
+    deadline = current_request_deadline()
+    provider_stage = {
+        "generation": Stage.KNOWLEDGE_GENERATION,
+        "overview_recovery": Stage.OVERVIEW_RECOVERY,
+    }[stage]
+
+    def generate(prompt, schema):
+        call_stage = provider_stage
+        if stage == "generation" and set(schema.get("required", [])) == {"ids"}:
+            call_stage = Stage.EVIDENCE_SELECTION
+        try:
+            return generate_structured_json(
+                prompt,
+                schema,
+                stage=call_stage,
+                deadline=deadline,
+                # Retry transient provider faults here; stop the selector's
+                # generic schema repair path for non-transient provider errors.
+                max_retries=1,
+            )
+        except Exception as error:
+            category = normalize_provider_error(error)
+            raise TimeoutError(
+                f"OpenAI generation unavailable ({category.value})."
+            ) from None
+
+    return generate
+
+
 def matches_runtime_artifacts(index_path, expected_sha256):
     with Path(index_path).open("rb") as source:
         index_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
@@ -93,9 +131,31 @@ class KnowledgeAPI:
                 if r['status']=='unknown_course': return finish('unknown_course')
                 if r['status']=='profile_only': return finish('profile_only','Internal availability context only',profile_context=r['profile_context'])
                 self._prepare_retriever(index)
-                raw = pipeline.run_with_recovery(
-                    _ROOT, index, self.index_sha256, self._retriever, course_id, question, language
+                initial = pipeline.run(
+                    index,
+                    self._retriever,
+                    course_id,
+                    question,
+                    language,
+                    generate=_luna_generator("generation"),
                 )
+                raw, _recovery_trace = pipeline.recover_overview(
+                    _ROOT,
+                    index,
+                    self.index_sha256,
+                    course_id,
+                    question,
+                    language,
+                    initial,
+                    generate=_luna_generator("overview_recovery"),
+                )
+                raw_ids = raw.get('retrieved_ids') if isinstance(raw, dict) else None
+                if isinstance(raw_ids, list) and all(isinstance(item, str) for item in raw_ids):
+                    from src.openai_provider import current_call_ledger
+
+                    ledger = current_call_ledger()
+                    if ledger is not None:
+                        ledger.record_evidence_ids([f"chunk:{item}" for item in raw_ids])
                 status=raw['status']
                 if status in ('no_supported_evidence','relevance_review_rejected'):
                     return finish('no_supported_evidence', 'Evidence not selected or review rejected')

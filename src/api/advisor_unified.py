@@ -29,6 +29,7 @@ _COMPARISON_PRONOUN = re.compile(
 )
 _PAIR_FIT = re.compile(
     r"\bwhich (?:one|of (?:these|those))\b.{0,70}\b(?:fit|choose|take|better|suit)"
+    r"|\bwhich (?:of (?:the|these|those) two(?: courses)? )?(?:fits?|suits?) (?:my|the) (?:plan|schedule)\b"
     r"|اي (?:وحدة|واحدة|مادة|مقرر).{0,60}(?:انسب|افضل|اختار|انزل|اخذ)"
 )
 

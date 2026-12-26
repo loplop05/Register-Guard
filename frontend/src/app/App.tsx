@@ -44,6 +44,7 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
   }, [academicRecord, selection, sharePlan]);
   const [messaging, setMessaging] = useState<AdvisorMessaging>('loading');
   const [releaseApproved, setReleaseApproved] = useState(false);
+  const [streaming, setStreaming] = useState(false);
   const [localAcademicCourses, setLocalAcademicCourses] = useState<string[]>([]);
 
   useEffect(() => {
@@ -53,6 +54,8 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
       .then((readiness) => {
         if (!active) return;
         setMessaging(advisorMessaging(readiness));
+        setStreaming(Boolean(readiness && typeof readiness === 'object'
+          && 'streaming' in readiness && readiness.streaming === 'ndjson'));
         setLocalAcademicCourses(advisorLocalCourses(readiness));
         setReleaseApproved(Boolean(readiness && typeof readiness === 'object'
           && 'content_release' in readiness && readiness.content_release === 'approved'));
@@ -67,8 +70,8 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
   }, []);
 
   const gateway = useMemo(
-    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan, localAcademicCourses) : undefined,
-    [courseId, messaging, releaseApproved, studentPlan, localAcademicCourses],
+    () => messaging === 'available' ? createAdvisorGateway(courseId ? { course_id: courseId } : undefined, releaseApproved, studentPlan, localAcademicCourses, streaming) : undefined,
+    [courseId, messaging, releaseApproved, studentPlan, localAcademicCourses, streaming],
   );
   return <Advisor gateway={gateway}
     messaging={messaging} reviewPending={!releaseApproved} selectedCourseId={courseId || undefined}
@@ -77,6 +80,10 @@ function AdvisorSession({ initialCourseId }: { initialCourseId: string | undefin
 }
 
 export function App() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.scrollingElement?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
   return <Routes><Route element={<AppShell/>}>
     <Route path="/" element={<Landing/>}/>
     <Route path="/how-it-works" element={<Tutorial/>}/>

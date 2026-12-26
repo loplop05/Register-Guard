@@ -22,8 +22,14 @@ from pydantic import (
     model_validator,
 )
 
-from src.agent.llm import get_llm
 from src.knowledge.course_matcher import match_course
+from src.openai_provider import (
+    Stage,
+    current_request_deadline,
+    invoke_with_retry,
+    parsed_output,
+    with_luna_structured_output,
+)
 
 
 OperationType = Literal["eligibility", "course_information"]
@@ -474,25 +480,31 @@ def call_request_understanding_model(
         pending_clarification_question=pending_clarification_question,
         previous_intake_status=previous_intake_status,
     )
-    model = llm if llm is not None else get_llm()
-
     try:
-        structured_model = model.with_structured_output(
-            RequestUnderstanding,
-            method="function_calling",
-        ).bind(
-            extra_body={"thinking": {"type": "disabled"}}
+        def model_factory():
+            if llm is not None:
+                return llm
+            # Keep the Intake factory as the shared injectable boundary.
+            from src.agent.intake import get_llm as get_intake_llm
+
+            return get_intake_llm()
+
+        raw_candidate = invoke_with_retry(
+            lambda _timeout: with_luna_structured_output(
+                model_factory(), RequestUnderstanding
+            ).invoke(messages),
+            deadline=current_request_deadline(),
+            stage=Stage.CLASSIFICATION,
+            request_context={
+                "messages": messages,
+                "schema": RequestUnderstanding.model_json_schema(),
+            },
         )
-    except Exception:
-        raise RequestUnderstandingError("structured_output_setup") from None
-
-    try:
-        raw_candidate = structured_model.invoke(messages)
     except Exception:
         raise RequestUnderstandingError("provider_invocation") from None
 
     try:
-        return RequestUnderstanding.model_validate(raw_candidate)
+        return RequestUnderstanding.model_validate(parsed_output(raw_candidate))
     except Exception:
         raise RequestUnderstandingError("schema_validation") from None
 
@@ -777,7 +789,6 @@ def understand_student_request(state: object) -> dict[str, object]:
     """
 
     try:
-        from src.agent.intake import get_llm as get_intake_llm
 
         latest_text = _latest_student_text(state)
         state_mapping = state if isinstance(state, dict) else {}
@@ -837,7 +848,6 @@ def understand_student_request(state: object) -> dict[str, object]:
                     "clarification_question"
                 ),
                 previous_intake_status=state_mapping.get("intake_status"),
-                llm=get_intake_llm(),
             )
         relation = validate_understood_request_relation(
             candidate,

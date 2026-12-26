@@ -1,5 +1,7 @@
 # RG08 Index Verification Report
 
+> **Historical verification record (2026-11-27):** Its environment, provider and model observations describe the pre-AM-81 setup. They are not current runtime instructions or fallbacks. For current provider and release status, see [the Luna migration plan](docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
+
 **Date:** 2026-11-27 (Asia/Amman)
 
 **Branch:** `integration/Ammar` at `fe83818`, matching `origin/integration/Ammar`

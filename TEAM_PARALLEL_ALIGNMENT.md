@@ -1,5 +1,7 @@
 # RegisterGuard team alignment
 
+> **Historical team snapshot:** The branch and runtime observations below were last reconciled on their stated dates. DeepSeek/Ollama configuration entries describe pre-AM-81 work and are not current setup or fallback instructions. See [the current Luna migration status](docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [roadmap](AMMAR_CODEX_ROADMAP.md).
+
 **Last verified:** 2026-12-16 (AM-78 Pages deployment)
 **Working branch:** `docs/ammar-am78-pages-deployment-record`
 **Remote Integration:** `origin/integration/Ammar` at `5d2c72b`

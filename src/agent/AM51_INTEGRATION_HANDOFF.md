@@ -1,5 +1,7 @@
 # AM51 Agent integration handoff
 
+> **Historical implementation snapshot:** The DeepSeek/Ollama readiness and setup details in this handoff describe the AM-51 integration baseline. They are not the current provider configuration or a fallback. GPT-6 Luna through OpenAI Responses is the current production LLM; see [the migration plan](../../docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
+
 **Internal preparation. Both shared contracts below are proposals awaiting approval.**
 
 This follow-up is based on the current `integration/Ammar` baseline `0760c613980e5630f09512e5d9f2cd58221e7d94`, which includes merged AM51 PR #26. Khaled's PR #25 is still a draft at `1df6d2fb0a8754e193dddb5bd8b49a0406079442`; it is not part of this baseline. The earlier 559-test integration run used PR #25 revision `4ba4abd1395f2feb9830266721aee93972211983` in a detached test worktree with only the Agent edits copied in. No Knowledge, Catalog, Core, API, or frontend changes from PR #25 are part of this branch.

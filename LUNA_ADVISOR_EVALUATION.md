@@ -1,8 +1,14 @@
 # RegisterGuard Advisor Evaluation
 
+## Current execution status — 2026-12-20
+
+AM-81's unified synthetic matrix completed all 100 required scenario runs, covering LA01–LA40 and LR01–LR40, with 123 provider calls. A sanitized summary for reviewers is published in [`docs/review/AM81_SANITIZED_LIVE_REPORT.md`](docs/review/AM81_SANITIZED_LIVE_REPORT.md); it excludes prompts, source text, evidence identifiers, credentials, and local paths. Public schema, request-worker completion, session isolation, private Knowledge boundaries, inactive-candidate-index, usage accounting, and budget gates passed. Claim-level grounding and independent K2/K3 review remain blocked. Keep `content_release=review_pending`; this run is not an academic-quality or release approval.
+
+The PR #57 and #58 review records contain no submitted reviews. The historical DeepSeek comparison remains unmeasured; DeepSeek and Ollama are not production providers or fallbacks.
+
 ## Purpose and ownership
 
-Evaluate the future OpenAI Advisor against the existing project behavior. GPT-6 Luna is the team's intended name. Ammar must confirm the actual API model identifier and configuration. No OpenAI requests or migration changes were made for this document.
+This file preserves the Advisor case design and evidence inventory. Its original planning notes predate the completed AM-81 migration and live matrix above. GPT-6 Luna (`gpt-6-luna`) through the OpenAI Responses API is now the sole production LLM; the Python Core remains the only eligibility authority.
 
 Baseline `de1343cffc4fe9f65a2e2d5f9ba894f9a03fd640`. Abdullah owns Advisor evaluation. Ammar owns migration, integration and Core. Khaled owns Knowledge and retrieval evaluation. Core alone determines eligibility. Use synthetic student facts only.
 
@@ -10,7 +16,7 @@ Baseline `de1343cffc4fe9f65a2e2d5f9ba894f9a03fd640`. Abdullah owns Advisor evalu
 
 | Reference | Evidence and limits |
 |---|---|
-| PR #56, commit 8e867514fd8c7614e1723a7d7731c4602dfbf369 | Open and unmerged at review. QA runner, checkpoint, 31 project-rule scenarios and five additional checks. Reuse its design and case references after integration approval. No QA code copied. |
+| PRs #56–#59 | Merged to `integration/Ammar` before the AM-81 run. PR #56 supplies the QA runner; PRs #57 and #58 supply the LA/LR case sets. The merged case identifiers are covered by the AM-81 matrix. PR #57/#58 still have no independent submitted review evidence. |
 | tests/test_advisor_product.py | Existing product examples and Core boundary checks, including final semester, hours, approval, placement and elective limits. Inspect test setup before treating a result as live. |
 | tests/test_advisor_hardening.py and tests/test_advisor_reliability.py | Regression expectations for context, routing, ambiguity and safe outcomes. Knowledge probes and monkeypatches are simulated evidence. |
 | tests/test_agent_integration.py and tests/test_agent_am51_grounded_review.py | Existing graph, contract and release boundary checks. Passing mocked tests do not establish provider quality. |
@@ -19,7 +25,7 @@ Baseline `de1343cffc4fe9f65a2e2d5f9ba894f9a03fd640`. Abdullah owns Advisor evalu
 | data/knowledge/evaluation/am60_selector_cases.json | Selector experiment inputs and criteria. Khaled owns this work. Use as routing references only. |
 | artifacts/acceptance/am77_joint_trace_20261216.json | Sanitized configured loopback HTTP trace with Knowledge observer. Read per-attempt status, response kind and route. Review responses and Knowledge calls do not establish generated answer quality. |
 
-Historical DeepSeek comparison remains **unmeasured** for the 40 cases below. Configured provider readiness alone does not prove a successful generation call. No latency, token or quality baseline is inferred from tests or Knowledge counts.
+Historical DeepSeek comparison remains **unmeasured** for the 40 cases below. Configured provider readiness alone does not prove a successful generation call. No latency, token or quality baseline is inferred from tests or Knowledge counts. Earlier branch and PR snapshots in the inventory below describe their recorded dates and are not the current GitHub state.
 
 ## Evidence labels and case contract
 

@@ -1,6 +1,8 @@
-# RG08 — Team integration contract (current)
+# RG08 — Team integration contract (legacy runtime notes)
 
 **Audience:** Abdullah (Agent), Ammar (integration/Core), Mohammad (UI). **Owner:** Khaled. 2026-11-27. Internal integration only; not approved for student-facing academic answers. This document supersedes single-course pilot instructions for the full-corpus path.
+
+> **Historical runtime setup (2026-11-27; superseded):** The Ollama and DeepSeek install, configuration, and readiness notes below describe the earlier local experiment. Do not use them as current production setup or fallback instructions. The production Advisor now uses GPT-6 Luna through the OpenAI Responses API; see [the current migration plan](../../docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [the live evaluation handoff](../../LUNA_RAG_EVALUATION.md). The recorded index and selector values remain historical evidence; verify the current pinned artifacts before any local run.
 
 ## 1. Ammar: provision the runtime
 

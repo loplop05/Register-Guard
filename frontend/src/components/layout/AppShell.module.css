@@ -38,7 +38,7 @@
 @media(max-width:900px){.headerInner{padding-inline:20px}.publicNavigation{display:none}.publicShell .mobileToggle{display:inline-flex}.publicShell .mobilePanel{display:block}}
 @media(max-width:767px){.headerInner{min-block-size:60px;gap:8px;padding-inline:16px}.brand{font-size:16px}.primaryNavigation,.moreDisclosure{display:none}.mobileToggle,.mobilePanel{display:flex}.mobilePanel{display:block}.actions{margin-inline-start:auto;gap:6px}.language,.mobileToggle{padding-inline:9px}.main,.publicMain{padding:24px 16px 48px}}
 @media(max-width:480px){.brandMark{inline-size:28px;block-size:28px}.brand{gap:7px}.headerInner{padding-inline:12px}.language,.mobileToggle{font-size:13px;padding-inline:8px}}
-@media(max-width:340px){
+@media(max-width:375px){
   .headerInner{gap:5px;padding-inline:4px;flex-wrap:wrap}
   .brand{gap:4px;font-size:13px}
   .brandMark{inline-size:21px;block-size:21px}

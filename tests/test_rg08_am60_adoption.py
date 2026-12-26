@@ -8,6 +8,7 @@ import pytest
 
 from src.knowledge import rg08_api as api
 from src.knowledge.rg08_am60_evaluate import hits_goal
+from src import openai_provider
 from tests.test_rg08_evidence_validation import make_case
 
 
@@ -36,12 +37,21 @@ def test_knowledge_api_uses_verified_overview_recovery(
     model = Mock(side_effect=[
         json.dumps(value) for value in (selection, initial_review, selection, recovery_review)
     ])
-    monkeypatch.setattr(api.pipeline, "call", model)
+    stages = []
+
+    def generate(prompt, schema, *, stage, **_kwargs):
+        stages.append(stage)
+        return model(prompt, schema)
+
+    monkeypatch.setattr(openai_provider, "generate_structured_json", generate)
 
     reply = obj.query(course_id, f"ما موضوعات مقرر {course_id}؟", "ar")
 
     assert reply["status"] == expected
     assert model.call_count == calls
+    assert stages[:2] == [openai_provider.Stage.EVIDENCE_SELECTION, openai_provider.Stage.KNOWLEDGE_GENERATION]
+    if calls == 4:
+        assert stages[2:] == [openai_provider.Stage.OVERVIEW_RECOVERY] * 2
     obj._retriever.retrieve.assert_called_once()
     assert reply["answer"] == "" and reply["student_facing"] is False
     assert reply["semantic_entailment_verified"] is False
