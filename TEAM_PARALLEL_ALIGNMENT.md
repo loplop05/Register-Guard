@@ -1,5 +1,13 @@
 # RegisterGuard team alignment
 
+## Verified integration update — 26 December 2026
+
+PR #60 is merged into `integration/Ammar` at `89ca509ac814de8ac4144970525006f078324fb8` from approved `5b1928ab28d49a821306e9e5cd4155e2016191f2`. Its tree is identical to the candidate and Integration CI 51986887629 passed. Main remains `db11eafd30acf285f469426eefadfc954a6a0dbb`. Both branches now enforce reviews and strict Actions checks for administrators too. Pages deployment is disabled/manual, repository hooks are empty and the signed-in Railway workspace has zero projects.
+
+All six remaining historical tips are reconciled on `codex/am83-integration-closeout` without changing current runtime, data, dependencies or contracts. Original teammate branches are untouched. Its protected PR needs independent approval/CI before Integration; the final main PR remains a separate decision. Local tests: Python 1007 passed/1 platform skip/355 subtests; frontend 118 passed; both audits clean. Actual loopback Core/catalog/frontend smoke passed with messaging disabled. [Detailed per-branch decisions](docs/review/AM10_INTEGRATION_CLOSEOUT_20261226.md).
+
+The dated entries below are historical and do not override this update.
+
 > **Historical team snapshot:** The branch and runtime observations below were last reconciled on their stated dates. DeepSeek/Ollama configuration entries describe pre-AM-81 work and are not current setup or fallback instructions. See [the current Luna migration status](docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md) and [roadmap](AMMAR_CODEX_ROADMAP.md).
 
 **Last verified:** 2026-12-16 (AM-78 Pages deployment)
