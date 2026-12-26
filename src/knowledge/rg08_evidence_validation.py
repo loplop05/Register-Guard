@@ -50,6 +50,8 @@ def _load_metadata(root: Path, course_id: str, expected_hash: str) -> tuple[dict
         metadata = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         return None, ["metadata_invalid_json"]
+    if not isinstance(metadata, dict):
+        return None, ["metadata_invalid_object"]
     # The evaluated index includes both LF and CRLF metadata fingerprints. A
     # checkout can change line endings without changing the evaluated content.
     lf = raw.replace(b"\r\n", b"\n")
@@ -247,9 +249,12 @@ def validate_evidence(root: Path, index: dict[str, Any], requested_course_id: st
         reject("official_source_claim_unverified")
 
     sections = metadata.get("rag_sections") or []
-    section = next((item for item in sections if isinstance(item, dict)
-                    and str(item.get("section_id")) == str(chunk.get("section_id"))), None)
-    if not section or section.get("retrieval_allowed") is not True:
+    bindings = [item for item in sections if isinstance(item, dict)
+                and str(item.get("section_id")) == str(chunk.get("section_id"))] if isinstance(sections, list) else []
+    section = bindings[0] if len(bindings) == 1 else None
+    if len(bindings) > 1:
+        reject("metadata_section_ambiguous")
+    elif not section or section.get("retrieval_allowed") is not True:
         reject("metadata_section_not_allowed")
     elif section.get("canonical_course_id") not in (None, course_id):
         reject("metadata_section_course_mismatch")
@@ -264,6 +269,8 @@ def validate_evidence(root: Path, index: dict[str, Any], requested_course_id: st
     source, original = _source_records(metadata)
     source_course_id = source.get("original_course_id") or original.get("original_course_id")
     source_alignment = metadata.get("source_alignment") or {}
+    if original.get("original_course_id") not in (None, source_course_id):
+        reject("original_source_course_conflict")
     identity_matches = source_course_id == course_id
     equivalence_approved = source_alignment.get("source_to_catalog_equivalence_established") is True
     if not identity_matches and not equivalence_approved:

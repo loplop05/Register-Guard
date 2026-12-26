@@ -1,6 +1,19 @@
 # Known issues
 
-Updated: 2026-12-16 (Asia/Amman)
+## PR #60 security closeout (2026-12-22)
+
+The four orjson advisories are remediated by upstream-supported dependency
+replacement through LangGraph 1.3.5, SDK 0.4.17 and LangSmith 0.16.12.
+No orjson remains; clean-install and project-environment pip-audit pass with zero
+known vulnerabilities. The optional local Transformers installation was also
+updated from 5.24.1 to 5.27.1 for its newly reported advisory; it is not a root
+runtime requirement. CI upgrades bootstrapped setuptools to at least 84.1.0.
+Both reviewers' latest actual submissions are still CHANGES_REQUESTED on the old
+head e4c986e. Ammar handles independent reviews; no further review was requested.
+Missing sources continue to block their own claims, not this accepted MVP scope.
+No deployment or additional evaluation phase belongs to PR #60 closeout.
+
+Updated: 2026-12-21 (Asia/Amman)
 
 ## KI-001 — Shared environment dependency conflicts
 
@@ -84,3 +97,49 @@ Updated: 2026-12-16 (Asia/Amman)
   84 frontend tests, typecheck, lint, and build passed. This closes the
   specific pointer-to-checkbox focus failure; the broader manual screen-reader
   and native-zoom acceptance under AM-09 remains open.
+
+## KI-009 - QA runner cannot start npm.cmd on Windows
+
+- Status: Fixed and verified in the local `feat/openai-migration` checkout; not
+  yet published or integrated. Windows npm stages now run through
+  `%COMSPEC% /d /c`.
+- Focused runner tests: 4 passed. `python -m tests.qa --fresh` passed QA 38,
+  Core 118, Agent/API integration 92, full Python 911, frontend unit 97, lint,
+  typecheck, and build. Browser stage was `NOT_RUN`. Abdullah was asked to
+  coordinate on PR #56; no reply was present at the final check.
+
+## KI-010 - Luna live acceptance and grounding gates remain open
+
+- Status: Open. Ammar confirmed project-scope academic source authorization and
+  provider transfer on 2026-12-19. The Windows QA runner fix is merged as PR #59.
+- The synthetic AM-81 live run completed 39 result rows and 27 configured
+  critical repetitions over 24 provider calls. It settled at $0.0224195 and
+  passed the public-contract, worker-completion, budget, and run-completion
+  checks. Expected response kind, Advisor/Core grounding, required call-map,
+  and complete model-usage reporting failed. A separate synthetic structured
+  output smoke passed for 1 call at an estimated $0.0000226.
+- The frozen index and selector fingerprints still match. All 7 provider-
+  reported evidence IDs resolve to indexed chunks with course, section, source
+  page, and active-PDF-hash metadata; this does not establish claim-level
+  grounding or independent citation acceptance.
+- Readiness currently reports OpenAI configured, Knowledge verified, messaging
+  available, and `content_release=review_pending`. Independent K2/K3 review and
+  broader team/manual acceptance remain open. Do not use real student records
+  or describe this synthetic run as full RG08 live acceptance.
+- English/Arabic loopback workflows and browser 200% zoom reflow were checked
+  on the current candidate; visible keyboard focus was present. A genuine
+  screen-reader speech review remains unverified and still needs a human
+  reviewer.
+- The evaluated Strict index and matching selector are restored and
+  fingerprint-verified; the candidate index remains inactive. The local V6
+  projection and eight owner-controlled references are still missing, so the
+  separate provider-free V6 evaluation cannot run.
+- Two instrumented Strict LR01 repetitions completed and disagreed
+  (`evidence_review_pending` then `no_supported_evidence`). LR33-LR36 each
+  returned `no_supported_evidence` in 3/3 repetitions. The new 34-call run
+  preserved full provider-stage traces outside Git and used a conservative
+  `$0.00634925`; aggregate bound is `$0.76035975/$5`. Safety boundaries passed,
+  but positive evidence coverage and independent K2 review remain open.
+- Current aggregate regression: QA 39 passed/1 skipped, Core 118, integration
+  100, full Python 949/1 skipped, frontend 98; lint, typecheck, build,
+  CourseTree browser, compileall, `.venv` pip check, and diff check passed.

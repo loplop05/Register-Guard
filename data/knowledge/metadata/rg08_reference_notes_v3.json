@@ -1,0 +1,606 @@
+{
+  "schema": "rg08_reference_notes_v1",
+  "scope": "local_informational_project_authored",
+  "authorization": "Project informational authorization. Version 3 retains version 2 and adds the dated, visually inspected exact-code Islamic Culture entry from the publisher's historical description collection. Formal publication gates remain recorded.",
+  "courses": {
+    "0101221": {
+      "url": "https://www.zuj.edu.jo/wp-content/uploads/2022/11/Linear-algebra-1.pdf",
+      "sha256": "71a643ae52b4ac3b06c23c533bb5f84891bf1556f3f784266383059c7ca4e1bb",
+      "version": "2021/2022",
+      "identity_title": "Linear Algebra (1)",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "Characteristic polynomial",
+            "Linear transformations"
+          ],
+          "en": "The course studies matrix operations and systems of equations, then develops vector spaces, bases, dimension and linear maps. It also covers determinants, eigenvalues and eigenvectors.",
+          "ar": "يتناول المقرر عمليات المصفوفات وأنظمة المعادلات الخطية، ثم ينتقل إلى الفضاءات المتجهية والأسس والأبعاد والتحويلات الخطية. وتشمل موضوعاته المحددات والقيم والمتجهات الذاتية."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "adjoint",
+            "properties of determinants"
+          ],
+          "en": "The knowledge outcomes include recognizing methods for solving linear systems, describing the adjoint approach to matrix inversion, and defining spaces, subspaces, bases and dimension.",
+          "ar": "تشمل مخرجات المعرفة تمييز طرق حل الأنظمة الخطية، وشرح استعمال المصفوفة المرافقة لإيجاد المعكوس، وتعريف الفضاءات والفضاءات الجزئية والأسس والأبعاد."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "Cramer",
+            "spanning set"
+          ],
+          "en": "Practical skills include computing determinants, applying Cramer's rule, and checking whether vectors span a space or are linearly independent.",
+          "ar": "تشمل المهارات حساب المحددات، وتطبيق قاعدة كرامر، وفحص ما إذا كانت مجموعة متجهات تولّد الفضاء أو تتمتع باستقلال خطي."
+        }
+      ]
+    },
+    "0112120": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638681334233399384.pdf",
+      "sha256": "017bb6507d5454c118f93e9b03c4c715cdb47f91c1ef8332314bfa4ae99d180b",
+      "version": "2020/2021",
+      "identity_title": "Programming Principles",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "relational and logical operators",
+            "selection and repetition"
+          ],
+          "en": "This is an introduction to Java. Students work with input and output, variables, operators and branching before moving on to loops, methods and arrays.",
+          "ar": "هذا مدخل إلى البرمجة بلغة Java. يبدأ الطالب بالإدخال والإخراج والمتغيرات والمعاملات والتفرع، ثم يتناول الحلقات والدوال والمصفوفات."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "problem statements",
+            "control structures"
+          ],
+          "en": "The outcomes include analyzing a problem statement, building basic Java programs and explaining the roles of control structures, methods and arrays.",
+          "ar": "من المخرجات تحليل وصف المشكلة، وكتابة برامج Java أولية، وشرح دور تراكيب التحكم والدوال والمصفوفات."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "switch case",
+            "user-defined methods"
+          ],
+          "en": "Students practice writing nested conditionals and loops, defining methods with parameters and using arrays in structured programs.",
+          "ar": "يتدرّب الطالب على كتابة الشروط والحلقات المتداخلة، وتعريف دوال تستقبل معاملات، واستعمال المصفوفات في برامج منظّمة."
+        }
+      ]
+    },
+    "0112220": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638681333877773035.pdf",
+      "sha256": "b941b183b5c8d2cc2a38ec8b84bf6a9bc733d03dd48b11485475921b5afe8f3a",
+      "version": "2020/2021",
+      "identity_title": "Object Oriented Programming",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "UML",
+            "Inheritance and Polymorphism"
+          ],
+          "en": "The Java material moves from classes and objects to modeling their relationships with UML. Later topics include inheritance, polymorphism, abstract classes, interfaces and recursion.",
+          "ar": "ينتقل المقرر في Java من الأصناف والكائنات إلى تمثيل العلاقات بينها بمخططات UML. وتشمل الموضوعات اللاحقة الوراثة وتعدد الأشكال والأصناف المجردة والواجهات والاستدعاء الذاتي."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "Describe objects and classes",
+            "Explain Recursion"
+          ],
+          "en": "Students are expected to explain classes and objects, compare relationships between classes, and explain the role of recursion, abstract classes and interfaces.",
+          "ar": "يتوقع أن يشرح الطالب الأصناف والكائنات، ويقارن العلاقات بين الأصناف، ويوضح الاستدعاء الذاتي والأصناف المجردة والواجهات."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "overriding and overloading",
+            "dynamic binding"
+          ],
+          "en": "Students design classes, create objects, model association and composition, implement subclasses, and distinguish method overriding from overloading.",
+          "ar": "يتدرّب الطالب على تصميم الأصناف وإنشاء الكائنات ونمذجة الارتباط والتركيب، وتعريف الأصناف الفرعية، والتمييز بين إعادة تعريف الدالة وتحميلها الزائد."
+        }
+      ]
+    },
+    "0125220": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_1_638682222047500044.pdf",
+      "sha256": "fa05e1d411983f5f8e5d14d3bd21552ad523ed0f36bf7425237e24bd01425c00",
+      "version": "2021/2022",
+      "identity_title": "Internet Application Programming",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "important components of HTML5",
+            "CSS3 and JavaScript"
+          ],
+          "en": "The course introduces HTML5 page elements such as links, media and forms. CSS controls presentation, and JavaScript adds behavior to pages.",
+          "ar": "يتناول المقرر عناصر صفحات HTML5 مثل الروابط والوسائط والنماذج، ثم يستخدم CSS لتنسيق عرضها وJavaScript لإضافة السلوك التفاعلي."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "HTML5 documents",
+            "style sheets"
+          ],
+          "en": "The outcomes connect the structure of HTML documents with consistent website styling and the use of JavaScript to create interactive pages.",
+          "ar": "تربط المخرجات بين بنية مستندات HTML وتنسيق الموقع بشكل متسق، وتوظيف JavaScript في بناء صفحات تفاعلية."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "interactive Front-End",
+            "JavaScript statements"
+          ],
+          "en": "The practical work covers building a front end by combining HTML5, CSS styles and JavaScript statements.",
+          "ar": "يتناول الجانب العملي بناء واجهة أمامية تجمع بين عناصر HTML5 وتنسيقات CSS وتعليمات JavaScript."
+        }
+      ]
+    },
+    "0142232": {
+      "url": "https://www.zuj.edu.jo/wp-content/uploads/2022/11/Machine-Learning.pdf",
+      "sha256": "4d20923f87211d190627bdf23306784d5ec5e44fcc37f5fb7edf8a068a078653",
+      "version": "2021/2022",
+      "identity_title": "Machine Learning",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "supervised and unsupervised learning",
+            "latent structure"
+          ],
+          "en": "The course contrasts supervised learning from labeled examples with unsupervised discovery of patterns in unlabeled data. A central distinction is predicting a known type of output versus finding structure without target labels.",
+          "ar": "يقارن المقرر بين التعلم الخاضع للإشراف من أمثلة موسومة والتعلم غير الخاضع للإشراف لاكتشاف الأنماط في بيانات غير موسومة. والفرق الأساسي هو التنبؤ بمخرج معلوم النوع مقابل اكتشاف البنية دون وسوم مستهدفة."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "regression methods",
+            "types of problems"
+          ],
+          "en": "The outcomes ask students to recognize problems suitable for machine learning and distinguish regression, classification and clustering methods in applied settings.",
+          "ar": "من مخرجات المقرر أن يميّز الطالب المشكلات المناسبة للتعلم الآلي، ويفرّق بين طرق الانحدار والتصنيف والتجميع في التطبيقات العملية."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "different datasets",
+            "classification, regression, and clustering"
+          ],
+          "en": "Students apply supervised and unsupervised methods to datasets, build solutions for regression, classification and clustering, and evaluate the resulting models.",
+          "ar": "يطبّق الطالب طرق التعلم الخاضع وغير الخاضع للإشراف على مجموعات بيانات، ويبني حلولاً للانحدار والتصنيف والتجميع، ويقيّم النماذج الناتجة."
+        }
+      ]
+    },
+    "0142411": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_2_638681179356157372.pdf",
+      "sha256": "d42db5ed952101832e5e38cd23db4683365132fcd5a31c531a640754508f2697",
+      "version": "2021/2022",
+      "identity_title": "Internet of things applications",
+      "identity_page": 4,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 4,
+          "anchors": [
+            "Solution Patterns",
+            "the edge of the IoT"
+          ],
+          "en": "The description introduces the Internet of Things through application examples and solution patterns. It includes the roles of edge and cloud computing in IoT systems.",
+          "ar": "يقدّم وصف المقرر إنترنت الأشياء من خلال أمثلة تطبيقية وأنماط الحلول. ويتناول دور الحوسبة الطرفية والسحابية في أنظمة إنترنت الأشياء."
+        }
+      ]
+    },
+    "0142433": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/Dept_Program_2_638681331866046884.pdf",
+      "sha256": "490433053c0322418c0dcf04bbefddada4a1b5b1c6ca71255873c91aca75975e",
+      "version": "2021/2022",
+      "identity_title": "Big Data",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "Snowflake architecture",
+            "Map Reduce"
+          ],
+          "en": "The course connects data warehousing and ETL with large-scale processing. Its topics include star and snowflake schemas, SQL warehouses, Hadoop and Spark processing, and Hive and NoSQL storage.",
+          "ar": "يربط المقرر مستودعات البيانات وعمليات الاستخراج والتحويل والتحميل (ETL) بالمعالجة على نطاق واسع. وتشمل موضوعاته المخطط النجمي ومخطط ندفة الثلج ومستودعات SQL والمعالجة باستخدام Hadoop وSpark والتخزين باستخدام Hive وNoSQL."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "case scenario using SQL",
+            "Spark for machine learning"
+          ],
+          "en": "The outcomes include applying warehouse concepts with SQL and using Spark to explore machine learning on large datasets.",
+          "ar": "تشمل المخرجات تطبيق مفاهيم مستودعات البيانات باستخدام SQL، واستعمال Spark في تطبيقات التعلم الآلي على مجموعات كبيرة من البيانات."
+        }
+      ]
+    },
+    "0142441": {
+      "url": "https://www.zuj.edu.jo/wp-content/uploads/2022/11/Natural-Langauge-Processing.pdf",
+      "sha256": "01ab41b585c3632a5a312023ed641a2701035ac35757a524006df4af0c20d4dd",
+      "version": "2021/2022",
+      "identity_title": "Natural Language Processing",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "parsing methods",
+            "linguistic resources"
+          ],
+          "en": "The course introduces computational language understanding through sentence parsing, dialogue and discourse. It contrasts symbolic analysis with statistical models trained from linguistic data.",
+          "ar": "يقدم المقرر الفهم الحاسوبي للغة من خلال التحليل النحوي للجمل والحوار والخطاب. ويقارن التحليل الرمزي بالنماذج الإحصائية المدربة على موارد لغوية."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "morphological analysis",
+            "annotation process"
+          ],
+          "en": "The outcomes cover lexical, morphological, syntactic and semantic analysis, along with linguistic resources and annotation of a text corpus.",
+          "ar": "تتناول المخرجات التحليل المعجمي والصرفي والنحوي والدلالي، إضافة إلى مصادر البيانات اللغوية ووسم المدونات النصية."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "part of speech tagging",
+            "pre- processing"
+          ],
+          "en": "Students work on preprocessing text, assigning grammatical categories to words and parsing sentence structure.",
+          "ar": "يتدرّب الطالب على المعالجة الأولية للنص، ووسم الكلمات بحسب فئاتها النحوية، وتحليل بنية الجملة."
+        }
+      ]
+    },
+    "0142442": {
+      "url": "https://www.zuj.edu.jo/wp-content/uploads/2022/11/Artificial-Neural-Networks-and-Deep-Learning.pdf",
+      "sha256": "d9ff1844b50fd4b4586d03e19b7a72aace1c133a30f07cd8d379e2ce094c834c",
+      "version": "2020/2021",
+      "identity_title": "Artificial Neural Networks",
+      "identity_page": 1,
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "Logistic Regression",
+            "Gradient Descent"
+          ],
+          "en": "The course starts with classification and logistic regression, then moves to neural networks. It introduces vectorized computation, gradient-based optimization and applications of deep learning.",
+          "ar": "يبدأ المقرر بالتصنيف والانحدار اللوجستي ثم ينتقل إلى الشبكات العصبية. ويتناول الحساب المتجهي والتحسين باستخدام التدرج وتطبيقات التعلم العميق."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "vectorization and parameter tuning",
+            "logistic regression"
+          ],
+          "en": "Learners are expected to explain how logistic regression and artificial neural networks work and recognize where vectorization and parameter tuning are used.",
+          "ar": "يتوقع أن يشرح الطالب طريقة عمل الانحدار اللوجستي والشبكات العصبية الاصطناعية، ويميّز استخدام الحساب المتجهي وضبط المعاملات."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "using python",
+            "manually"
+          ],
+          "en": "The plan calls for applying logistic regression and neural-network models in Python and calculating a logistic-regression output by hand.",
+          "ar": "يتضمن الجانب العملي تطبيق الانحدار اللوجستي ونماذج الشبكات العصبية بلغة Python وحساب ناتج الانحدار اللوجستي يدوياً."
+        }
+      ]
+    },
+    "0120001": {
+      "source_kind": "owner_supplied_original",
+      "sha256": "27a91bacd6babfbb611d15515df47fedc8705ee3ece3a721f07bf9e89b6e8703",
+      "version": "2023/2024",
+      "identity_title": "مهارات الحاسوب االستدراكية",
+      "decision": "Project-authored educational summary of the exact owner-supplied original; the printed course category remains unresolved and Catalog controls registration. The old adaptation is still held.",
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "windows 10",
+            "microsoft office 2016",
+            "excel 2016"
+          ],
+          "en": "The recorded edition introduces basic Windows 10 operations and Office 2016 tools for composing documents, handling spreadsheet data and creating presentations.",
+          "ar": "يتناول الإصدار الموثق أساسيات تشغيل Windows 10 وأدوات Office 2016 لإعداد المستندات والتعامل مع بيانات الجداول وإنشاء العروض التقديمية."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "k1",
+            "k2",
+            "word 2016"
+          ],
+          "en": "The learning outcomes address understanding the operating system and applications for word processing, spreadsheets and presentations.",
+          "ar": "تشمل مخرجات التعلم فهم نظام التشغيل والتطبيقات المستخدمة لتحرير النصوص والجداول الإلكترونية والعروض التقديمية."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "s1",
+            "s2",
+            "c3"
+          ],
+          "en": "Learners practice organizing windows, formatting documents, using spreadsheet calculations and charts, and building presentations.",
+          "ar": "يتدرب الطالب على تنظيم النوافذ وتنسيق المستندات وإجراء الحسابات وإنشاء المخططات في الجداول وبناء العروض التقديمية."
+        }
+      ],
+      "identity_page": 1
+    },
+    "0420261": {
+      "source_kind": "owner_supplied_original",
+      "sha256": "1e0326dd173c61a0a6b9da1332a033e1deb1a214859fd19e4a24db01c00cb1aa",
+      "version": "2025/2026",
+      "identity_title": "الريادة واالبتكار",
+      "decision": "Project-authored facts from the exact owner-supplied edition. Keep the later edition date and the older original-ingestion and release review conditions separate.",
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "المنظمات الريادية",
+            "عوامل النجاح"
+          ],
+          "en": "The course studies entrepreneurs and entrepreneurial organizations, the process of creating a venture, and factors that contribute to its success or difficulties.",
+          "ar": "يدرس المساق صفات رائد الأعمال والمنظمات الريادية، ومراحل إنشاء المشروع، والعوامل التي تساعد على نجاحه والتحديات التي تواجهه."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "k1",
+            "k2",
+            "k3"
+          ],
+          "en": "Learners distinguish creativity, innovation and entrepreneurship, and recognize the stages of entrepreneurial activity and obstacles to new ventures.",
+          "ar": "يميّز الطالب بين الإبداع والابتكار والريادة، ويتعرّف إلى مراحل العمل الريادي والعقبات التي تعترض المشاريع الجديدة."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "تحليل جدوى",
+            "خطة عمل"
+          ],
+          "en": "The documented skills cover evaluating opportunities and feasibility, preparing a venture business plan, and collaborating within diverse teams.",
+          "ar": "تشمل المهارات الموثقة تقييم فرص المشاريع وجدواها، وإعداد خطة عمل للمشروع الريادي والتعاون ضمن فرق متنوعة."
+        }
+      ],
+      "identity_page": 1
+    },
+    "0420115": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/CoursePlan_639331098725627367.pdf",
+      "sha256": "ac125bece3391381177065f5e0554657667a1e58da99294664198b685ff9f23d",
+      "version": "2026/2027",
+      "identity_title": "االتصال والتواصل باللغة العربية",
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "االتصال اللفظي وغير اللفظي",
+            "حل النزاعات"
+          ],
+          "en": "Students develop Arabic communication through listening, speaking, reading and writing. The edition covers interpersonal dialogue, persuasion, job interviews, CV preparation and handling disagreements.",
+          "ar": "يطوّر الطالب قدرته على التواصل بالعربية عبر الاستماع والمحادثة والقراءة والكتابة. ويتناول الإصدار الحوار والإقناع ومقابلات العمل وإعداد السيرة الذاتية وحل الخلافات."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "k1",
+            "k3",
+            "شبكات الدعم"
+          ],
+          "en": "Knowledge outcomes include distinguishing language registers, communicating without logical fallacies, understanding self-presentation for employment and building supportive relationships.",
+          "ar": "تشمل مخرجات المعرفة التمييز بين مستويات اللغة، والتواصل دون مغالطات، وفهم طرق تقديم الذات عند البحث عن وظيفة وبناء العلاقات الداعمة."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "عرض تقديمي",
+            "s4"
+          ],
+          "en": "Practiced skills include designing a presentation for its audience, preparing a professional CV, recognizing fallacies and working in a team.",
+          "ar": "يتدرب الطالب على إعداد عرض يلائم جمهوره، وكتابة سيرة ذاتية مهنية، وكشف المغالطات والعمل ضمن فريق."
+        }
+      ],
+      "identity_page": 1
+    },
+    "0420123": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/CoursePlan_639331120366112865.pdf",
+      "sha256": "f20fa882aabba1b7e925deb3ce1a0033139f3490a6517de03b28357780d1c7fd",
+      "version": "2026/2027",
+      "identity_title": "English Communication skills (B2)",
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "Empower Upper-intermediate/B2",
+            "guided independent practice"
+          ],
+          "en": "The edition builds B2 English proficiency by combining speaking, reading, listening and writing with grammar, vocabulary and pronunciation practice in everyday contexts.",
+          "ar": "يطوّر الإصدار الكفاية باللغة الإنجليزية عند مستوى B2 من خلال دمج المحادثة والقراءة والاستماع والكتابة مع التدريب على القواعد والمفردات والنطق في مواقف الحياة اليومية."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "K1 Identify main ideas",
+            "C3 Produce organised"
+          ],
+          "en": "Students learn to pick out main ideas and details in B2 texts, interpret spoken and written information, engage in discussions and write organized texts for different purposes.",
+          "ar": "يتعلم الطالب تمييز الأفكار الرئيسة والتفاصيل في نصوص مستوى B2، وفهم المعلومات المسموعة والمكتوبة والمشاركة في المناقشات وكتابة نصوص منظمة حسب الغرض."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "S1 Communicate about people",
+            "S2 Use a range"
+          ],
+          "en": "Practical work covers communicating about experiences and challenges using suitable vocabulary, grammar and pronunciation.",
+          "ar": "يشمل الجانب العملي التحدث عن التجارب والتحديات باستخدام المفردات والتراكيب اللغوية والنطق الملائم."
+        }
+      ],
+      "identity_page": 1
+    },
+    "0420134": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/CoursePlan_639331140054625987.pdf",
+      "sha256": "0f5cdec9aae02875ebd8f983aff88e6de001931bef1bdd6b2ac450c74b5b2b47",
+      "version": "2026/2027",
+      "identity_title": "الرياضة والصحة",
+      "printed_course_id": "420134",
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "عناصر اللياقة البدنية",
+            "مبادئ علم التدريب الرياضي"
+          ],
+          "en": "The edition introduces physical education and its history, components of fitness, principles of sports training, movement skills and individual and team sports. It introduces exercise effects and the risks of doping as study topics.",
+          "ar": "يعرّف الإصدار بالتربية الرياضية وتاريخها وعناصر اللياقة البدنية ومبادئ التدريب والمهارات الحركية والألعاب الفردية والجماعية. ويتناول آثار التمرينات ومخاطر المنشطات كموضوعات دراسية."
+        },
+        {
+          "kind": "outcomes",
+          "page": 1,
+          "anchors": [
+            "فلسفة التربية الرياضية",
+            "الرياضة االردنية"
+          ],
+          "en": "The knowledge outcomes include explaining the role of physical education and fitness and recognizing the development of sport in Jordan.",
+          "ar": "تشمل مخرجات المعرفة فهم دور التربية الرياضية واللياقة البدنية والتعرّف إلى تطوّر الرياضة في الأردن."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "اللياقة البدنية",
+            "s3"
+          ],
+          "en": "The plan lists movement performance, application of training principles, and using assessments of fitness as practical study skills.",
+          "ar": "تذكر الخطة أداء المهارات الحركية وتطبيق مبادئ التدريب واستخدام اختبارات اللياقة البدنية ضمن المهارات الدراسية العملية."
+        }
+      ],
+      "identity_page": 1
+    },
+    "0420171": {
+      "url": "https://www.zuj.edu.jo/ZUJ-CMS/Uploaded_Files/CoursePlan_639325142651015142.pdf",
+      "sha256": "0688b547889d80d450633299878379dae23ab170e28bbad2e36b35deda3addd9",
+      "version": "2026/2027",
+      "identity_title": "المهارات الحياتية",
+      "printed_course_id": "420171",
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "الوعي الذاتي",
+            "حل المشكالت"
+          ],
+          "en": "The edition covers goal-setting, self-awareness, communication, problem solving, critical thinking, collaborative learning, career planning and conflict management.",
+          "ar": "يتناول الإصدار تحديد الأهداف والوعي الذاتي والتواصل وحل المشكلات والتفكير الناقد والتعلم التشاركي والتخطيط الوظيفي وإدارة الخلافات."
+        },
+        {
+          "kind": "outcomes",
+          "page": 2,
+          "anchors": [
+            "ادارة الوقت",
+            "اتخاذ القرار"
+          ],
+          "en": "Students examine strategies for managing time, making decisions, dealing with pressure and communicating effectively.",
+          "ar": "يتعرّف الطالب إلى استراتيجيات إدارة الوقت واتخاذ القرار والتعامل مع الضغوط والتواصل الفعال."
+        },
+        {
+          "kind": "skills",
+          "page": 2,
+          "anchors": [
+            "s1",
+            "s4",
+            "حل المشكالت"
+          ],
+          "en": "The intended skills include applying planning and self-awareness strategies, adapting communication to different situations and using knowledge to develop everyday capabilities.",
+          "ar": "تشمل المهارات تطبيق استراتيجيات التخطيط والوعي الذاتي، وتكييف التواصل مع المواقف المختلفة وتوظيف المعرفة في تطوير القدرات الحياتية."
+        }
+      ],
+      "identity_page": 1
+    },
+    "0420112": {
+      "url": "https://www.zuj.edu.jo/wp-content/uploads/2018/02/WS.pdf",
+      "sha256": "ad4d1617fce167eb1869a26f9e5c1f2951254b30369bddf36ae4a7c467f152dc",
+      "version": "2013/2014",
+      "identity_title": "الثقافة الإسلامية",
+      "identity_page": 1,
+      "printed_course_id": "0420112",
+      "visual_identity": {
+        "rect": [
+          40,
+          263,
+          545,
+          345
+        ],
+        "render_sha256": "a4576e4fc948b701fed2716e64d767cbd17122426c9697377b093b6fd7356be0",
+        "extracted_code": "0410001",
+        "decision": "The rendered row visibly prints 0420112 and the Arabic name. The embedded digit mapping incorrectly extracts 0410001; the pinned rectangular row excludes neighboring descriptions. Plan 2013/2014, approved 2013-07-28. Historical reference only.",
+        "extracted_title": "الثقافة االسالمية"
+      },
+      "notes": [
+        {
+          "kind": "description",
+          "page": 1,
+          "anchors": [
+            "عقيدة وشريعة",
+            "نظمها السياسية واالقتصادية واالجتماعية",
+            "الحقوق",
+            "نظام العقوبات"
+          ],
+          "en": "The 2013/2014 description introduces Islamic beliefs and legal principles, their sources and social, political and economic institutions. It considers rights, duties and the categories of punishment in Islamic law.",
+          "ar": "يقدم وصف 2013/2014 مبادئ العقيدة والشريعة الإسلامية ومصادرهما، ويتناول النظم الاجتماعية والسياسية والاقتصادية، والحقوق والواجبات، وأقسام العقوبات في الفقه الإسلامي."
+        }
+      ]
+    }
+  }
+}

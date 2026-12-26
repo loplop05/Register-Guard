@@ -48,7 +48,7 @@ class FakeModel:
     def with_structured_output(self, *args, **kwargs):
         return self
 
-    def bind_tools(self, tools):
+    def bind_tools(self, tools, **kwargs):
         return self
 
     def bind(self, **kwargs):

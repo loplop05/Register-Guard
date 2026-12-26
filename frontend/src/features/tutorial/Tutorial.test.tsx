@@ -75,14 +75,16 @@ it('keeps tutorial practice local and preserves real app selections and results'
   expect(JSON.stringify({ completed: app.completed, desired: app.desired, result: app.result })).toBe(initial);
 });
 
-it('links tutorial steps to real routes and keeps the Advisor release gate clear', () => {
+it('links tutorial steps to real routes and distinguishes messaging from academic release', () => {
   mount();
   fireEvent.click(screen.getByRole('link', { name: 'Open the course tree' }));
   expect(screen.getByText('Tree target')).toBeTruthy();
   cleanup();
   mount();
   for (let index = 0; index < 4; index += 1) click('Next');
-  expect(screen.getByText(/unavailable until its content release is approved/)).toBeTruthy();
+  expect(screen.getByText(/Messaging requires an enabled service and authorized access/)).toBeTruthy();
+  expect(screen.getByText(/Academic answers and citations follow their separate review and release permissions/)).toBeTruthy();
+  expect(screen.getByText(/cannot override Core results/)).toBeTruthy();
   fireEvent.click(screen.getByRole('link', { name: 'View the Advisor area' }));
   expect(screen.getByText('Advisor target')).toBeTruthy();
 });

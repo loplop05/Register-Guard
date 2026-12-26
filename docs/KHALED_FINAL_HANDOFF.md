@@ -1,5 +1,7 @@
 # Khaled Final RG08 Handoff
 
+> **Historical delivery snapshot:** The Ollama and DeepSeek setup details and branch status below describe the December 2026 RG-08 delivery at that time. They are not current runtime or fallback instructions. The current production provider is GPT-6 Luna through OpenAI Responses; see [the migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
+
 **Owner:** Khaled for `data/plan/**`, `data/knowledge/**`, and `src/knowledge/**`  
 **Coordinator:** Ammar  
 **Purpose:** finish the remaining RG08 evidence gates so the team can start frontend integration from a stable, safe backend baseline.

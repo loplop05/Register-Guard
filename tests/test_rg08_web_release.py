@@ -100,7 +100,8 @@ def test_local_manifest_is_course_specific_and_fails_closed_per_entry(monkeypatc
         (kb / "metadata" / f"{cid}.json").write_text(json.dumps({
             "course_id": cid, "canonical_course_id": cid,
             "source": {"original_course_id": cid, "original_filename": original.name, "sha256": original_sha},
-            "original_source": {"sha256": original_sha}, "rag_sections": sections,
+            **({} if cid == "0142335" else {"original_source": {"sha256": original_sha}}),
+            "rag_sections": sections,
             "project_adaptation": {"not_official_syllabus": True, "active_pdf_sha256": active_sha},
         }), encoding="utf8")
         return {
@@ -137,6 +138,10 @@ def test_local_manifest_is_course_specific_and_fails_closed_per_entry(monkeypatc
     assert set(configured_local_scopes(repo)) == {"0142335"}
     metadata_file = kb / "metadata" / "0142335.json"
     metadata = json.loads(metadata_file.read_text(encoding="utf8"))
+    for invalid_source in ([], {"original_course_id": "0142334"}):
+        metadata_file.write_text(json.dumps(metadata | {"original_source": invalid_source}), encoding="utf8")
+        write([first, second])
+        assert set(configured_local_scopes(repo)) == {"0101221"}
     metadata["rag_sections"][1]["source_pages"] = [1]
     metadata_file.write_text(json.dumps(metadata), encoding="utf8")
     write([first, second])

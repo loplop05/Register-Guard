@@ -329,3 +329,17 @@ def test_release_projection_requires_binding_even_with_current_legacy_approvals(
     result = project_citations("1234567", claims, approvals, digest,
                                {"source-1": _display_record()}, require_bound=True)
     assert result["status"] == "rejected" and result["citations"] == []
+
+
+def test_conflicting_section_or_original_identity_is_rejected(tmp_path):
+    cid, metadata, index, chunk, text = make_case(tmp_path)
+    path = tmp_path / "data/knowledge/metadata/1234567.json"
+    metadata["rag_sections"].append(dict(metadata["rag_sections"][0], retrieval_allowed=False))
+    metadata["original_source"]["original_course_id"] = "0123456"
+    raw = json.dumps(metadata).encode()
+    path.write_bytes(raw)
+    index["course_profiles"][cid]["metadata_sha256"] = hashlib.sha256(raw).hexdigest()
+
+    result = validate_evidence(tmp_path, index, cid, {"chunk_id": chunk["chunk_id"], "quote": text})
+    assert result["technical_integrity"] == "rejected"
+    assert {"metadata_section_ambiguous", "original_source_course_conflict"} <= set(result["reasons"])

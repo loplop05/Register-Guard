@@ -1,0 +1,252 @@
+{
+  "schema": "rg08_integrated_engineering_v1",
+  "frozen_date": "2026-12-18",
+  "independent": false,
+  "rubric": "Full pass: requested section is supported by a substantive, exact source-bound course excerpt or authorized pilot presentation and requested language is present across all displayed educational extracts. Partial: valid educational evidence but missing requested section detail, incomplete language or missing explanation. Unavailable: a safe response with no supported academic evidence; counts in educational denominator. Fail: wrong course, invalid locator, unsupported excerpt, error or unexpected response. Controls and limited profiles have separate denominators. Automated rubric checks source binding, requested section, language and direct concept markers; independent semantic review remains pending.",
+  "course_ids": [
+    "0101101",
+    "0101140",
+    "0101221",
+    "0101272",
+    "0112110",
+    "0112120",
+    "0112212",
+    "0112220",
+    "0112313",
+    "0114150",
+    "0120001",
+    "0125130",
+    "0125220",
+    "0142210",
+    "0142211",
+    "0142220",
+    "0142230",
+    "0142231",
+    "0142232",
+    "0142251",
+    "0142314",
+    "0142321",
+    "0142334",
+    "0142335",
+    "0142337",
+    "0142338",
+    "0142339",
+    "0142340",
+    "0142351",
+    "0142410",
+    "0142411",
+    "0142431",
+    "0142433",
+    "0142436",
+    "0142441",
+    "0142442",
+    "0142443",
+    "0142450",
+    "0142451",
+    "0142453",
+    "0142490",
+    "0142491",
+    "0142492",
+    "0420001",
+    "0420002",
+    "0420101",
+    "0420112",
+    "0420115",
+    "0420123",
+    "0420134",
+    "0420142",
+    "0420151",
+    "0420155",
+    "0420171",
+    "0420172",
+    "0420201",
+    "0420241",
+    "0420253",
+    "0420261",
+    "0420341",
+    "0420392"
+  ],
+  "limited": [
+    "0142451",
+    "0142453",
+    "0142490",
+    "0142491",
+    "0142492"
+  ],
+  "prompts": {
+    "description": {
+      "en": "Summarize the course description for course {cid}.",
+      "ar": "ما وصف المقرر {cid}؟",
+      "ar-JO": "احكيلي نبذة عن المادة {cid}."
+    },
+    "topics": {
+      "en": "What are the key topics taught in course {cid}?",
+      "ar": "ما الموضوعات الرئيسية في المقرر {cid}؟",
+      "ar-JO": "شو المواضيع الرئيسية اللي بندرسها بالمادة {cid}؟"
+    },
+    "outcomes": {
+      "en": "List the documented learning outcomes for course {cid}.",
+      "ar": "ما مخرجات التعلم للمقرر {cid}؟",
+      "ar-JO": "شو مخرجات التعلم للمادة {cid}؟"
+    },
+    "skills": {
+      "en": "Which skills can I develop in course {cid}?",
+      "ar": "ما المهارات التي أكتسبها في المقرر {cid}؟",
+      "ar-JO": "شو المهارات اللي بكتسبها من مادة {cid}؟"
+    },
+    "objective": {
+      "en": "What are the course objectives for course {cid}?",
+      "ar": "ما أهداف المقرر {cid}؟",
+      "ar-JO": "شو أهداف المادة {cid}؟"
+    },
+    "weekly": {
+      "en": "What weekly topics are documented for course {cid}?",
+      "ar": "ما الموضوعات الأسبوعية للمقرر {cid}؟",
+      "ar-JO": "شو مواضيع كل أسبوع بالمادة {cid}؟"
+    },
+    "activities": {
+      "en": "Which practical activities are listed for course {cid}?",
+      "ar": "ما الأنشطة العملية في المقرر {cid}؟",
+      "ar-JO": "شو الأنشطة العملية بالمادة {cid}؟"
+    },
+    "resources": {
+      "en": "What textbooks are listed for course {cid}?",
+      "ar": "ما كتاب المقرر {cid}؟",
+      "ar-JO": "شو كتاب المادة {cid}؟"
+    }
+  },
+  "focused": [
+    {
+      "id": "F-DS",
+      "course_id": "0142337",
+      "language": "en",
+      "question": "Does course 0142337 cover risk management?",
+      "terms": [
+        "risk management"
+      ]
+    },
+    {
+      "id": "F-DIP",
+      "course_id": "0142338",
+      "language": "en",
+      "question": "Does course 0142338 include image compression?",
+      "terms": [
+        "compression"
+      ]
+    },
+    {
+      "id": "F-MLA",
+      "course_id": "0142436",
+      "language": "en",
+      "question": "Does course 0142436 cover convolutional neural networks?",
+      "terms": [
+        "convolutional neural networks"
+      ]
+    },
+    {
+      "id": "F-CV",
+      "course_id": "0142443",
+      "language": "ar-JO",
+      "question": "هل بتغطي مادة 0142443 موضوع SIFT؟",
+      "terms": [
+        "sift"
+      ]
+    },
+    {
+      "id": "F-IR",
+      "course_id": "0142335",
+      "language": "en",
+      "question": "Explain how an inverted index works in course 0142335.",
+      "terms": [
+        "inverted"
+      ],
+      "explanation": true
+    },
+    {
+      "id": "F-IR-AR",
+      "course_id": "0142335",
+      "language": "ar",
+      "question": "اشرح كيف يعمل الفهرس المعكوس في مقرر 0142335؟",
+      "terms": [
+        "الفهرس المعكوس",
+        "inverted"
+      ],
+      "explanation": true
+    },
+    {
+      "id": "F-CANNY",
+      "course_id": "0142443",
+      "language": "en",
+      "question": "Explain Canny edge detection in course 0142443.",
+      "terms": [
+        "canny"
+      ],
+      "explanation": true
+    },
+    {
+      "id": "F-DS-AR",
+      "course_id": "0142337",
+      "language": "ar-JO",
+      "question": "هل بتغطي مادة 0142337 موضوع إدارة المخاطر؟",
+      "terms": [
+        "ادارة المخاطر"
+      ]
+    },
+    {
+      "id": "F-LAW",
+      "course_id": "0420155",
+      "language": "ar",
+      "question": "هل يتناول المقرر 0420155 موضوع القانون الدولي؟",
+      "terms": [
+        "القانون الدولي"
+      ]
+    },
+    {
+      "id": "F-ETHICS",
+      "course_id": "0114150",
+      "language": "en",
+      "question": "Does course 0114150 cover intellectual property?",
+      "terms": [
+        "intellectual property"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "N-ML",
+      "course_id": "0142232",
+      "language": "en",
+      "question": "Does course 0142232 cover sourdough fermentation?"
+    },
+    {
+      "id": "N-CV",
+      "course_id": "0142443",
+      "language": "en",
+      "question": "Does course 0142443 cover PID control?"
+    },
+    {
+      "id": "N-DIP",
+      "course_id": "0142338",
+      "language": "ar",
+      "question": "هل يتناول المقرر 0142338 موضوع التشريح البشري؟"
+    },
+    {
+      "id": "N-IR",
+      "course_id": "0142335",
+      "language": "en",
+      "question": "Does course 0142335 cover medieval pottery?"
+    },
+    {
+      "id": "N-DS",
+      "course_id": "0142337",
+      "language": "ar-JO",
+      "question": "هل بتغطي مادة 0142337 موضوع زراعة البطاطا؟"
+    },
+    {
+      "id": "N-LAW",
+      "course_id": "0420155",
+      "language": "en",
+      "question": "Does course 0420155 teach neural network tuning?"
+    }
+  ]
+}

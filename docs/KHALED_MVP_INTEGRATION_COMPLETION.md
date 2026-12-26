@@ -1,5 +1,7 @@
 # Khaled MVP Knowledge and Agent Integration
 
+> **Historical completion snapshot:** Runtime and provider results in this December 2026 handoff predate AM-81. Any Ollama/DeepSeek notes describe the previous integration experiment, not current configuration or fallback. See [the current Luna migration plan](architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
+
 **Updated:** 2026-12-12
 **Delivery branch:** `feat/khaled-mvp-knowledge-integration`
 **Integration base:** `origin/integration/Ammar` at `b435244ca76b4867806f97af8c5a2d6602c95a07`
@@ -67,7 +69,7 @@ PR [#24](https://github.com/loplop05/Register-Guard/pull/24) remains open at `05
 ## Owner actions and release gates
 
 - **Ammar:** review the additive `Course.name_en` contract and optional catalog-loader change. They only transport display metadata and do not change Core decisions. Update the Ammar-owned roadmap/change log after review.
-- **Abdullah:** configure the real DeepSeek runtime locally without sharing or committing the key, then run the full LangGraph/Advisor HTTP smoke. Coordinate the safe, approved-source projection in `src/agent/**`; the current adapter intentionally drops evidence.
+- **Historical next step (superseded):** configure the old DeepSeek runtime locally without sharing or committing the key, then run the full LangGraph/Advisor HTTP smoke. Coordinate the safe, approved-source projection in `src/agent/**`; the current adapter intentionally drops evidence.
 - **Academic reviewer and release owner:** complete and record independent source/semantic review and explicit release authorization. Until then, keep student-facing academic answers and citations disabled.
 - **Abdullah and Ammar:** handle the separate Course Context contract before enabling the selected-course Advisor action in PR #24.
 - **Khaled:** maintain the course-name metadata and RG08 runtime artifacts; never commit the evaluated index, source PDFs, model files, or credentials.

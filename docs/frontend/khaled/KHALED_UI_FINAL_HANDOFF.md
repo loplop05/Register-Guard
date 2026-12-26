@@ -1,5 +1,7 @@
 # RegisterGuard - Khaled Final UI Handoff
 
+> **Historical UI handoff:** The backend-provider notes below describe the December 2026 integration snapshot. Ollama/DeepSeek are not current setup instructions or production fallbacks. The production Advisor now uses GPT-6 Luna through OpenAI Responses; see [the current user guide](ADVISOR_USER_GUIDE.md) and [migration plan](../../../docs/architecture/OPENAI_MIGRATION_PLAN_LUNA.md).
+
 ## 1. Delivery Information
 
 - Owner: Khaled
